@@ -323,6 +323,14 @@ body.fs #aim{display:none!important}
 @keyframes myemo{0%{transform:translate(-50%,20px);opacity:0}15%{opacity:1}100%{transform:translate(-50%,-60px);opacity:0}}
 .invpop{position:fixed;left:50%;top:calc(120px + var(--sat,0px));transform:translateX(-50%);z-index:90;width:min(330px,92vw);background:#fff;border:3px solid #1b1f2b;box-shadow:4px 4px 0 #1b1f2b;padding:12px;text-align:center;font-size:15px}
 .invpop div{display:flex;gap:8px;justify-content:center;margin-top:10px}.invpop[hidden]{display:none}
+/* 메뉴: 버튼이 늘어서 2열로 정리, 화면이 작으면 위가 잘리지 않게 스크롤 */
+.menu{overflow-y:auto;justify-content:flex-start}
+.menu-in{margin-top:auto;padding-top:calc(14px + var(--sat,0px))}
+.menu-btns{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;width:min(420px,100%)}
+.menu-btns .mbtn{min-height:52px!important;font-size:19px!important;padding:0 6px!important;width:auto!important}
+.menu-btns .mbtn.main,.menu-btns #mFriend{grid-column:1/-1}
+.menu-btns .mbtn.main{min-height:64px!important;font-size:26px!important}
+.menu .sub{margin-bottom:18px}
 </style>
 </head>
 <body class="fs">
