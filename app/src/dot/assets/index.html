@@ -408,7 +408,7 @@ body.fs #chumBtn{position:fixed;right:32px;bottom:calc(124px + var(--sab,0px));z
 #res .close{font-size:11px!important;margin-top:4px!important}
 body.fs #act{white-space:pre-line!important}
 /* 상어 습격 경고 */
-#sharkWarn{position:absolute;z-index:30;left:50%;top:calc(120px + var(--sat,0px));transform:translateX(-50%);background:#c62f2f;color:#fff;font:17px Jua,sans-serif;padding:8px 14px;border:3px solid #1b1f2b;box-shadow:0 4px 0 #1b1f2b;text-align:center;animation:swarn .5s steps(2) infinite;pointer-events:none;white-space:nowrap}
+#sharkWarn{position:absolute;z-index:30;left:50%;top:calc(176px + var(--sat,0px));transform:translateX(-50%);background:#c62f2f;color:#fff;font:17px Jua,sans-serif;padding:8px 14px;border:3px solid #1b1f2b;box-shadow:0 4px 0 #1b1f2b;text-align:center;animation:swarn .5s steps(2) infinite;pointer-events:none;white-space:nowrap}
 #sharkWarn[hidden]{display:none}
 #sharkWarn i{display:block;height:8px;background:#5a1414;margin-top:5px;border:2px solid #1b1f2b}#sharkWarn s{display:block;height:100%;background:#ffd84a;text-decoration:none}
 @keyframes swarn{50%{background:#e04444}}
@@ -1174,8 +1174,8 @@ function renderSharkUI(){let el=$('sharkWarn');if(!el){el=document.createElement
   el.innerHTML=`🦈 상어 습격! <b>${left.toFixed(1)}초</b><i><s style="width:${Math.round(pr*100)}%"></s></i>`}
 function drawSharkFin(c){if(!SHARK||st!=='fight'&&!SHARK.away)return;const b=bobPos();
   let a,side=SHARK.side;if(SHARK.away){a=1+SHARK.t2*1.2}else a=Math.min(1,SHARK.t/SHARK.dur);
-  const d=SHARK.away?(.6+SHARK.t2*3):(3.2*(1-a)+.6),x=b[0]+side*d,z=b[2]-.35+Math.sin(T*2)*.1,q=proj(x,0,z);if(!q)return;
-  const sc=Math.max(3,Math.round(q[2]*.5)),fx=Math.round(q[0]),fy=Math.round(q[1]);
+  const d=SHARK.away?(.6+SHARK.t2*3):(2.2*(1-a)+.5),x=b[0]+side*d,z=b[2]-.35+Math.sin(T*2)*.1,q=proj(x,0,z);if(!q)return;
+  const sc=Math.max(4,Math.round(q[2]*.8)),fx=Math.round(q[0]),fy=Math.round(q[1]);
   for(let i=0;i<sc;i++){const wv=Math.round((sc-i)*.7);px(c,fx-(side>0?0:wv),fy-i,wv,1,i<2?'#3a4652':'#56646f')}
   px(c,fx-sc,fy,sc*2,1,'rgba(255,255,255,.7)');if(Math.sin(T*9)>0)px(c,fx-sc-2,fy+1,sc*2+4,1,'rgba(255,255,255,.45)')}
 /* ---------- 투시 안경 (x-ray) underwater view ---------- */
