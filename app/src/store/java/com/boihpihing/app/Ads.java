@@ -75,7 +75,17 @@ final class Ads {
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         root.addView(banner, lp);
         banner.setVisibility(wantBanner ? View.VISIBLE : View.GONE);
+        // 배너가 게임 화면을 가리지 않도록, 배너 높이만큼 게임(WebView) 아래를 비워 둠
+        banner.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, orr, ob) -> fitWeb());
         banner.loadAd(new AdRequest.Builder().build());
+    }
+
+    /** 배너가 보이면 그 높이만큼 WebView 아래 여백을 줘서 겹치지 않게 함 */
+    private static void fitWeb() {
+        if (web == null || !(web.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
+        int h = (banner != null && banner.getVisibility() == View.VISIBLE) ? banner.getHeight() : 0;
+        FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) web.getLayoutParams();
+        if (p.bottomMargin != h) { p.bottomMargin = h; web.setLayoutParams(p); }
     }
 
     private static void loadRewarded() {
@@ -101,7 +111,7 @@ final class Ads {
         @JavascriptInterface public boolean rewardedReady() { return rewarded != null; }
 
         @JavascriptInterface public void setBanner(boolean show) {
-            act.runOnUiThread(() -> { wantBanner = show; if (banner != null) banner.setVisibility(show ? View.VISIBLE : View.GONE); });
+            act.runOnUiThread(() -> { wantBanner = show; if (banner != null) banner.setVisibility(show ? View.VISIBLE : View.GONE); fitWeb(); });
         }
 
         @JavascriptInterface public void showRewarded(String tag) {
