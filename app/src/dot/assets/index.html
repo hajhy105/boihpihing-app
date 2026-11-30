@@ -487,6 +487,8 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
 #mDive{display:none!important}
 .rod li.fx{color:#b46a00;font-weight:700}
 .rod li.fx{gap:8px}
+.rod.on button.buy:disabled{background:#eef6fc;color:var(--mute)}
+.catlv{list-style:none;margin:4px 0;padding:0;font-size:12px}.catlv li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dashed #0002}.catlv li.nx{color:#b46a00;font-weight:700}
 .rod li.fx>i{font-style:normal;white-space:nowrap;flex-shrink:0}
 .rod li.fx span{white-space:normal;text-align:right}
 .aqTank{border:4px solid #1b1f2b;box-shadow:0 5px 0 #1b1f2b;background:#2a7ab8;max-width:560px;margin:0 auto 8px}
@@ -1253,12 +1255,20 @@ const LOOKS=[
   {id:'shark',name:'상어 후드',desc:'이빨 달린 상어 잠옷',cond:'상어 4종 모두 낚기',ok:()=>lkSharkN()>=4,prog:()=>`${lkSharkN()} / 4종`},
   {id:'king',name:'낚시왕',desc:'보석 왕관과 보라 망토',cond:'도감 50종 채우기',ok:()=>lkDexN()>=50,prog:()=>`${Math.min(lkDexN(),50)} / 50종`},
   {id:'frog',name:'개구리 우비',desc:'눈 달린 초록 후드 우비',cond:'상점에서 800코인',price:800,ok:()=>!!(save.lkBuy&&save.lkBuy.frog)}];
+function catInfo(){const L=CAT_LV[save.catLv],N=CAT_LV[save.catLv+1];
+  return `<p class="tip">🐾 친구랑 같이 낚시하는 방에서 옆 사람이 고기를 낚으면, 가끔 달려가 <b>진짜로 훔쳐 와요</b>. 보스는 절대 안 건드려요.</p>
+  <ul class="catlv"><li>훔칠 확률<span>${Math.round(L.p*100)}%</span></li><li>방 하나당<span>${L.max}번까지</span></li><li>훔칠 수 있는 등급<span>${CAT_TN[L.t]}까지</span></li>${N?`<li class="nx">다음 레벨<span>${N.p>L.p?Math.round(N.p*100)+'% ':''}${N.max>L.max?N.max+'번 ':''}${N.t>L.t?'· '+CAT_TN[N.t]+'종 해금!':''}</span></li>`:'<li class="nx">최고 레벨<span>👑</span></li>'}</ul>`}
 function lkBossN(){return FISH.filter(f=>f.boss&&save.dex[f.id]&&save.dex[f.id].n>0).length}
 function lkSharkN(){return FISH.filter(f=>f.shark&&save.dex[f.id]&&save.dex[f.id].n>0).length}
 function lkDexN(){return FISH.filter(f=>save.dex[f.id]&&save.dex[f.id].n>0).length}
 save.lkBuy=save.lkBuy||{};
 const PET={id:'cat',name:'펫 고양이',price:500};
 let STEAL_P=.08;const STEAL_MAX=3;
+/* 고양이 레벨: p=훔칠 확률, max=방당 횟수, t=훔칠 수 있는 최고 등급(0흔함 1보통 2희귀 3전설) */
+const CAT_LV=[null,{p:.08,max:3,t:1,cost:0},{p:.10,max:3,t:1,cost:300},{p:.10,max:4,t:2,cost:1000},{p:.12,max:4,t:2,cost:2500},{p:.12,max:5,t:3,cost:5000}];
+const CAT_TN=['흔함','보통','희귀','전설'];
+save.catLv=Math.floor(+save.catLv);if(!(save.catLv>=1&&save.catLv<=5))save.catLv=1;save.catSteal=save.catSteal||0;
+const catLvOf=m=>Math.max(1,Math.min(5,Math.floor(+(m&&m.cl))||1));
 if(!LOOKS.some(l=>l.id===save.look))save.look='basic';
 if(typeof save.petOwn!=='boolean')save.petOwn=false;if(typeof save.petOn!=='boolean')save.petOn=true;
 save.rainCatch=save.rainCatch||0;save.nightCatch=save.nightCatch||0;
@@ -1279,26 +1289,28 @@ function seatX(uid){const fr=ROOM.fr&&ROOM.fr[uid];return fr&&fr.side>0?PW*1.05:
 /* 상점: 꾸미기 */
 function renderLooks(){const el=$('looks');if(!el)return;
   el.innerHTML=LOOKS.map(l=>{const own=l.ok(),on=save.look===l.id;return `<div class="rod${on?' on':''}${own?'':' lock'}"><canvas data-lk="${l.id}"></canvas><b>${l.name}</b><small>${l.desc}</small><p class="tip">${own?'입을 수 있어요':(l.price?'🪙 '+l.price+' 코인으로 살 수 있어요':'🔒 '+l.cond+(l.prog?` (${l.prog()})`:''))}</p>${!own&&l.price?`<button type="button" data-lkbuy="${l.id}" ${save.coins>=l.price?'':'disabled'}>🪙 ${l.price} 코인에 구매</button>`:`<button type="button" data-look="${l.id}" ${own&&!on?'':'disabled'}>${on?'입는 중':own?'입기':'잠김'}</button>`}</div>`}).join('')
-   +`<div class="rod${petActive()?' on':''}"><canvas data-lk="cat"></canvas><b>${PET.name}</b><small>캐릭터 옆에 앉아 있어요</small><p class="tip">🐾 친구랑 같이 낚시하는 방에서, 옆 사람이 보통 등급 고기를 낚으면 가끔(약 8%) 달려가 <b>진짜로 훔쳐 와요</b>. 방 하나에서 3번까지. 전설·보스는 안 건드려요.</p>`
-   +(save.petOwn?`<button type="button" data-pet="toggle">${save.petOn?'데려가는 중 · 쉬게 하기':'데려가기'}</button>`:`<button type="button" data-pet="buy" ${save.coins>=PET.price?'':'disabled'}>🪙 ${PET.price} 코인에 입양</button>`)+`</div>`;
+   +`<div class="rod${petActive()?' on':''}"><canvas data-lk="cat"></canvas><b>${PET.name}${save.petOwn?` <em class="lvb">Lv.${save.catLv}</em>`:''}</b><small>캐릭터 옆에 앉아 있어요${save.catSteal?` · 지금까지 ${save.catSteal}마리 훔침`:''}</small>${catInfo()}`
+   +(save.petOwn&&save.catLv<5?`<button type="button" class="buy" data-pet="lvup" ${save.coins>=CAT_LV[save.catLv+1].cost?'':'disabled'}>🍖 간식 주고 Lv.${save.catLv+1} · ${CAT_LV[save.catLv+1].cost.toLocaleString('ko-KR')}코인</button>`:'')+(save.petOwn?`<button type="button" data-pet="toggle">${save.petOn?'데려가는 중 · 쉬게 하기':'데려가기'}</button>`:`<button type="button" data-pet="buy" ${save.coins>=PET.price?'':'disabled'}>🪙 ${PET.price} 코인에 입양</button>`)+`</div>`;
   for(const cv of el.querySelectorAll('canvas[data-lk]')){const id=cv.dataset.lk,im=angSpr(id==='cat'?'cat':id+'f');cv.width=im.width*3;cv.height=im.height*3;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,cv.width,cv.height);cv.style.imageRendering='pixelated'}
-  el.querySelectorAll(':scope>.rod').forEach((d,i)=>{const l=LOOKS[i];if(l)d.dataset.tag=save.look===l.id?'입는 중':l.ok()?'보유':l.price?`🪙${l.price}`:'🔒 '+(l.prog?l.prog():l.cond);else d.dataset.tag=save.petOwn?(save.petOn?'함께하는 중':'쉬는 중'):`🪙${PET.price}`})}
+  el.querySelectorAll(':scope>.rod').forEach((d,i)=>{const l=LOOKS[i];if(l)d.dataset.tag=save.look===l.id?'입는 중':l.ok()?'보유':l.price?`🪙${l.price}`:'🔒 '+(l.prog?l.prog():l.cond);else d.dataset.tag=save.petOwn?`Lv.${save.catLv} · `+(save.petOn?'함께하는 중':'쉬는 중'):`🪙${PET.price}`})}
 $('looks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.look){save.look=b.dataset.look;store();renderLooks();roomPush&&roomPush(true);toast(`👕 ${LOOKS.find(l=>l.id===save.look).name}(으)로 갈아입었어요`,1600);sfx.click&&sfx.click();return}
   if(b.dataset.lkbuy){const l=LOOKS.find(x=>x.id===b.dataset.lkbuy);if(!l||l.ok())return;if(save.coins<l.price){toast('코인이 부족해요');return}save.coins-=l.price;save.lkBuy[l.id]=1;save.look=l.id;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.coin&&sfx.coin();toast(`👕 ${l.name}을(를) 샀어요! 바로 입었어요`,2200);return}
   if(b.dataset.pet==='buy'){if(save.coins<PET.price){toast('코인이 부족해요');return}save.coins-=PET.price;save.petOwn=true;save.petOn=true;store();renderSide();renderLooks();sfx.coin&&sfx.coin();toast('🐱 고양이를 입양했어요! 낚시할 때 옆에 앉아 있어요',2400);roomPush&&roomPush(true);return}
+  if(b.dataset.pet==='lvup'){const n=save.catLv+1,L=CAT_LV[n];if(!L)return;if(save.coins<L.cost){toast('코인이 부족해요');return}save.coins-=L.cost;save.catLv=n;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.catch&&sfx.catch(n>=5);buzz([20,40,20]);
+    toast(n===3?'🐱 Lv.3! 이제 희귀종도 훔쳐 와요':n===5?'🐱👑 Lv.5 최고 레벨! 전설종까지 훔쳐 와요':`🐱 Lv.${n}! 훔치는 확률이 올라갔어요`,3000);return}
   if(b.dataset.pet==='toggle'){save.petOn=!save.petOn;store();renderLooks();roomPush&&roomPush(true);toast(save.petOn?'🐱 고양이를 데려가요':'🐱 고양이가 집에서 쉬어요',1500)}});
 /* 해금 체크 (낚을 때마다) */
 function lookCount(f){try{setTimeout(checkLights,0)}catch(e){}const before=LOOKS.filter(l=>l.ok()).map(l=>l.id);if(WX&&(WX.id==='rain'||WX.id==='storm'))save.rainCatch++;if(isNight())save.nightCatch++;
   const now=LOOKS.filter(l=>l.ok()&&!before.includes(l.id));if(now.length)setTimeout(()=>toast(`👕 새 옷 해금: ${now.map(l=>l.name).join(', ')}! 상점 꾸미기에서 입어 보세요`,3200),1500)}
 /* 고양이 도둑: 내가 낚은 고기를 누가 훔쳐 갈까? (낚은 사람이 결정해서 방에 알림) */
-function pickThief(f){if(!ROOM.code||!RK.auth)return null;if(f.boss||tierIx(f)>=2)return null;const me=RK.auth.uid;
-  const c=roomMembers().filter(m=>m.uid!==me&&m.pet&&(m.ps||0)<STEAL_MAX&&m.uid);if(!c.length||Math.random()>=STEAL_P)return null;return c[Math.floor(Math.random()*c.length)]}
+function pickThief(f){if(!ROOM.code||!RK.auth)return null;if(f.boss||(f.kind&&f.kind!=='squid'))return null;const me=RK.auth.uid,ti=tierIx(f);
+  const c=roomMembers().filter(m=>{if(m.uid===me||!m.pet||!m.uid)return false;const L=CAT_LV[catLvOf(m)];return (m.ps||0)<L.max&&ti<=L.t});if(!c.length)return null;const th=c[Math.floor(Math.random()*c.length)];return Math.random()<CAT_LV[catLvOf(th)].p?th:null}
 function stealPts(f,kg){return Math.round(Math.min(kg,30)*10*Math.sqrt(20/f.rar))}
 function stealCoin(kg){return kg<2?1+Math.floor(Math.random()*4):kg<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(kg,40)*2)+1))}
 /* 내 고양이가 훔쳐 옴 */
 function gotStolen(e){const f=FISH.find(x=>x.id===e.fid);if(!f)return;const kg=+e.kg||0,pts=stealPts(f,kg),coin=stealCoin(kg);ROOM.ps=(ROOM.ps||0)+1;
-  catRun(seatX(e.uid),{grab:true,onDone:()=>{save.pts+=pts;save.coins+=coin;const d=save.dex[f.id]||{n:0,best:0};d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;
+  catRun(seatX(e.uid),{grab:true,onDone:()=>{save.pts+=pts;save.coins+=coin;save.catSteal=(save.catSteal||0)+1;const d=save.dex[f.id]||{n:0,best:0};d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;
     save.log.unshift({id:f.id,w:kg,l:Math.round(f.c*Math.cbrt(kg)),ok:1,t:Date.now(),k:'steal'});save.log=save.log.slice(0,20);store();renderSide();sfx.coin&&sfx.coin();buzz([20,30,20]);
     toast(`🐱 내 고양이가 ${esc(e.nick||'친구')}님의 ${esc(f.name)} ${kg.toFixed(2)}kg을 훔쳐 왔어요! +${pts}점 · +${coin}코인`,3400)}});
   roomPush(true)}
@@ -1928,7 +1940,7 @@ async function removeFriend(fid){const me=(await fbAuth()).uid;await fsCommitW([
 /* --- 같이 낚시 방 --- */
 const myRodInfo=()=>{const R=rod();return{rod:R.base?R.base.id:R.id,lv:R.lv||0,skin:R.skin||''}};
 /* 꾸미기·펫 정보는 따로 올림(실패해도 방 동기화에 영향 없게) */
-function lookPush(force){if(!ROOM.code||!RK.auth)return;const v={look:save.look||'basic',pet:petActive(),ps:ROOM.ps||0},key=JSON.stringify(v);if(!force&&ROOM.pk===key)return;ROOM.pk=key;rt(`rooms/${ROOM.code}/m/${RK.auth.uid}`,'PATCH',v).catch(()=>{ROOM.pk=''})}
+function lookPush(force){if(!ROOM.code||!RK.auth)return;const v={look:save.look||'basic',pet:petActive(),ps:ROOM.ps||0,cl:save.catLv||1},key=JSON.stringify(v);if(!force&&ROOM.pk===key)return;ROOM.pk=key;rt(`rooms/${ROOM.code}/m/${RK.auth.uid}`,'PATCH',v).catch(()=>{ROOM.pk=''})}
 function roomMembers(){const m=(ROOM.tree&&ROOM.tree.m)||{},now=Date.now()+(ROOM.skew||0),out=[];for(const[uid,v]of Object.entries(m)){if(!v||typeof v!=='object')continue;if(v.t&&now-v.t>45e3)continue;out.push({uid,...v})}out.sort((a,b)=>(a.j||0)-(b.j||0));return out}
 const genRoom=()=>String(Math.floor(100000+Math.random()*900000));
 async function createRoom(){if(!socReady())throw new Error('닉네임을 먼저 정해 주세요');await leaveRoom(true);const a=await fbAuth();
