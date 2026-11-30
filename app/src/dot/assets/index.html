@@ -485,6 +485,8 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
 .menu.mlB .menu-btns{grid-template-columns:repeat(4,1fr)!important}
 .menu.mlB #mAqua{grid-column:span 3}
 #mDive{display:none!important}
+/* 알림을 모든 화면 위로 */
+body>.toast{position:fixed!important;z-index:300}
 /* A 탭바 v2 + 유저 박스 */
 .menu[class*=ml] #mTop .prof{display:flex;align-items:center;gap:6px;background:rgba(9,28,48,.85);border:2px solid #0b1a2c;box-shadow:0 2px 0 #0b1a2c;color:#fff;padding:3px 9px 3px 3px;cursor:pointer;max-width:72%;min-height:0!important;text-align:left;border-radius:12px}
 #mTop .prof canvas{width:38px;height:28px;image-rendering:pixelated;background:#9fd3f0;border:2px solid #0b1a2c;border-radius:6px;flex:none}
@@ -2372,6 +2374,7 @@ $('dexTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('mNick').addEventListener('click',openNick);
 $('toShop').addEventListener('click',()=>{if(canLeave())openShop()});
 $('hudMe').addEventListener('click',()=>{if(canLeave())openInv()});
+try{document.body.appendChild($('toast'))}catch(e){}
 function kNum(n){n=+n||0;if(n<10000)return n.toLocaleString('ko-KR');if(n<1e8){const v=n/1e4;return (v<100?(Math.floor(v*10)/10):Math.floor(v)).toLocaleString('ko-KR')+'만'}return (Math.floor(n/1e7)/10).toLocaleString('ko-KR')+'억'}
 function hudMeDraw(){try{$('hudName').textContent=save.nick||'유저';$('hudCoin').textContent='🪙 '+kNum(save.coins);$('hudPts').textContent='⭐ '+kNum(save.pts);
   const im=angSpr((LOOKS.some(l=>l.id===save.look)?save.look:'basic')+'f'),cv=$('hudFace'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,60,44);x.drawImage(im,0,0,30,22,0,0,60,44)}catch(e){}}
@@ -2761,8 +2764,8 @@ let aqPushT=0;
 function aqPush(){clearTimeout(aqPushT);aqPushT=setTimeout(async()=>{if(!socReady())return;try{const a=await fbAuth();const str=save.aq.slots.filter(Boolean).map(id=>id+':'+aqKg(id).toFixed(2)).join(',');await fsCommitW([fsUpd('aq/'+a.uid,{list:str})])}catch(e){}},1500)}
 function aqSet(id){save.aq.slots[AQ.slot]=id;store();$('aqPick').hidden=true;AQ.list=aqMine();aqBuild(AQ.list);renderAq();renderAqBadge();aqPush();sfx.click&&sfx.click()}
 function renderAqBadge(){const b=$('mAqua');if(b)b.classList.toggle('claim',save.aq.slots.some(Boolean)&&save.aq.fed!==kstDay())}
-async function aqVisit(fid,nick){toast('🐠 친구 어항을 불러오는 중…',1200);try{const d=await fsGetDoc('aq/'+fid);const list=((d&&d.list)||'').split(',').filter(Boolean).map(x=>{const [id,kg]=x.split(':');return{id,kg:+kg||0}}).filter(x=>aqFish(x.id)).slice(0,12);
-  aqOpen({nick,list})}catch(e){toast('친구 어항을 불러오지 못했어요. 잠시 뒤 다시 해 보세요',2200)}}
+async function aqVisit(fid,nick){toast('🐠 친구 어항을 불러오는 중…',1200);try{let d=null;try{d=await fsGetDoc('aq/'+fid)}catch(e){if(/40[13]/.test(e.message)){toast('친구 어항을 열 수 없어요 (서버 설정 확인 중)',2400);return}throw e}const list=((d&&d.list)||'').split(',').filter(Boolean).map(x=>{const [id,kg]=x.split(':');return{id,kg:+kg||0}}).filter(x=>aqFish(x.id)).slice(0,12);
+  try{$('toast').classList.remove('on')}catch(e){}aqOpen({nick,list})}catch(e){toast('친구 어항을 불러오지 못했어요. 잠시 뒤 다시 해 보세요',2200)}}
 $('mAqua').addEventListener('click',()=>{sfx.click&&sfx.click();aqOpen(null)});
 $('aqClose').addEventListener('click',aqClose);
 $('aqFeed').addEventListener('click',aqFeed);
