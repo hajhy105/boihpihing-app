@@ -954,11 +954,11 @@ const RODS=[
  {id:'beg',name:'초급 낚시대',need:150,max:10,up:1.15,tr:.85,col:'#2f5a46',lw:4.8,guides:2,reel:'#b8bcc2',grip:'#2a2a2a',desc:'블루 메탈릭 몸체, 노란 초릿대'},
  {id:'mid',name:'중급 낚시대',need:500,max:13,up:1.35,tr:.7,col:'#1f3a5c',lw:5.2,guides:3,reel:'#dfe3e8',grip:'#b8875a',desc:'레드 카본 몸체, 코르크 손잡이'},
  {id:'pro',name:'고급 낚시대',need:1000,max:17,up:1.7,tr:.45,col:'#1a1b20',lw:5.6,guides:4,reel:'#c9a54a',grip:'#3a2a1a',desc:'블랙 카본에 금장 감기, 골드 릴'},
- {id:'thunder',name:'천둥번개 썬더볼트',need:2000,max:20,up:1.85,tr:.42,col:'#2b2f6b',lw:5.6,guides:4,reel:'#ffd23f',grip:'#151840',desc:'번개가 흐르는 남색 몸체',fx:'storm',fxd:'비·폭풍 날씨에 감기 속도 +30%'},
- {id:'gold',name:'황금용왕 골든드래곤',need:3500,max:22,up:1.95,tr:.4,col:'#c99a2e',lw:5.8,guides:5,reel:'#ffe27a',grip:'#8a1c1c',desc:'용비늘 금박에 루비 장식',fx:'coin',fxd:'낚을 때 받는 코인 +50%'},
- {id:'galaxy',name:'별빛은하 갤럭시스타',need:5000,max:24,up:2.05,tr:.37,col:'#2a1450',lw:5.8,guides:5,reel:'#b98cff',grip:'#1a0c33',desc:'별이 반짝이는 보랏빛 몸체',fx:'night',fxd:'밤에 희귀·전설 어종이 1.5배 더 와요'},
- {id:'sharkk',name:'상어사냥꾼 샤크슬레이어',need:7000,max:26,up:2.15,tr:.34,col:'#5e6e7a',lw:6,guides:6,reel:'#e04040',grip:'#1a1a1a',desc:'상어 이빨이 박힌 강철 몸체',fx:'shark',fxd:'상어 습격 −70%, 상어 어종 2배'},
- {id:'posei',name:'바다신 포세이돈',need:10000,max:30,up:2.3,tr:.3,col:'#0f6e8c',lw:6.2,guides:6,reel:'#ffd23f',grip:'#d8b04a',desc:'삼지창 끝에 바다 보석이 빛나요',fx:'hook',fxd:'바늘 빠짐 유예 1.5초→3초, 전설 1.3배'}
+ {id:'thunder',name:'천둥번개 썬더볼트',need:7000,max:20,up:1.85,tr:.42,col:'#2b2f6b',lw:5.6,guides:4,reel:'#ffd23f',grip:'#151840',desc:'번개가 흐르는 남색 몸체',fx:'storm',fxd:'비·폭풍 날씨에 감기 속도 +30%'},
+ {id:'gold',name:'황금용왕 골든드래곤',need:10000,max:22,up:1.95,tr:.4,col:'#c99a2e',lw:5.8,guides:5,reel:'#ffe27a',grip:'#8a1c1c',desc:'용비늘 금박에 루비 장식',fx:'coin',fxd:'낚을 때 받는 코인 +50%'},
+ {id:'galaxy',name:'별빛은하 갤럭시스타',need:20000,max:24,up:2.05,tr:.37,col:'#2a1450',lw:5.8,guides:5,reel:'#b98cff',grip:'#1a0c33',desc:'별이 반짝이는 보랏빛 몸체',fx:'night',fxd:'밤에 희귀·전설 어종이 1.5배 더 와요'},
+ {id:'sharkk',name:'상어사냥꾼 샤크슬레이어',need:45000,max:26,up:2.15,tr:.34,col:'#5e6e7a',lw:6,guides:6,reel:'#e04040',grip:'#1a1a1a',desc:'상어 이빨이 박힌 강철 몸체',fx:'shark',fxd:'상어 습격 −70%, 상어 어종 2배'},
+ {id:'posei',name:'바다신 포세이돈',need:70000,max:30,up:2.3,tr:.3,col:'#0f6e8c',lw:6.2,guides:6,reel:'#ffd23f',grip:'#d8b04a',desc:'삼지창 끝에 바다 보석이 빛나요',fx:'hook',fxd:'바늘 빠짐 유예 1.5초→3초, 전설 1.3배'}
 ];
 if(!save.newRodsSeen){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 상점에서 확인하세요`,3600),2500)}
 const rodFx=k=>{const R=RODS.find(r=>r.id===save.rod);return !!(R&&R.fx===k)};
@@ -2110,7 +2110,7 @@ function cast(){
 }
 function startFight(){fmReset();tapT=0;
   st='fight';SHARK=null;sharkDone=false;sharkAcc=0;heavy=fw>=2;gauge=0;zeroT=0;tens=0;clock=0;run=0;nextRun=rnd(1.2,2.6)*(fish.hard?.7:1);
-  const fwE=fish.boss?Math.min(effW(fw),24):fish.kind==='junk'||fish.kind==='treasure'?Math.min(fw,6):effW(fw),R=rod();if(fish.kind==='junk'||fish.kind==='treasure')nextRun=1e9;if(fish.boss){setTimeout(()=>toast(`⚠ 보스 출현! ${fish.title} — ${fish.name}`,3200),50);sfx.run()}P=heavy?{drain:5+fwE*1.4,up:34*R.up*(rodFx('storm')&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:(6+fwE*2.5)*R.tr*(fwE>R.max?1.2:1)*(WX.tr||1)*(SPOT().tr||1)}:{drain:5+fw*2.5,up:27.5*R.up*(rodFx('storm')&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:0};
+  const fwE=fish.boss?Math.min(effW(fw),32):fish.kind==='junk'||fish.kind==='treasure'?Math.min(fw,6):effW(fw),R=rod();if(fish.kind==='junk'||fish.kind==='treasure')nextRun=1e9;if(fish.boss){setTimeout(()=>toast(`⚠ 보스 출현! ${fish.title} — ${fish.name}`,3200),50);sfx.run()}P=heavy?{drain:5+fwE*1.4,up:34*R.up*(rodFx('storm')&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:(6+fwE*2.5)*R.tr*(fwE>R.max?1.2:1)*(WX.tr||1)*(SPOT().tr||1)}:{drain:5+fw*2.5,up:27.5*R.up*(rodFx('storm')&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:0};
   const b=bobPos();splash(b[0],b[1],b[2],10);ripple(b[0],b[2],2);buzz(40);sfx.hook();
 }
 let holding=false,tapT=0;
