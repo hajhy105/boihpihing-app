@@ -778,7 +778,7 @@ body>.toast{position:fixed!important;z-index:300}
     <div id="emoBar" class="emobar" hidden><button type="button" data-e="👍">👍</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😮">😮</button><button type="button" data-e="🎉">🎉</button></div>
   </div>
 
-  <div id="vaim" hidden><div class="vt"><div class="vfill"></div><i class="good"></i><i class="great"></i><i class="perfect"></i><div class="ticks"></div><b id="vlive"></b><div class="vmk"><span class="ant"></span><span class="top"></span><span class="bot"></span></div></div><b class="vlab">파워<small id="vreach"></small></b></div>
+  <div id="vaim" hidden><div class="vt"><div class="vfill"></div><i class="good"></i><i class="great"></i><i class="perfect"></i><div class="ticks"></div><div class="vmk"><span class="ant"></span><span class="top"></span><span class="bot"></span></div></div><b class="vlab">파워</b></div>
   <div id="ov"><div class="r"><b>감기</b><div class="b g"><i></i></div></div><div class="r rt"><b>장력</b><div class="b t"><div class="red"></div><i></i></div></div><div class="r"><b>시간</b><div class="b tm"><i></i></div></div></div>
   <div class="hud">
     <div class="row" id="grow"><span>챔질 게이지</span><div class="bar" id="gbar"><i></i></div><span id="gval">0%</span></div>
@@ -1592,7 +1592,7 @@ function drawFrame(c,w,h,t,menu){
 }
 let todT=0;function syncWorld(){WXA+=((WX.amp||1)*(SPOT().amp||1)-WXA)*.02;if(T-todT>1||T<todT){todT=T;tickWorld();const el=$('todChip');if(el){const v=todLabel(kstHour());if(el.textContent!==v)el.textContent=v}}}
 function render(){ctx.setTransform(1,0,0,1,0,0);drawFrame(ctx,PW,PH,T,false);friendTags();
-  {const dt=$('distTag'),fly=st==='cast',on=(st==='wait'||fly)&&castM>0&&!xray&&menuEl.hidden;if(on){const b=bobPos(),s=toScreen([b[0],b[1]+.55,b[2]]);dt.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;dt.classList.toggle('fly',fly);const t=(fly?Math.max(1,Math.round(castM*Math.min(1,castT/.9))):castM)+'m';if(dt.textContent!==t)dt.textContent=t}if(dt.hidden===on)dt.hidden=!on}
+  {const dt=$('distTag'),fly=st==='cast',on=(st==='wait'||fly)&&castM>0&&!xray&&menuEl.hidden;if(on){const b=bobPos(),s=toScreen([b[0],b[1]+.55,b[2]]);dt.style.transform=`translate(${s.x}px,${Math.max(s.y,150)}px) translate(-50%,-100%)`;dt.classList.toggle('fly',fly);const t=(fly?Math.max(1,Math.round(castM*Math.min(1,castT/.9))):castM)+'m';if(dt.textContent!==t)dt.textContent=t}if(dt.hidden===on)dt.hidden=!on}
   if(st==='bite'){const b=bobPos(),s=toScreen([b[0],b[1]+.9,b[2]]);pop.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;pop.hidden=false}else pop.hidden=true;
   if(st==='fight'&&run>0){const rt=fish&&fish.kind==='squid'?'먹물 발사!':'저항 중!';if(resist.textContent!==rt)resist.textContent=rt;const b=bobPos(),s=toScreen([b[0],.9,b[2]]);resist.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;resist.hidden=false}else resist.hidden=true;
   if(!$('menu').hidden)drawMenu()}
@@ -2197,7 +2197,6 @@ function cast(){
   if(xray){bx0=EYE.x+rnd(-.12,.12);bz0=lerp(XZ0,XZ1,aimPos());xrayCast=true;const o=xrayCatch();if(o){fish=o.f;fw=o.w}xHideTags()}
   const far=grade==='perfect'?1:grade==='great'?.7:grade==='good'?.4:.1;
   castM=xray?0:Math.max(5,Math.round(castMax()*GRADE_F[grade]*rnd(.97,1.01)));if(castM>(save.castBest||0)){save.castBest=castM}
-  if(castM)gEl.innerHTML=`${G0.lab}<small class="gdist">${castM}m</small>`;
   if(!xray){bx0=rnd(-.2,2.8);bz0=lerp(-1.4,castZFar(),far)+rnd(-.3,.3)}castT=0;st='cast';waitT=rnd(2.2,6.5)*(WX.wait||1);waitT0=waitT;tripCast();
   {const B=bait();if(B.id==='worm'){save.baits.worm=Math.max(0,save.baits.worm-1);if(save.baits.worm<=0){save.bait='krill';toast('🪱 갯지렁이를 다 썼어요. 크릴로 바꿨어요')}store();renderWX()}}
   if(grade==='perfect')questEvent('perfect');nibT=rnd(.6,1.4);nib=0;
@@ -2309,7 +2308,7 @@ function hud(){
   {const xb=$('xrayBtn'),en=(st==='idle'||st==='result')&&save.items.xray>0&&!(xray&&!xrayCast);if(xb.disabled===en)xb.disabled=!en;xb.classList.toggle('armed',xray&&!xrayCast);$('xrayChip').hidden=!(xray&&!xrayCast)}
   {const ok=st==='idle'||st==='result';const tm=$('toMenu');if(tm.disabled===ok){tm.disabled=!ok;$('toShop').disabled=!ok;$('hudMe').disabled=!ok}}
   const aimOn=st==='aim';$('aim').hidden=!aimOn;if(aimOn)$('mk').style.left=(aimPos()*100)+'%';
-  {const v=$('vaim');const on=aimOn&&document.body.classList.contains('fs');if(v.hidden===on)v.hidden=!on;if(on){const p=aimPos()*100;{const vr=$('vreach'),t=`최대 ${castMax()}m`;if(vr.textContent!==t)vr.textContent=t}{const vl=$('vlive'),d=liveDist(aimPos()),t=d+'m';if(vl.textContent!==t)vl.textContent=t;vl.style.bottom=p+'%';vl.classList.toggle('pf',Math.abs(aimPos()-aimZ)<=GRADES.perfect.w)}v.querySelector('.vmk').style.bottom=p+'%';v.querySelector('.vfill').style.height=p+'%'}}
+  {const v=$('vaim');const on=aimOn&&document.body.classList.contains('fs');if(v.hidden===on)v.hidden=!on;if(on){const p=aimPos()*100;v.querySelector('.vmk').style.bottom=p+'%';v.querySelector('.vfill').style.height=p+'%'}}
   let lab={idle:'START',result:$('res').classList.contains('on')?'확인':'다시 던지기',aim:'지금 던지기!',cast:'던지는 중…',wait:'기다리는 중…',bite:'챔질!',fight:holding?'감는 중…':(TAPMODE()?'연타!':'꾹 눌러 감기')}[st];
   if(st==='result'&&$('res').classList.contains('on'))lab='확인';
   else if(document.body.classList.contains('fs'))lab={idle:'던지기',result:'다시\n던지기',aim:'지금!',cast:'…',wait:'기다려요',bite:'챔질!',fight:holding?'감는 중':(TAPMODE()?'연타!':'꾹\n감기')}[st];
