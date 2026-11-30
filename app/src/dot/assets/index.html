@@ -451,6 +451,20 @@ body.fs #talk{bottom:calc(258px + var(--sab,0px))!important}
 .attBtn{width:100%}
 .drow{border:2px solid #1b1f2b;background:#fffbe8;padding:8px 10px;margin:6px 0}.drow b{font:15px Jua,sans-serif}.drow p{margin:4px 0 0;font:14px/1.5 'Gowun Dodum',sans-serif}.drow.lock{background:#eef1f4;color:#8a94a0}
 #wList,#attBox,#diaryBox{max-height:56vh;overflow-y:auto}
+
+/* ===== 잠수 모드 ===== */
+.menu.mlB #mNick{display:none!important}
+#dive{position:fixed;inset:0;z-index:95;background:#0a2440;touch-action:none;user-select:none;-webkit-user-select:none}
+#dive[hidden]{display:none}
+#dvCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.dvTop{position:absolute;left:10px;right:10px;top:calc(10px + var(--sat,0px));display:flex;gap:8px;align-items:center;z-index:2;font:15px Jua,sans-serif;color:#fff;text-shadow:0 2px 0 #0b1a2c}
+.dvTop>span{background:rgba(9,28,48,.75);border:2px solid #0b1a2c;padding:4px 9px}
+.dvO2{flex:1;display:flex;align-items:center;gap:6px;background:rgba(9,28,48,.75);border:2px solid #0b1a2c;padding:4px 8px}.dvO2 i{flex:1;height:10px;background:#0b1a2c;border:2px solid #0b1a2c}.dvO2 s{display:block;height:100%;background:#5fe0ff;text-decoration:none;transition:background .3s}
+#dvExit{border:2px solid #0b1a2c;background:#fff;font:14px Jua,sans-serif;padding:4px 10px;cursor:pointer;min-height:0!important;box-shadow:0 2px 0 #0b1a2c}
+#dvHint{position:absolute;left:50%;transform:translateX(-50%);top:calc(56px + var(--sat,0px));font:13px 'Gowun Dodum',sans-serif;color:#dff6ff;background:rgba(9,28,48,.6);padding:3px 10px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+#dvShot{position:absolute;right:22px;bottom:calc(26px + var(--sab,0px));width:78px;height:78px;border-radius:50%;border:4px solid #0b1a2c;background:#ffd36b;font-size:34px;box-shadow:0 5px 0 #0b1a2c;cursor:pointer;z-index:2}
+#dvShot:active{transform:translateY(3px);box-shadow:0 2px 0 #0b1a2c}
+#dvFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
 </head>
 <body class="fs">
@@ -471,6 +485,7 @@ body.fs #talk{bottom:calc(258px + var(--sab,0px))!important}
       <button id="mDex" class="mbtn" type="button">어종</button>
       <button id="mShop" class="mbtn" type="button">상점</button>
       <button id="mNick" class="mbtn" type="button">닉네임 설정</button>
+      <button id="mDive" class="mbtn" type="button">잠수</button>
       <button id="mSet" class="mbtn" type="button">설정</button>
     </div>
     <p class="mstat" id="mStat"></p>
@@ -480,6 +495,10 @@ body.fs #talk{bottom:calc(258px + var(--sab,0px))!important}
 <div id="travel" class="travel" hidden><canvas id="trCv"></canvas><div id="trTxt" class="trtxt"></div><small class="trskip">화면을 누르면 건너뛰어요</small></div>
 
 <div id="tileDlg" hidden><div class="tdi"><div class="tdh"><button class="ghost" type="button" id="tdClose">닫기</button></div><div class="tdb" id="tdBody"></div></div></div>
+<div id="dive" hidden><canvas id="dvCv"></canvas>
+  <div class="dvTop"><div class="dvO2"><b>O₂</b><i><s id="dvO2"></s></i></div><span id="dvDepth">0m</span><span id="dvShots">📷 0</span><button type="button" id="dvExit">나가기</button></div>
+  <div id="dvHint">화면을 끌어서 헤엄쳐요 · 물고기 가까이에서 📷</div>
+  <button type="button" id="dvShot" aria-label="사진 찍기">📷</button><div id="dvFlash"></div></div>
 <div id="npcSay" hidden><canvas id="npcFace" width="64" height="64"></canvas><div class="npcT"><b id="npcName"></b><p id="npcText"></p><small id="npcMore"></small></div></div>
 <div id="spotScreen" class="sheet" hidden>
   <div class="sheet-in">
@@ -2390,6 +2409,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(t.id==='adPrivacy')window.AndroidAds.showPrivacyOptions()},true);
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#adRetry'))e.stopPropagation()},true);
 window.appBack=()=>{
+  if(!$('dive').hidden){diveClose();return true}
   if(!$('tileDlg').hidden){__tileClose();return true}
   if(!howEl.hidden){howEl.hidden=true;return true}
   if(!$('travel').hidden){endTravel();return true}
@@ -2431,6 +2451,98 @@ let last=performance.now();
 const gamePaused=()=>!$('travel').hidden||!$('dexScreen').hidden||!$('howto').hidden||!$('setModal').hidden||!$('questModal').hidden||!$('baitModal').hidden;
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const pz=gamePaused()&&!(st==='idle'||st==='result');if(pz)holding=false;else{T+=dt;update(dt)}if(gl){syncWorld();render()}hud();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+
+/* ====================== 잠수 모드 ====================== */
+save.photos=save.photos||{};
+const DV={on:false,W:900,H:380,cam:{x:0,y:0},p:{x:120,y:30,vx:0,vy:0,dir:1},o2:1,fish:[],deco:null,bub:[],drag:null,t:0,last:0,shots:0,hintT:0,raf:0};
+function dvRand(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function dvFloor(x){return DV.H-34+Math.round(Math.sin(x*.012)*10+Math.sin(x*.041)*4)}
+function dvPick(){const L=FISH.filter(f=>!f.kind&&!f.boss&&!f.junk);let tot=0;const w=L.map(f=>{const v=Math.max(0,f.rar*spotMul(f));tot+=v;return v});let r=Math.random()*tot;for(let i=0;i<L.length;i++){r-=w[i];if(r<=0)return L[i]}return L[0]}
+function dvSpawn(f,x){const kg=f.min+Math.pow(Math.random(),2.2)*(f.max-f.min),cm=f.c*Math.cbrt(kg),L=Math.max(16,Math.min(140,Math.round(cm*.55)));
+  const deep=Math.min(1,cm/150),y=34+Math.random()*(DV.H-90)*(.45+deep*.55);return{f,kg,L,x:x!=null?x:Math.random()*DV.W,y:Math.min(DV.H-60,y),vx:(Math.random()<.5?-1:1)*(8+Math.random()*14)*(f.shark?1.6:1),ph:Math.random()*6,flee:0,spr:null}}
+function diveOpen(){if(DV.on)return;DV.on=true;$('dive').hidden=false;const r=dvRand(Date.now());
+  DV.p={x:120,y:24,vx:0,vy:0,dir:1};DV.o2=1;DV.shots=0;DV.cam={x:0,y:0};DV.t=0;DV.hintT=0;$('dvHint').style.opacity=1;
+  const sp=SPOT();DV.sea=sp.sea||['#3fb0d8','#2f93c2','#2375a4','#1a5884','#123e64','#0a2440'];
+  DV.fish=[];for(let i=0;i<18;i++)DV.fish.push(dvSpawn(dvPick()));
+  DV.deco={rocks:[],weeds:[],corals:[],shells:[]};for(let i=0;i<9;i++)DV.deco.rocks.push({x:r()*DV.W,w:24+r()*60,h:12+r()*30});
+  for(let i=0;i<22;i++)DV.deco.weeds.push({x:r()*DV.W,h:24+r()*70,ph:r()*6,c:r()<.5?'#2f8a4a':'#46b064'});
+  for(let i=0;i<12;i++)DV.deco.corals.push({x:r()*DV.W,c:['#ff7a8a','#ffb04a','#e870a8','#b98aff'][Math.floor(r()*4)],s:1+Math.round(r())});
+  for(let i=0;i<10;i++)DV.deco.shells.push({x:r()*DV.W,k:r()<.5});
+  dvSize();DV.last=performance.now();cancelAnimationFrame(DV.raf);DV.raf=requestAnimationFrame(dvLoop);renderDvHud()}
+function diveClose(msg){DV.on=false;$('dive').hidden=true;cancelAnimationFrame(DV.raf);store();renderSide();if(msg)toast(msg,2400)}
+function dvSize(){const cv=$('dvCv'),w=180,h=Math.round(w*innerHeight/Math.max(1,innerWidth));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}
+addEventListener('resize',()=>{if(DV.on)dvSize()});
+function dvLoop(now){if(!DV.on)return;const dt=Math.min(.05,(now-DV.last)/1000);DV.last=now;DV.t+=dt;dvUpdate(dt);dvDraw();DV.raf=requestAnimationFrame(dvLoop)}
+function dvUpdate(dt){const p=DV.p;let ax=0,ay=0;
+  if(DV.drag){const dx=DV.drag.x-DV.drag.sx,dy=DV.drag.y-DV.drag.sy,m=Math.hypot(dx,dy);if(m>6){ax=dx/Math.max(m,40);ay=dy/Math.max(m,40)}}
+  if(DV.keys){ax+=(DV.keys.r?1:0)-(DV.keys.l?1:0);ay+=(DV.keys.d?1:0)-(DV.keys.u?1:0)}
+  const mag=Math.hypot(ax,ay);if(mag>1){ax/=mag;ay/=mag}
+  p.vx+=ax*140*dt;p.vy+=ay*140*dt;p.vx*=Math.pow(.18,dt);p.vy*=Math.pow(.18,dt);if(p.y<14)p.vy+=60*dt;
+  p.x=Math.max(10,Math.min(DV.W-10,p.x+p.vx*dt));p.y=Math.max(10,Math.min(dvFloor(p.x)-14,p.y+p.vy*dt));if(Math.abs(p.vx)>3)p.dir=p.vx>0?1:-1;
+  const under=p.y>16;DV.o2=Math.max(0,Math.min(1,DV.o2+(under?-dt/80:dt/3)));
+  if(DV.o2<=0){diveClose('🫧 숨이 차서 물 위로 올라왔어요!');return}
+  if(under&&Math.random()<dt*(1.5+Math.hypot(p.vx,p.vy)/30))DV.bub.push({x:p.x+p.dir*14,y:p.y-10,v:12+Math.random()*10,a:1});
+  for(const b of DV.bub){b.y-=b.v*dt;b.x+=Math.sin(DV.t*6+b.v)*.2;if(b.y<14)b.a=0}DV.bub=DV.bub.filter(b=>b.a>0).slice(-60);
+  for(const o of DV.fish){const dx=o.x-p.x,dy=o.y-p.y,d=Math.hypot(dx,dy);
+    if(d<34+o.L*.3&&!o.f.shark){o.flee=1.2;o.vx=Math.sign(dx||1)*Math.max(Math.abs(o.vx),36)}
+    o.flee=Math.max(0,o.flee-dt);const sp=o.flee>0?1.8:1;o.x+=o.vx*sp*dt;o.ph+=dt*(o.flee>0?7:3);o.y+=Math.sin(o.ph)*dt*6+(o.flee>0?Math.sign(dy||1)*8*dt:0);
+    o.y=Math.max(24,Math.min(dvFloor(o.x)-o.L*.3-4,o.y));
+    if(o.x<-60||o.x>DV.W+60){Object.assign(o,dvSpawn(dvPick(),o.x<0?DV.W+50:-50));o.vx=o.x<0?Math.abs(o.vx):-Math.abs(o.vx)}}
+  const cv=$('dvCv');DV.cam.x=lerp(DV.cam.x,Math.max(0,Math.min(DV.W-cv.width,p.x-cv.width/2)),Math.min(1,dt*5));DV.cam.y=lerp(DV.cam.y,Math.max(-30,Math.min(DV.H-cv.height,p.y-cv.height*.45)),Math.min(1,dt*5));
+  DV.hintT+=dt;if(DV.hintT>5)$('dvHint').style.opacity=0;renderDvHud()}
+function renderDvHud(){$('dvO2').style.width=Math.round(DV.o2*100)+'%';$('dvO2').style.background=DV.o2<.25?'#ff5a4f':DV.o2<.5?'#ffd84a':'#5fe0ff';$('dvDepth').textContent=Math.max(0,Math.round((DV.p.y-16)/18))+'m';$('dvShots').textContent='📷 '+DV.shots}
+function dvDraw(){const cv=$('dvCv'),c=cv.getContext('2d'),w=cv.width,h=cv.height,cx=Math.round(DV.cam.x),cy=Math.round(DV.cam.y);c.imageSmoothingEnabled=false;
+  const P=(x,y,ww,hh,col)=>{c.fillStyle=col;c.fillRect(Math.round(x-cx),Math.round(y-cy),Math.round(ww),Math.round(hh))};
+  // 하늘 + 수면
+  c.fillStyle='#8fd0f4';c.fillRect(0,0,w,h);
+  const S=DV.sea,band=(DV.H-14)/S.length;for(let i=0;i<S.length;i++){P(cx,14+i*band,w,band+1,S[i])}
+  const deep=Math.min(1,Math.max(0,(DV.p.y-40)/(DV.H-80)));c.fillStyle=`rgba(5,15,35,${deep*.45})`;c.fillRect(0,0,w,h);
+  for(let x=Math.floor(cx/6)*6;x<cx+w;x+=6)P(x,12+Math.round(Math.sin(x*.2+DV.t*3)),4,2,'#e8f8ff');
+  // 빛줄기
+  c.globalAlpha=.08;for(let i=0;i<7;i++){const bx=i*150+Math.sin(DV.t*.3+i)*20;for(let y=14;y<DV.H*.7;y+=3)P(bx+y*.22,y,16*(1-y/(DV.H*.75))+2,3,'#ffffff')}c.globalAlpha=1;
+  // 해저
+  for(let x=Math.max(0,cx-1);x<Math.min(DV.W,cx+w+1);x++){const y=dvFloor(x);P(x,y,1,DV.H-y+60,'#c9a86a');P(x,y,1,2,'#e2c58a');if(x%9===0)P(x,y+6+(x%4),2,1,'#a8884e')}
+  for(const r of DV.deco.rocks){const fy=dvFloor(r.x);for(let i=0;i<r.h;i++){const ww=r.w-Math.round(Math.abs(i-r.h*.4)*.9);P(r.x-ww/2,fy-r.h+i+4,ww,1,i<2?'#6a7080':i>r.h-3?'#3a3e48':'#4f5562')}}
+  for(const k of DV.deco.corals){const fy=dvFloor(k.x)+2,s=k.s;P(k.x,fy-14*s,3*s,14*s,k.c);P(k.x-5*s,fy-10*s,3*s,8*s,k.c);P(k.x-5*s,fy-10*s,5*s,2*s,k.c);P(k.x+5*s,fy-12*s,3*s,10*s,k.c);P(k.x+3*s,fy-12*s,5*s,2*s,k.c)}
+  for(const k of DV.deco.shells){const fy=dvFloor(k.x)+6;if(k.k){P(k.x,fy,2,6,'#ff8a3a');P(k.x-3,fy+2,8,2,'#ff8a3a')}else{P(k.x,fy,7,3,'#f0e0d0');P(k.x+1,fy-1,5,1,'#fff')}}
+  for(const wd of DV.deco.weeds){const fy=dvFloor(wd.x)+2;for(let i=0;i<wd.h;i++){const dx=Math.round(Math.sin(i*.2+wd.ph+DV.t*1.6)*3*(i/wd.h));P(wd.x+dx,fy-i,2,1,wd.c);if(i%5===2)P(wd.x+dx+2,fy-i,2,1,wd.c)}}
+  // 물고기
+  for(const o of DV.fish){if(o.x+o.L<cx-10||o.x-o.L>cx+w+10||o.y<cy-40||o.y>cy+h+40)continue;if(!o.spr)o.spr=fishSprite(o.f,o.L);drawSprite(c,o.spr,Math.round(o.x-cx),Math.round(o.y-cy),o.vx<0,Math.sin(o.ph)*.06);
+    if(save.photos[o.f.id]){}}
+  // 잠수부(내 캐릭터)
+  dvDiver(c,Math.round(DV.p.x-cx),Math.round(DV.p.y-cy));
+  for(const b of DV.bub){P(b.x,b.y,2,2,'rgba(225,248,255,.85)')}
+  // 시야 가장자리 어둡게(마스크 느낌)
+  const g=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.7);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(4,10,20,.55)');c.fillStyle=g;c.fillRect(0,0,w,h)}
+function dvDiver(c,x,y){const d=DV.p.dir,K=2,kick=Math.sin(DV.t*(4+Math.hypot(DV.p.vx,DV.p.vy)/8))>0?1:-1,P=(dx,dy,ww,hh,col)=>{c.fillStyle=col;c.fillRect(x+(d>0?dx*K:(-dx-ww)*K),y+dy*K,ww*K,hh*K)};
+  // 오리발 · 다리
+  P(-20,-1+kick,6,2,'#ffd23f');P(-20,2-kick,6,2,'#f2b21f');P(-14,-2,6,5,'#1e2a4a');
+  // 몸통(잠수복) · 공기통
+  P(-9,-3,16,7,'#26345c');P(-9,-3,16,1,'#3a4c80');P(-6,-6,11,3,'#9aa6b4');P(-6,-6,11,1,'#c8d0da');
+  // 팔
+  P(4,2,6,2,'#26345c');P(10,2,2,2,'#ffd6b2');
+  // 머리: 지금 입은 옷의 얼굴(옆으로 눕힘 없이 작게)
+  const lk=(typeof LOOKS!=='undefined'&&LOOKS.some(l=>l.id===save.look))?save.look:'basic',im=angSpr(lk+'f');
+  c.save();c.translate(x+(d>0?8*K:-8*K),y-8*K);if(d<0)c.scale(-1,1);c.drawImage(im,0,0,30,22,-K,0,15*K,11*K);c.restore();
+  P(9,-4,7,3,'rgba(120,220,255,.85)');P(9,-4,7,1,'#ffffff');
+  // 펫 고양이는 물이 싫어서 배 위에서 기다려요 (그리지 않음)
+}
+function dvShot(){const p=DV.p;const fl=$('dvFlash');fl.style.transition='none';fl.style.opacity=.85;requestAnimationFrame(()=>{fl.style.transition='opacity .35s';fl.style.opacity=0});sfx.click&&sfx.click();buzz(15);
+  let best=null,bd=1e9;for(const o of DV.fish){const dx=o.x-p.x,dy=o.y-p.y,dist=Math.hypot(dx,dy)-o.L*.4;if(dist>60)continue;if(Math.sign(dx)!==p.dir&&Math.abs(dx)>10)continue;if(dist<bd){bd=dist;best=o}}
+  if(!best){toast('📷 물고기에 더 가까이 다가가서 찍어 보세요',1500);return}
+  DV.shots++;const f=best.f,first=!save.photos[f.id];save.photos[f.id]=(save.photos[f.id]||0)+1;
+  if(first){const ti=tierIx(f),coin=[10,20,40,80][Math.min(3,ti)]*(f.shark?2:1);save.coins+=coin;store();toast(`📷 ${f.name} 첫 사진! +${coin}코인 (수중 사진 ${Object.keys(save.photos).length}종)`,2400);sfx.coin&&sfx.coin()}
+  else toast(`📷 ${f.name} 찰칵! (${save.photos[f.id]}장째)`,1400);
+  best.flee=1.5;best.vx=Math.sign(best.x-p.x||1)*40;renderDvHud()}
+$('dvShot').addEventListener('click',e=>{e.stopPropagation();dvShot()});
+$('dvExit').addEventListener('click',e=>{e.stopPropagation();diveClose(DV.shots?`🤿 잠수 끝! 사진 ${DV.shots}장을 찍었어요`:'')});
+{const el=$('dive'),pt=e=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const q=pt(e);DV.drag={sx:q.x,sy:q.y,x:q.x,y:q.y,id:e.pointerId};el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!DV.drag||DV.drag.id!==e.pointerId)return;const q=pt(e);DV.drag.x=q.x;DV.drag.y=q.y});
+  const up=e=>{if(DV.drag&&DV.drag.id===e.pointerId)DV.drag=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  addEventListener('keydown',e=>{if(!DV.on)return;DV.keys=DV.keys||{};const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(k){DV.keys[k]=1;e.preventDefault()}if(e.key===' '){dvShot();e.preventDefault()}});
+  addEventListener('keyup',e=>{if(!DV.keys)return;const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(k)DV.keys[k]=0})}
+$('mDive').addEventListener('click',()=>{sfx.click&&sfx.click();diveOpen()});
 /* ====================== 세계관: 보이흐피힝 제도 ====================== */
 const WORLD=false; /* 세계관(이야기·섬 지도·일기·NPC) 보류: true로 바꾸면 다시 켜짐 */
 save.story=save.story||{};save.story.seen=save.story.seen||{};save.diary=save.diary||0;
@@ -2572,7 +2684,7 @@ setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
   window.__tileClose=close;tags()})();
 
 /* ---------- 메뉴 레이아웃 ---------- */
-(function(){const IC={mQuest:['📜','퀘스트'],mFriend:['👫','친구'],mRank:['🏆','랭킹'],mDex:['🐟','도감'],mShop:['🛒','상점'],mNick:['✏️','닉네임'],mSet:['⚙️','설정']};
+(function(){const IC={mQuest:['📜','퀘스트'],mFriend:['👫','친구'],mRank:['🏆','랭킹'],mDex:['🐟','도감'],mShop:['🛒','상점'],mDive:['🤿','잠수'],mNick:['✏️','닉네임'],mSet:['⚙️','설정']};
   for(const id in IC){const b=$(id);if(b)b.innerHTML=`<span class="mi">${IC[id][0]}</span><span class="ml">${IC[id][1]}</span>`}
   $('mPlay').textContent='🎣 게임하기';
   $('mtSet').addEventListener('click',()=>$('mSet').click());$('mtNick').addEventListener('click',()=>$('mNick').click());
