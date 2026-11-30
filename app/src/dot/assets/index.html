@@ -2139,7 +2139,7 @@ function finish(ok,kind){
     if(!seen)fish=null;
   }
   save.log=save.log.slice(0,20);store();tripCheck();
-  const r=$('res');r.innerHTML=html+'<p class="close">화면을 터치하면 닫혀요</p>';r.classList.add('on');
+  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';r.classList.add('on');
   const rc=$('rc');if(rc&&f.kind!=='earth')fishCanvas(rc,f,!ok&&!f.kind,220,100);
   renderSide();
 }
@@ -2188,8 +2188,9 @@ function hud(){
   {const ok=st==='idle'||st==='result';const tm=$('toMenu');if(tm.disabled===ok){tm.disabled=!ok;$('toShop').disabled=!ok}}
   const aimOn=st==='aim';$('aim').hidden=!aimOn;if(aimOn)$('mk').style.left=(aimPos()*100)+'%';
   {const v=$('vaim');const on=aimOn&&document.body.classList.contains('fs');if(v.hidden===on)v.hidden=!on;if(on){const p=aimPos()*100;v.querySelector('.vmk').style.bottom=p+'%';v.querySelector('.vfill').style.height=p+'%'}}
-  let lab={idle:'START',result:'다시 던지기',aim:'지금 던지기!',cast:'던지는 중…',wait:'기다리는 중…',bite:'챔질!',fight:holding?'감는 중…':(TAPMODE()?'연타!':'꾹 눌러 감기')}[st];
-  if(document.body.classList.contains('fs'))lab={idle:'던지기',result:'다시\n던지기',aim:'지금!',cast:'…',wait:'기다려요',bite:'챔질!',fight:holding?'감는 중':(TAPMODE()?'연타!':'꾹\n감기')}[st];
+  let lab={idle:'START',result:$('res').classList.contains('on')?'확인':'다시 던지기',aim:'지금 던지기!',cast:'던지는 중…',wait:'기다리는 중…',bite:'챔질!',fight:holding?'감는 중…':(TAPMODE()?'연타!':'꾹 눌러 감기')}[st];
+  if(st==='result'&&$('res').classList.contains('on'))lab='확인';
+  else if(document.body.classList.contains('fs'))lab={idle:'던지기',result:'다시\n던지기',aim:'지금!',cast:'…',wait:'기다려요',bite:'챔질!',fight:holding?'감는 중':(TAPMODE()?'연타!':'꾹\n감기')}[st];
   if(act.textContent!==lab){act.textContent=lab;fitAct()}
   act.className=st==='result'?'':st;
   const h={idle:save.chumArmed?'🟤 떡밥을 뿌렸어요! 이번 캐스팅에 귀한 고기가 잘 모여요':'START를 눌러 캐스팅하세요',aim:'표시가 금색 칸에 올 때 누르면 귀한 고기가 와요!',cast:'휘익—',wait:'찌를 지켜보세요… 느낌표가 뜨면 챔질!',bite:'입질! 지금 챔질!',result:ok=>''}[st];
@@ -2210,6 +2211,7 @@ function hud(){
 }
 
 function press(){
+  if(st==='result'&&$('res').classList.contains('on')){$('res').classList.remove('on');hint.textContent='';sfx.click&&sfx.click();return}
   if(st==='idle'||st==='result')startAim();
   else if(st==='aim')cast();
   else if(st==='wait')finish(false,'early');
@@ -2257,8 +2259,9 @@ let howtoShown=false;const howEl=$('howto');
 function openHow(){howEl.hidden=false}
 howEl.addEventListener('pointerdown',e=>{e.preventDefault();howEl.hidden=true});
 $('setHow').addEventListener('click',()=>{$('setModal').hidden=true;holding=false;openHow()});
-$('mPlay').addEventListener('click',()=>{menuEl.hidden=true;setTimeout(fitTitle,0);try{window.scrollTo(0,0)}catch(e){}openSpots()});
-function spotDone(){$('spotScreen').hidden=true;if(!howtoShown){howtoShown=true;openHow()}}
+let spotFromMenu=false;
+$('mPlay').addEventListener('click',()=>{spotFromMenu=true;menuEl.hidden=true;setTimeout(fitTitle,0);try{window.scrollTo(0,0)}catch(e){}openSpots()});
+function spotDone(){spotFromMenu=false;$('spotScreen').hidden=true;if(!howtoShown){howtoShown=true;openHow()}}
 $('mShop').addEventListener('click',()=>{try{setTimeout(shopTalk,400)}catch(e){}});
 $('mShop').addEventListener('click',openShop);
 const dexEl=$('dexScreen');
@@ -2345,7 +2348,8 @@ function fitTitle(){const h=$('gTitle');if(!h)return;const row=h.parentElement;h
   while(row.scrollWidth>row.clientWidth+1&&f>13&&n++<20){f-=1;h.style.fontSize=f+'px'}}
 addEventListener('resize',fitTitle);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);setTimeout(fitTitle,50);
 $('spotChip').addEventListener('click',()=>{if(ROOM.code&&!ROOM.host){toast('같이 낚시 중에는 방장이 낚시터를 정해요',1800);return}if(!idleNow()){toast('결과가 나온 뒤에 낚시터를 옮길 수 있어요');return}openSpots()});
-$('spotClose').addEventListener('click',spotDone);
+function spotCancel(){if(spotFromMenu){spotFromMenu=false;$('spotScreen').hidden=true;menuEl.hidden=false;try{renderMenu()}catch(e){}return}spotDone()}
+$('spotClose').addEventListener('click',spotCancel);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-gospot],[data-buyspot]');if(!t||t.disabled)return;
   if(t.dataset.buyspot)buySpot(t.dataset.buyspot);else{const from=save.spot;if(goSpot(t.dataset.gospot)){sfx.click();if(from!==save.spot){$('spotScreen').hidden=true;playTravel(from,save.spot,spotDone)}else spotDone()}}});
 /* ---------- 낚시터 이동 장면 ---------- */
@@ -2461,7 +2465,7 @@ window.appBack=()=>{
   if(!$('tileDlg').hidden){__tileClose();return true}
   if(!howEl.hidden){howEl.hidden=true;return true}
   if(!$('travel').hidden){endTravel();return true}
-  if(!$('spotScreen').hidden){spotDone();return true}
+  if(!$('spotScreen').hidden){spotCancel();return true}
   if(!$('setModal').hidden){$('setModal').hidden=true;return true}
   if(!$('baitModal').hidden){$('baitModal').hidden=true;return true}
   if(!$('questModal').hidden){$('questModal').hidden=true;return true}
@@ -2491,7 +2495,7 @@ $('reset').addEventListener('click',e=>{
 });
 $('skins').addEventListener('click',e=>{const b=e.target.closest('button[data-skin]');if(!b||b.disabled)return;const k=b.dataset.skin;save.skin=save.skin===k?null:k;store();renderSide();toast(save.skin?'👑 스킨 적용! 다음 화면부터 반짝여요':'스킨을 해제했어요',1800)});
 $('shop').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b||b.disabled)return;const r=RODS.find(x=>x.id===b.dataset.eq);if(save.pts<r.need)return;save.rod=r.id;store();renderSide()});
-stage.addEventListener('pointerdown',()=>{const r=$('res');if(r.classList.contains('on')){r.classList.remove('on');hint.textContent=''}});
+stage.addEventListener('pointerdown',()=>{const r=$('res');if(r.classList.contains('on')){r.classList.remove('on');hint.textContent='';sfx.click&&sfx.click()}});
 renderSide();
 
 if(!gl){hint.textContent='이 기기에서는 3D 화면을 열 수 없어요';}
