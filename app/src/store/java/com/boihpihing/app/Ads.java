@@ -80,12 +80,20 @@ final class Ads {
         banner.loadAd(new AdRequest.Builder().build());
     }
 
-    /** 배너가 보이면 그 높이만큼 WebView 아래 여백을 줘서 겹치지 않게 함 */
+    /**
+     * 배너 높이(dp)를 게임(JS)에 알려 줌 → 게임이 메뉴·상점·창들을 그만큼 위로 올려서 배너와 겹치지 않게 한다.
+     * (예전처럼 WebView 자체를 줄이지 않음: 게임 쪽에서 브라우저로 똑같이 시험할 수 있게)
+     */
+    private static volatile int lastAdH = -1;
     private static void fitWeb() {
-        if (web == null || !(web.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
-        int h = (banner != null && banner.getVisibility() == View.VISIBLE) ? banner.getHeight() : 0;
-        FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) web.getLayoutParams();
-        if (p.bottomMargin != h) { p.bottomMargin = h; web.setLayoutParams(p); }
+        if (web == null) return;
+        if (web.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+            FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) web.getLayoutParams();
+            if (p.bottomMargin != 0) { p.bottomMargin = 0; web.setLayoutParams(p); }
+        }
+        float d = act.getResources().getDisplayMetrics().density;
+        int h = (banner != null && banner.getVisibility() == View.VISIBLE) ? Math.round(banner.getHeight() / d) : 0;
+        if (h != lastAdH) { lastAdH = h; notifyJs("window.__adH&&window.__adH(" + h + ")"); }
     }
 
     private static void loadRewarded() {
@@ -110,6 +118,8 @@ final class Ads {
         @JavascriptInterface public boolean isAvailable() { return true; }
         @JavascriptInterface public boolean rewardedReady() { return rewarded != null; }
 
+        /** 지금 배너 높이(dp). 안 보이면 0 */
+        @JavascriptInterface public int bannerH() { return Math.max(0, lastAdH); }
         @JavascriptInterface public void setBanner(boolean show) {
             act.runOnUiThread(() -> { wantBanner = show; if (banner != null) banner.setVisibility(show ? View.VISIBLE : View.GONE); fitWeb(); });
         }

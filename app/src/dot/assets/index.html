@@ -465,6 +465,21 @@ body.fs #talk{bottom:calc(258px + var(--sab,0px))!important}
 #dvShot{position:absolute;right:22px;bottom:calc(26px + var(--sab,0px));width:78px;height:78px;border-radius:50%;border:4px solid #0b1a2c;background:#ffd36b;font-size:34px;box-shadow:0 5px 0 #0b1a2c;cursor:pointer;z-index:2}
 #dvShot:active{transform:translateY(3px);box-shadow:0 2px 0 #0b1a2c}
 #dvFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+
+/* 1인칭 잠수 */
+#dvGo,#dvAim,#dvComp{display:none}
+#dive.fp #dvGo{display:block;position:absolute;left:22px;bottom:calc(26px + var(--sab,0px));width:84px;height:84px;border-radius:50%;border:4px solid #0b1a2c;background:#5fe0ff;font:34px Jua,sans-serif;color:#0b1a2c;box-shadow:0 5px 0 #0b1a2c;z-index:2;touch-action:none}
+#dive.fp #dvGo.on{transform:translateY(3px);box-shadow:0 2px 0 #0b1a2c;background:#9ff0ff}
+#dive.fp #dvAim{display:block;position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border:3px solid rgba(255,255,255,.75);border-radius:6px;pointer-events:none;z-index:1}
+#dive.fp #dvAim.lock{border-color:#ffd84a;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+#dive.fp #dvComp{display:block;position:absolute;left:50%;transform:translateX(-50%);top:calc(56px + var(--sat,0px));font:14px Jua,sans-serif;color:#fff;background:rgba(9,28,48,.7);border:2px solid #0b1a2c;padding:2px 10px;pointer-events:none;z-index:2}
+#dive.fp #dvHint{top:calc(88px + var(--sat,0px))}
+/* 하단 배너 자리 비우기: 앱이 알려 준 배너 높이(--adb)만큼 화면·창들을 위로 올림 */
+body.has-banner .menu,body.has-banner .sheet,body.has-banner .modal,body.has-banner #tileDlg,body.has-banner #npcSay{bottom:var(--adb,0px)!important}
+body.has-banner #npcSay{bottom:calc(16px + var(--adb,0px))!important}
+body.has-banner .toast:not(.x){bottom:calc(14px + var(--adb,0px))}
+body.fs.has-banner .toast{bottom:auto}
+body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:var(--adb,0px);background:#0b1a2c;z-index:59;pointer-events:none}
 </style>
 </head>
 <body class="fs">
@@ -498,7 +513,7 @@ body.fs #talk{bottom:calc(258px + var(--sab,0px))!important}
 <div id="dive" hidden><canvas id="dvCv"></canvas>
   <div class="dvTop"><div class="dvO2"><b>O₂</b><i><s id="dvO2"></s></i></div><span id="dvDepth">0m</span><span id="dvShots">📷 0</span><button type="button" id="dvExit">나가기</button></div>
   <div id="dvHint">화면을 끌어서 헤엄쳐요 · 물고기 가까이에서 📷</div>
-  <button type="button" id="dvShot" aria-label="사진 찍기">📷</button><div id="dvFlash"></div></div>
+  <button type="button" id="dvShot" aria-label="사진 찍기">📷</button><button type="button" id="dvGo" aria-label="앞으로 헤엄">⬆</button><div id="dvAim"></div><div id="dvComp">N</div><div id="dvFlash"></div></div>
 <div id="npcSay" hidden><canvas id="npcFace" width="64" height="64"></canvas><div class="npcT"><b id="npcName"></b><p id="npcText"></p><small id="npcMore"></small></div></div>
 <div id="spotScreen" class="sheet" hidden>
   <div class="sheet-in">
@@ -2390,7 +2405,8 @@ const ADS=()=>window.AndroidAds&&typeof window.AndroidAds.isAvailable==='functio
 const AD_COIN={reward:25,perDay:5};
 if(!save.adDay||save.adDay.day!==kstDay())save.adDay={day:kstDay(),n:0};
 let bannerOn=null,retryInfo=null;
-function syncBanner(){if(!ADS())return;const want=!$('menu').hidden||!$('shopScreen').hidden||!$('dexScreen').hidden||!$('spotScreen').hidden;const v=want&&$('travel').hidden;
+window.__adH=function(h){h=Math.max(0,Math.min(200,+h||0));document.documentElement.style.setProperty('--adb',h+'px')};
+function syncBanner(){if(!ADS())return;try{if(typeof window.AndroidAds.bannerH==='function')window.__adH(bannerOn?window.AndroidAds.bannerH():0)}catch(e){}const want=!$('menu').hidden||!$('shopScreen').hidden||!$('dexScreen').hidden||!$('spotScreen').hidden;const v=want&&$('travel').hidden&&$('dive').hidden;
   if(v!==bannerOn){bannerOn=v;try{window.AndroidAds.setBanner(v)}catch(e){}document.body.classList.toggle('has-banner',v)}}
 setInterval(syncBanner,400);
 function adCoinLeft(){if(save.adDay.day!==kstDay())save.adDay={day:kstDay(),n:0};return AD_COIN.perDay-save.adDay.n}
@@ -2543,6 +2559,87 @@ $('dvExit').addEventListener('click',e=>{e.stopPropagation();diveClose(DV.shots?
   addEventListener('keydown',e=>{if(!DV.on)return;DV.keys=DV.keys||{};const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(k){DV.keys[k]=1;e.preventDefault()}if(e.key===' '){dvShot();e.preventDefault()}});
   addEventListener('keyup',e=>{if(!DV.keys)return;const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(k)DV.keys[k]=0})}
 $('mDive').addEventListener('click',()=>{sfx.click&&sfx.click();diveOpen()});
+/* ---------- 1인칭 잠수 (미리보기) ---------- */
+DV.fp=false; /* 1인칭 잠수는 미리보기 단계: true로 바꾸면 켜짐 */
+const FP={cam:{x:0,y:3,z:0,a:0,vy:0,v:0},fish:[],objs:[],go:false,F:0,lock:null};
+const fpFloor=(x,z)=>30+Math.sin(x*.09)*1.6+Math.cos(z*.11)*1.6+Math.sin((x+z)*.05)*1.2;
+function fpSpawnFish(near){const f=dvPick(),kg=f.min+Math.pow(Math.random(),2.2)*(f.max-f.min),len=f.c*Math.cbrt(kg)/100,c=FP.cam;
+  const ang=c.a+(Math.random()-.5)*(near?1.6:6.28),dist=near?10+Math.random()*16:3+Math.random()*24;
+  const x=c.x+Math.sin(ang)*dist,z=c.z+Math.cos(ang)*dist,fl=fpFloor(x,z),y=Math.min(fl-1-len*.3,3+Math.random()*(fl-5)*(.5+Math.min(1,len/1.5)*.5));
+  return{f,kg,len:Math.max(.12,len),x,y,z,h:Math.random()*6.28,sp:(.6+Math.random()*.8)*(f.shark?1.6:1),flee:0,ph:Math.random()*6,spr:{}}}
+function fpOpen(){const c=FP.cam;Object.assign(c,{x:0,y:3,z:0,a:0,vy:0,v:0});FP.fish=[];for(let i=0;i<40;i++)FP.fish.push(fpSpawnFish(false));
+  const r=dvRand(Date.now()&0xffff);FP.objs=[];
+  for(let i=0;i<300;i++){const x=(r()-.5)*120,z=(r()-.5)*120,k=r();FP.objs.push(k<.35?{t:'rock',x,z,s:1.2+r()*3,c:['#5a6374','#4f5562','#666e7c'][Math.floor(r()*3)]}:k<.65?{t:'weed',x,z,s:1.5+r()*3,ph:r()*6,c:r()<.5?'#2f8a4a':'#46b064'}:k<.9?{t:'coral',x,z,s:.6+r()*.9,c:['#ff7a8a','#ffb04a','#e870a8','#b98aff'][Math.floor(r()*4)]}:{t:'star',x,z,s:.3}) }
+  $('dive').classList.add('fp');$('dvHint').textContent='끌어서 방향·위아래 · ⬆ 앞으로 · 네모 안 물고기 📷'}
+function fpUpdate(dt){const c=FP.cam;
+  if(DV.drag){if(DV.drag.lx==null){DV.drag.lx=DV.drag.x;DV.drag.ly=DV.drag.y}const dx=DV.drag.x-DV.drag.lx,dy=DV.drag.y-DV.drag.ly;DV.drag.lx=DV.drag.x;DV.drag.ly=DV.drag.y;c.a+=dx*.016;c.vy+=dy*.1}
+  if(DV.keys){c.a+=((DV.keys.r?1:0)-(DV.keys.l?1:0))*dt*3;if(DV.keys.u)FP.go=true;else if(!FP.btn)FP.go=false;if(DV.keys.w)c.vy-=6*dt;if(DV.keys.s)c.vy+=6*dt}
+  c.v+=(FP.go?7:0)*dt;c.v*=Math.pow(.25,dt);c.vy*=Math.pow(.2,dt);if(c.y<.6)c.vy+=2*dt;
+  c.x+=Math.sin(c.a)*c.v*dt;c.z+=Math.cos(c.a)*c.v*dt;c.y=Math.max(.3,Math.min(27.5,fpFloor(c.x,c.z)-1.2,c.y+c.vy*dt));
+  const under=c.y>1;DV.o2=Math.max(0,Math.min(1,DV.o2+(under?-dt/80:dt/3)));if(DV.o2<=0){diveClose('🫧 숨이 차서 물 위로 올라왔어요!');return}
+  if(under&&Math.random()<dt*(1.2+c.v))DV.bub.push({x:.5+(Math.random()-.5)*.2,y:1.05,v:.25+Math.random()*.2,a:1});
+  for(const b of DV.bub){b.y-=b.v*dt;b.x+=Math.sin(DV.t*5+b.v*9)*.002}DV.bub=DV.bub.filter(b=>b.y>-.05).slice(-40);
+  for(const o of FP.fish){const dx=o.x-c.x,dy=o.y-c.y,dz=o.z-c.z,d=Math.hypot(dx,dy,dz);
+    if(d<3.5+o.len&&!o.f.shark){o.flee=1.5;o.h=Math.atan2(dx,dz)+(Math.random()-.5)*.6}
+    if(o.f.shark&&d<14&&Math.random()<dt*.5)o.h=Math.atan2(-dx,-dz)+(Math.random()-.5)*1.2;
+    o.flee=Math.max(0,o.flee-dt);o.h+=(Math.random()-.5)*dt*.6;const sp=o.sp*(o.flee>0?3:1);o.x+=Math.sin(o.h)*sp*dt;o.z+=Math.cos(o.h)*sp*dt;o.ph+=dt*(o.flee>0?9:3);
+    o.y+=Math.sin(o.ph*.7)*dt*.15;o.y=Math.max(1.5,Math.min(fpFloor(o.x,o.z)-.6-o.len*.3,o.y));
+    if(d>32)Object.assign(o,fpSpawnFish(true))}
+  for(const ob of FP.objs){const dx=ob.x-c.x,dz=ob.z-c.z;if(Math.abs(dx)>60)ob.x-=Math.sign(dx)*120;if(Math.abs(dz)>60)ob.z-=Math.sign(dz)*120}
+  const deg=((c.a*180/Math.PI)%360+360)%360,dirs=['북','북동','동','남동','남','남서','서','북서'];$('dvComp').textContent='🧭 '+dirs[Math.round(deg/45)%8];
+  DV.hintT+=dt;if(DV.hintT>6)$('dvHint').style.opacity=0;
+  $('dvO2').style.width=Math.round(DV.o2*100)+'%';$('dvO2').style.background=DV.o2<.25?'#ff5a4f':DV.o2<.5?'#ffd84a':'#5fe0ff';$('dvDepth').textContent=Math.max(0,Math.round(c.y-1))+'m';$('dvShots').textContent='📷 '+DV.shots}
+function fpProj(x,y,z){const c=FP.cam,dx=x-c.x,dy=y-c.y,dz=z-c.z,sa=Math.sin(c.a),ca=Math.cos(c.a),cz=dx*sa+dz*ca,cx=dx*ca-dz*sa;if(cz<.25)return null;return[FP.cx+cx/cz*FP.F,FP.cy+dy/cz*FP.F,cz]}
+let FPIMG=null;
+function fpDraw(){const cv=$('dvCv'),c=cv.getContext('2d'),w=cv.width,h=cv.height,cam=FP.cam;c.imageSmoothingEnabled=false;FP.F=w*.95;FP.cx=w/2;FP.cy=h*.5;
+  // 배경: 물빛 + 바닥 + 수면 (픽셀 단위)
+  if(!FPIMG||FPIMG.width!==w||FPIMG.height!==h)FPIMG=c.createImageData(w,h);const D=FPIMG.data,depthK=Math.min(1,cam.y/28);
+  const sa=Math.sin(cam.a),ca=Math.cos(cam.a);
+  for(let y=0;y<h;y++){const ry=y-FP.cy;let base=[Math.round(70-50*depthK),Math.round(170-100*depthK),Math.round(215-110*depthK)];
+    const vy=ry/FP.F;
+    for(let x=0;x<w;x++){const i=(y*w+x)*4;let r=base[0]+vy*-30,g=base[1]+vy*-40,b=base[2]+vy*-50;
+      if(vy>.02){const t=(30-cam.y)/vy;if(t>0&&t<70){const vx=(x-FP.cx)/FP.F,wx=cam.x+(vx*ca+sa)*t,wz=cam.z+(-vx*sa+ca)*t,fog=Math.min(1,t/45),rip=(Math.sin(wx*1.3+Math.sin(wz*.7))+Math.sin(wz*1.1))*.5;
+        const sr=200+rip*18,sg=172+rip*14,sb=110+rip*8;r=sr*(1-fog)+r*fog;g=sg*(1-fog)+g*fog;b=sb*(1-fog)+b*fog;if(((Math.floor(wx*2)+Math.floor(wz*2))&7)===0&&fog<.6){r-=18;g-=18;b-=12}}}
+      else if(vy<-.02){const t=(0-cam.y)/vy;if(t>0&&t<60){const vx=(x-FP.cx)/FP.F,wx=cam.x+(vx*ca+sa)*t,wz=cam.z+(-vx*sa+ca)*t,fog=Math.min(1,t/30),c2=Math.sin(wx*1.7+DV.t*1.5)+Math.sin(wz*1.9-DV.t*1.2);
+        if(c2>1.2){const k=(1-fog)*.6;r+=(230-r)*k;g+=(250-g)*k;b+=(255-b)*k}else{const k=(1-fog)*.25;r+=(160-r)*k;g+=(225-g)*k;b+=(250-b)*k}}}
+      D[i]=r;D[i+1]=g;D[i+2]=b;D[i+3]=255}}
+  c.putImageData(FPIMG,0,0);
+  // 빛줄기
+  c.globalAlpha=.07*(1-depthK*.7);c.fillStyle='#fff';for(let i=0;i<5;i++){const bx=((i*47-cam.a*60)%(w+60)+w+60)%(w+60)-30;c.beginPath();c.moveTo(bx,0);c.lineTo(bx+12,0);c.lineTo(bx+40,h*.75);c.lineTo(bx+20,h*.75);c.fill()}c.globalAlpha=1;
+  // 물체 + 물고기 (먼 것부터)
+  const L=[];for(const ob of FP.objs){const fy=fpFloor(ob.x,ob.z),q=fpProj(ob.x,fy,ob.z);if(q&&q[2]<45)L.push({q,ob})}
+  for(const o of FP.fish){const q=fpProj(o.x,o.y,o.z);if(q&&q[2]<40)L.push({q,o})}
+  L.sort((a,b)=>b.q[2]-a.q[2]);FP.lock=null;let lockD=1e9;
+  const fogA=z=>Math.max(0,Math.min(1,1.25-z/34));
+  for(const it of L){const [sx,sy,z]=it.q,k=FP.F/z;c.globalAlpha=fogA(z);
+    if(it.ob){const ob=it.ob,s=ob.s*k;if(sx<-s*2||sx>w+s*2)continue;
+      if(ob.t==='rock'){const ww=Math.max(2,s*1.8),hh=Math.max(1,s*.9);c.fillStyle=ob.c;for(let i=0;i<Math.ceil(hh);i++){const q2=1-Math.abs(i/hh-.45)*1.1;c.fillRect(Math.round(sx-ww*q2/2),Math.round(sy-hh+i),Math.max(1,Math.round(ww*q2)),1)}c.fillStyle='rgba(255,255,255,.18)';c.fillRect(Math.round(sx-ww*.3),Math.round(sy-hh),Math.max(1,Math.round(ww*.5)),1)}
+      else if(ob.t==='weed'){c.fillStyle=ob.c;const hh=Math.min(s*k*.35,h*.45),n=Math.max(2,Math.round(hh)),tw=Math.max(1,Math.min(6,Math.round(k*.25)));for(let i=0;i<n;i++){const dx=Math.sin(i/n*3+ob.ph+DV.t*1.6)*k*.25*(i/n);c.fillRect(Math.round(sx+dx),Math.round(sy-i),tw,1);if(i%6===3)c.fillRect(Math.round(sx+dx+tw),Math.round(sy-i),tw+1,1)}}
+      else if(ob.t==='coral'){c.fillStyle=ob.c;const u=Math.max(1,Math.round(ob.s*k*.12));c.fillRect(Math.round(sx),Math.round(sy-u*7),u*1.5,u*7);c.fillRect(Math.round(sx-u*2.5),Math.round(sy-u*5),u*1.5,u*4);c.fillRect(Math.round(sx-u*2.5),Math.round(sy-u*5),u*2.5,u);c.fillRect(Math.round(sx+u*2.5),Math.round(sy-u*6),u*1.5,u*5);c.fillRect(Math.round(sx+u*1.5),Math.round(sy-u*6),u*2.5,u)}
+      else{c.fillStyle='#ff8a3a';const u=Math.max(1,Math.round(k*.08));c.fillRect(Math.round(sx-u*2),Math.round(sy-u),u*4,u);c.fillRect(Math.round(sx-u*.5),Math.round(sy-u*2.5),u,u*4)}}
+    else{const o=it.o,px2=Math.round(o.len*k*4.2);if(px2<3){c.fillStyle=o.f.col;c.fillRect(Math.round(sx),Math.round(sy),2,1)}else{const key=Math.min(200,px2);let spr=o.spr[key];if(!spr){spr=fishSprite(o.f,key);o.spr={[key]:spr}}
+      const mvx=Math.sin(o.h)*Math.cos(FP.cam.a)-Math.cos(o.h)*Math.sin(FP.cam.a);drawSprite(c,spr,Math.round(sx),Math.round(sy),mvx<0,Math.sin(o.ph)*.05)}
+      const dc=Math.hypot(sx-FP.cx,sy-FP.cy);if(dc<w*.2+px2*.3&&z<14&&z<lockD){lockD=z;FP.lock=o}}}
+  c.globalAlpha=1;$('dvAim').classList.toggle('lock',!!FP.lock);
+  // 거품(내 숨)
+  for(const b of DV.bub){c.fillStyle='rgba(225,248,255,.8)';const r=b.y>.7?3:2;c.fillRect(Math.round(b.x*w),Math.round(b.y*h),r,r)}
+  // 마스크 테두리
+  c.fillStyle='#14181f';const m=Math.round(w*.035),rad=Math.round(w*.28);c.beginPath();c.rect(0,0,w,h);c.roundRect(m,Math.round(h*.06),w-m*2,Math.round(h*.86),[rad,rad,rad*.6,rad*.6]);c.fill('evenodd');
+  c.beginPath();c.moveTo(w/2-w*.12,h*.92);c.quadraticCurveTo(w/2,h*.78,w/2+w*.12,h*.92);c.fill();
+  c.fillStyle='rgba(255,255,255,.18)';c.fillRect(m+3,Math.round(h*.12),2,Math.round(h*.12));c.fillRect(w-m-5,Math.round(h*.12),2,Math.round(h*.12))}
+{const od=diveOpen;diveOpen=function(){od.apply(this,arguments);if(DV.fp){fpOpen();dvSize()}}}
+{const ou=dvUpdate;dvUpdate=function(dt){if(DV.fp)return fpUpdate(dt);return ou.apply(this,arguments)}}
+{const odr=dvDraw;dvDraw=function(){if(DV.fp)return fpDraw();return odr.apply(this,arguments)}}
+{const osh=dvShot;dvShot=function(){if(!DV.fp)return osh.apply(this,arguments);const fl=$('dvFlash');fl.style.transition='none';fl.style.opacity=.85;requestAnimationFrame(()=>{fl.style.transition='opacity .35s';fl.style.opacity=0});sfx.click&&sfx.click();buzz(15);
+  const o=FP.lock;if(!o){toast('📷 가운데 네모 안에 물고기가 들어오게 가까이 가서 찍어요',1700);return}
+  DV.shots++;const f=o.f,first=!save.photos[f.id];save.photos[f.id]=(save.photos[f.id]||0)+1;
+  if(first){const ti=tierIx(f),coin=[10,20,40,80][Math.min(3,ti)]*(f.shark?2:1);save.coins+=coin;store();toast(`📷 ${f.name} 첫 사진! +${coin}코인 (수중 사진 ${Object.keys(save.photos).length}종)`,2400);sfx.coin&&sfx.coin()}
+  else toast(`📷 ${f.name} 찰칵! (${save.photos[f.id]}장째)`,1400);o.flee=2;o.h=Math.atan2(o.x-FP.cam.x,o.z-FP.cam.z)}}
+{const ds=dvSize;dvSize=function(){if(!DV.fp)return ds.apply(this,arguments);const cv=$('dvCv'),w=160,h=Math.round(w*innerHeight/Math.max(1,innerWidth));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}}
+{const g=$('dvGo');const on=e=>{e.preventDefault();e.stopPropagation();FP.go=true;FP.btn=true;g.classList.add('on')},off=e=>{FP.go=false;FP.btn=false;g.classList.remove('on')};
+  g.addEventListener('pointerdown',on);g.addEventListener('pointerup',off);g.addEventListener('pointercancel',off);g.addEventListener('pointerleave',off)}
+{addEventListener('keydown',e=>{if(!DV.on||!DV.fp)return;DV.keys=DV.keys||{};const k={w:'w',s:'s',W:'w',S:'s'}[e.key];if(k)DV.keys[k]=1});addEventListener('keyup',e=>{if(!DV.keys)return;const k={w:'w',s:'s',W:'w',S:'s'}[e.key];if(k)DV.keys[k]=0})}
+
 /* ====================== 세계관: 보이흐피힝 제도 ====================== */
 const WORLD=false; /* 세계관(이야기·섬 지도·일기·NPC) 보류: true로 바꾸면 다시 켜짐 */
 save.story=save.story||{};save.story.seen=save.story.seen||{};save.diary=save.diary||0;
