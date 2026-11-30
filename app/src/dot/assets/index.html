@@ -301,6 +301,10 @@ body.fs #aim{display:none!important}
 #vaim .vlab{font:12px Jua,sans-serif;color:#fff;text-shadow:0 1px 2px #000;font-weight:400;text-align:center}
 #grade{text-align:center}
 #distTag{position:absolute;left:0;top:0;z-index:4;pointer-events:none;font:12px Jua,sans-serif;color:#fff;background:rgba(11,42,60,.7);border:1px solid #ffffff55;border-radius:8px;padding:1px 6px;white-space:nowrap}
+#vlive{position:absolute;right:calc(100% + 6px);transform:translateY(50%);font:13px Jua,sans-serif;font-weight:400;color:#fff;background:rgba(11,42,60,.85);border:2px solid #1b1f2b;border-radius:8px;padding:0 5px;white-space:nowrap;pointer-events:none;z-index:3}
+@media (max-width:380px){#vlive{font-size:11px;padding:0 3px;right:calc(100% + 3px)}}
+#vlive.pf{color:#1b2230;background:#ffd23f}
+#distTag.fly{font-size:15px;background:rgba(255,210,63,.9);color:#1b2230}
 #vreach{display:block;font-size:10px;color:#ffe27a;white-space:nowrap}
 #grade .gdist{display:block;font-size:.5em;color:#fff;text-shadow:0 2px 0 #1b2230,0 0 8px #000;margin-top:2px}
 .rod li small.nx{color:#2fae74;font-size:11px}
@@ -774,7 +778,7 @@ body>.toast{position:fixed!important;z-index:300}
     <div id="emoBar" class="emobar" hidden><button type="button" data-e="👍">👍</button><button type="button" data-e="😂">😂</button><button type="button" data-e="😮">😮</button><button type="button" data-e="🎉">🎉</button></div>
   </div>
 
-  <div id="vaim" hidden><div class="vt"><div class="vfill"></div><i class="good"></i><i class="great"></i><i class="perfect"></i><div class="ticks"></div><div class="vmk"><span class="ant"></span><span class="top"></span><span class="bot"></span></div></div><b class="vlab">파워<small id="vreach"></small></b></div>
+  <div id="vaim" hidden><div class="vt"><div class="vfill"></div><i class="good"></i><i class="great"></i><i class="perfect"></i><div class="ticks"></div><b id="vlive"></b><div class="vmk"><span class="ant"></span><span class="top"></span><span class="bot"></span></div></div><b class="vlab">파워<small id="vreach"></small></b></div>
   <div id="ov"><div class="r"><b>감기</b><div class="b g"><i></i></div></div><div class="r rt"><b>장력</b><div class="b t"><div class="red"></div><i></i></div></div><div class="r"><b>시간</b><div class="b tm"><i></i></div></div></div>
   <div class="hud">
     <div class="row" id="grow"><span>챔질 게이지</span><div class="bar" id="gbar"><i></i></div><span id="gval">0%</span></div>
@@ -1039,6 +1043,9 @@ const reachOf=(id,lv)=>Math.round((ROD_REACH[id]||30)*(1+(lv||0)*.05));
 const castMax=()=>{const R=RODS.find(r=>r.id===save.rod)||RODS[0];return reachOf(R.id,rodLv(R.id))};
 const castZFar=()=>-3.6-1.9*Math.max(0,Math.min(1,(castMax()-30)/98));
 let castM=0;
+const GRADE_F={perfect:1,great:.86,good:.68,miss:.42};
+function gradeOf(d){return d<=GRADES.perfect.w?'perfect':d<=GRADES.great.w?'great':d<=GRADES.good.w?'good':'miss'}
+function liveDist(p){return Math.max(5,Math.round(castMax()*GRADE_F[gradeOf(Math.abs(p-aimZ))]))}
 const rod=()=>{const R=RODS.find(r=>r.id===save.rod)||RODS[0];const o=rodStat(R,rodLv(R.id));if(save.skin&&skinOwned(save.skin))o.skin=save.skin;return o};
 const upgCost=id=>UPG.cost[id]*(rodLv(id)+1),upgRate=id=>UPG.rate[rodLv(id)]??0;
 function upgradeRod(id){const lv=rodLv(id);if(lv>=UPG.maxLv)return;const cost=upgCost(id);if(save.coins<cost)return;save.coins-=cost;const rate=upgRate(id),ok=Math.random()*100<rate;
@@ -1585,7 +1592,7 @@ function drawFrame(c,w,h,t,menu){
 }
 let todT=0;function syncWorld(){WXA+=((WX.amp||1)*(SPOT().amp||1)-WXA)*.02;if(T-todT>1||T<todT){todT=T;tickWorld();const el=$('todChip');if(el){const v=todLabel(kstHour());if(el.textContent!==v)el.textContent=v}}}
 function render(){ctx.setTransform(1,0,0,1,0,0);drawFrame(ctx,PW,PH,T,false);friendTags();
-  {const dt=$('distTag'),on=st==='wait'&&castM>0&&!xray&&(waitT0-waitT)>.5&&menuEl.hidden;if(on){const b=bobPos(),s=toScreen([b[0],b[1]+.55,b[2]]);dt.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;const t=castM+'m';if(dt.textContent!==t)dt.textContent=t}if(dt.hidden===on)dt.hidden=!on}
+  {const dt=$('distTag'),fly=st==='cast',on=(st==='wait'||fly)&&castM>0&&!xray&&menuEl.hidden;if(on){const b=bobPos(),s=toScreen([b[0],b[1]+.55,b[2]]);dt.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;dt.classList.toggle('fly',fly);const t=(fly?Math.max(1,Math.round(castM*Math.min(1,castT/.9))):castM)+'m';if(dt.textContent!==t)dt.textContent=t}if(dt.hidden===on)dt.hidden=!on}
   if(st==='bite'){const b=bobPos(),s=toScreen([b[0],b[1]+.9,b[2]]);pop.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;pop.hidden=false}else pop.hidden=true;
   if(st==='fight'&&run>0){const rt=fish&&fish.kind==='squid'?'먹물 발사!':'저항 중!';if(resist.textContent!==rt)resist.textContent=rt;const b=bobPos(),s=toScreen([b[0],.9,b[2]]);resist.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;resist.hidden=false}else resist.hidden=true;
   if(!$('menu').hidden)drawMenu()}
@@ -2179,17 +2186,17 @@ function pickFish(g,chum){const m=GRADES[g].m,wt=f=>f.boss?0:f.rar*m[tierIx(f)]*
   for(const f of FISH){if((r-=wt(f))<=0)return f}return FISH[0];
 }
 function startAim(){$('res').classList.remove('on');if(xray&&xrayCast)xrayEnd();st='aim';aimT=rnd(0,AIM_SWEEP);aimZ=rnd(.58,.9);
-  const z=$('aimz');for(const k of['good','great','perfect']){const e=z.querySelector('.'+k),w=GRADES[k].w;e.style.left=((aimZ-w)*100)+'%';e.style.width=(w*200)+'%'}
-  {const v=$('vaim');for(const k of['good','great','perfect']){const e=v.querySelector('.'+k),w=GRADES[k].w;e.style.bottom=((aimZ-w)*100)+'%';e.style.height=(w*200)+'%'}}}
+  const z=$('aimz');for(const k of['good','great','perfect']){const e=z.querySelector('.'+k),w=GRADES[k].w;const lo=Math.max(0,aimZ-w),hi=Math.min(1,aimZ+w);e.style.left=(lo*100)+'%';e.style.width=((hi-lo)*100)+'%'}
+  {const v=$('vaim');for(const k of['good','great','perfect']){const e=v.querySelector('.'+k),w=GRADES[k].w;const lo=Math.max(0,aimZ-w),hi=Math.min(1,aimZ+w);e.style.bottom=(lo*100)+'%';e.style.height=((hi-lo)*100)+'%'}}}
 function cast(){
-  const d=Math.abs(aimPos()-aimZ);grade=d<=GRADES.perfect.w?'perfect':d<=GRADES.great.w?'great':d<=GRADES.good.w?'good':'miss';
+  const d=Math.abs(aimPos()-aimZ);grade=gradeOf(d);
   const G0=GRADES[grade],gEl=$('grade');gEl.textContent=G0.lab;gEl.style.color=G0.col;gEl.classList.remove('show');void gEl.offsetWidth;gEl.classList.add('show');
   sfx.cast();if(grade==='perfect'){buzz([20,30,20]);sfx.perfect()}
   chumUsed=!!save.chumArmed;if(chumUsed){save.chumArmed=false;store();renderSide()}
   fish=pickFish(grade,chumUsed);{const sp=rollSpecial(grade,chumUsed);if(sp)fish=sp}fw=+(fish.min+(fish.max-fish.min)*Math.pow(Math.random(),fish.boss?1.4:spotSkew())).toFixed(2);
   if(xray){bx0=EYE.x+rnd(-.12,.12);bz0=lerp(XZ0,XZ1,aimPos());xrayCast=true;const o=xrayCatch();if(o){fish=o.f;fw=o.w}xHideTags()}
   const far=grade==='perfect'?1:grade==='great'?.7:grade==='good'?.4:.1;
-  castM=xray?0:Math.max(5,Math.round(castMax()*({perfect:1,great:.86,good:.68,miss:.42}[grade])*rnd(.96,1.02)));if(castM>(save.castBest||0)){save.castBest=castM}
+  castM=xray?0:Math.max(5,Math.round(castMax()*GRADE_F[grade]*rnd(.97,1.01)));if(castM>(save.castBest||0)){save.castBest=castM}
   if(castM)gEl.innerHTML=`${G0.lab}<small class="gdist">${castM}m</small>`;
   if(!xray){bx0=rnd(-.2,2.8);bz0=lerp(-1.4,castZFar(),far)+rnd(-.3,.3)}castT=0;st='cast';waitT=rnd(2.2,6.5)*(WX.wait||1);waitT0=waitT;tripCast();
   {const B=bait();if(B.id==='worm'){save.baits.worm=Math.max(0,save.baits.worm-1);if(save.baits.worm<=0){save.bait='krill';toast('🪱 갯지렁이를 다 썼어요. 크릴로 바꿨어요')}store();renderWX()}}
@@ -2302,7 +2309,7 @@ function hud(){
   {const xb=$('xrayBtn'),en=(st==='idle'||st==='result')&&save.items.xray>0&&!(xray&&!xrayCast);if(xb.disabled===en)xb.disabled=!en;xb.classList.toggle('armed',xray&&!xrayCast);$('xrayChip').hidden=!(xray&&!xrayCast)}
   {const ok=st==='idle'||st==='result';const tm=$('toMenu');if(tm.disabled===ok){tm.disabled=!ok;$('toShop').disabled=!ok;$('hudMe').disabled=!ok}}
   const aimOn=st==='aim';$('aim').hidden=!aimOn;if(aimOn)$('mk').style.left=(aimPos()*100)+'%';
-  {const v=$('vaim');const on=aimOn&&document.body.classList.contains('fs');if(v.hidden===on)v.hidden=!on;if(on){const p=aimPos()*100;{const vr=$('vreach'),t=`최대 ${castMax()}m`;if(vr.textContent!==t)vr.textContent=t}v.querySelector('.vmk').style.bottom=p+'%';v.querySelector('.vfill').style.height=p+'%'}}
+  {const v=$('vaim');const on=aimOn&&document.body.classList.contains('fs');if(v.hidden===on)v.hidden=!on;if(on){const p=aimPos()*100;{const vr=$('vreach'),t=`최대 ${castMax()}m`;if(vr.textContent!==t)vr.textContent=t}{const vl=$('vlive'),d=liveDist(aimPos()),t=d+'m';if(vl.textContent!==t)vl.textContent=t;vl.style.bottom=p+'%';vl.classList.toggle('pf',Math.abs(aimPos()-aimZ)<=GRADES.perfect.w)}v.querySelector('.vmk').style.bottom=p+'%';v.querySelector('.vfill').style.height=p+'%'}}
   let lab={idle:'START',result:$('res').classList.contains('on')?'확인':'다시 던지기',aim:'지금 던지기!',cast:'던지는 중…',wait:'기다리는 중…',bite:'챔질!',fight:holding?'감는 중…':(TAPMODE()?'연타!':'꾹 눌러 감기')}[st];
   if(st==='result'&&$('res').classList.contains('on'))lab='확인';
   else if(document.body.classList.contains('fs'))lab={idle:'던지기',result:'다시\n던지기',aim:'지금!',cast:'…',wait:'기다려요',bite:'챔질!',fight:holding?'감는 중':(TAPMODE()?'연타!':'꾹\n감기')}[st];
