@@ -480,6 +480,21 @@ body.has-banner #npcSay{bottom:calc(16px + var(--adb,0px))!important}
 body.has-banner .toast:not(.x){bottom:calc(14px + var(--adb,0px))}
 body.fs.has-banner .toast{bottom:auto}
 body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:var(--adb,0px);background:#0b1a2c;z-index:59;pointer-events:none}
+
+/* ===== 내 어항 ===== */
+.menu.mlB .menu-btns{grid-template-columns:repeat(4,1fr)!important}
+.menu.mlB #mAqua{grid-column:span 2}
+.aqTank{border:4px solid #1b1f2b;box-shadow:0 5px 0 #1b1f2b;background:#2a7ab8;max-width:560px;margin:0 auto 8px}
+#aqCv{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:4/3}
+.aqBtns{display:flex;gap:8px;justify-content:center;margin:6px 0 10px}.aqBtns button{min-width:160px}
+.aqH{font:17px Jua,sans-serif;margin:6px 0}
+.aqSlots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto}
+.aqSlot{border:3px solid #1b1f2b;background:#fff;box-shadow:0 3px 0 #1b1f2b;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;cursor:pointer;font:13px Jua,sans-serif;min-width:0}
+.aqSlot canvas{width:90%;max-width:96px;height:auto}.aqSlot small{font:11px 'Gowun Dodum',sans-serif;color:#3d5266;word-break:keep-all;text-align:center}.aqSlot.empty{background:#e8f4fb;color:#7a8ea0;border-style:dashed}
+.aqSlot.ro{cursor:default}
+#aqPickList{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:48vh;overflow-y:auto;margin:8px 0}
+#aqPickList button{border:2px solid #1b1f2b;background:#fff;padding:4px 2px;font:12px Jua,sans-serif;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-height:0!important}
+#aqPickList button canvas{width:64px;height:28px}#aqPickList button small{font:10px sans-serif;color:#3d5266}
 </style>
 </head>
 <body class="fs">
@@ -501,6 +516,7 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
       <button id="mShop" class="mbtn" type="button">상점</button>
       <button id="mNick" class="mbtn" type="button">닉네임 설정</button>
       <button id="mDive" class="mbtn" type="button">잠수</button>
+      <button id="mAqua" class="mbtn" type="button">어항</button>
       <button id="mSet" class="mbtn" type="button">설정</button>
     </div>
     <p class="mstat" id="mStat"></p>
@@ -564,6 +580,20 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
     <ol id="rankList" class="rlist"></ol>
     <p class="tip" style="opacity:.8">주간 점수는 매주 월요일 0시(한국 시간)에 새로 시작해요. 닉네임과 기록(점수·무게)만 서버에 올라가요.</p>
   </div>
+</div>
+<div id="aqScreen" class="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="aqTitle">🐠 내 어항</h2><button id="aqClose" class="ghost" type="button">닫기</button></div>
+    <div class="aqTank"><canvas id="aqCv" width="200" height="150"></canvas></div>
+    <p class="tip" id="aqInfo"></p>
+    <div class="aqBtns" id="aqBtns"><button type="button" class="okbtn" id="aqFeed">🍤 먹이 주기</button></div>
+    <h3 class="aqH" id="aqSlotH">어항 칸</h3>
+    <div class="aqSlots" id="aqSlots"></div>
+  </div>
+</div>
+<div id="aqPick" class="modal" hidden>
+  <div class="modal-card"><h3>어항에 넣을 물고기</h3><p class="mhelp">내가 낚은 어종 중에서 골라요. 내 최고 기록 크기로 헤엄쳐요.</p><div id="aqPickList"></div>
+    <div class="modal-btns"><button type="button" class="ghost" id="aqPickEmpty">칸 비우기</button><button type="button" class="okbtn" id="aqPickClose">닫기</button></div></div>
 </div>
 <div id="dexScreen" class="sheet" hidden>
   <div class="sheet-in">
@@ -1995,7 +2025,7 @@ async function renderFriends(){const L=$('fList'),R=$('reqList');$('myCode').tex
     const now=Date.now();L.innerHTML=rows.map(({f,p,s})=>{const on=s&&s.t&&now-s.t<120e3;const nick=(p&&p.nick)||f.nick||'친구';
       const stt=!on?`<span class="off">○ ${s&&s.t?agoText(now-s.t):'오프라인'}</span>`:s.st==='room'?`<span class="on">● 같이 낚시 중</span>`:s.st==='fish'?`<span class="on">● 낚시 중</span>`:`<span class="on">● 접속 중</span>`;
       const btn=on&&s.st==='room'&&s.room&&s.room!==ROOM.code?`<button type="button" class="okbtn" data-join="${s.room}">참가</button>`:on?`<button type="button" class="okbtn" data-inv="${f.id}" data-n="${esc(nick)}">초대</button>`:'';
-      return`<div class="fcard frow2"><div class="fi"><b>${esc(nick)}</b>${stt}<small>${p?`도감 ${p.dex||0}/${FISH.length}${p.top?' · 최대어 '+esc(p.top):''}`:''}</small></div>${btn}<button type="button" class="ghost fdel" data-del="${f.id}" data-n="${esc(nick)}">삭제</button></div>`}).join('')
+      return`<div class="fcard frow2"><div class="fi"><b>${esc(nick)}</b>${stt}<small>${p?`도감 ${p.dex||0}/${FISH.length}${p.top?' · 최대어 '+esc(p.top):''}`:''}</small></div>${btn}<button type="button" class="ghost fdel" data-aqv="${f.id}" data-n="${esc(nick)}" title="어항 구경">🐠</button><button type="button" class="ghost fdel" data-del="${f.id}" data-n="${esc(nick)}">삭제</button></div>`}).join('')
   }catch(e){L.innerHTML='<p class="tip">친구 정보를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'}}
 const agoText=ms=>{const m=Math.floor(ms/60e3);return m<60?`${m}분 전`:m<1440?`${Math.floor(m/60)}시간 전`:`${Math.floor(m/1440)}일 전`};
 function openFriends(){$('friendScreen').hidden=false;renderFriends()}
@@ -2406,7 +2436,7 @@ const AD_COIN={reward:25,perDay:5};
 if(!save.adDay||save.adDay.day!==kstDay())save.adDay={day:kstDay(),n:0};
 let bannerOn=null,retryInfo=null;
 window.__adH=function(h){h=Math.max(0,Math.min(200,+h||0));document.documentElement.style.setProperty('--adb',h+'px')};
-function syncBanner(){if(!ADS())return;try{if(typeof window.AndroidAds.bannerH==='function')window.__adH(bannerOn?window.AndroidAds.bannerH():0)}catch(e){}const want=!$('menu').hidden||!$('shopScreen').hidden||!$('dexScreen').hidden||!$('spotScreen').hidden;const v=want&&$('travel').hidden&&$('dive').hidden;
+function syncBanner(){if(!ADS())return;try{if(typeof window.AndroidAds.bannerH==='function')window.__adH(bannerOn?window.AndroidAds.bannerH():0)}catch(e){}const want=!$('menu').hidden||!$('aqScreen').hidden||!$('shopScreen').hidden||!$('dexScreen').hidden||!$('spotScreen').hidden;const v=want&&$('travel').hidden&&$('dive').hidden;
   if(v!==bannerOn){bannerOn=v;try{window.AndroidAds.setBanner(v)}catch(e){}document.body.classList.toggle('has-banner',v)}}
 setInterval(syncBanner,400);
 function adCoinLeft(){if(save.adDay.day!==kstDay())save.adDay={day:kstDay(),n:0};return AD_COIN.perDay-save.adDay.n}
@@ -2425,6 +2455,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(t.id==='adPrivacy')window.AndroidAds.showPrivacyOptions()},true);
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#adRetry'))e.stopPropagation()},true);
 window.appBack=()=>{
+  if(!$('aqPick').hidden){$('aqPick').hidden=true;return true}
+  if(!$('aqScreen').hidden){aqClose();return true}
   if(!$('dive').hidden){diveClose();return true}
   if(!$('tileDlg').hidden){__tileClose();return true}
   if(!howEl.hidden){howEl.hidden=true;return true}
@@ -2559,6 +2591,79 @@ $('dvExit').addEventListener('click',e=>{e.stopPropagation();diveClose(DV.shots?
   addEventListener('keydown',e=>{if(!DV.on)return;DV.keys=DV.keys||{};const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(k){DV.keys[k]=1;e.preventDefault()}if(e.key===' '){dvShot();e.preventDefault()}});
   addEventListener('keyup',e=>{if(!DV.keys)return;const k={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(k)DV.keys[k]=0})}
 $('mDive').addEventListener('click',()=>{sfx.click&&sfx.click();diveOpen()});
+/* ====================== 내 어항 ====================== */
+const AQ_SLOTS=6;
+save.aq=save.aq||{slots:Array(AQ_SLOTS).fill(null),fed:''};while(save.aq.slots.length<AQ_SLOTS)save.aq.slots.push(null);
+const AQ={view:null,fish:[],food:[],bub:[],raf:0,last:0,t:0,slot:-1,ro:false,list:[]};
+const aqFish=id=>FISH.find(f=>f.id===id);
+const aqKg=id=>(save.dex[id]&&save.dex[id].best)||0;
+const aqCoin=f=>f.boss?10:[5,6,8,10][Math.min(3,tierIx(f))];
+function aqPx(kg){return Math.round(Math.max(16,Math.min(64,16+Math.log(1+kg)*9)))}
+function aqBuild(list){AQ.fish=list.filter(x=>x&&aqFish(x.id)).map((x,i)=>{const f=aqFish(x.id),L=aqPx(x.kg);return{f,kg:x.kg,L,x:20+((i*53)%160),y:30+((i*29)%70),vx:(i%2?1:-1)*(8+Math.random()*8),ph:Math.random()*6,spr:fishSprite(f,L)}})}
+function aqMine(){return save.aq.slots.map(id=>id?{id,kg:aqKg(id)}:null)}
+function aqOpen(friend){AQ.ro=!!friend;AQ.view=friend||null;$('aqScreen').hidden=false;$('aqTitle').textContent=friend?`🐠 ${friend.nick}님의 어항`:'🐠 내 어항';
+  $('aqBtns').hidden=!!friend;$('aqSlotH').textContent=friend?'어항 속 물고기':'어항 칸 (눌러서 넣기·바꾸기)';
+  AQ.list=friend?friend.list:aqMine();aqBuild(AQ.list);if(!friend&&save.aq.slots.some(Boolean))aqPush();AQ.food=[];renderAq();cancelAnimationFrame(AQ.raf);AQ.last=performance.now();AQ.raf=requestAnimationFrame(aqLoop)}
+function aqClose(){$('aqScreen').hidden=true;cancelAnimationFrame(AQ.raf);renderAqBadge()}
+function renderAq(){const list=AQ.list,n=list.filter(Boolean).length,fed=save.aq.fed===kstDay();
+  if(AQ.ro)$('aqInfo').textContent=n?`${n}마리가 헤엄치고 있어요.`:'아직 어항이 비어 있어요.';
+  else{const coin=list.filter(Boolean).reduce((a,x)=>a+aqCoin(aqFish(x.id)),0);
+    $('aqInfo').textContent=n?(fed?`오늘은 먹이를 줬어요. 내일 또 주세요! (${n}/${AQ_SLOTS}칸)`:`먹이를 주면 🪙 ${coin}코인을 받아요 (${n}/${AQ_SLOTS}칸, 하루 1번)`):'낚은 물고기를 칸에 넣으면 어항에서 헤엄쳐요.';
+    const b=$('aqFeed');b.disabled=!n||fed;b.textContent=fed?'🍤 오늘은 줬어요':'🍤 먹이 주기'}
+  const el=$('aqSlots');el.innerHTML=(AQ.ro?list.filter(Boolean):list).map((x,i)=>{if(!x)return`<div class="aqSlot empty" data-aqslot="${i}">＋<small>비어 있음</small></div>`;const f=aqFish(x.id);if(!f)return'';
+    return`<div class="aqSlot${AQ.ro?' ro':''}" data-aqslot="${i}"><canvas data-aqf="${f.id}"></canvas><b>${esc(f.name)}</b><small>${(+x.kg).toFixed(2)}kg<br>${tier(f)[0]}</small></div>`}).join('')||'<p class="tip">비어 있어요</p>';
+  for(const cv of el.querySelectorAll('canvas[data-aqf]')){const f=aqFish(cv.dataset.aqf);fishCanvas(cv,f,false,96,40)}}
+function aqLoop(now){if($('aqScreen').hidden)return;if(!AQ.ro&&AQ.dayK!==kstDay()){AQ.dayK=kstDay();renderAq()}const dt=Math.min(.05,(now-AQ.last)/1000);AQ.last=now;AQ.t+=dt;aqUpdate(dt);aqDraw();AQ.raf=requestAnimationFrame(aqLoop)}
+function aqUpdate(dt){const W=200,H=150,floor=H-22;
+  for(const p of AQ.food){p.y=Math.min(floor-2,p.y+14*dt);p.t+=dt}AQ.food=AQ.food.filter(p=>p.t<9&&!p.eaten);
+  for(const o of AQ.fish){let tx=null;if(AQ.food.length){let bd=1e9;for(const p of AQ.food){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<bd){bd=d;tx=p}}}
+    if(tx){const dx=tx.x-o.x,dy=tx.y-o.y,d=Math.hypot(dx,dy)||1;o.vx=dx/d*26;o.y+=dy/d*20*dt;if(d<o.L*.35){tx.eaten=true;o.ph=0}}
+    else{if(Math.abs(o.vx)<6)o.vx=(o.vx<0?-1:1)*(8+Math.random()*8);o.y+=Math.sin(o.ph)*dt*4}
+    o.ph+=dt*2.4;o.x+=o.vx*dt;const half=o.L*.5;if(o.x<half+6){o.x=half+6;o.vx=Math.abs(o.vx)}if(o.x>W-half-6){o.x=W-half-6;o.vx=-Math.abs(o.vx)}
+    o.y=Math.max(14+o.L*.2,Math.min(floor-o.L*.25,o.y))}
+  if(Math.random()<dt*3)AQ.bub.push({x:176+Math.random()*4,y:floor-6,v:14+Math.random()*10});for(const b of AQ.bub)b.y-=b.v*dt;AQ.bub=AQ.bub.filter(b=>b.y>8)}
+function aqDraw(){const cv=$('aqCv'),c=cv.getContext('2d'),W=200,H=150,floor=H-22;c.imageSmoothingEnabled=false;const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+  const bands=['#7fd0ee','#5fc0e6','#46aedc','#3a9cd0','#3088c0','#2878b0'];for(let i=0;i<bands.length;i++)P(0,i*H/bands.length,W,H/bands.length+1,bands[i]);
+  P(0,0,W,8,'#bfe9f8');for(let x=0;x<W;x+=8)P(x+((x*7)%5),7+Math.round(Math.sin(x*.3+AQ.t*2)),5,1,'#ffffff');
+  c.globalAlpha=.1;for(let i=0;i<4;i++){const bx=20+i*50;for(let y=8;y<floor;y+=2)P(bx+y*.2,y,10,2,'#ffffff')}c.globalAlpha=1;
+  for(let x=0;x<W;x++){const y=floor+Math.round(Math.sin(x*.08)*2);P(x,y,1,H-y,'#d9bf84');if(x%7===0)P(x,y+5+(x%3),2,1,'#b89c60')}P(0,floor-1,W,1,'#ecd9a8');
+  // 바위·산호·해초·보물상자·기포기
+  const rock=(x,w,h,col)=>{for(let i=0;i<h;i++){const ww=w-Math.round(Math.abs(i-h*.4)*1.1);P(x+(w-ww)/2,floor-h+i+2,ww,1,i<2?'#8a92a0':col)}};rock(6,34,16,'#5e6676');rock(140,26,12,'#6a7282');
+  const coral=(x,col)=>{P(x,floor-14,3,14,col);P(x-5,floor-10,3,8,col);P(x-5,floor-10,5,2,col);P(x+5,floor-12,3,10,col);P(x+3,floor-12,5,2,col)};coral(52,'#ff7a8a');coral(118,'#ffb04a');coral(66,'#e870a8');
+  const weed=(x,h,col,ph)=>{for(let i=0;i<h;i++){const dx=Math.round(Math.sin(i*.2+ph+AQ.t*1.6)*2*(i/h));P(x+dx,floor-i,2,1,col)}};weed(30,40,'#2f8a4a',0);weed(36,30,'#46b064',1);weed(100,46,'#2f8a4a',2);weed(160,36,'#46b064',.5);
+  P(84,floor-10,18,10,'#8a5a2e');P(84,floor-12,18,3,'#a8743e');P(91,floor-8,4,4,'#ffd23f');if(Math.sin(AQ.t*2)>.7)P(88,floor-14,2,2,'#fff6a0');
+  P(174,floor-4,10,4,'#4a5260');
+  for(const b of AQ.bub)P(b.x,b.y,2,2,'rgba(230,250,255,.85)');
+  for(const p of AQ.food)P(p.x,p.y,2,2,'#c8742e');
+  for(const o of AQ.fish)drawSprite(c,o.spr,Math.round(o.x),Math.round(o.y),o.vx<0,Math.sin(o.ph)*.05);
+  // 유리 반사 + 테두리
+  c.globalAlpha=.2;P(6,12,2,60,'#ffffff');P(10,14,1,40,'#ffffff');c.globalAlpha=1;
+  if(!AQ.ro&&save.petOwn&&save.petOn){const ci=angSpr('cat'),k=2;c.save();c.translate(W-2,0);c.scale(-1,1);c.drawImage(ci,0,H-12*k+12-(Math.sin(AQ.t*1.2)>.8?3:0),14*k,12*k);c.restore()}}
+function aqFeed(){if(AQ.ro)return;const list=AQ.list.filter(Boolean);if(!list.length||save.aq.fed===kstDay())return;
+  for(let i=0;i<16;i++)AQ.food.push({x:30+Math.random()*140,y:6+Math.random()*6,t:0});
+  const coin=list.reduce((a,x)=>a+aqCoin(aqFish(x.id)),0);save.aq.fed=kstDay();save.coins+=coin;store();renderSide();renderAq();renderAqBadge();sfx.coin&&sfx.coin();buzz(20);
+  toast(`🍤 냠냠! 물고기들이 고마워해요 +${coin}코인`,2200)}
+function aqPickOpen(i){if(AQ.ro)return;AQ.slot=i;const used=new Set(save.aq.slots.filter((x,j)=>x&&j!==i));
+  const own=FISH.filter(f=>save.dex[f.id]&&save.dex[f.id].n>0&&(!f.kind||f.kind==='squid')&&!used.has(f.id)).sort((a,b)=>tierIx(b)-tierIx(a)||aqKg(b.id)-aqKg(a.id));
+  $('aqPickList').innerHTML=own.length?own.map(f=>`<button type="button" data-aqput="${f.id}"><canvas data-aqf="${f.id}"></canvas>${esc(f.name)}<small>${aqKg(f.id).toFixed(2)}kg</small></button>`).join(''):(FISH.some(f=>save.dex[f.id]&&save.dex[f.id].n>0&&(!f.kind||f.kind==='squid'))?'<p class="tip">낚은 물고기가 모두 어항에 있어요. 새 어종을 낚아 보세요!</p>':'<p class="tip">아직 낚은 물고기가 없어요. 낚시하러 가 볼까요?</p>');
+  for(const cv of $('aqPickList').querySelectorAll('canvas[data-aqf]'))fishCanvas(cv,aqFish(cv.dataset.aqf),false,64,28);
+  $('aqPickEmpty').hidden=!save.aq.slots[i];openModal('aqPick')}
+let aqPushT=0;
+function aqPush(){clearTimeout(aqPushT);aqPushT=setTimeout(async()=>{if(!socReady())return;try{const a=await fbAuth();const str=save.aq.slots.filter(Boolean).map(id=>id+':'+aqKg(id).toFixed(2)).join(',');await fsCommitW([fsUpd('aq/'+a.uid,{list:str})])}catch(e){}},1500)}
+function aqSet(id){save.aq.slots[AQ.slot]=id;store();$('aqPick').hidden=true;AQ.list=aqMine();aqBuild(AQ.list);renderAq();renderAqBadge();aqPush();sfx.click&&sfx.click()}
+function renderAqBadge(){const b=$('mAqua');if(b)b.classList.toggle('claim',save.aq.slots.some(Boolean)&&save.aq.fed!==kstDay())}
+async function aqVisit(fid,nick){toast('🐠 친구 어항을 불러오는 중…',1200);try{const d=await fsGetDoc('aq/'+fid);const list=((d&&d.list)||'').split(',').filter(Boolean).map(x=>{const [id,kg]=x.split(':');return{id,kg:+kg||0}}).filter(x=>aqFish(x.id)).slice(0,12);
+  aqOpen({nick,list})}catch(e){toast('친구 어항을 불러오지 못했어요. 잠시 뒤 다시 해 보세요',2200)}}
+$('mAqua').addEventListener('click',()=>{sfx.click&&sfx.click();aqOpen(null)});
+$('aqClose').addEventListener('click',aqClose);
+$('aqFeed').addEventListener('click',aqFeed);
+$('aqSlots').addEventListener('click',e=>{const t=e.target.closest('[data-aqslot]');if(t)aqPickOpen(+t.dataset.aqslot)});
+$('aqPickList').addEventListener('click',e=>{const b=e.target.closest('[data-aqput]');if(b)aqSet(b.dataset.aqput)});
+$('aqPickEmpty').addEventListener('click',()=>aqSet(null));
+$('aqPickClose').addEventListener('click',()=>{$('aqPick').hidden=true});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-aqv]');if(!b)return;e.stopPropagation();aqVisit(b.dataset.aqv,b.dataset.n||'친구')},true);
+renderAqBadge();
+
 /* ---------- 1인칭 잠수 (미리보기) ---------- */
 DV.fp=false; /* 1인칭 잠수는 미리보기 단계: true로 바꾸면 켜짐 */
 const FP={cam:{x:0,y:3,z:0,a:0,vy:0,v:0},fish:[],objs:[],go:false,F:0,lock:null};
@@ -2781,7 +2886,7 @@ setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
   window.__tileClose=close;tags()})();
 
 /* ---------- 메뉴 레이아웃 ---------- */
-(function(){const IC={mQuest:['📜','퀘스트'],mFriend:['👫','친구'],mRank:['🏆','랭킹'],mDex:['🐟','도감'],mShop:['🛒','상점'],mDive:['🤿','잠수'],mNick:['✏️','닉네임'],mSet:['⚙️','설정']};
+(function(){const IC={mQuest:['📜','퀘스트'],mFriend:['👫','친구'],mRank:['🏆','랭킹'],mDex:['🐟','도감'],mShop:['🛒','상점'],mDive:['🤿','잠수'],mAqua:['🐠','어항'],mNick:['✏️','닉네임'],mSet:['⚙️','설정']};
   for(const id in IC){const b=$(id);if(b)b.innerHTML=`<span class="mi">${IC[id][0]}</span><span class="ml">${IC[id][1]}</span>`}
   $('mPlay').textContent='🎣 게임하기';
   $('mtSet').addEventListener('click',()=>$('mSet').click());$('mtNick').addEventListener('click',()=>$('mNick').click());
