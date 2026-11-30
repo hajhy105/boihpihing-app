@@ -485,6 +485,52 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
 .menu.mlB .menu-btns{grid-template-columns:repeat(4,1fr)!important}
 .menu.mlB #mAqua{grid-column:span 3}
 #mDive{display:none!important}
+/* A 탭바 v2 + 유저 박스 */
+.menu[class*=ml] #mTop .prof{display:flex;align-items:center;gap:6px;background:rgba(9,28,48,.85);border:2px solid #0b1a2c;box-shadow:0 2px 0 #0b1a2c;color:#fff;padding:3px 9px 3px 3px;cursor:pointer;max-width:72%;min-height:0!important;text-align:left;border-radius:12px}
+#mTop .prof canvas{width:38px;height:28px;image-rendering:pixelated;background:#9fd3f0;border:2px solid #0b1a2c;border-radius:6px;flex:none}
+#mTop .prof .pt{display:flex;flex-direction:column;min-width:0}
+#mTop .prof b{font:14px Jua,sans-serif;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mTop .prof small{display:flex;flex-wrap:wrap;column-gap:7px;row-gap:0;font:11px 'Gowun Dodum',sans-serif;color:#ffe9a8;white-space:nowrap}
+#mTop .prof .pbag{font-size:16px;margin-left:2px}
+#mTop .sp{flex:1}
+/* 낚시 화면 상단 A */
+.chips .hidec{display:none!important}
+.hrow #gTitle{display:none!important}
+.hrow .hudme{display:flex!important;align-items:center;gap:6px;padding:2px 12px 2px 2px!important;border-radius:12px!important;min-width:0;max-width:calc(100vw - 200px);flex:0 1 auto!important;text-align:left;line-height:1.1;overflow:hidden}
+.hudme .pt{flex:1 1 auto;padding-right:2px}
+.hudme canvas{width:34px;height:25px;image-rendering:pixelated;background:#9fd3f0;border:2px solid #0b1a2c;border-radius:6px;flex:none}
+.hudme .pt{display:flex;flex-direction:column;min-width:0}
+.hudme b{font:14px Jua,sans-serif;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hudme small{display:flex;flex-wrap:nowrap;column-gap:6px;font:11px 'Gowun Dodum',sans-serif;color:#ffe9a8;white-space:nowrap}
+.hrow #toMenu{width:38px;padding:0!important;font-size:20px!important;border-radius:12px!important}
+.hrow .hico,.hrow #setBtn.hico{width:40px;padding:0!important;font-size:19px!important;border-radius:12px!important}
+.chips .todj{border-right:0!important;margin-right:-5px;padding-right:4px!important}
+.chips .spotj{border-left:0!important;padding-left:4px!important}
+.chips .spotj::before{content:'· ';opacity:.6}
+.chips .spotj::after{content:' ▾';opacity:.7}
+@media (max-width:380px){.menu.mlA .logo{font-size:clamp(40px,12.5vw,52px)!important}}
+.menu.mlA #mSet{display:block!important}
+.menu.mlA #mtSet{display:none!important}
+.menu.mlA #mQuest,.menu.mlA #mShop{position:fixed!important;right:10px;width:50px!important;height:50px;min-height:50px!important;flex:none!important;padding:0!important;background:rgba(9,28,48,.85)!important;border:2px solid #0b1a2c!important;box-shadow:0 3px 0 #0b1a2c!important;border-radius:12px!important;z-index:4}
+.menu.mlA #mQuest{top:calc(10px + var(--sat,0px))}.menu.mlA #mShop{top:calc(68px + var(--sat,0px))}
+.menu.mlA #mQuest .mi,.menu.mlA #mShop .mi{font-size:21px}.menu.mlA #mQuest .ml,.menu.mlA #mShop .ml{font-size:10px;margin-top:0}
+.menu.mlA #mQuest.claim::after{top:-4px;right:-4px}
+.menu.mlA #mTop{right:70px}
+.toInv{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:100%;text-align:left;margin:4px 0 14px;padding:10px 12px;background:#fff6dc;border:2px solid #1b2230;border-radius:12px;box-shadow:0 3px 0 #1b2230;cursor:pointer}
+.toInv span{grid-row:span 2;font-size:28px}.toInv b{font:16px Jua,sans-serif;font-weight:400;color:#1b2230}.toInv small{color:#5a6b7d;font-size:12px}
+.invMe{display:flex;gap:12px;align-items:center;background:#9fd3f0;border:2px solid #1b2230;border-radius:14px;padding:10px;box-shadow:0 3px 0 #1b2230;margin-bottom:12px}
+.invMe canvas{width:60px;height:72px;image-rendering:pixelated;flex:none}
+.invMe .imt{display:flex;flex-direction:column;gap:4px;min-width:0;align-items:flex-start}
+.invMe .imt b{font:20px Jua,sans-serif;font-weight:400;color:#1b2230;word-break:break-all}
+.invMe .imt small{display:flex;gap:10px;color:#1b2230;font-size:13px}
+.invMe .ghost{padding:3px 10px!important;font-size:12px!important;min-height:0!important}
+.invSlots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.invSlots button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 3px 6px;background:#fff;border:2px solid #1b2230;border-radius:12px;box-shadow:0 3px 0 #1b2230;cursor:pointer;min-width:0}
+.invSlots button.on{background:#ffe9a8;outline:3px solid #2fae74;outline-offset:-5px}
+.invSlots canvas{width:100%;max-width:64px;height:40px;object-fit:contain;image-rendering:pixelated}
+.invSlots i{font-style:normal;font-size:11px;color:#5a6b7d}
+.invSlots b{font:12px/1.2 Jua,sans-serif;font-weight:400;color:#1b2230;text-align:center;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.invSlots button::after{content:attr(data-n);position:absolute;top:-7px;right:-5px;background:#1b2230;color:#fff;font-size:10px;padding:1px 6px;border-radius:9px}
 .rod li.fx{color:#b46a00;font-weight:700}
 .rod li.fx{gap:8px}
 .rod.on button.buy:disabled{background:#eef6fc;color:var(--mute)}
@@ -507,7 +553,7 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
 <body class="fs">
 <script>window.__setSafe=function(t,b){var r=document.documentElement.style;r.setProperty('--sat',(t||0)+'px');r.setProperty('--sab',(b||0)+'px');setTimeout(function(){window.fitStage&&window.fitStage()},60)};try{if(window.AppSafe){var q=AppSafe.safe().split(',');__setSafe(+q[0],+q[1])}}catch(e){}</script>
 <div id="menu" class="menu">
-  <div id="mTop"><span class="tc" id="mtCoin">🪙 0</span><span class="tc tn" id="mtNick"></span><button class="tc tg2" id="mtSet" type="button" aria-label="설정">⚙️</button></div>
+  <div id="mTop"><button type="button" class="prof" id="mtNick" aria-label="내 장비 보기"><canvas id="mtFace" width="60" height="44"></canvas><span class="pt"><b id="mtName">유저</b><small><span id="mtCoin">🪙 0</span><span id="mtPts">⭐ 0점</span></small></span><span class="pbag">🎒</span></button><i class="sp"></i><button class="tc tg2" id="mtSet" type="button" aria-label="설정">⚙️</button></div>
 
   <canvas id="menuCv" class="menu-art" aria-hidden="true"></canvas>
   <div class="menu-in">
@@ -549,14 +595,9 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
 
 <div id="shopScreen" class="sheet" hidden>
   <div class="sheet-in">
-    <div class="sheet-head"><h2>낚시대 상점</h2><button id="shopClose" class="ghost" type="button">닫기</button></div>
+    <div class="sheet-head"><h2>🛒 상점</h2><button id="shopClose" class="ghost" type="button">닫기</button></div>
     <div class="wallet"><span>⭐ 점수 <b id="shopPts2">0</b></span><span>🪙 코인 <b id="shopCoins2">0</b></span></div>
-    <p class="tip" style="margin-top:0">누적 점수가 기준에 닿으면 낚시대가 해금돼요. 점수는 차감되지 않으니 해금한 낚시대는 언제든 바꿔 낄 수 있어요. 바꾼 낚시대는 다음 캐스팅부터 적용돼요. 현재 점수 <b id="shopPts">0</b>점</p>
-    <div class="shop" id="shop"></div>
-    <h2>👑 특별 스킨 <small class="dexcount">보스를 잡으면 해금 · 모양만 바뀌어요</small></h2>
-    <div class="shop" id="skins"></div>
-    <h2>👕 꾸미기 <small class="dexcount">옷은 도전으로 해금 · 펫은 코인으로</small></h2>
-    <div class="shop" id="looks"></div>
+    <button type="button" class="toInv" id="shopToInv"><span>🎒</span><b>낚시대 · 옷 · 펫은 <u>내 장비</u>에서</b><small>가진 것과 열 수 있는 것을 한눈에</small></button>
     <h2>미끼·채비 <small class="dexcount">떡밥도 여기서 · 보유 코인 <b id="shopCoins">0</b></small></h2>
     <div class="items" id="baitShop"></div>
     <h2 class="adhead">📺 코인 받기</h2>
@@ -565,6 +606,23 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
   </div>
 </div>
 
+<div id="invScreen" class="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head"><h2>🎒 내 장비</h2><button id="invClose" class="ghost" type="button">닫기</button></div>
+    <div class="invMe"><canvas id="invFace" width="90" height="108"></canvas><div class="imt"><b id="invName">유저</b><button type="button" class="ghost" id="invNick">✏️ 닉네임</button><small><span id="invPts">⭐ 0점</span><span id="invCoin">🪙 0</span></small></div></div>
+    <div class="invSlots" id="invSlots">
+      <button type="button" data-it="rod"><canvas width="108" height="44"></canvas><i>낚시대</i><b></b></button>
+      <button type="button" data-it="look"><canvas width="60" height="72"></canvas><i>캐릭터</i><b></b></button>
+      <button type="button" data-it="pet"><canvas width="42" height="36"></canvas><i>펫</i><b></b></button>
+      <button type="button" data-it="skin"><canvas width="108" height="44"></canvas><i>스킨</i><b></b></button>
+    </div>
+    <section class="invSec" data-is="rod"><h2>🎣 낚시대 <small class="dexcount" id="invRodN"></small></h2><p class="tip" style="margin-top:0">누적 점수가 기준에 닿으면 낚시대가 해금돼요. 점수는 차감되지 않으니 해금한 낚시대는 언제든 바꿔 낄 수 있어요. 바꾼 낚시대는 다음 캐스팅부터 적용돼요. 현재 점수 <b id="shopPts">0</b>점</p>
+      <div class="shop" id="shop"></div></section>
+    <section class="invSec" data-is="look" hidden><h2>👕 캐릭터 <small class="dexcount">도전으로 열거나 코인으로 사요</small></h2><div class="shop" id="looks"></div></section>
+    <section class="invSec" data-is="pet" hidden><h2>🐾 펫 <small class="dexcount">간식을 주면 레벨이 올라요</small></h2><div class="shop" id="pets"></div></section>
+    <section class="invSec" data-is="skin" hidden><h2>👑 특별 스킨 <small class="dexcount">보스를 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
+  </div>
+</div>
 <div id="friendScreen" class="sheet" hidden>
   <div class="sheet-in">
     <div class="sheet-head"><h2>👫 친구</h2><button id="friendClose" class="ghost" type="button">닫기</button></div>
@@ -678,14 +736,13 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
 
 <div class="wrap">
   <header>
-    <div class="hrow"><h1 id="gTitle">보이흐피힝</h1><button id="toMenu" class="hbtn" type="button">‹ 메뉴</button><span class="hsp"></span><button id="toDex" class="hbtn" type="button">어종</button><button id="toShop" class="hbtn" type="button">상점</button><button id="setBtn" class="hbtn" type="button" aria-label="설정">⚙</button></div>
+    <div class="hrow"><h1 id="gTitle">보이흐피힝</h1><button id="toMenu" class="hbtn" type="button" aria-label="메뉴로">‹</button><button id="hudMe" class="hbtn hudme" type="button" aria-label="내 장비"><canvas id="hudFace" width="60" height="44"></canvas><span class="pt"><b id="hudName">유저</b><small><span id="hudCoin">🪙 0</span><span id="hudPts">⭐ 0</span></small></span></button><span class="hsp"></span><button id="toDex" class="hbtn hico" type="button" aria-label="도감">🐟</button><button id="toShop" class="hbtn hico" type="button" aria-label="상점">🛒</button><button id="setBtn" class="hbtn hico" type="button" aria-label="설정">⚙️</button></div>
     <div class="chips">
       <button type="button" class="chip chipbtn roomchip" id="roomChip" hidden>👥</button>
-      <span class="chip" id="todChip">☀️ 낮</span>
-      <button type="button" class="chip chipbtn" id="spotChip">🏗️ 방파제</button>
-      <span class="chip"><b id="nickChip">낚시꾼</b></span>
-      <span class="chip">점수 <b id="pts">0</b></span>
-      <span class="chip">코인 <b id="coins">0</b></span>
+      <span class="chip todj" id="todChip">☀️ 낮</span><button type="button" class="chip chipbtn spotj" id="spotChip">🏗️ 방파제</button>
+      <span class="chip hidec"><b id="nickChip">낚시꾼</b></span>
+      <span class="chip hidec">점수 <b id="pts">0</b></span>
+      <span class="chip hidec">코인 <b id="coins">0</b></span>
       <button type="button" class="chip chipbtn" id="wxChip">☀️ 맑음</button>
       <button type="button" class="chip chipbtn" id="baitChip">🦐 크릴</button>
       <button type="button" class="chip chipbtn qchip" id="qChip">📋 퀘스트</button>
@@ -962,7 +1019,7 @@ const RODS=[
  {id:'sharkk',name:'상어사냥꾼 샤크슬레이어',need:45000,max:26,up:2.15,tr:.34,col:'#5e6e7a',lw:6,guides:6,reel:'#e04040',grip:'#1a1a1a',desc:'상어 이빨이 박힌 강철 몸체',fx:'shark',fxd:'상어 습격 −70%, 상어 어종 2배'},
  {id:'posei',name:'바다신 포세이돈',need:70000,max:30,up:2.3,tr:.3,col:'#0f6e8c',lw:6.2,guides:6,reel:'#ffd23f',grip:'#d8b04a',desc:'삼지창 끝에 바다 보석이 빛나요',fx:'hook',fxd:'바늘 빠짐 유예 1.5초→3초, 전설 1.3배'}
 ];
-if(!save.newRodsSeen){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 상점에서 확인하세요`,3600),2500)}
+if(!save.newRodsSeen){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 🎒 내 장비에서 확인하세요`,3600),2500)}
 const rodFx=k=>{const R=RODS.find(r=>r.id===save.rod);return !!(R&&R.fx===k)};
 /* ---------- 낚시대 강화 (+0 ~ +10) ---------- */
 const UPG={maxLv:10,cost:{basic:10,beg:20,mid:35,pro:60,thunder:80,gold:100,galaxy:120,sharkk:150,posei:200},rate:[100,100,100,90,80,70,60,50,40,30]};
@@ -1254,7 +1311,7 @@ const LOOKS=[
   {id:'santa',name:'산타 낚시꾼',desc:'빨간 산타 옷과 하얀 수염 · 12월에만 얻을 수 있어요',cond:'12월에 출석 7일',ok:()=>!!save.santaOwn,prog:()=>new Date(Date.now()+9*3600e3).getUTCMonth()===11?`${Math.min(save.xmasY===new Date(Date.now()+9*3600e3).getUTCFullYear()?save.xmasN||0:0,7)} / 7일`:'12월에만 모을 수 있어요'},
   {id:'shark',name:'상어 후드',desc:'이빨 달린 상어 잠옷',cond:'상어 4종 모두 낚기',ok:()=>lkSharkN()>=4,prog:()=>`${lkSharkN()} / 4종`},
   {id:'king',name:'낚시왕',desc:'보석 왕관과 보라 망토',cond:'도감 50종 채우기',ok:()=>lkDexN()>=50,prog:()=>`${Math.min(lkDexN(),50)} / 50종`},
-  {id:'frog',name:'개구리 우비',desc:'눈 달린 초록 후드 우비',cond:'상점에서 800코인',price:800,ok:()=>!!(save.lkBuy&&save.lkBuy.frog)}];
+  {id:'frog',name:'개구리 우비',desc:'눈 달린 초록 후드 우비',cond:'800코인으로 구매',price:800,ok:()=>!!(save.lkBuy&&save.lkBuy.frog)}];
 function catInfo(){const L=CAT_LV[save.catLv],N=CAT_LV[save.catLv+1];
   return `<p class="tip">🐾 친구랑 같이 낚시하는 방에서 옆 사람이 고기를 낚으면, 가끔 달려가 <b>진짜로 훔쳐 와요</b>. 보스는 절대 안 건드려요.</p>
   <ul class="catlv"><li>훔칠 확률<span>${Math.round(L.p*100)}%</span></li><li>방 하나당<span>${L.max}번까지</span></li><li>훔칠 수 있는 등급<span>${CAT_TN[L.t]}까지</span></li>${N?`<li class="nx">다음 레벨<span>${N.p>L.p?Math.round(N.p*100)+'% ':''}${N.max>L.max?N.max+'번 ':''}${N.t>L.t?'· '+CAT_TN[N.t]+'종 해금!':''}</span></li>`:'<li class="nx">최고 레벨<span>👑</span></li>'}</ul>`}
@@ -1288,18 +1345,20 @@ function catTick(dt){if(!CAT)return;CAT.t+=dt;if(CAT.t>=CAT.dur){if(CAT.phase===
 function seatX(uid){const fr=ROOM.fr&&ROOM.fr[uid];return fr&&fr.side>0?PW*1.05:-PW*.15}
 /* 상점: 꾸미기 */
 function renderLooks(){const el=$('looks');if(!el)return;
-  el.innerHTML=LOOKS.map(l=>{const own=l.ok(),on=save.look===l.id;return `<div class="rod${on?' on':''}${own?'':' lock'}"><canvas data-lk="${l.id}"></canvas><b>${l.name}</b><small>${l.desc}</small><p class="tip">${own?'입을 수 있어요':(l.price?'🪙 '+l.price+' 코인으로 살 수 있어요':'🔒 '+l.cond+(l.prog?` (${l.prog()})`:''))}</p>${!own&&l.price?`<button type="button" data-lkbuy="${l.id}" ${save.coins>=l.price?'':'disabled'}>🪙 ${l.price} 코인에 구매</button>`:`<button type="button" data-look="${l.id}" ${own&&!on?'':'disabled'}>${on?'입는 중':own?'입기':'잠김'}</button>`}</div>`}).join('')
-   +`<div class="rod${petActive()?' on':''}"><canvas data-lk="cat"></canvas><b>${PET.name}${save.petOwn?` <em class="lvb">Lv.${save.catLv}</em>`:''}</b><small>캐릭터 옆에 앉아 있어요${save.catSteal?` · 지금까지 ${save.catSteal}마리 훔침`:''}</small>${catInfo()}`
+  el.innerHTML=LOOKS.map(l=>{const own=l.ok(),on=save.look===l.id;return `<div class="rod${on?' on':''}${own?'':' lock'}"><canvas data-lk="${l.id}"></canvas><b>${l.name}</b><small>${l.desc}</small><p class="tip">${own?'입을 수 있어요':(l.price?'🪙 '+l.price+' 코인으로 살 수 있어요':'🔒 '+l.cond+(l.prog?` (${l.prog()})`:''))}</p>${!own&&l.price?`<button type="button" data-lkbuy="${l.id}" ${save.coins>=l.price?'':'disabled'}>🪙 ${l.price} 코인에 구매</button>`:`<button type="button" data-look="${l.id}" ${own&&!on?'':'disabled'}>${on?'입는 중':own?'입기':'잠김'}</button>`}</div>`}).join('');
+  $('pets').innerHTML=`<div class="rod${petActive()?' on':''}"><canvas data-lk="cat"></canvas><b>${PET.name}${save.petOwn?` <em class="lvb">Lv.${save.catLv}</em>`:''}</b><small>캐릭터 옆에 앉아 있어요${save.catSteal?` · 지금까지 ${save.catSteal}마리 훔침`:''}</small>${catInfo()}`
    +(save.petOwn&&save.catLv<5?`<button type="button" class="buy" data-pet="lvup" ${save.coins>=CAT_LV[save.catLv+1].cost?'':'disabled'}>🍖 간식 주고 Lv.${save.catLv+1} · ${CAT_LV[save.catLv+1].cost.toLocaleString('ko-KR')}코인</button>`:'')+(save.petOwn?`<button type="button" data-pet="toggle">${save.petOn?'데려가는 중 · 쉬게 하기':'데려가기'}</button>`:`<button type="button" data-pet="buy" ${save.coins>=PET.price?'':'disabled'}>🪙 ${PET.price} 코인에 입양</button>`)+`</div>`;
-  for(const cv of el.querySelectorAll('canvas[data-lk]')){const id=cv.dataset.lk,im=angSpr(id==='cat'?'cat':id+'f');cv.width=im.width*3;cv.height=im.height*3;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,cv.width,cv.height);cv.style.imageRendering='pixelated'}
+  for(const cv of [...el.querySelectorAll('canvas[data-lk]'),...$('pets').querySelectorAll('canvas[data-lk]')]){const id=cv.dataset.lk,im=angSpr(id==='cat'?'cat':id+'f');cv.width=im.width*3;cv.height=im.height*3;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,cv.width,cv.height);cv.style.imageRendering='pixelated'}
+  {const pd=$('pets').firstElementChild;if(pd)pd.dataset.tag=save.petOwn?`Lv.${save.catLv} · `+(save.petOn?'함께하는 중':'쉬는 중'):`🪙${PET.price}`}
   el.querySelectorAll(':scope>.rod').forEach((d,i)=>{const l=LOOKS[i];if(l)d.dataset.tag=save.look===l.id?'입는 중':l.ok()?'보유':l.price?`🪙${l.price}`:'🔒 '+(l.prog?l.prog():l.cond);else d.dataset.tag=save.petOwn?`Lv.${save.catLv} · `+(save.petOn?'함께하는 중':'쉬는 중'):`🪙${PET.price}`})}
-$('looks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.look){save.look=b.dataset.look;store();renderLooks();roomPush&&roomPush(true);toast(`👕 ${LOOKS.find(l=>l.id===save.look).name}(으)로 갈아입었어요`,1600);sfx.click&&sfx.click();return}
+const looksClick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.look){save.look=b.dataset.look;store();renderSide();roomPush&&roomPush(true);toast(`👕 ${LOOKS.find(l=>l.id===save.look).name}(으)로 갈아입었어요`,1600);sfx.click&&sfx.click();return}
   if(b.dataset.lkbuy){const l=LOOKS.find(x=>x.id===b.dataset.lkbuy);if(!l||l.ok())return;if(save.coins<l.price){toast('코인이 부족해요');return}save.coins-=l.price;save.lkBuy[l.id]=1;save.look=l.id;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.coin&&sfx.coin();toast(`👕 ${l.name}을(를) 샀어요! 바로 입었어요`,2200);return}
   if(b.dataset.pet==='buy'){if(save.coins<PET.price){toast('코인이 부족해요');return}save.coins-=PET.price;save.petOwn=true;save.petOn=true;store();renderSide();renderLooks();sfx.coin&&sfx.coin();toast('🐱 고양이를 입양했어요! 낚시할 때 옆에 앉아 있어요',2400);roomPush&&roomPush(true);return}
   if(b.dataset.pet==='lvup'){const n=save.catLv+1,L=CAT_LV[n];if(!L)return;if(save.coins<L.cost){toast('코인이 부족해요');return}save.coins-=L.cost;save.catLv=n;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.catch&&sfx.catch(n>=5);buzz([20,40,20]);
     toast(n===3?'🐱 Lv.3! 이제 희귀종도 훔쳐 와요':n===5?'🐱👑 Lv.5 최고 레벨! 전설종까지 훔쳐 와요':`🐱 Lv.${n}! 훔치는 확률이 올라갔어요`,3000);return}
-  if(b.dataset.pet==='toggle'){save.petOn=!save.petOn;store();renderLooks();roomPush&&roomPush(true);toast(save.petOn?'🐱 고양이를 데려가요':'🐱 고양이가 집에서 쉬어요',1500)}});
+  if(b.dataset.pet==='toggle'){save.petOn=!save.petOn;store();renderSide();roomPush&&roomPush(true);toast(save.petOn?'🐱 고양이를 데려가요':'🐱 고양이가 집에서 쉬어요',1500)}};
+$('looks').addEventListener('click',looksClick);$('pets').addEventListener('click',looksClick);
 /* 해금 체크 (낚을 때마다) */
 function lookCount(f){try{setTimeout(checkLights,0)}catch(e){}const before=LOOKS.filter(l=>l.ok()).map(l=>l.id);if(WX&&(WX.id==='rain'||WX.id==='storm'))save.rainCatch++;if(isNight())save.nightCatch++;
   const now=LOOKS.filter(l=>l.ok()&&!before.includes(l.id));if(now.length)setTimeout(()=>toast(`👕 새 옷 해금: ${now.map(l=>l.name).join(', ')}! 상점 꾸미기에서 입어 보세요`,3200),1500)}
@@ -2167,13 +2226,13 @@ function finish(ok,kind){
     d.n++;if(rec)d.best=fw;save.dex[f.id]=d;const prev=save.pts;save.pts+=pts;try{rkAdd(pts,f,fw)}catch(e){}try{roomCatch(f,fw)}catch(e){}try{lookCount(f)}catch(e){}
     const unl=RODS.filter(r=>prev<r.need&&save.pts>=r.need);
     save.log.unshift({id:f.id,w:fw,l:len,ok:1,t:Date.now()});
-    html=`<h3>${esc(f.name)} 낚았다!</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm</p><p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 상점에서 장착하세요</p>`).join('')}`;
+    html=`<h3>${esc(f.name)} 낚았다!</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm</p><p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
     const b=bobPos();splash(b[0],b[1],b[2],18);ripple(b[0],b[2],2.2);flyCatch();buzz([30,40,30]);setTimeout(()=>questEvent('catch',f,fw),900);sfx.catch(tierIx(f)>=2);setTimeout(()=>sfx.coin(),650);
   }else{
     const msg={shark:['🦈 상어가 고기를 채 갔어요!','큰 고기와 싸울 때 상어가 나타나면 정해진 시간 안에 빨리 감아서 따돌리세요.'],miss:['미끼만 털렸어요','느낌표가 뜨면 바로 챔질하세요.'],early:['너무 일찍 챔질했어요','찌가 흔들리는 건 탐색 입질. 느낌표를 기다리세요.'],escape:['바늘이 빠졌어요',`게이지가 0%인 채로 ${rodFx('hook')?3:1.5}초가 지났어요. 저항이 끝나면 바로 다시 감으세요.`],break:['줄이 끊어졌어요!','장력이 한계를 넘었어요. 저항할 땐 잠시 멈추세요.'],snag:['바위에 줄이 쓸려 끊어졌어요','갯바위에서는 장력이 높을 때 줄이 쓸릴 수 있어요. 장력을 낮게 유지하세요.'],tired:['시간 초과','고기를 끌어내지 못했어요.']}[kind];
     const seen=kind!=='early'&&kind!=='miss';
     if(seen)save.log.unshift({id:f.id,w:fw,l:len,ok:0,t:Date.now(),k:kind});
-    html=`<h3>${msg[0]}</h3>${seen?`<canvas id="rc"></canvas><p class="stat">놓친 고기: ${esc(f.name)} 약 ${fw.toFixed(1)}kg</p>`:''}<p>${msg[1]}</p>${seen&&fw>rod().max?`<p>${rod().name} 권장 무게(${rod().max}kg)를 넘는 대물이었어요. 상점에서 더 좋은 낚시대를 노려보세요.</p>`:''}`;
+    html=`<h3>${msg[0]}</h3>${seen?`<canvas id="rc"></canvas><p class="stat">놓친 고기: ${esc(f.name)} 약 ${fw.toFixed(1)}kg</p>`:''}<p>${msg[1]}</p>${seen&&fw>rod().max?`<p>${rod().name} 권장 무게(${rod().max}kg)를 넘는 대물이었어요. 🎒 내 장비에서 더 좋은 낚시대를 노려보세요.</p>`:''}`;
     if(kind==='break'||kind==='snag'){buzz(120);sfx.snap();const B=bait();if(B.lure){save.baits[B.id]=Math.max(0,save.baits[B.id]-1);const left=save.baits[B.id];if(left<=0)save.bait='krill';setTimeout(()=>toast(`${B.ico} 줄이 끊어지며 ${B.name}을(를) 잃어버렸어요${left>0?` (남은 ${left}개)`:' — 크릴로 바꿨어요'}`,3600),700);renderWX()}}else sfx.fail();
     if(seen&&['escape','break','snag','tired'].includes(kind)&&ADS()&&!tripEnd){retryInfo={fish:f,fw,bx0,bz0};html+=`<button type="button" id="adRetry" class="adretry">📺 광고 보고 한 번 더 걸기</button>`}else retryInfo=null;
     if(!seen)fish=null;
@@ -2225,7 +2284,7 @@ const act=$('act'),hint=$('hint');
 function hud(){
   {const cb=$('chumBtn'),n=save.baits.chum||0;cb.disabled=false;cb.classList.toggle('armed',!!save.chumArmed);cb.classList.toggle('empty',!save.chumArmed&&n<=0);const v=save.chumArmed?'준비됨':n+'개';const ce=$('chumCnt');if(ce.textContent!==v)ce.textContent=v}
   {const xb=$('xrayBtn'),en=(st==='idle'||st==='result')&&save.items.xray>0&&!(xray&&!xrayCast);if(xb.disabled===en)xb.disabled=!en;xb.classList.toggle('armed',xray&&!xrayCast);$('xrayChip').hidden=!(xray&&!xrayCast)}
-  {const ok=st==='idle'||st==='result';const tm=$('toMenu');if(tm.disabled===ok){tm.disabled=!ok;$('toShop').disabled=!ok}}
+  {const ok=st==='idle'||st==='result';const tm=$('toMenu');if(tm.disabled===ok){tm.disabled=!ok;$('toShop').disabled=!ok;$('hudMe').disabled=!ok}}
   const aimOn=st==='aim';$('aim').hidden=!aimOn;if(aimOn)$('mk').style.left=(aimPos()*100)+'%';
   {const v=$('vaim');const on=aimOn&&document.body.classList.contains('fs');if(v.hidden===on)v.hidden=!on;if(on){const p=aimPos()*100;v.querySelector('.vmk').style.bottom=p+'%';v.querySelector('.vfill').style.height=p+'%'}}
   let lab={idle:'START',result:$('res').classList.contains('on')?'확인':'다시 던지기',aim:'지금 던지기!',cast:'던지는 중…',wait:'기다리는 중…',bite:'챔질!',fight:holding?'감는 중…':(TAPMODE()?'연타!':'꾹 눌러 감기')}[st];
@@ -2264,7 +2323,7 @@ act.addEventListener('pointerdown',e=>{e.preventDefault();try{act.setPointerCapt
 act.addEventListener('pointerup',up);window.addEventListener('pointerup',up);
 window.addEventListener('blur',up);
 act.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{if(!$('menu').hidden||!$('shopScreen').hidden||!$('dexScreen').hidden||!$('nickModal').hidden||!$('setModal').hidden||!$('spotScreen').hidden||!$('baitModal').hidden||!$('questModal').hidden||!$('howto').hidden)return;if((e.code==='Space'||e.key==='Enter')&&!e.repeat){e.preventDefault();down()}});
+document.addEventListener('keydown',e=>{if(!$('menu').hidden||!$('shopScreen').hidden||!$('invScreen').hidden||!$('dexScreen').hidden||!$('nickModal').hidden||!$('setModal').hidden||!$('spotScreen').hidden||!$('baitModal').hidden||!$('questModal').hidden||!$('howto').hidden)return;if((e.code==='Space'||e.key==='Enter')&&!e.repeat){e.preventDefault();down()}});
 document.addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter')up()});
 
 /* ---------- side panels ---------- */
@@ -2312,6 +2371,11 @@ $('dexClose').addEventListener('click',()=>{dexEl.hidden=true});
 $('dexTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('dex').dataset.f=b.dataset.f;for(const x of $('dexTabs').children)x.classList.toggle('on',x===b);sfx.click&&sfx.click()});
 $('mNick').addEventListener('click',openNick);
 $('toShop').addEventListener('click',()=>{if(canLeave())openShop()});
+$('hudMe').addEventListener('click',()=>{if(canLeave())openInv()});
+function kNum(n){n=+n||0;if(n<10000)return n.toLocaleString('ko-KR');if(n<1e8){const v=n/1e4;return (v<100?(Math.floor(v*10)/10):Math.floor(v)).toLocaleString('ko-KR')+'만'}return (Math.floor(n/1e7)/10).toLocaleString('ko-KR')+'억'}
+function hudMeDraw(){try{$('hudName').textContent=save.nick||'유저';$('hudCoin').textContent='🪙 '+kNum(save.coins);$('hudPts').textContent='⭐ '+kNum(save.pts);
+  const im=angSpr((LOOKS.some(l=>l.id===save.look)?save.look:'basic')+'f'),cv=$('hudFace'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,60,44);x.drawImage(im,0,0,30,22,0,0,60,44)}catch(e){}}
+try{const mo=new MutationObserver(hudMeDraw);for(const id of ['coins','pts','nickChip'])mo.observe($(id),{childList:true,characterData:true,subtree:true})}catch(e){}
 $('toMenu').addEventListener('click',()=>{if(canLeave()){$('res').classList.remove('on');menuEl.hidden=false}});
 $('shopClose').addEventListener('click',()=>{shopEl.hidden=true});
 $('nickCancel').addEventListener('click',()=>{nickEl.hidden=true});
@@ -2330,7 +2394,7 @@ function renderMenu(){
   $('items').innerHTML='';
   renderBaitShop();renderWX();renderQuest();renderSpot();renderAdShop();
   $('nickChip').textContent=nick();$('dexCount').textContent=`${Object.keys(save.dex).length}/${FISH.length}종`;$('shopPts').textContent=save.pts.toLocaleString('ko-KR');$('shopPts2').textContent=save.pts.toLocaleString('ko-KR');
-  const ok=canLeave();$('toMenu').disabled=!ok;$('toShop').disabled=!ok;
+  const ok=canLeave();$('toMenu').disabled=!ok;$('toShop').disabled=!ok;$('hudMe').disabled=!ok;
 }
 /* Android back button: returns true when handled */
 function renderSet(){{const b=$('tgRank');b.textContent=RK.on?'켜짐':'꺼짐';b.classList.toggle('on',RK.on)}{const b=$('tgCtrl');b.textContent=TAPMODE()?'연타':'꾹 누르기';b.classList.add('on')}for(const [id,k] of [['tgMusic','music'],['tgSfx','sfx'],['tgVib','vib']]){const b=$(id);b.textContent=save.snd[k]?'켜짐':'꺼짐';b.classList.toggle('on',save.snd[k]);b.setAttribute('aria-pressed',save.snd[k])}}
@@ -2480,7 +2544,7 @@ const AD_COIN={reward:25,perDay:5};
 if(!save.adDay||save.adDay.day!==kstDay())save.adDay={day:kstDay(),n:0};
 let bannerOn=null,retryInfo=null;
 window.__adH=function(h){h=Math.max(0,Math.min(200,+h||0));document.documentElement.style.setProperty('--adb',h+'px')};
-function syncBanner(){if(!ADS())return;try{if(typeof window.AndroidAds.bannerH==='function')window.__adH(bannerOn?window.AndroidAds.bannerH():0)}catch(e){}const want=!$('menu').hidden||!$('aqScreen').hidden||!$('shopScreen').hidden||!$('dexScreen').hidden||!$('spotScreen').hidden;const v=want&&$('travel').hidden&&$('dive').hidden;
+function syncBanner(){if(!ADS())return;try{if(typeof window.AndroidAds.bannerH==='function')window.__adH(bannerOn?window.AndroidAds.bannerH():0)}catch(e){}const want=!$('menu').hidden||!$('aqScreen').hidden||!$('shopScreen').hidden||!$('invScreen').hidden||!$('dexScreen').hidden||!$('spotScreen').hidden;const v=want&&$('travel').hidden&&$('dive').hidden;
   if(v!==bannerOn){bannerOn=v;try{window.AndroidAds.setBanner(v)}catch(e){}document.body.classList.toggle('has-banner',v)}}
 setInterval(syncBanner,400);
 function adCoinLeft(){if(save.adDay.day!==kstDay())save.adDay={day:kstDay(),n:0};return AD_COIN.perDay-save.adDay.n}
@@ -2511,6 +2575,7 @@ window.appBack=()=>{
   if(!$('questModal').hidden){$('questModal').hidden=true;return true}
   if(!nickEl.hidden){nickEl.hidden=true;return true}
   if(!shopEl.hidden){shopEl.hidden=true;return true}
+  if(!$('invScreen').hidden){$('invScreen').hidden=true;try{renderMenu()}catch(e){}return true}
   if(!dexEl.hidden){dexEl.hidden=true;return true}
   if(!$('rankScreen').hidden){$('rankScreen').hidden=true;return true}
   if(!$('friendScreen').hidden){$('friendScreen').hidden=true;return true}
@@ -2846,7 +2911,7 @@ const ATT=[{c:20},{c:30},{chum:2},{c:40},{c:60},{chum:3},WORLD?{c:100,diary:1}:{
 save.att=save.att||{day:'',n:0};
 const yday=()=>{const d=new Date(Date.now()+9*3600e3-864e5);return d.toISOString().slice(0,10)};
 function attNext(){const a=save.att;if(a.day===kstDay())return 0;return a.day===yday()?(a.n%7)+1:1}
-function attClaim(){const n=attNext();if(!n)return;const r=ATT[n-1];save.att={day:kstDay(),n};{const dd=new Date(Date.now()+9*3600e3);if(dd.getUTCMonth()===11){const y=dd.getUTCFullYear();if(save.xmasY!==y){save.xmasY=y;save.xmasN=0}save.xmasN=(save.xmasN||0)+1;if(save.xmasN>=7&&!save.santaOwn){save.santaOwn=true;setTimeout(()=>toast('🎅 산타 낚시꾼 옷이 열렸어요! 상점 › 꾸미기',3200),1200)}}}if(r.c)save.coins+=r.c;if(r.chum)save.baits.chum=(save.baits.chum||0)+r.chum;store();renderSide();sfx.coin&&sfx.coin();buzz(25);
+function attClaim(){const n=attNext();if(!n)return;const r=ATT[n-1];save.att={day:kstDay(),n};{const dd=new Date(Date.now()+9*3600e3);if(dd.getUTCMonth()===11){const y=dd.getUTCFullYear();if(save.xmasY!==y){save.xmasY=y;save.xmasN=0}save.xmasN=(save.xmasN||0)+1;if(save.xmasN>=7&&!save.santaOwn){save.santaOwn=true;setTimeout(()=>toast('🎅 산타 낚시꾼 옷이 열렸어요! 🎒 내 장비 › 캐릭터',3200),1200)}}}if(r.c)save.coins+=r.c;if(r.chum)save.baits.chum=(save.baits.chum||0)+r.chum;store();renderSide();sfx.coin&&sfx.coin();buzz(25);
   toast(`📅 출석 ${n}일째! ${r.c?'+'+r.c+'코인':''}${r.chum?'🟤 떡밥 +'+r.chum:''}`,2200);if(r.diary)addDiary('att');renderQuestTabs();renderQBadge();
   if(n===7)say([['cap','일주일 내내 나왔구먼! 이건 바닷가에서 주운 낡은 일기장 한 장일세. 자네가 가지게.']])}
 function renderAtt(){const el=$('attBox');if(!el)return;const nx=attNext(),done=save.att.day===kstDay(),cur=done?save.att.n:nx;
@@ -2899,7 +2964,7 @@ function menuHello(){if(storyIntro())return;if(!attShown&&attNext()>0){attShown=
 setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
 
 /* ---------- 상점·낚시터 아이콘 그리드 + 자세히 보기 ---------- */
-(function(){const GRIDS=['shop','skins','looks','baitShop','spotList','dex'];let cur=null,FWD=false;
+(function(){const GRIDS=['shop','skins','looks','pets','baitShop','spotList','dex'];let cur=null,FWD=false;
   for(const id of GRIDS){const el=$(id);if(el)el.classList.add('gridv')}
   const fmt=n=>n.toLocaleString('ko-KR');
   function tags(){
@@ -2933,11 +2998,33 @@ setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
 (function(){const IC={mQuest:['📜','퀘스트'],mFriend:['👫','친구'],mRank:['🏆','랭킹'],mDex:['🐟','도감'],mShop:['🛒','상점'],mDive:['🤿','잠수'],mAqua:['🐠','어항'],mNick:['✏️','닉네임'],mSet:['⚙️','설정']};
   for(const id in IC){const b=$(id);if(b)b.innerHTML=`<span class="mi">${IC[id][0]}</span><span class="ml">${IC[id][1]}</span>`}
   $('mPlay').textContent='🎣 게임하기';
-  $('mtSet').addEventListener('click',()=>$('mSet').click());$('mtNick').addEventListener('click',()=>$('mNick').click());
+  $('mtSet').addEventListener('click',()=>$('mSet').click());$('mtNick').addEventListener('click',()=>{sfx.click&&sfx.click();openInv()});
   function setML(l){const m=$('menu');m.classList.remove('mlA','mlB','mlC');m.classList.add('ml'+l);save.menuL=l;store();
     document.querySelectorAll('#mlSw button').forEach(b=>b.classList.toggle('on',b.dataset.ml===l))}
-  const rm=renderMenu;renderMenu=function(){rm.apply(this,arguments);$('mtCoin').textContent='🪙 '+save.coins.toLocaleString('ko-KR');$('mtNick').textContent=`${nick()} · ${save.pts.toLocaleString('ko-KR')}점`};
-  setML('B');renderMenu()})();
+  const rm=renderMenu;renderMenu=function(){rm.apply(this,arguments);$('mtCoin').textContent='🪙 '+kNum(save.coins);$('mtPts').textContent='⭐ '+kNum(save.pts)+'점';$('mtName').textContent=save.nick||'유저';
+    try{const im=angSpr((LOOKS.some(l=>l.id===save.look)?save.look:'basic')+'f'),cv=$('mtFace'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,60,44);x.drawImage(im,0,0,30,22,0,0,60,44)}catch(e){}};
+  setML('A');renderMenu()})();
+/* ---------- 내 장비 (유저 박스) ---------- */
+let INV_T='rod';
+function invDraw(){const el=$('invScreen');if(!el||el.hidden)return;const fmt=n=>n.toLocaleString('ko-KR');
+  $('invName').textContent=save.nick||'유저';$('invPts').textContent='⭐ '+fmt(save.pts)+'점';$('invCoin').textContent='🪙 '+fmt(save.coins);
+  const pix=(cv,im,sx,sy,sw,sh)=>{const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const k=Math.min(cv.width/sw,cv.height/sh),w=sw*k,h=sh*k;x.drawImage(im,sx,sy,sw,sh,(cv.width-w)/2,(cv.height-h)/2,w,h)};
+  const lk=LOOKS.find(l=>l.id===save.look)||LOOKS[0],face=angSpr(lk.id+'f');pix($('invFace'),face,0,0,face.width,face.height);
+  const R=rod(),sk=SKINS.find(k=>k.id===save.skin&&skinOwned(k.id)),own={rod:RODS.filter(r=>save.pts>=r.need).length,look:LOOKS.filter(l=>l.ok()).length,skin:SKINS.filter(k=>skinOwned(k.id)).length};
+  $('invRodN').textContent=`${own.rod} / ${RODS.length} 보유`;
+  for(const b of $('invSlots').children){const t=b.dataset.it,cv=b.querySelector('canvas'),nm=b.querySelector('b');b.classList.toggle('on',t===INV_T);
+    if(t==='rod'){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,108,44);drawRodPx(x,[8,35],[51,23],[102,8],R,T||1.2,false,true);nm.textContent=R.name;b.dataset.n=`${own.rod}/${RODS.length}`}
+    if(t==='look'){pix(cv,face,0,0,face.width,face.height);nm.textContent=lk.name;b.dataset.n=`${own.look}/${LOOKS.length}`}
+    if(t==='pet'){const im=angSpr('cat');pix(cv,im,0,0,im.width,im.height);cv.style.opacity=save.petOwn?1:.35;nm.textContent=save.petOwn?`고양이 Lv.${save.catLv}`:'없음';b.dataset.n=save.petOwn?(save.petOn?'함께':'쉬는 중'):'🪙'+PET.price}
+    if(t==='skin'){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,108,44);const R0=RODS.find(r=>r.id===R.base.id);drawRodPx(x,[8,35],[51,23],[102,8],sk?{...R0,lv:0,skin:sk.id}:{...R0,lv:R.lv},T||1.2,false,true);cv.style.opacity=sk?1:.35;nm.textContent=sk?sk.name.replace(' 낚시대',''):'없음';b.dataset.n=`${own.skin}/${SKINS.length}`}}
+  for(const sc of document.querySelectorAll('#invScreen .invSec'))sc.hidden=sc.dataset.is!==INV_T}
+function openInv(t){if(t)INV_T=t;try{__tileClose()}catch(e){}renderSide();$('invScreen').hidden=false;$('invScreen').scrollTop=0;invDraw()}
+{const rs=renderSide;renderSide=function(){rs.apply(this,arguments);try{invDraw()}catch(e){}try{hudMeDraw()}catch(e){}}}
+hudMeDraw();
+$('invSlots').addEventListener('click',e=>{const b=e.target.closest('button[data-it]');if(!b)return;INV_T=b.dataset.it;sfx.click&&sfx.click();invDraw()});
+$('invClose').addEventListener('click',()=>{$('invScreen').hidden=true;try{renderMenu()}catch(e){}});
+$('invNick').addEventListener('click',openNick);
+$('shopToInv').addEventListener('click',()=>{$('shopScreen').hidden=true;openInv()});
 }
 </script>
 </body>
