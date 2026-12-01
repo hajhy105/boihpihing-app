@@ -116,6 +116,7 @@ public class MainActivity extends Activity {
         super.onResume();
         webView.onResume();
         Ads.onResume();
+        Updater.check(this);   // 플레이에 새 버전이 있으면 업데이트 화면
         webView.evaluateJavascript("window.appResume && window.appResume()", null);
         hideSystemBars();
     }
