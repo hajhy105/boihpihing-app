@@ -544,6 +544,8 @@ body>.toast{position:fixed!important;z-index:300}
 .invSlots button::after{content:attr(data-n);position:absolute;top:-7px;right:-5px;background:#1b2230;color:#fff;font-size:10px;padding:1px 6px;border-radius:9px}
 .rod li.fx{color:#b46a00;font-weight:700}
 .rod li.fx{gap:8px}
+.rtabs button{white-space:nowrap}
+@media (max-width:400px){.rtabs button{font-size:14px!important;padding-left:4px!important;padding-right:4px!important}}
 .rod.on button.buy:disabled{background:#eef6fc;color:var(--mute)}
 .catlv{list-style:none;margin:4px 0;padding:0;font-size:12px}.catlv li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dashed #0002}.catlv li.nx{color:#b46a00;font-weight:700}
 .rod li.fx>i{font-style:normal;white-space:nowrap;flex-shrink:0}
@@ -649,7 +651,7 @@ body>.toast{position:fixed!important;z-index:300}
 <div id="rankScreen" class="sheet" hidden>
   <div class="sheet-in">
     <div class="sheet-head"><h2>🏆 랭킹</h2><button id="rankClose" class="ghost" type="button">닫기</button></div>
-    <div class="rtabs"><button type="button" data-rt="week" class="on">주간 점수</button><button type="button" data-rt="fish">어종별 최대어</button></div>
+    <div class="rtabs"><button type="button" data-rt="week" class="on">주간 점수</button><button type="button" data-rt="all">누적 점수</button><button type="button" data-rt="fish">어종별 최대어</button></div>
     <div id="rankFishSel" class="rsel" hidden><select id="rankFish"></select></div>
     <p class="tip" id="rankInfo"></p>
     <div id="rankMe" class="rme"></div>
@@ -1940,18 +1942,22 @@ async function fsAbove(parent,field,val){const r=await fetch(`${FS}/${parent}:ru
 const rkReady=()=>RK.on&&!!save.nick;
 function rkAdd(pts,f,w){const wk=weekId();if(RK.wk!==wk){RK.wk=wk;RK.pts=0;RK.fish=0;RK.sPts=0;RK.sFish=0}
   RK.pts+=Math.max(0,Math.round(pts));RK.fish++;
-  if(w>(RK.best[f.id]||0))RK.bestQ=Object.assign(RK.bestQ||{},{[f.id]:+w.toFixed(2)});store();rkFlush()}
+  if(w>(RK.best[f.id]||0)&&w>((RK.bestQ||{})[f.id]||0))RK.bestQ=Object.assign(RK.bestQ||{},{[f.id]:+w.toFixed(2)});store();rkFlush()}
 let rkBusy=false,rkTimer=0;
 async function rkFlush(){if(!rkReady()||rkBusy)return;clearTimeout(rkTimer);
   const wait=(RK.last||0)+16e3-Date.now();if(wait>0){rkTimer=setTimeout(rkFlush,wait+300);return}
   rkBusy=true;try{
     if(RK.wk===weekId()&&(RK.pts>RK.sPts||RK.fish>RK.sFish||RK.nickSent!==save.nick)){
       const pts=Math.min(RK.pts,RK.sPts+20000),fish=Math.min(RK.fish,RK.sFish+20);
-      await fsCommit(`lb/${RK.wk}/u/${(await fbAuth()).uid}`,{nick:save.nick,pts,fish});RK.sPts=pts;RK.sFish=fish;RK.nickSent=save.nick;RK.last=Date.now();store()}
+      try{await fsCommit(`lb/${RK.wk}/u/${(await fbAuth()).uid}`,{nick:save.nick,pts,fish});RK.sPts=pts;RK.sFish=fish;RK.nickSent=save.nick;RK.last=Date.now();store()}catch(e){RK.last=Date.now()}}
+    {const tot=Math.round(save.pts||0),tf=Object.values(save.dex||{}).reduce((a,d)=>a+(d.n||0),0),aP=RK.aPts||0,aF=RK.aFish||0;
+      if(Date.now()>(RK.aHold||0)&&Date.now()-(RK.aLast||0)>16e3&&(tot>aP||tf>aF||RK.aNick!==save.nick)){
+        try{const pts=Math.max(aP,Math.min(tot,aP+20000)),fish=Math.max(aF,Math.min(tf,aF+20));await fsCommit(`lb/all/u/${(await fbAuth()).uid}`,{nick:save.nick,pts,fish});RK.aPts=pts;RK.aFish=fish;RK.aNick=save.nick;RK.aLast=Date.now();store()}
+        catch(e){RK.aLast=Date.now();if(/403/.test(e.message))RK.aHold=Date.now()+36e5}}}
     for(const[fid,kg]of Object.entries(RK.bestQ||{})){if(kg<=(RK.best[fid]||0)){delete RK.bestQ[fid];continue}
       await fsCommit(`best/${fid}/u/${(await fbAuth()).uid}`,{nick:save.nick,kg:Math.min(kg,700)});RK.best[fid]=kg;delete RK.bestQ[fid];store()}
   }catch(e){RK.last=Date.now()}finally{rkBusy=false}
-  if(RK.pts>RK.sPts||Object.keys(RK.bestQ||{}).length)rkTimer=setTimeout(rkFlush,17e3)}
+  if(RK.pts>RK.sPts||Object.keys(RK.bestQ||{}).length||((Math.round(save.pts||0)>(RK.aPts||0)||Object.values(save.dex||{}).reduce((a,d)=>a+(d.n||0),0)>(RK.aFish||0))&&Date.now()>(RK.aHold||0)))rkTimer=setTimeout(rkFlush,17e3)}
 setTimeout(rkFlush,3000);
 /* 랭킹 화면 */
 let rkTab='week';
@@ -1966,6 +1972,11 @@ async function renderRank(){const L=$('rankList'),me=$('rankMe'),info=$('rankInf
       L.innerHTML=rows.length?rows.map((r,i)=>`<li class="${r.uid===uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.nick)}</span><span class="sc">${r.pts.toLocaleString('ko-KR')}점<small>${r.fish}마리</small></span></li>`).join(''):'<li>아직 이번 주 기록이 없어요. 첫 번째 주인공이 돼 보세요!</li>';
       if(save.nick&&RK.on&&RK.wk===wk&&RK.sPts>0){const i=rows.findIndex(r=>r.uid===uid);const rank=i>=0?i+1:((await fsAbove(`lb/${wk}`,'pts',RK.sPts))??0)+1;me.innerHTML=`내 순위 <b>${rank}위</b> · ${RK.sPts.toLocaleString('ko-KR')}점 · ${RK.sFish}마리${RK.pts>RK.sPts?' <small>(최근 기록 올리는 중…)</small>':''}`}
       else if(save.nick&&RK.on)me.textContent='이번 주에 고기를 낚으면 랭킹에 올라가요!'}
+    else if(rkTab==='all'){info.textContent='지금까지 모은 전체 점수 · 처음엔 몇 번에 나눠 올라가요';
+      const rows=(await fsTop('lb/all','pts',50)).filter(r=>r.nick);
+      L.innerHTML=rows.length?rows.map((r,i)=>`<li class="${r.uid===uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.nick)}</span><span class="sc">${r.pts.toLocaleString('ko-KR')}점<small>${r.fish}마리</small></span></li>`).join(''):'<li>아직 기록이 없어요.</li>';
+      if(save.nick&&RK.on&&(RK.aPts||0)>0){const i=rows.findIndex(r=>r.uid===uid);const rank=i>=0?i+1:((await fsAbove('lb/all','pts',RK.aPts))??0)+1;me.innerHTML=`내 순위 <b>${rank}위</b> · ${RK.aPts.toLocaleString('ko-KR')}점${save.pts>RK.aPts?` <small>(${Math.round(save.pts).toLocaleString('ko-KR')}점까지 올리는 중…)</small>`:''}`}
+      else if(save.nick&&RK.on)me.innerHTML=save.pts>0?'내 점수를 올리는 중이에요. 잠시 뒤 다시 열어 보세요.':'고기를 낚으면 누적 랭킹에 올라가요!'}
     else{const sel=$('rankFish');if(!sel.options.length)sel.innerHTML=FISH.filter(f=>!f.boss||save.dex[f.id]).map(f=>`<option value="${f.id}">${f.boss?'👑 ':''}${f.name}</option>`).join('');
       const f=FISH.find(x=>x.id===sel.value)||FISH[0];info.textContent=`${f.name} 역대 최대어 (전체 기간)`;
       const rows=await fsTop(`best/${f.id}`,'kg',50);
