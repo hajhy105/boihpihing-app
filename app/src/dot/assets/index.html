@@ -494,6 +494,15 @@ body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:
 .menu.mlB .menu-btns{grid-template-columns:repeat(4,1fr)!important}
 .menu.mlB #mAqua{grid-column:span 3}
 #mDive{display:none!important}
+.evcard{max-width:340px;text-align:center;position:relative;padding-top:12px}
+#evArt{width:100%;height:auto;aspect-ratio:240/110;image-rendering:pixelated;border:2px solid #1b2230;border-radius:10px;display:block;background:#cfe6f2}
+.evtag{position:absolute;top:20px;left:20px;background:#ff5a5a;color:#fff;font:12px Jua,sans-serif;padding:2px 8px;border-radius:9px;border:2px solid #1b2230}
+.evtag.open{background:#2fae74}
+.evcard h3{margin:10px 0 2px;font:22px Jua,sans-serif;font-weight:400}
+.evdate{margin:0 0 8px;color:#3a7ad8;font-weight:700;font-size:13px}
+.evbody{text-align:left;font-size:13px;line-height:1.55;background:#f2f8fc;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.evbody p{margin:2px 0}
+.evskip{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12px;color:#5a6b7d;margin-bottom:6px}
 .smbar{position:relative;height:20px;margin:8px auto 2px;max-width:240px;background:#dbe7ef;border:2px solid #1b2230;border-radius:9px;overflow:hidden}.smbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8fd0f0,#3a9ad8)}.smbar span{position:relative;display:block;text-align:center;font-size:11px;line-height:16px;color:#1b2230;font-weight:700}
 /* 알림을 모든 화면 위로 */
 body>.toast{position:fixed!important;z-index:300}
@@ -687,6 +696,17 @@ body>.toast{position:fixed!important;z-index:300}
   </div>
 </div>
 
+<div id="evModal" class="modal" hidden>
+  <div class="modal-card evcard">
+    <canvas id="evArt" width="240" height="110"></canvas>
+    <span class="evtag" id="evTag">예고</span>
+    <h3 id="evTitle"></h3>
+    <p class="evdate" id="evDate"></p>
+    <div class="evbody" id="evBody"></div>
+    <label class="evskip" id="evSkipL"><input type="checkbox" id="evSkip"> 이벤트 시작 전까지 보지 않기</label>
+    <div class="modal-btns"><button type="button" id="evClose" class="ghost">닫기</button><button type="button" id="evGo" class="okbtn">얼음 호수로 가기</button></div>
+  </div>
+</div>
 <div id="nickModal" class="modal" hidden>
   <form id="nickForm" class="modal-card" autocomplete="off">
     <h3>닉네임 설정</h3>
@@ -2621,6 +2641,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   else if(t.id==='adPrivacy')window.AndroidAds.showPrivacyOptions()},true);
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#adRetry'))e.stopPropagation()},true);
 window.appBack=()=>{
+  if(!$('evModal').hidden){evClose();return true}
   if(!$('aqPick').hidden){$('aqPick').hidden=true;return true}
   if(!$('aqScreen').hidden){aqClose();return true}
   if(!$('dive').hidden){diveClose();return true}
@@ -2746,6 +2767,41 @@ function drawLakeAngler(c,w,h,t,bq,showB){const k=Math.max(2,Math.min(Math.round
   const glove=LK_ARM[save.look]||'#3a7ad8';
   px(c,Math.round(hand[0])-k,Math.round(hand[1])-k,k*3,k*3,'#2a1e24');px(c,Math.round(hand[0])-k+1,Math.round(hand[1])-k+1,k*3-2,k*3-2,'#ffd6b2');
   const lh=[x0+7*k,y0+26*k];px(c,lh[0]-k,lh[1]-k,k*3,k*3,'#2a1e24');px(c,lh[0]-k+1,lh[1]-k+1,k*3-2,k*3-2,'#ffd6b2')}
+/* ---------- 이벤트 공지 (예고 / 오픈) ---------- */
+function smeltSeason(){const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1,y=m<=2?d.getUTCFullYear()-1:d.getUTCFullYear();
+  return{id:'smelt'+y,start:Date.UTC(y,11,15)-9*3600e3,end:Date.UTC(y+1,2,1)-9*3600e3,y}}
+function evPhase(){const S=smeltSeason(),now=Date.now();if(window.SMELT_FORCE||(now>=S.start&&now<S.end))return{...S,ph:'open'};if(now>=S.start-14*864e5&&now<S.start)return{...S,ph:'pre'};return null}
+let EVCUR=null;
+function evDraw(){const cv=$('evArt'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;const w=240,h=110;
+  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8cc8ec');g.addColorStop(.45,'#d6ecf8');g.addColorStop(.46,'#eef6fa');g.addColorStop(1,'#c9e0ec');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(const[x,y]of[[18,40],[60,38],[120,42],[170,36],[214,41]]){c.fillStyle='#e85a3a';for(let i=0;i<8;i++)c.fillRect(x-i/2,y-8+i,Math.max(1,i),1)}
+  for(let i=0;i<40;i++){c.fillStyle='#ffffff';c.fillRect((i*53+Math.floor(T*20))%w,(i*37+Math.floor(T*14))%50,1,1)}
+  c.fillStyle='#ffffff';c.beginPath();c.ellipse(168,92,26,9,0,0,7);c.fill();c.fillStyle='#1e5a7a';c.beginPath();c.ellipse(168,92,18,6,0,0,7);c.fill();
+  c.fillStyle='#e04040';c.fillRect(167,86,2,3);c.fillStyle='#ffffff';c.fillRect(167,89,2,2);c.fillStyle='rgba(255,255,255,.85)';c.fillRect(168,60,1,28);
+  const im=angSpr('winterf');c.drawImage(im,70,34,60,72);c.fillStyle='#3a8a3a';for(let i=0;i<24;i++)c.fillRect(124+i*1.8,78-i*.75,2,2);c.fillStyle='#e04040';c.fillRect(163,60,4,2);
+  const f=FISH.find(x=>x.id==='smelt');if(f){c.save();c.translate(196,60);for(let k=0;k<3;k++){c.fillStyle='#bcd2de';c.fillRect(k*12,k*8,10,3);c.fillStyle='#1b2230';c.fillRect(k*12+8,k*8+1,1,1)}c.restore()}}
+function evShow(E){EVCUR=E;const open=E.ph==='open',fmt=t=>{const d=new Date(t+9*3600e3);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`},endD=fmt(E.end-1);
+  $('evTag').textContent=open?'OPEN':`D-${Math.max(1,Math.ceil((E.start-Date.now())/864e5))}`;$('evTag').classList.toggle('open',open);
+  $('evTitle').textContent=open?'❄ 겨울 빙어 축제 오픈!':'❄ 겨울 빙어 축제 예고';
+  $('evDate').textContent=`${fmt(E.start)} ~ ${endD} · 겨울 한정`;
+  $('evBody').innerHTML=(open?'<p>꽁꽁 언 <b>얼음 호수</b>가 열렸어요! 의자에 앉아 얼음 구멍에 낚싯대를 드리워 보세요.</p>':'<p>곧 겨울 한정 낚시터 <b>얼음 호수</b>가 열려요.</p>')
+    +'<p>🐟 빙어는 한 번에 최대 <b>5마리 줄줄이</b>! 붕어·송어·산천어, 전설의 <b>열목어</b>까지</p><p>🧥 빙어 100마리 → 한정 옷 <b>빙어 축제 방한복</b></p><p>🏆 300마리 → 1,000코인 + 어항 액자 · 🍤 20마리마다 고양이 간식</p>'
+    +(open?'':'<p style="color:#5a6b7d">출조비 없이 누구나 참여할 수 있어요.</p>');
+  $('evSkipL').hidden=open;$('evSkip').checked=false;$('evGo').textContent=open?'얼음 호수로 가기':'기대할게요!';
+  evDraw();$('evModal').hidden=false;try{syncBanner&&syncBanner()}catch(e){}}
+function evClose(){const E=EVCUR;$('evModal').hidden=true;if(!E)return;save.evSeen=save.evSeen||{};
+  if(E.ph==='open')save.evSeen[E.id+':open']=1;else{save.evSeen[E.id+':pre']=kstDay();if($('evSkip').checked)save.evSeen[E.id+':preoff']=1}store();EVCUR=null}
+$('evClose').addEventListener('click',()=>{sfx.click&&sfx.click();evClose()});
+$('evGo').addEventListener('click',()=>{const open=EVCUR&&EVCUR.ph==='open';evClose();if(!open)return;if(ROOM&&ROOM.code){toast('같이 낚시 방에서는 얼음 호수에 갈 수 없어요');return}
+  try{['spotScreen','shopScreen','invScreen','friendScreen','aqScreen','dexScreen','rankScreen'].forEach(id=>{const e=$(id);if(e)e.hidden=true})}catch(e){}
+  if(goSpot('lake')){spotFromMenu=false;menuEl.hidden=true;WX=weather();renderSide();try{renderWX()}catch(e){}}});
+function evWanted(){const E=evPhase();if(!E)return null;save.evSeen=save.evSeen||{};
+  if(E.ph==='open')return save.evSeen[E.id+':open']?null:E;
+  if(save.evSeen[E.id+':preoff']||save.evSeen[E.id+':pre']===kstDay())return null;return E}
+{let tries=0;const iv=setInterval(()=>{tries++;if(tries>120){clearInterval(iv);return}
+  if(tries<3)return;let attPending=false;try{attPending=!attShown&&attNext()>0}catch(e){}
+  const busy=attPending||menuEl.hidden||[...document.querySelectorAll('.modal,.sheet')].some(m=>!m.hidden)||!$('travel').hidden;
+  if(busy)return;const E=evWanted();clearInterval(iv);if(E)evShow(E)},700)}
 function smeltIceCheck(){if(save.smelt.drops>=8){save.smelt.drops=0;save.smelt.ice=5;setTimeout(()=>{if(SPOT().lake)hint.textContent='🧊 구멍이 얼었어요! 톡톡 눌러 깨세요 (0/5)'},1200)}}
 /* 위쪽 축제 칩 */
 {const ch=document.querySelector('.chips');if(ch&&!$('smeltChip')){const e=document.createElement('span');e.className='chip';e.id='smeltChip';e.hidden=true;ch.insertBefore(e,ch.children[2]||null)}}
