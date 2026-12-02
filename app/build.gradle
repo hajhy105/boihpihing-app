@@ -10,7 +10,7 @@ android {
         applicationId 'com.boihpihing.app'
         minSdk 24
         targetSdk 36
-        versionCode 77
+        versionCode 78
         versionName '7.5'
         // 기상청 단기예보 인증키: GitHub 비밀값 KMA_API_KEY에서 빌드 때 넣는다(저장소에는 넣지 않음)
         buildConfigField 'String', 'KMA_KEY', '"' + (System.getenv('KMA_API_KEY') ?: '') + '"'

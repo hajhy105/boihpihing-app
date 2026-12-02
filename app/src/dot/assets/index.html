@@ -2772,6 +2772,26 @@ function smeltSeason(){const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1
   return{id:'smelt'+y,start:Date.UTC(y,11,15)-9*3600e3,end:Date.UTC(y+1,2,1)-9*3600e3,y}}
 function evPhase(){const S=smeltSeason(),now=Date.now();if(window.SMELT_FORCE||(now>=S.start&&now<S.end))return{...S,ph:'open'};if(now>=S.start-14*864e5&&now<S.start)return{...S,ph:'pre'};return null}
 let EVCUR=null;
+function evDrawOpen(){const cv=$('evArt'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;const w=240,h=110;
+  // 맑은 겨울 하늘 + 눈 덮인 산
+  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3a8ad8');g.addColorStop(.5,'#a8d8f4');g.addColorStop(.51,'#f4f9fc');g.addColorStop(1,'#d2e6f0');c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.fillStyle='#e6f0f6';c.beginPath();c.moveTo(0,56);c.lineTo(40,30);c.lineTo(70,48);c.lineTo(110,24);c.lineTo(150,50);c.lineTo(190,32);c.lineTo(240,54);c.lineTo(240,57);c.lineTo(0,57);c.fill();
+  c.fillStyle='#ffffff';for(const[x,y]of[[40,30],[110,24],[190,32]]){c.beginPath();c.moveTo(x-8,y+6);c.lineTo(x,y);c.lineTo(x+8,y+6);c.fill()}
+  // 축제 아치 + 현수막
+  c.fillStyle='#c0392b';c.fillRect(30,14,6,46);c.fillRect(204,14,6,46);c.fillStyle='#e85a3a';c.fillRect(26,10,188,16);c.fillStyle='#ffd23f';c.fillRect(26,10,188,2);c.fillRect(26,24,188,2);
+  c.fillStyle='#ffffff';c.font='bold 11px Jua,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('❄ 빙어 축제 OPEN ❄',120,18);
+  // 만국기
+  const fc=['#e85a3a','#ffd23f','#3fb27f','#3a7ad8','#b46ad8'];for(let i=0;i<18;i++){const x=40+i*9,y=31+Math.round(Math.sin(i*.6)*2);c.fillStyle=fc[i%5];c.beginPath();c.moveTo(x,y);c.lineTo(x+7,y);c.lineTo(x+3.5,y+6);c.fill()}
+  // 의자에 앉은 사람들(정면 도트) + 얼음 구멍
+  const looks=['winterf','basicf','santaf','frogf','rainf'];const xs=[22,66,110,154,198];
+  for(let i=0;i<5;i++){const x=xs[i],im=angSpr(looks[i]);c.fillStyle='#4fc0b0';c.fillRect(x+3,92,16,3);c.drawImage(im,x,62,22,26.4);
+    c.fillStyle='#ffffff';c.beginPath();c.ellipse(x+30,100,8,3,0,0,7);c.fill();c.fillStyle='#1e5a7a';c.beginPath();c.ellipse(x+30,100,5.5,2,0,0,7);c.fill();
+    c.fillStyle='#3a8a3a';c.fillRect(x+18,80,10,1);c.fillStyle='rgba(255,255,255,.9)';c.fillRect(x+28,80,1,19)}
+  // 줄줄이 빙어가 올라오는 가운데 사람
+  for(let k=0;k<4;k++){c.fillStyle='#bcd2de';c.fillRect(137,68+k*5,6,2);c.fillStyle='#1b2230';c.fillRect(142,68+k*5,1,1)}
+  // 꽃가루
+  for(let i=0;i<46;i++){c.fillStyle=fc[i%5];c.fillRect((i*47)%w,(i*29)%58+2,2,1)}
+  c.textAlign='start';c.textBaseline='alphabetic'}
 function evDraw(){const cv=$('evArt'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;const w=240,h=110;
   const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8cc8ec');g.addColorStop(.45,'#d6ecf8');g.addColorStop(.46,'#eef6fa');g.addColorStop(1,'#c9e0ec');c.fillStyle=g;c.fillRect(0,0,w,h);
   for(const[x,y]of[[18,40],[60,38],[120,42],[170,36],[214,41]]){c.fillStyle='#e85a3a';for(let i=0;i<8;i++)c.fillRect(x-i/2,y-8+i,Math.max(1,i),1)}
@@ -2781,14 +2801,14 @@ function evDraw(){const cv=$('evArt'),c=cv.getContext('2d');c.imageSmoothingEnab
   const im=angSpr('winterf');c.drawImage(im,70,34,60,72);c.fillStyle='#3a8a3a';for(let i=0;i<24;i++)c.fillRect(124+i*1.8,78-i*.75,2,2);c.fillStyle='#e04040';c.fillRect(163,60,4,2);
   const f=FISH.find(x=>x.id==='smelt');if(f){c.save();c.translate(196,60);for(let k=0;k<3;k++){c.fillStyle='#bcd2de';c.fillRect(k*12,k*8,10,3);c.fillStyle='#1b2230';c.fillRect(k*12+8,k*8+1,1,1)}c.restore()}}
 function evShow(E){EVCUR=E;const open=E.ph==='open',fmt=t=>{const d=new Date(t+9*3600e3);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`},endD=fmt(E.end-1);
-  $('evTag').textContent=open?'OPEN':`D-${Math.max(1,Math.ceil((E.start-Date.now())/864e5))}`;$('evTag').classList.toggle('open',open);
+  $('evTag').textContent=open?'OPEN':`D-${Math.max(1,Math.ceil((E.start-Date.now())/864e5))}`;$('evTag').classList.toggle('open',open);$('evTag').hidden=open;
   $('evTitle').textContent=open?'❄ 겨울 빙어 축제 오픈!':'❄ 겨울 빙어 축제 예고';
   $('evDate').textContent=`${fmt(E.start)} ~ ${endD} · 겨울 한정`;
   $('evBody').innerHTML=(open?'<p>꽁꽁 언 <b>얼음 호수</b>가 열렸어요! 의자에 앉아 얼음 구멍에 낚싯대를 드리워 보세요.</p>':'<p>곧 겨울 한정 낚시터 <b>얼음 호수</b>가 열려요.</p>')
     +'<p>🐟 빙어는 한 번에 최대 <b>5마리 줄줄이</b>! 붕어·송어·산천어, 전설의 <b>열목어</b>까지</p><p>🧥 빙어 100마리 → 한정 옷 <b>빙어 축제 방한복</b></p><p>🏆 300마리 → 1,000코인 + 어항 액자 · 🍤 20마리마다 고양이 간식</p>'
     +(open?'':'<p style="color:#5a6b7d">출조비 없이 누구나 참여할 수 있어요.</p>');
   $('evSkipL').hidden=open;$('evSkip').checked=false;$('evGo').textContent=open?'얼음 호수로 가기':'기대할게요!';
-  evDraw();$('evModal').hidden=false;try{syncBanner&&syncBanner()}catch(e){}}
+  open?evDrawOpen():evDraw();$('evModal').hidden=false;try{syncBanner&&syncBanner()}catch(e){}}
 function evClose(){const E=EVCUR;$('evModal').hidden=true;if(!E)return;save.evSeen=save.evSeen||{};
   if(E.ph==='open')save.evSeen[E.id+':open']=1;else{save.evSeen[E.id+':pre']=kstDay();if($('evSkip').checked)save.evSeen[E.id+':preoff']=1}store();EVCUR=null}
 $('evClose').addEventListener('click',()=>{sfx.click&&sfx.click();evClose()});
