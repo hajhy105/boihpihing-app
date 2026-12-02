@@ -2671,7 +2671,7 @@ if(!save.smelt||typeof save.smelt!=='object')save.smelt={n:0,fry:0,frame:false,c
 for(const k of ['n','fry','combo','drops','ice'])save.smelt[k]=Math.max(0,Math.floor(+save.smelt[k]||0));
 function catCost(){const L=CAT_LV[save.catLv+1];return L?Math.max(0,L.cost-catFryUse()*50):0}
 function catFryUse(){const L=CAT_LV[save.catLv+1];return L?Math.min((save.smelt&&save.smelt.fry)||0,Math.floor(L.cost/50)):0}
-let smeltN=0,smeltQuick=false;const LAKE_HOLE=[1.25,1.75];
+let smeltN=0,smeltQuick=false;const LAKE_HOLE=[1.42,1.95];
 const SMELT_P=[[1,.3],[2,.3],[3,.2],[4,.13],[5,.07]];
 function smeltRoll(){let r=Math.random();for(const[n,p]of SMELT_P){if((r-=p)<=0)return n}return 1}
 /* 특수(보물·쓰레기·보스) 없음 */
@@ -2717,28 +2717,35 @@ const LAKE_P=[['ymo',.01],['scs',.04],['sng',.06],['bng',.09]];
   const rc=$('rc');if(rc)fishCanvas(rc,f,false,220,100);
   renderSide();smeltChip()}}
 /* 얼음 호수: 의자에 앉아 짧은 견짓대로 바로 앞 구멍에 드리우기 */
-function drawLakeAngler(c,w,h,t,bq,showB){const G=angGeo(w,h),k=G.k;ANG_BASE=[G.x0+23*k,G.y0+19*k];
-  const sx=G.x0+8*k,sy=G.y0+31*k;
-  // 의자(뒤쪽 다리)
-  c.fillStyle='#2a8a80';c.fillRect(sx+k,sy+2*k,k,4*k);c.fillRect(sx+12*k,sy+2*k,k,4*k);
-  const body=drawAnglerBody(c,w,h,ANG_BASE);
-  // 의자 앉는 판(다리를 가림) + 앞다리
-  c.fillStyle='#4fc0b0';c.fillRect(sx,sy,14*k,2*k);c.fillStyle='#2a8a80';c.fillRect(sx,sy+2*k,14*k,k);c.fillRect(sx+2*k,sy+3*k,k,4*k);c.fillRect(sx+11*k,sy+3*k,k,4*k);
-  // 손 위치와 짧은 낚싯대
-  const bite=st==='bite',fight=st==='fight';let hand=[G.x0+22*k,G.y0+23*k];
+function drawLakeAngler(c,w,h,t,bq,showB){const k=Math.max(2,Math.min(Math.round(w*.3/30*2)/2,Math.round(h*.2/36*2)/2)),W=30*k,H=36*k;
+  const hq=proj(LAKE_HOLE[0],0,LAKE_HOLE[1]);
+  const lk=LOOKS.some(l=>l.id===save.look)?save.look:'basic',im=angSpr(lk+'f');
+  const happy=st==='result'&&mood==='happy',sad=st==='result'&&mood!=='happy';
+  const cx=Math.round(hq[0]-W*.95),feet=Math.round(Math.min(h-k*3,hq[1]+k*2)),x0=cx-(W>>1);
+  const bob=happy?-Math.round(Math.abs(Math.sin(T*6))*k*2):(Math.sin(T*2.2)>.6?-1:0);
+  const y0=feet-H+k*4+bob;ANG_BASE=[x0+22*k,y0+27*k];
+  // 의자(캐릭터 뒤)
+  const sy=y0+27*k;px(c,x0+4*k,sy,22*k,2*k,'#4fc0b0');px(c,x0+4*k,sy+2*k,22*k,k,'#2a8a80');px(c,x0+5*k,sy+3*k,k,feet-sy-2*k,'#2a8a80');px(c,x0+24*k,sy+3*k,k,feet-sy-2*k,'#2a8a80');
+  // 펫 고양이(의자 왼쪽)
+  if(petActive()){const ci=angSpr('cat'),ck=Math.max(1,k-1);c.drawImage(ci,x0-ci.width*ck+k,feet-ci.height*ck+k,ci.width*ck,ci.height*ck)}
+  // 캐릭터(정면)
+  c.drawImage(im,x0,y0,W,H);
+  if(sad){px(c,x0+12*k,y0+16*k,6*k,k,'rgba(40,60,90,.35)')}
+  // 짧은 견짓대: 오른손(화면 오른쪽) → 구멍 위
+  const bite=st==='bite',fight=st==='fight';let hand=[x0+24*k,y0+25*k];
   if(fight)hand=[hand[0]+Math.sin(T*(run>0?30:18))*k*.6,hand[1]-(holding?k:0)];
-  const hq=proj(LAKE_HOLE[0],0,LAKE_HOLE[1]);const tipBase=[Math.round(hq[0])-1,Math.round(hq[1])-Math.round(h*.05)];
+  if(happy)hand=[hand[0],hand[1]-k*2];
   let dip=0;if(bite)dip=Math.abs(Math.sin(biteAge*26))*k*2.5;else if(fight)dip=k*2+Math.abs(Math.sin(T*(run>0?16:9)))*k*2;else if(st==='wait')dip=nib*k*2;
-  const tip=[tipBase[0],tipBase[1]+dip];
-  // 낚싯줄: 끝에서 구멍으로 곧게
+  const tip=[Math.round(hq[0])-1,Math.round(hq[1]-Math.max(k*10,h*.05))+dip];
   if(showB){c.fillStyle='rgba(255,255,255,.85)';for(let y=Math.round(tip[1]);y<Math.round(hq[1]);y++)c.fillRect(Math.round(tip[0]),y,1,1)}
-  // 낚싯대: 손 → 끝 (초록 대 + 빨간 초릿대)
   if(showB&&st!=='cast'){const fx=Math.round(hq[0])-1,fy=Math.round(hq[1])+(bite?Math.round(Math.abs(Math.sin(biteAge*24))*2):fight?2:0);c.fillStyle='#ffffff';c.fillRect(fx-1,fy-3,2,2);c.fillStyle='#e04040';c.fillRect(fx-1,fy-5,2,2)}
-  angLine(c,hand,tip,Math.max(1,k-1),'#3a8a3a');const r0=[lerp(hand[0],tip[0],.8),lerp(hand[1],tip[1],.8)];angLine(c,r0,tip,1,'#e04040');
+  angLine(c,hand,tip,Math.max(1,k-1),'#3a8a3a');const r0=[lerp(hand[0],tip[0],.75),lerp(hand[1],tip[1],.75)];angLine(c,r0,tip,1,'#e04040');
   // 노란 부채꼴 견짓대(손에 쥔 얼레)
-  c.fillStyle='#f2c230';for(let i=-4;i<=4;i++){const a=-.7+i*.16,L=9*k;angLine(c,[hand[0]-k,hand[1]],[hand[0]-k+Math.cos(a+Math.PI)*L*.2+Math.cos(a)*L*.7,hand[1]+Math.sin(a)*L*.7],1,'#f2c230')}
-  c.fillStyle='#c9952a';c.fillRect(Math.round(hand[0]-2*k),Math.round(hand[1]-k),2*k,2*k);
-  drawAnglerArms(c,hand,[hand[0]-2*k,hand[1]+k])}
+  for(let i=-4;i<=4;i++){const a=Math.PI*.55+i*.16,L=8*k;angLine(c,hand,[hand[0]+Math.cos(a)*L,hand[1]+Math.sin(a)*L*.8],1,'#f2c230')}
+  // 두 손(장갑)
+  const glove=LK_ARM[save.look]||'#3a7ad8';
+  px(c,Math.round(hand[0])-k,Math.round(hand[1])-k,k*3,k*3,'#2a1e24');px(c,Math.round(hand[0])-k+1,Math.round(hand[1])-k+1,k*3-2,k*3-2,'#ffd6b2');
+  const lh=[x0+7*k,y0+26*k];px(c,lh[0]-k,lh[1]-k,k*3,k*3,'#2a1e24');px(c,lh[0]-k+1,lh[1]-k+1,k*3-2,k*3-2,'#ffd6b2')}
 function smeltIceCheck(){if(save.smelt.drops>=8){save.smelt.drops=0;save.smelt.ice=5;setTimeout(()=>{if(SPOT().lake)hint.textContent='🧊 구멍이 얼었어요! 톡톡 눌러 깨세요 (0/5)'},1200)}}
 /* 위쪽 축제 칩 */
 {const ch=document.querySelector('.chips');if(ch&&!$('smeltChip')){const e=document.createElement('span');e.className='chip';e.id='smeltChip';e.hidden=true;ch.insertBefore(e,ch.children[2]||null)}}
