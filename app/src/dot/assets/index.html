@@ -1421,26 +1421,30 @@ if(!LOOKS.some(l=>l.id===save.look))save.look='basic';
 if(typeof save.petOwn!=='boolean')save.petOwn=false;if(typeof save.petOn!=='boolean')save.petOn=true;
 save.rainCatch=save.rainCatch||0;save.nightCatch=save.nightCatch||0;
 const PETS=[{id:'cat',name:'고양이',ico:'🐱',price:500,perk:'친구 방에서 옆 사람 물고기를 훔쳐 와요 (레벨업 가능)'},
-  {id:'dog',name:'강아지',ico:'🐶',price:800,perk:'입질이 더 빨리 와요 (기다리는 시간 −15%)'},
-  {id:'otter',name:'수달',ico:'🦦',price:1500,perk:'낚을 때 받는 코인 +10%'},
-  {id:'penguin',name:'펭귄',ico:'🐧',price:0,coupon:true,perk:'얼음 호수에서 빙어가 1마리 더 걸리기도 해요 (25%)'}];
+  {id:'dog',name:'강아지',ico:'🐶',price:800,perk:'친구 방에서 옆 사람 물고기를 가끔 물어 와요 (8%, 보통 등급까지)'},
+  {id:'otter',name:'수달',ico:'🦦',price:1500,perk:'가끔 물에 뛰어들어 물고기를 잡아 와요 (던질 때 15%)'},
+  {id:'penguin',name:'펭귄',ico:'🐧',price:0,coupon:true,perk:'가끔 물속으로 다이빙해 물고기를 잡아 와요 (던질 때 18%)'}];
 save.petsOwn=save.petsOwn||{};if(!PETS.some(p=>p.id===save.pet))save.pet='cat';
 const petOwned=id=>id==='cat'?!!save.petOwn:!!save.petsOwn[id];
 const petActive=()=>petOwned(save.pet)&&save.petOn;
 const petIs=id=>petActive()&&save.pet===id;
 const petKey=()=>PETS.some(p=>p.id===save.pet)?save.pet:'cat';
+const jo=w=>{const c=String(w).charCodeAt(String(w).length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'이':'가'};
+const petIco=k=>(PETS.find(p=>p.id===(k==='dog'?'dog':'cat'))||PETS[0]).ico;
+const petNm=k=>(PETS.find(p=>p.id===(k==='dog'?'dog':'cat'))||PETS[0]).name;
 /* 고양이 그리기 · 달리기 */
 let CAT=null; // {phase:'go'|'back', from, to, t, dur, carry, other, onDone}
-function catRun(toX,opt){CAT={t:0,dur:1.1,toX,phase:'go',carry:false,...opt}}
+function catRun(toX,opt){if(CAT&&CAT.dive&&CAT.f&&!CAT.given){CAT.given=1;try{petCatchGive(CAT.f)}catch(e){}}CAT={t:0,dur:1.1,toX,phase:'go',carry:false,...opt}}
 function drawPet(c,G){const k=G.k,cw=14*k,ch=12*k,homeX=G.x0-Math.round(cw*.95),homeY=G.y0+36*k-ch;let x=homeX,y=homeY,flip=false,show=petActive();
+  if(CAT&&CAT.phase==='under'){const k2=G.k,ux=CAT.toX,uy=homeY+12*k2;for(let i=0;i<7;i++){const a=i/7*6.28+T*3,r=(2+Math.sin(T*9+i)*1.5)*k2;px(c,Math.round(ux+7*k2+Math.cos(a)*r*1.6),Math.round(uy-2*k2+Math.sin(a)*r*.6),k2,k2,'rgba(220,240,255,.85)')}return}
   if(CAT){show=true;const a=Math.min(1,CAT.t/CAT.dur),ease=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;const sx=CAT.fromX!=null?CAT.fromX:homeX,tx=CAT.toX;
     if(CAT.phase==='go'){x=lerp(sx,tx,ease);flip=tx<sx}else{x=lerp(tx,CAT.endX!=null?CAT.endX:sx,ease);flip=(CAT.endX!=null?CAT.endX:sx)<tx}
     y=homeY-Math.round(Math.abs(Math.sin(CAT.t*18))*k*1.5)}
   else if(st==='result'&&mood==='happy'&&T-resT<2)y=homeY-Math.round(Math.abs(Math.sin(T*7))*k*3);
-  if(!show)return;const im=angSpr(CAT?'cat':petKey());c.save();if(flip){c.translate(Math.round(x)+cw,0);c.scale(-1,1);c.drawImage(im,0,y,cw,ch)}else c.drawImage(im,Math.round(x),y,cw,ch);c.restore();
+  if(!show)return;const im=angSpr(CAT?(CAT.who||petKey()):petKey());c.save();if(flip){c.translate(Math.round(x)+cw,0);c.scale(-1,1);c.drawImage(im,0,y,cw,ch)}else c.drawImage(im,Math.round(x),y,cw,ch);c.restore();
   if(!CAT&&st!=='result'&&Math.sin(T*1.3)>.97)px(c,Math.round(x)+11*k,y+6*k,k,k,'#2a1e24');
   if(CAT&&CAT.carry){const fx=flip?Math.round(x)-3*k:Math.round(x)+cw-k,fy=y+5*k;px(c,fx,fy,4*k,2*k,'#8fb3c9');px(c,fx+(flip?-k:4*k),fy-Math.round(k*.5),k,3*k,'#6d93ab');px(c,fx+(flip?3*k:0),fy,k,k,'#2a1e24')}}
-function catTick(dt){if(!CAT)return;CAT.t+=dt;if(CAT.t>=CAT.dur){if(CAT.phase==='go'){CAT.phase='back';CAT.t=0;if(CAT.grab)CAT.carry=true;if(CAT.onMid)CAT.onMid()}else{const d=CAT.onDone;CAT=null;d&&d()}}}
+function catTick(dt){if(!CAT)return;CAT.t+=dt;if(CAT.phase==='under'){if(CAT.t>=.8){CAT.phase='back';CAT.t=0;CAT.carry=true;try{splash(.6,0,1.3,10)}catch(e){}}return}if(CAT.t>=CAT.dur){if(CAT.phase==='go'&&CAT.dive){CAT.phase='under';CAT.t=0;if(CAT.onMid)CAT.onMid();return}if(CAT.phase==='go'){CAT.phase='back';CAT.t=0;if(CAT.grab)CAT.carry=true;if(CAT.onMid)CAT.onMid()}else{const d=CAT.onDone;CAT=null;d&&d()}}}
 function seatX(uid){const fr=ROOM.fr&&ROOM.fr[uid];return fr&&fr.side>0?PW*1.05:-PW*.15}
 /* 상점: 꾸미기 */
 function renderLooks(){const el=$('looks');if(!el)return;
@@ -1472,9 +1476,9 @@ function stealPts(f,kg){return Math.round(Math.min(kg,30)*10*Math.sqrt(20/f.rar)
 function stealCoin(kg){return kg<2?1+Math.floor(Math.random()*4):kg<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(kg,40)*2)+1))}
 /* 내 고양이가 훔쳐 옴 */
 function gotStolen(e){const f=FISH.find(x=>x.id===e.fid);if(!f)return;const kg=+e.kg||0,pts=stealPts(f,kg),coin=stealCoin(kg);ROOM.ps=(ROOM.ps||0)+1;
-  catRun(seatX(e.uid),{grab:true,onDone:()=>{save.pts+=pts;save.coins+=coin;save.catSteal=(save.catSteal||0)+1;const d=save.dex[f.id]||{n:0,best:0};d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;
+  catRun(seatX(e.uid),{grab:true,who:petKey(),onDone:()=>{save.pts+=pts;save.coins+=coin;save.catSteal=(save.catSteal||0)+1;const d=save.dex[f.id]||{n:0,best:0};d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;
     save.log.unshift({id:f.id,w:kg,l:Math.round(f.c*Math.cbrt(kg)),ok:1,t:Date.now(),k:'steal'});save.log=save.log.slice(0,20);store();renderSide();sfx.coin&&sfx.coin();buzz([20,30,20]);
-    toast(`🐱 내 고양이가 ${esc(e.nick||'친구')}님의 ${esc(f.name)} ${kg.toFixed(2)}kg을 훔쳐 왔어요! +${pts}점 · +${coin}코인`,3400)}});
+    toast(`${petIco(petKey())} 내 ${petNm(petKey())}${jo(petNm(petKey()))} ${esc(e.nick||'친구')}님의 ${esc(f.name)} ${kg.toFixed(2)}kg을 훔쳐 왔어요! +${pts}점 · +${coin}코인`,3400)}});
   roomPush(true)}
 
 /* ---------- 상어 습격 ---------- */
@@ -2120,7 +2124,7 @@ async function removeFriend(fid){const me=(await fbAuth()).uid;await fsCommitW([
 /* --- 같이 낚시 방 --- */
 const myRodInfo=()=>{const R=rod();return{rod:R.base?R.base.id:R.id,lv:R.lv||0,skin:R.skin||''}};
 /* 꾸미기·펫 정보는 따로 올림(실패해도 방 동기화에 영향 없게) */
-function lookPush(force){if(!ROOM.code||!RK.auth)return;const v={look:save.look||'basic',pet:petIs('cat'),ps:ROOM.ps||0,cl:save.catLv||1},key=JSON.stringify(v);if(!force&&ROOM.pk===key)return;ROOM.pk=key;rt(`rooms/${ROOM.code}/m/${RK.auth.uid}`,'PATCH',v).catch(()=>{ROOM.pk=''})}
+function lookPush(force){if(!ROOM.code||!RK.auth)return;const v={look:save.look||'basic',pet:petIs('cat')||petIs('dog'),ps:ROOM.ps||0,cl:petIs('cat')?(save.catLv||1):1,pk:petActive()?save.pet:''},key=JSON.stringify(v);if(!force&&ROOM.pk===key)return;ROOM.pk=key;rt(`rooms/${ROOM.code}/m/${RK.auth.uid}`,'PATCH',v).catch(()=>{ROOM.pk=''})}
 function roomMembers(){const m=(ROOM.tree&&ROOM.tree.m)||{},now=Date.now()+(ROOM.skew||0),out=[];for(const[uid,v]of Object.entries(m)){if(!v||typeof v!=='object')continue;if(v.t&&now-v.t>45e3)continue;out.push({uid,...v})}out.sort((a,b)=>(a.j||0)-(b.j||0));return out}
 const genRoom=()=>String(Math.floor(100000+Math.random()*900000));
 async function createRoom(){if(!socReady())throw new Error('닉네임을 먼저 정해 주세요');await leaveRoom(true);const a=await fbAuth();
@@ -2161,7 +2165,7 @@ function roomChanged(){const t=ROOM.tree||{};ROOM.meta=t.meta||null;const me=RK.
   // 새 조과 알림 + 친구 쪽에서 고기 튀어 오르기
   for(const[id,e]of Object.entries(t.ev||{})){if(ROOM.seen[id]||!e)continue;ROOM.seen[id]=1;if(!e.t||e.t<ROOM.joinT-2000)continue;
     if(e.uid===me)continue;const f=FISH.find(x=>x.id===e.fid);
-    if(e.sb===me){gotStolen(e)}else if(e.sb){toast(`🐱 ${esc(e.sbn||'누군가')}님의 고양이가 ${esc(e.nick||'친구')}님의 ${esc(e.f||'물고기')}를 훔쳐 갔어요!`,2800)}else toast(`🎉 ${esc(e.nick||'친구')}님이 ${esc(e.f||'물고기')} ${(+e.kg||0).toFixed(2)}kg을 낚았어요!`,2600);
+    if(e.sb===me){gotStolen(e)}else if(e.sb){toast(`${(()=>{const m=roomMembers().find(x=>x.uid===e.sb);return petIco(m&&m.pk)})()} ${esc(e.sbn||'누군가')}님의 ${(()=>{const m=roomMembers().find(x=>x.uid===e.sb);return petNm(m&&m.pk)})()}가 ${esc(e.nick||'친구')}님의 ${esc(e.f||'물고기')}를 훔쳐 갔어요!`,2800)}else toast(`🎉 ${esc(e.nick||'친구')}님이 ${esc(e.f||'물고기')} ${(+e.kg||0).toFixed(2)}kg을 낚았어요!`,2600);
     const fr=ROOM.fr[e.uid];if(f&&fr){sea.push({k:'jump',f,dir:fr.side,x:fr.x,z:fr.z,t:0,dur:1.1,h:1.3,L:Math.min(1.6,.5+(+e.kg||1)*.05)});splash(fr.x,0,fr.z,8);ripple(fr.x,fr.z,1.4)}
     if(fr){fr.lastCatch=`${e.f} ${(+e.kg||0).toFixed(1)}kg`;fr.catchT=T}}
   renderRoomUI()}
@@ -2297,7 +2301,7 @@ function cast(){
   if(xray){bx0=EYE.x+rnd(-.12,.12);bz0=lerp(XZ0,XZ1,aimPos());xrayCast=true;const o=xrayCatch();if(o){fish=o.f;fw=o.w}xHideTags()}
   const far=grade==='perfect'?1:grade==='great'?.7:grade==='good'?.4:.1;
   castM=xray?0:Math.max(5,Math.round(castMax()*GRADE_F[grade]*rnd(.97,1.01)));if(castM>(save.castBest||0)){save.castBest=castM}
-  if(!xray){bx0=rnd(-.2,2.8);bz0=lerp(-1.4,castZFar(),far)+rnd(-.3,.3)}castT=0;st='cast';waitT=rnd(2.2,6.5)*(WX.wait||1)*(petIs('dog')?.85:1);waitT0=waitT;tripCast();
+  if(!xray){bx0=rnd(-.2,2.8);bz0=lerp(-1.4,castZFar(),far)+rnd(-.3,.3)}castT=0;st='cast';waitT=rnd(2.2,6.5)*(WX.wait||1);waitT0=waitT;tripCast();
   {const B=bait();if(B.id==='worm'){save.baits.worm=Math.max(0,save.baits.worm-1);if(save.baits.worm<=0){save.bait='krill';toast('🪱 갯지렁이를 다 썼어요. 크릴로 바꿨어요')}store();renderWX()}}
   if(grade==='perfect')questEvent('perfect');nibT=rnd(.6,1.4);nib=0;
 }
@@ -2337,9 +2341,9 @@ function finish(ok,kind){
   if(f&&(f.kind==='earth'||f.kind==='junk'||f.kind==='treasure')&&kind!=='early'&&kind!=='miss'){retryInfo=null;mood=f.kind==='treasure'&&ok?'happy':'sad';html=specialResult(ok,kind);if(ok&&f&&f.kind==='treasure'&&Math.random()<.15)try{addDiary('treasure')}catch(e){}if(f.kind==='earth')fish=null;else if(ok){const b=bobPos();splash(b[0],b[1],b[2],12);flyCatch()}}
   else if(ok&&(STOLE=pickThief(f))){retryInfo=null;mood='sad';const th=STOLE;
     try{roomCatch(f,fw,th)}catch(e){}save.log.unshift({id:f.id,w:fw,l:len,ok:0,t:Date.now(),k:'stolen'});
-    html=`<h3>🐱 도둑맞았어요!</h3><canvas id="rc"></canvas><p class="stat">${esc(f.name)} ${fw.toFixed(2)}kg · ${len}cm</p><p><b>${esc(th.nick||'친구')}</b>님의 고양이가 물고 달아났어요… 점수와 코인은 그쪽으로 갔어요.</p>`;
+    html=`<h3>${petIco(th.pk)} 도둑맞았어요!</h3><canvas id="rc"></canvas><p class="stat">${esc(f.name)} ${fw.toFixed(2)}kg · ${len}cm</p><p><b>${esc(th.nick||'친구')}</b>님의 ${petNm(th.pk)}가 물고 달아났어요… 점수와 코인은 그쪽으로 갔어요.</p>`;
     const b=bobPos();splash(b[0],b[1],b[2],12);sfx.fail();buzz([60,40,120]);
-    const fromX=seatX(th.uid);catRun(PW*.14,{fromX,endX:fromX,grab:true});
+    const fromX=seatX(th.uid);catRun(PW*.14,{fromX,endX:fromX,grab:true,who:(th.pk==='dog'?'dog':'cat')});
   }
   else if(ok){retryInfo=null;
     const pts=f.boss?3000+Math.round(fw*5):Math.round(Math.min(fw,30)*10*Math.sqrt(20/f.rar));
@@ -2752,7 +2756,7 @@ const LAKE_P=[['ymo',.01],['scs',.04],['sng',.06],['bng',.09]];
 {const o=weather;weather=function(){const w=o.apply(this,arguments);if(SPOT().lake&&w.id!=='snow'&&w.id!=='clear'){const id=(Math.floor(kstMin()/90)%2)?'snow':'clear';return{...w,id,...WEATHERS[id],real:false}}return w}}
 /* 입질 순간 줄줄이 수 미리 정하기, 빠른 챔질 */
 {const o=startFight;startFight=function(){const lake=SPOT().lake&&fish&&fish.isle==='lake';smeltQuick=lake&&fish.id==='smelt'&&biteAge<=.8;o.apply(this,arguments);
-  if(lake){heavy=false;P.up*=1.6;P.tr=0;nextRun=1e9;if(fish.id==='smelt'){smeltN=Math.min(5,smeltRoll()+(smeltQuick?1:0)+(petIs('penguin')&&Math.random()<.25?1:0))}else smeltN=1;if(smeltQuick)toast('⚡ 빠른 챔질! +1마리',1200)}}}
+  if(lake){heavy=false;P.up*=1.6;P.tr=0;nextRun=1e9;if(fish.id==='smelt'){smeltN=Math.min(5,smeltRoll()+(smeltQuick?1:0))}else smeltN=1;if(smeltQuick)toast('⚡ 빠른 챔질! +1마리',1200)}}}
 /* 얼음 구멍 고정, 거리 표시 없음, 8번마다 구멍이 얼어요 */
 {const o=cast;cast=function(){o.apply(this,arguments);if(SPOT().lake&&st==='cast'){castM=0;bx0=LAKE_HOLE[0];bz0=LAKE_HOLE[1];save.smelt.drops++;store()}}}
 {const o=press;press=function(){if(SPOT().lake&&(st==='idle'||(st==='result'&&!$('res').classList.contains('on')))&&save.smelt.ice>0){save.smelt.ice--;const b=bobPos();splash(LAKE_HOLE[0],0,LAKE_HOLE[1],5);buzz(25);sfx.click&&sfx.click();
@@ -2953,8 +2957,17 @@ async function cpnRemote(k){try{const d=await fsGetDoc('cpn/'+k);if(!d)return nu
 {const rm=renderMenu;renderMenu=function(){rm.apply(this,arguments);try{mailSync();$('mNotice').classList.toggle('claim',NOTICES.some(n=>n.id>save.ntcRead));$('mMail').classList.toggle('claim',mailUnread()>0)}catch(e){}}}
 mailSync();try{renderMenu()}catch(e){}
 setTimeout(()=>mailRemote(true),2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mailRemote()});
-/* 수달: 코인 +10% */
-{const o=finish;finish=function(ok){const c0=save.coins;const r=o.apply(this,arguments);if(ok&&petIs('otter')){const g=save.coins-c0;const b=Math.round(Math.min(g,200)*.1);if(b>0){save.coins+=b;store();renderSide();setTimeout(()=>toast(`🦦 수달 보너스 +${b}코인`,1400),700)}}return r}}
+/* 수달·펭귄: 가끔 물에 뛰어들어 물고기를 잡아 와요 */
+function petCatchPick(){for(let n=0;n<20;n++){const f=pickFish('good',false);if(f&&!f.boss&&!f.kind&&tierIx(f)<=1)return f}return FISH.find(f=>f.id==='jg')||FISH[0]}
+function petCatchGive(f){const kg=+(f.min+(f.max-f.min)*Math.random()*.6).toFixed(f.max<.1?3:2),pts=Math.max(1,Math.round(stealPts(f,kg)*.6)),coin=Math.max(1,Math.round(stealCoin(kg)*.6));
+  save.pts+=pts;save.coins+=coin;const d=save.dex[f.id]||{n:0,best:0};const isNew=!d.n;d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;save.petFish=(save.petFish||0)+1;if(f.id==='smelt'&&save.smelt){const b0=save.smelt.n;save.smelt.n++;save.smelt.fry+=Math.floor(save.smelt.n/20)-Math.floor(b0/20)}store();renderSide();
+  const P0=PETS.find(p=>p.id===save.pet);sfx.coin&&sfx.coin();toast(`${P0.ico} ${P0.name}${jo(P0.name)} ${esc(f.name)} ${kg.toFixed(kg<.1?3:2)}kg을 잡아 왔어요! +${pts}점 · +${coin}코인${isNew?' · 도감 신규!':''}`,3200)}
+let PET_BUSY=0;
+function petDive(){if(Date.now()<PET_BUSY||!(petIs('otter')||petIs('penguin'))||CAT||menuEl.hidden===false||(ROOM&&ROOM.code&&false))return;const f=petCatchPick();
+  PET_BUSY=Date.now()+3500;
+  if(SPOT().lake){splash(LAKE_HOLE[0]-.3,0,LAKE_HOLE[1],8);setTimeout(()=>petCatchGive(f),700);return}
+  catRun(PW*.62,{who:save.pet,grab:false,dive:true,f,onMid:()=>{try{splash(.4,0,1.5,14);ripple(.4,1.5,1.2)}catch(e){}},onDone:()=>petCatchGive(f)})}
+{const o=cast;cast=function(){const before=st;o.apply(this,arguments);if(before==='aim'&&st==='cast'&&!xray){const p=petIs('otter')?.15:petIs('penguin')?.18:0;if(p&&Math.random()<p)setTimeout(()=>{if(st==='wait'||st==='bite'||st==='fight'||st==='cast')petDive()},1400)}}}
 function smeltIceCheck(){if(save.smelt.drops>=8){save.smelt.drops=0;save.smelt.ice=5;setTimeout(()=>{if(SPOT().lake)hint.textContent='🧊 구멍이 얼었어요! 톡톡 눌러 깨세요 (0/5)'},1200)}}
 /* 위쪽 축제 칩 */
 {const ch=document.querySelector('.chips');if(ch&&!$('smeltChip')){const e=document.createElement('span');e.className='chip';e.id='smeltChip';e.hidden=true;ch.insertBefore(e,ch.children[2]||null)}}
