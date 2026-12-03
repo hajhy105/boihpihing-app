@@ -2905,14 +2905,14 @@ function mailSync(){const now=Date.now(),have=new Set(save.mail.map(m=>m.id));le
   // 매주 월요일 감사 선물
   const d=new Date(now+9*3600e3),dow=(d.getUTCDay()+6)%7,mon=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-dow)),wk='wk-'+mon.toISOString().slice(0,10);
   if(!have.has(wk)&&!save.mailSeen[wk]&&now>=KST0('2026-12-07')){save.mailSeen[wk]=1;save.mail.unshift({id:wk,ico:'💌',from:'보이흐피힝 팀',title:'이번 주 감사 선물',body:'이번 주도 함께 낚시해 줘서 고마워요!',gift:{coins:200,chum:1},t:now,got:false});added++}
-  save.mail.sort((a,b)=>b.t-a.t);if(save.mail.length>40){const keep=save.mail.filter(m=>m.gift&&!m.got),rest=save.mail.filter(m=>!(m.gift&&!m.got));save.mail=keep.concat(rest.slice(0,Math.max(0,40-keep.length))).sort((a,b)=>b.t-a.t)}if(added)store();return added}
+  save.mail.sort((a,b)=>b.t-a.t);if(save.mail.length>40){const live=m=>(m.gift&&!m.got)||(m.code&&!save.cpnUsed[cpnNorm(m.code)]);const keep=save.mail.filter(live).slice(0,100),rest=save.mail.filter(m=>!live(m));save.mail=keep.concat(rest.slice(0,Math.max(0,40-keep.length))).sort((a,b)=>b.t-a.t)}if(added)store();return added}
 function giftText(g){if(!g)return'';const a=[];if(g.coins)a.push(`🪙 ${g.coins.toLocaleString('ko-KR')}코인`);if(g.chum)a.push(`떡밥 ${g.chum}개`);if(g.rod){const r=RODS.find(x=>x.id===g.rod);a.push(`🎣 ${r?r.name:g.rod}`)}if(g.pet){const p=PETS.find(x=>x.id===g.pet);a.push(`${p?p.ico+' '+p.name:g.pet}`)}if(g.look){const l=LOOKS.find(x=>x.id===g.look);a.push(`👕 ${l?l.name:g.look}`)}return a.join(' · ')}
 function giftApply(g){if(!g)return;if(g.rod&&RODS.some(r=>r.id===g.rod&&rodOwn(r))){save.coins+=500;toast('이미 가진 낚시대라 500코인으로 바꿔 드렸어요',2400);g={...g,rod:null}}if(g.pet&&petOwned(g.pet)){save.coins+=500;toast('이미 있는 펫이라 500코인으로 바꿔 드렸어요',2400);g={...g,pet:null}}if(g.look&&LOOKS.some(l=>l.id===g.look&&l.ok())){save.coins+=300;toast('이미 가진 옷이라 300코인으로 바꿔 드렸어요',2400);g={...g,look:null}}if(g.coins)save.coins+=g.coins;if(g.chum)save.items.chum=(save.items.chum||0)+g.chum;if(g.rod)save.rodsOwn[g.rod]=1;if(g.pet){if(g.pet==='cat')save.petOwn=true;else save.petsOwn[g.pet]=1;if(!petActive()){save.pet=g.pet;save.petOn=true}}if(g.look)save.lkBuy[g.look]=1}
 function mailUnread(){return save.mail.filter(m=>m.gift&&!m.got).length+save.mail.filter(m=>m.code&&!m.seen).length}
 function renderMail(){mailSync();const L=$('mailList'),n=save.mail.filter(m=>m.gift&&!m.got).length;$('mailCount').textContent=`받을 선물 ${n}개`;$('mailAll').disabled=!n;
-  L.innerHTML=save.mail.map(m=>{const dd=new Date(m.t+9*3600e3);return `<div class="mitem${m.gift&&m.got||(!m.gift&&m.code&&save.cpnUsed[cpnNorm(m.code)])?' done':''}"><span class="mic">${m.ico||'✉️'}</span><div><b>${esc(m.title)}</b><small>${esc(m.body||'')}</small>${m.code?`<span class="code">${m.code}</span>`:''}${m.gift?`<div class="mg">${giftText(m.gift)}</div>`:''}<small>${m.from||''} · ${dd.getUTCMonth()+1}/${dd.getUTCDate()}</small></div>${m.gift?`<button type="button" class="buy" data-mget="${m.id}" ${m.got?'disabled':''}>${m.got?'받음':'받기'}</button>`:m.code?`<button type="button" class="buy" data-mcode="${m.code}" ${save.cpnUsed[cpnNorm(m.code)]?'disabled':''}>${save.cpnUsed[cpnNorm(m.code)]?'사용함':'등록'}</button>`:'<span></span>'}</div>`}).join('')||'<p class="tip">우편이 없어요.</p>';
+  L.innerHTML=save.mail.map(m=>{const dd=new Date(m.t+9*3600e3);return `<div class="mitem${m.gift&&m.got||(!m.gift&&m.code&&save.cpnUsed[cpnNorm(m.code)])?' done':''}"><span class="mic">${esc(m.ico||'✉️')}</span><div><b>${esc(m.title)}</b><small>${esc(m.body||'')}</small>${m.code?`<span class="code">${esc(m.code)}</span>`:''}${m.gift?`<div class="mg">${giftText(m.gift)}</div>`:''}<small>${esc(m.from||'')} · ${dd.getUTCMonth()+1}/${dd.getUTCDate()}</small></div>${m.gift?`<button type="button" class="buy" data-mget="${esc(m.id)}" ${m.got?'disabled':''}>${m.got?'받음':'받기'}</button>`:m.code?`<button type="button" class="buy" data-mcode="${esc(m.code)}" ${save.cpnUsed[cpnNorm(m.code)]?'disabled':''}>${save.cpnUsed[cpnNorm(m.code)]?'사용함':'등록'}</button>`:'<span></span>'}</div>`}).join('')||'<p class="tip">우편이 없어요.</p>';
   save.mail.forEach(m=>{if(m.code)m.seen=true});store()}
-function openMail(){renderMail();$('cpnErr').textContent='';$('mailScreen').hidden=false;$('mailScreen').scrollTop=0;setTimeout(()=>{try{renderMenu()}catch(e){}},50)}
+function openMail(){renderMail();mailRemote(true);$('cpnErr').textContent='';$('mailScreen').hidden=false;$('mailScreen').scrollTop=0;setTimeout(()=>{try{renderMenu()}catch(e){}},50)}
 function mailGet(id){const m=save.mail.find(x=>x.id===id);if(!m||!m.gift||m.got)return false;giftApply(m.gift);m.got=true;return m}
 $('mMail').addEventListener('click',()=>{sfx.click&&sfx.click();openMail()});
 $('mailClose').addEventListener('click',()=>{$('mailScreen').hidden=true;try{renderMenu()}catch(e){}});
@@ -2921,16 +2921,38 @@ $('mailList').addEventListener('click',e=>{const b=e.target.closest('button');if
   if(b.dataset.mcode){$('cpnIn').value=b.dataset.mcode;cpnRedeem()}});
 $('mailAll').addEventListener('click',()=>{const got=save.mail.filter(m=>m.gift&&!m.got).map(m=>mailGet(m.id)).filter(Boolean);if(!got.length)return;store();renderSide();renderMail();sfx.coin&&sfx.coin();toast(`🎁 선물 ${got.length}개를 모두 받았어요!`,2200)});
 const cpnNorm=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-function cpnRedeem(){const raw=$('cpnIn').value,k=cpnNorm(raw),err=$('cpnErr'),C=COUPONS[k];err.textContent='';
+let CPN_BUSY=false;
+async function cpnRedeem(){if(CPN_BUSY)return;const raw=$('cpnIn').value,k=cpnNorm(raw),err=$('cpnErr');let C=COUPONS[k];err.textContent='';
   if(!k){err.textContent='쿠폰 번호를 입력해 주세요';return}
+  if(save.cpnUsed[k]){err.textContent='이미 사용한 쿠폰이에요';return}
+  if(!C){CPN_BUSY=true;$('cpnBtn').disabled=true;err.textContent='확인 중…';const r=await cpnRemote(k);CPN_BUSY=false;$('cpnBtn').disabled=false;err.textContent='';
+    if(r&&r.err){err.textContent='인터넷 연결을 확인하고 다시 시도해 주세요';return}if(r&&r.expired){err.textContent='기간이 끝난 쿠폰이에요';return}C=r}
   if(!C){err.textContent='없는 쿠폰 번호예요. 다시 확인해 주세요';buzz(60);return}
   if(save.cpnUsed[k]){err.textContent='이미 사용한 쿠폰이에요';return}
   save.cpnUsed[k]=Date.now();const id='cpn-'+k+'-'+Date.now();save.mail.unshift({id,ico:'🎟',from:'쿠폰 보상',title:`쿠폰 보상: ${C.name}`,body:'쿠폰이 등록됐어요! 받기를 눌러 주세요.',gift:C.gift,t:Date.now(),got:false});
   $('cpnIn').value='';store();renderMail();sfx.coin&&sfx.coin();toast(`🎟 쿠폰 등록 완료! 우편함에서 「${C.name}」을 받으세요`,2600)}
 $('cpnBtn').addEventListener('click',cpnRedeem);$('cpnIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cpnRedeem()}e.stopPropagation()});
+/* ---- Firebase 우편 (앱 업데이트 없이 보내기) ----
+   Firestore 콘솔에서 문서를 만들면 앱이 가져와요.
+   · 모두에게: post/{아무 id}   · 한 사람에게: pm/{uid}/m/{아무 id}
+   필드(모두 선택): title, body, ico, from, at('YYYY-MM-DD'), until('YYYY-MM-DD'), coins, chum, rod, pet, look, code
+   · 쿠폰: cpn/{대문자·숫자만 쓴 쿠폰번호}  필드: name, coins, chum, rod, pet, look, until */
+let MAIL_RT=0,MAIL_BUSY=false;
+function rGift(d){const g={};for(const k of['coins','chum'])if(+d[k]>0)g[k]=Math.min(100000,Math.floor(+d[k]));if(d.rod&&RODS.some(r=>r.id===d.rod))g.rod=d.rod;if(d.pet&&PETS.some(p=>p.id===d.pet))g.pet=d.pet;if(d.look&&LOOKS.some(l=>l.id===d.look))g.look=d.look;return Object.keys(g).length?g:null}
+async function mailRemote(force){if(MAIL_BUSY||(!force&&Date.now()-MAIL_RT<5*60e3))return 0;MAIL_BUSY=true;MAIL_RT=Date.now();let added=0;
+  try{const now=Date.now();save.mailSeen=save.mailSeen||{};let uid=null;try{uid=(await fbAuth()).uid}catch(e){}
+    const lists=[];try{lists.push(...(await fsListCol('post')).map(d=>({...d,_k:'p:'+d.id})))}catch(e){}
+    if(uid)try{lists.push(...(await fsListCol(`pm/${uid}/m`)).map(d=>({...d,_k:'u:'+d.id})))}catch(e){}
+    for(const d of lists){const id='r-'+d._k;if(save.mailSeen[id])continue;const pd=v=>{if(!v)return 0;const t=String(v);return /^\d{4}-\d{2}-\d{2}$/.test(t)?KST0(t):(Date.parse(t)||0)};const at=pd(d.at),un=pd(d.until);
+      if(now<at||(un&&now>=un))continue;const code=d.code?String(d.code).slice(0,24):null,gift=rGift(d);if(!gift&&!code&&!d.title)continue;
+      save.mailSeen[id]=1;save.mail.unshift({id,ico:String(d.ico||'✉️').slice(0,4),from:String(d.from||'보이흐피힝 팀').slice(0,20),title:String(d.title||'선물이 도착했어요').slice(0,40),body:String(d.body||'').slice(0,300),gift,code,t:at||now,got:false});added++}
+    if(added){save.mail.sort((a,b)=>b.t-a.t);store();try{renderMenu()}catch(e){}if(!$('mailScreen').hidden)renderMail()}}
+  finally{MAIL_BUSY=false}return added}
+async function cpnRemote(k){try{const d=await fsGetDoc('cpn/'+k);if(!d)return null;if(d.until&&Date.now()>=KST0(String(d.until).slice(0,10)))return{expired:true};const gift=rGift(d);return gift?{name:String(d.name||'쿠폰 선물').slice(0,30),gift}:null}catch(e){return{err:true}}}
 /* 배지 */
 {const rm=renderMenu;renderMenu=function(){rm.apply(this,arguments);try{mailSync();$('mNotice').classList.toggle('claim',NOTICES.some(n=>n.id>save.ntcRead));$('mMail').classList.toggle('claim',mailUnread()>0)}catch(e){}}}
 mailSync();try{renderMenu()}catch(e){}
+setTimeout(()=>mailRemote(true),2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)mailRemote()});
 /* 수달: 코인 +10% */
 {const o=finish;finish=function(ok){const c0=save.coins;const r=o.apply(this,arguments);if(ok&&petIs('otter')){const g=save.coins-c0;const b=Math.round(Math.min(g,200)*.1);if(b>0){save.coins+=b;store();renderSide();setTimeout(()=>toast(`🦦 수달 보너스 +${b}코인`,1400),700)}}return r}}
 function smeltIceCheck(){if(save.smelt.drops>=8){save.smelt.drops=0;save.smelt.ice=5;setTimeout(()=>{if(SPOT().lake)hint.textContent='🧊 구멍이 얼었어요! 톡톡 눌러 깨세요 (0/5)'},1200)}}
