@@ -1224,15 +1224,8 @@ let sea=[],seaT=2.5;
 function spawnSea(){if(typeof SPOT==='function'&&SPOT().lake)return;const f=FISH[Math.floor(Math.random()*FISH.length)],dir=Math.random()<.5?-1:1;
   if(Math.random()<.45){const z=rnd(-6,-1.5),x=rnd(-1.5,4);sea.push({k:'jump',f,dir,x,z,t:0,dur:rnd(.9,1.3),h:rnd(.8,1.5),L:rnd(.5,.9)});splash(x,0,z,6);ripple(x,z,1.2)}
   else{const cnt=Math.random()<.35?3:1,z=rnd(-5.5,-.5),L=rnd(.4,.8),v=rnd(.5,1.1);for(let i=0;i<cnt;i++)sea.push({k:'swim',f,dir,x:dir>0?-4-i*.7:6+i*.7,z:z+i*.25,t:i,v,L:cnt>1?L*.8:L})}}
-function flyCatch(){const b=bobPos(),big=!!(fish&&(fish.boss||tierIx(fish)>=2||fw>=fish.max*.7)),lake=SPOT().lake;
-  sea.push({k:'catch',f:fish,x:b[0],z:b[2],t:0,dur:big?1.6:1.25,L:Math.min(2.2,(.45+fw*.08)*(big?1.35:1.15)),hgt:lake?1.4:(big?2.4:1.9),spin:big?2:1,big});
-  splash(b[0],0,b[2],big?44:26);for(let i=0;i<(big?3:2);i++)setTimeout(()=>{try{const q=bobPos();splash(q[0],0,q[2],10)}catch(e){}},120+i*120);
-  catchShake(big?7:4,big?.55:.35);if(big)setTimeout(()=>catchBurst(),big?700:500)}
-let SHK={t:0,a:0,d:0};function catchShake(a,d){SHK={t:0,a,d}}
-let BURST=null;function catchBurst(){BURST={t:0}}
+function flyCatch(){const b=bobPos();sea.push({k:'catch',f:fish,x:b[0],z:b[2],t:0,dur:.9,L:Math.min(1.4,.3+fw*.06)})}
 function updSea(dt){seaT-=dt;if(seaT<=0){spawnSea();seaT=rnd(3.5,8)}
-  if(SHK.a){SHK.t+=dt;const cvE=$('cv');if(SHK.t>=SHK.d){SHK.a=0;cvE.style.transform=''}else{const f=(1-SHK.t/SHK.d)*SHK.a;cvE.style.transform=`translate(${(Math.random()*2-1)*f}px,${(Math.random()*2-1)*f}px)`}}
-  if(BURST){BURST.t+=dt;if(BURST.t>.8)BURST=null}
   for(const o of sea){o.t+=dt;if(o.k==='swim'){o.x+=o.dir*o.v*dt;if(o.x<-5||o.x>7)o.done=1}
     else if(o.t>=o.dur){if(o.k==='jump'){const ex=o.x+o.dir*1.2;splash(ex,0,o.z,8);ripple(ex,o.z,1.6)}o.done=1}}
   sea=sea.filter(o=>!o.done)}
@@ -1348,9 +1341,9 @@ function angSpr(key){if(ANG_C[key])return ANG_C[key];if(!LK_SPR[key])key=/f$/.te
 function angGeo(w,h){const k=Math.max(2,Math.round(w*.3/30*2)/2),x0=Math.round(w*.16),y0=Math.round(h*.985)-36*k;return{k,x0,y0}}
 function angPose(){if(st==='fight')return'fight';if(st==='result')return mood==='happy'?'happy':'sad';return st}
 function drawAnglerBody(c,w,h,hand){const G=angGeo(w,h);G.base=ANG_BASE;const k=G.k,P=angPose();let dx=0,dy=0,key='n';const LKID=LOOKS.some(l=>l.id===save.look)?save.look:'basic';
-  if(P==='fight'){key='l';dx=Math.round(Math.max(-3,Math.min(3,(hand[0]-G.base[0])/(w*.045))))*k;if(run>0){dx+=Math.round(Math.sin(T*40))*Math.round(k/2);dy=Math.round(Math.abs(Math.sin(T*22))*k*.7)}else if(holding)dy=Math.round(Math.sin(T*9)*k*.4)}
+  if(P==='fight'){key='l';dx=Math.round(Math.max(-1,Math.min(1,(hand[0]-G.base[0])/(w*.08))))*k}
   else if(P==='sad')key='s';
-  else if(P==='happy'){const since=T-resT;dy=-Math.round(Math.abs(Math.sin(T*6))*k*(since<1.4?7:3))}
+  else if(P==='happy')dy=-Math.round(Math.abs(Math.sin(T*6))*k*3);
   else if(P==='cast')dx=k;
   else if(P==='aim')dx=-Math.round(k*.5);
   else dy=Math.sin(T*2.2)>.55?-1:0;
@@ -1608,12 +1601,9 @@ function drawFrame(c,w,h,t,menu){
   if(bend){tip=[lerp(tip[0],bq[0],bend*(st==='fight'?.5:.35)),tip[1]+bend*h*.16]}
   // 팔: 고기가 끄는 쪽으로 같이 끌려가고, 차고 나가면 앞으로 당겨지며 떨리고, 감을 때는 몸 쪽으로 버틴다
   if(!menu&&st==='fight'){const side=Math.max(-1,Math.min(1,(bq[0]-w*.5)/(w*.35))),R=run>0,tn=tens/100,sh=(R?2.2:.8)+tn*1.6;
-    // 좌우로 크게: 감을 때는 낚싯대를 왼쪽↔오른쪽으로 크게 젖히며 펌핑, 차고 나가면 고기 쪽으로 확 끌려감
-    const sw=Math.sin(T*(holding?3.2:1.8)),pump=Math.max(0,Math.sin(T*6.4));
-    const hx=R?side*w*.17+Math.sin(T*37)*sh:sw*w*(holding?.13:.07)+side*w*.05+Math.sin(T*23)*sh*.6;
-    const hy=R?-h*.045+Math.sin(T*41)*sh*.8:(holding?h*.012-pump*h*.03:0)+Math.sin(T*29+1)*sh*.6;
-    hand=[hand[0]+hx,hand[1]+hy];
-    tip=[tip[0]+(R?side*w*.2:sw*w*(holding?.24:.12)+side*w*.05),tip[1]-(R?0:holding?pump*h*.05:0)]}
+    hand=[hand[0]+side*w*(R?.1:.06)+Math.sin(T*(R?37:23))*sh,hand[1]+(R?-h*.035:holding?h*.012:0)+Math.sin(T*(R?41:29)+1)*sh*.8];
+    if(holding)hand[1]+=Math.sin(T*16)*1.2;
+    tip=[tip[0]+side*w*.05,tip[1]]}
   else if(!menu&&st==='bite'){const j=biteAge<.25?Math.sin(biteAge*60)*(1-biteAge/.25)*3:0;hand=[hand[0]+j,hand[1]-Math.abs(j)*.6]}
   if(happy){hand=[hand[0],hand[1]-Math.abs(Math.sin(T*6))*3]}
   const ctrl=[lerp(hand[0],tip[0],.45)-2,lerp(hand[1],tip[1],.45)+bend*h*.06-h*.02];
@@ -1629,11 +1619,7 @@ function drawFrame(c,w,h,t,menu){
     if(st==='cast'&&!menu){px(c,x-s,y-s*2,s*2,s*2,PAL.red);px(c,x-s,y,s*2,s,PAL.white)}
     else{bobGlow=[x,y,s];px(c,x,y-s*4,1,s*2,PAL.yel);px(c,x-s,y-s*2,s*2+1,s*2,PAL.red);px(c,x-s,y,s*2+1,1,'rgba(255,255,255,.8)');if(!menu&&st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,y+1,s*2+5,1,PAL.white)}}
   // caught fish flying toward the viewer
-  for(const o of sea)if(o.k==='catch'){const p=Math.min(1,o.t/o.dur),e=1-Math.pow(1-p,2),H=o.hgt||1.8,y=Math.sin(Math.PI*p)*H+p*1.2,q=proj(lerp(o.x,1.2,e),y,lerp(o.z,2.2,e));
-    // 물방울 꼬리
-    for(let i=1;i<=6;i++){const pp=Math.max(0,p-i*.035),ee=1-Math.pow(1-pp,2),qq=proj(lerp(o.x,1.2,ee),Math.sin(Math.PI*pp)*H+pp*1.2,lerp(o.z,2.2,ee));c.fillStyle=`rgba(225,245,255,${.75-i*.11})`;const r=Math.max(1,Math.round(qq[2]*.03*(1-i*.12)));c.fillRect(Math.round(qq[0]-r/2),Math.round(qq[1]-r/2),r,r)}
-    const sc=1+Math.sin(Math.PI*p)*.25;drawSprite(c,fishSprite(o.f,Math.min(w*.75,o.L*q[2]*sc)),q[0],q[1],p>.5,Math.sin(p*Math.PI*2*(o.spin||1))*.9)}
-  if(BURST&&BURST.t<.8){const b=BURST.t/.8,cx=w*.5,cy=h*.42,R0=Math.min(w,h)*(.12+b*.35);c.save();c.globalAlpha=1-b;for(let i=0;i<14;i++){const a=i/14*Math.PI*2+b;const x=cx+Math.cos(a)*R0,y=cy+Math.sin(a)*R0*.7;c.fillStyle=i%2?'#ffd23f':'#ffffff';c.fillRect(Math.round(x),Math.round(y),Math.max(2,Math.round(4*(1-b))),Math.max(2,Math.round(4*(1-b))))}c.restore()}
+  for(const o of sea)if(o.k==='catch'){const p=Math.min(1,o.t/o.dur),q=proj(lerp(o.x,1.2,p),Math.sin(Math.PI*p)*1.8+p*1.2,lerp(o.z,2.2,p));drawSprite(c,fishSprite(o.f,Math.min(w*.6,o.L*q[2])),q[0],q[1],false,Math.sin(p*12)*.3)}
   // aim marker on the water
   drawWeatherFront(c,w,h,t);
   applyTOD(c,w,h,t,TD,bobGlow);
@@ -2327,7 +2313,7 @@ function finish(ok,kind){
     if(!seen)fish=null;
   }
   save.log=save.log.slice(0,20);store();tripCheck();
-  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';resShow(ok);
+  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';r.classList.add('on');
   const rc=$('rc');if(rc&&f.kind!=='earth')fishCanvas(rc,f,!ok&&!f.kind,220,100);
   renderSide();
 }
@@ -2400,10 +2386,7 @@ function hud(){
   {const ov=$('ov');ov.classList.toggle('on',cOn);if(cOn){ov.querySelector('.g i').style.width=g+'%';ov.querySelector('.rt').classList.toggle('off',!tOn);const vt=ov.querySelector('.t');vt.classList.toggle('warn',tOn&&tens>70);vt.querySelector('i').style.width=(tOn?Math.min(100,tens):0)+'%';ov.querySelector('.tm i').style.width=((1-clock/LIMIT)*100)+'%'}}$('cval').textContent=cOn?Math.ceil(LIMIT-clock)+'초':'–';
 }
 
-function resShow(ok){const r=$('res'),d=ok?RES_DELAY():0;resGate=T+d;if(!d){r.classList.add('on');return}r.classList.remove('on');setTimeout(()=>{if(st==='result')r.classList.add('on')},d*1000)}
-let resGate=0;const RES_DELAY=()=>{const o=sea.find(x=>x.k==='catch');return o?Math.min(1.3,o.dur*.8):.2};
 function press(){
-  if(st==='result'&&T<resGate)return;
   if(st==='result'&&$('res').classList.contains('on')){$('res').classList.remove('on');hint.textContent='';sfx.click&&sfx.click();return}
   if(st==='idle'||st==='result')startAim();
   else if(st==='aim')cast();
@@ -2751,7 +2734,7 @@ const LAKE_P=[['ymo',.01],['scs',.04],['sng',.06],['bng',.09]];
     ${rec&&d.n>n?'<span class="badge">개인 최고 기록!</span>':d.n===n?'<span class="badge">도감 신규 등록!</span>':''}${f.id==='smelt'?`<div class="smbar"><i style="width:${Math.min(100,save.smelt.n/(save.smelt.n<100?100:300)*100)}%"></i><span>${save.smelt.n<100?`방한복까지 ${save.smelt.n}/100`:save.smelt.n<300?`액자까지 ${save.smelt.n}/300`:`빙어 ${save.smelt.n}마리 · 축제 완주!`}</span></div>`:''}${extra}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
   const b=bobPos();splash(b[0],b[1],b[2],14);flyCatch();buzz(full?[30,40,30,40,60]:[30,40,30]);setTimeout(()=>questEvent('catch',f,best),900);sfx.catch(full||f.id!=='smelt');setTimeout(()=>sfx.coin(),650);
   save.log=save.log.slice(0,20);smeltIceCheck();store();tripCheck();
-  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';resShow(ok);
+  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';r.classList.add('on');
   const rc=$('rc');if(rc)fishCanvas(rc,f,false,220,100);
   renderSide();smeltChip()}}
 /* 얼음 호수: 의자에 앉아 짧은 견짓대로 바로 앞 구멍에 드리우기 */
@@ -2760,7 +2743,7 @@ function drawLakeAngler(c,w,h,t,bq,showB){const k=Math.max(2,Math.min(Math.round
   const lk=LOOKS.some(l=>l.id===save.look)?save.look:'basic',im=angSpr(lk+'f');
   const happy=st==='result'&&mood==='happy',sad=st==='result'&&mood!=='happy';
   const cx=Math.round(hq[0]-W*.95),feet=Math.round(Math.min(h-k*3,hq[1]+k*2)),x0=cx-(W>>1);
-  const bob=happy?-Math.round(Math.abs(Math.sin(T*6))*k*(T-resT<1.4?5:2)):(Math.sin(T*2.2)>.6?-1:0);
+  const bob=happy?-Math.round(Math.abs(Math.sin(T*6))*k*2):(Math.sin(T*2.2)>.6?-1:0);
   const y0=feet-H+k*4+bob;ANG_BASE=[x0+22*k,y0+27*k];
   // 의자(캐릭터 뒤)
   const sy=y0+27*k;px(c,x0+4*k,sy,22*k,2*k,'#4fc0b0');px(c,x0+4*k,sy+2*k,22*k,k,'#2a8a80');px(c,x0+5*k,sy+3*k,k,feet-sy-2*k,'#2a8a80');px(c,x0+24*k,sy+3*k,k,feet-sy-2*k,'#2a8a80');
@@ -2771,10 +2754,10 @@ function drawLakeAngler(c,w,h,t,bq,showB){const k=Math.max(2,Math.min(Math.round
   if(sad){px(c,x0+12*k,y0+16*k,6*k,k,'rgba(40,60,90,.35)')}
   // 짧은 견짓대: 오른손(화면 오른쪽) → 구멍 위
   const bite=st==='bite',fight=st==='fight';let hand=[x0+24*k,y0+25*k];
-  let lsw=0;if(fight){lsw=run>0?Math.sin(T*30)*k*.8+k*3:Math.sin(T*(holding?3.4:2))*k*(holding?4:2);hand=[hand[0]+lsw,hand[1]-(holding?k+Math.max(0,Math.sin(T*6.4))*k*2:0)]}
+  if(fight)hand=[hand[0]+Math.sin(T*(run>0?30:18))*k*.6,hand[1]-(holding?k:0)];
   if(happy)hand=[hand[0],hand[1]-k*2];
   let dip=0;if(bite)dip=Math.abs(Math.sin(biteAge*26))*k*2.5;else if(fight)dip=k*2+Math.abs(Math.sin(T*(run>0?16:9)))*k*2;else if(st==='wait')dip=nib*k*2;
-  const tip=[Math.round(hq[0])-1+Math.round(lsw*.6),Math.round(hq[1]-Math.max(k*10,h*.05))+dip];
+  const tip=[Math.round(hq[0])-1,Math.round(hq[1]-Math.max(k*10,h*.05))+dip];
   if(showB){c.fillStyle='rgba(255,255,255,.85)';for(let y=Math.round(tip[1]);y<Math.round(hq[1]);y++)c.fillRect(Math.round(tip[0]),y,1,1)}
   if(showB&&st!=='cast'){const fx=Math.round(hq[0])-1,fy=Math.round(hq[1])+(bite?Math.round(Math.abs(Math.sin(biteAge*24))*2):fight?2:0);c.fillStyle='#ffffff';c.fillRect(fx-1,fy-3,2,2);c.fillStyle='#e04040';c.fillRect(fx-1,fy-5,2,2)}
   angLine(c,hand,tip,Math.max(1,k-1),'#3a8a3a');const r0=[lerp(hand[0],tip[0],.75),lerp(hand[1],tip[1],.75)];angLine(c,r0,tip,1,'#e04040');
