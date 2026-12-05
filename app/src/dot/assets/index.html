@@ -1238,7 +1238,7 @@ function bobPos(){
   if(st==='wait'){const s=Math.exp(-landAge*4);y+=Math.abs(Math.sin(landAge*13))*.16*s;y-=nib*.11}
   if(st==='bite'){const a=biteAge,dv=a<.12?a/.12:1;y-=dv*.16+Math.sin(a*21)*.06*dv}
   if(SPOT().lake&&st!=='cast'){x=bx0;z=bz0;y=0;if(st==='bite')y=-.05-Math.abs(Math.sin(biteAge*24))*.06;if(st==='fight')y=-.08-Math.abs(Math.sin(T*(run>0?14:8)))*.06;if(st==='wait')y=-nib*.06;return[x,y,z,0,0]}
-  if(st==='fight'){const k=gauge/100;z=lerp(bz0,1.2,k*.75)+FM.z+Math.sin(T*(run>0?7:2.3))*(run>0?.08:.04);x=bx0+FM.x+Math.sin(T*(run>0?11:3))*(run>0?.06:.03);y=wave(x,z,T)-.12}
+  if(st==='fight'){const k=Math.min(1,gauge/100),e=1-Math.pow(1-k,1.6),q=1-k*.75;z=lerp(bz0,1.72,e)+FM.z*q+Math.sin(T*(run>0?7:2.3))*(run>0?.08:.04)*q;x=bx0+FM.x*q+Math.sin(T*(run>0?11:3))*(run>0?.06:.03)*q;y=wave(x,z,T)-.12}
   return[x,y,z,0,0]}
 /* 파이팅 중 고기 움직임: 좌우로 방향을 틀며 내달리고, 차고 나갈 때는 크게 휘젓는다 */
 const FM={x:0,z:0,tx:0,tz:0,vx:0,t:0,face:1};
@@ -1687,7 +1687,7 @@ function drawFrame(c,w,h,t,menu){
   else if(SPv.lake){drawLakeAngler(c,w,h,t,bq,showB)}
   else{drawSharkFin(c);drawAnglerBody(c,w,h,hand);drawRodPx(c,hand,ctrl,tip,R,T,st==='fight'&&holding,true,true);drawAnglerArms(c,hand,qb(hand,ctrl,tip,.07))}
   // bobber
-  if(showB&&!SPv.lake){const s=Math.max(1,Math.round(sc*.09)),x=Math.round(bq[0]),y=Math.round(bq[1]);
+  if(showB&&!SPv.lake){const s=Math.max(1,Math.min(Math.round(sc*.09),Math.round(proj(1.2,0,.9)[2]*.09))),x=Math.round(bq[0]),y=Math.round(bq[1]);
     if(st==='cast'&&!menu){px(c,x-s,y-s*2,s*2,s*2,PAL.red);px(c,x-s,y,s*2,s,PAL.white)}
     else{bobGlow=[x,y,s];px(c,x,y-s*4,1,s*2,PAL.yel);px(c,x-s,y-s*2,s*2+1,s*2,PAL.red);px(c,x-s,y,s*2+1,1,'rgba(255,255,255,.8)');if(!menu&&st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,y+1,s*2+5,1,PAL.white)}}
   // caught fish flying toward the viewer
