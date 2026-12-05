@@ -1401,7 +1401,7 @@ const LOOKS=[
   {id:'shark',name:'상어 후드',desc:'이빨 달린 상어 잠옷',cond:'상어 4종 모두 낚기',ok:()=>lkSharkN()>=4,prog:()=>`${lkSharkN()} / 4종`},
   {id:'king',name:'낚시왕',desc:'보석 왕관과 보라 망토',cond:'도감 50종 채우기',ok:()=>lkDexN()>=50,prog:()=>`${Math.min(lkDexN(),50)} / 50종`},
   {id:'winter',name:'빙어 축제 방한복',desc:'귀달이 털모자와 주황 패딩 · 겨울 축제 한정',cond:'빙어 100마리 낚기 (빙어 축제)',ok:()=>((save.smelt&&save.smelt.n)||0)>=100,prog:()=>`${Math.min((save.smelt&&save.smelt.n)||0,100)} / 100마리`},
-  {id:'dino',name:'공룡 옷',desc:'뿔 달린 초록 공룡 잠옷 · 꼬리까지!',cond:'1,000코인으로 구매',price:1000,ok:()=>!!(save.lkBuy&&save.lkBuy.dino)},
+  {id:'dino',name:'공룡 후드',desc:'뿔 달린 초록 공룡 후드 · 꼬리까지!',cond:'1,000코인으로 구매',price:1000,ok:()=>!!(save.lkBuy&&save.lkBuy.dino)},
   {id:'frog',name:'개구리 우비',desc:'눈 달린 초록 후드 우비',cond:'800코인으로 구매',price:800,ok:()=>!!(save.lkBuy&&save.lkBuy.frog)}];
 function catInfo(){const L=CAT_LV[save.catLv],N=CAT_LV[save.catLv+1];
   return `<p class="tip">🐾 친구랑 같이 낚시하는 방에서 옆 사람이 고기를 낚으면, 가끔 달려가 <b>진짜로 훔쳐 와요</b>. 보스는 절대 안 건드려요.</p>
@@ -1903,8 +1903,8 @@ function claimQuest(i){const q=save.quest.list[i];if(!q||q.claimed||q.have<q.nee
 /* ---------- 작은 알림 ---------- */
 let toastT=null;function toast(msg,ms=2600){const el=$('toast');if(!el)return;el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms)}
 /* ================= 낚시터 ================= */
-/* ---------- 겨울 빙어 축제 (12/15 ~ 2/28, 한국 시간) ---------- */
-const SMELT_ON=()=>{if(window.SMELT_FORCE)return true;const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1,dd=d.getUTCDate();return (m===12&&dd>=15)||m===1||m===2};
+/* ---------- 겨울 빙어 축제 (12/21 ~ 2/28, 한국 시간) ---------- */
+const SMELT_ON=()=>{if(window.SMELT_FORCE)return true;const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1,dd=d.getUTCDate();return (m===12&&dd>=21)||m===1||m===2};
 const SMELT_END=()=>{const d=new Date(Date.now()+9*3600e3),y=d.getUTCFullYear()+(d.getUTCMonth()===11?1:0);const e=Date.UTC(y,2,1)-9*3600e3;return Math.max(0,Math.ceil((e-Date.now())/864e5))};
 const SPOTS=[
   {id:'pier',name:'방파제',ico:'🏗️',need:0,price:0,desc:'콘크리트 방파제. 여러 어종이 고르게 나오는 초보자용 낚시터예요.',best:'전갱이·고등어·볼락·우럭·망둥어·숭어·오징어',mul:{ycn:1.5,brm:1.5,mun:.8,bsa:.3,kcs:.1,csa:.001,gsa:.001,agu:.2,jbe:.001,bbr:.2,cgj:.6,bjr:.6,md:1.5,jeo:1.5,sn:1.5,mn:.5,dg:.4,ns:.5,hd:.5,dgb:.3,ddm:.2,hsc:.05,gbc:.2,dwo:.2},land:'pier'},
@@ -1922,7 +1922,7 @@ const SPOTS=[
     mul:{},other:.08,land:'coral',boat:'small',sea:['#6fe0d8','#48ccc8','#2fb4b8','#2398a8','#1a7e96','#136682']},
   {id:'volc',name:'화산섬',ico:'🌋',isle:'volc',need:6000,price:800,fee:40,trip:10,desc:'불꽃이 튀는 화산섬 앞바다(출조비 40코인, 10번). 깊은 바다의 괴상한 고기와 대왕바리, 산갈치가 올라와요.',best:'금눈돔·눈볼대·초롱아귀·대왕바리·산갈치(전설)',
     mul:{},other:.06,land:'volc',fore:'rock',ember:true,amp:1.2,tr:1.2,sea:['#5a6a8a','#46587a','#38486a','#2c3a5c','#22304e','#1a2642']},
-  {id:'lake',name:'얼음 호수',ico:'❄️',isle:'lake',need:0,price:0,season:true,lake:true,desc:'겨울 한정 빙어 축제(12/15~2/28)! 꽁꽁 언 호수의 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이 낚아요. 출조비 없음.',best:'빙어 · 붕어 · 송어 · 산천어(희귀) · 열목어(전설)',
+  {id:'lake',name:'얼음 호수',ico:'❄️',isle:'lake',need:0,price:0,season:true,lake:true,desc:'겨울 한정 빙어 축제(12/21~2/28)! 꽁꽁 언 호수의 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이 낚아요. 출조비 없음.',best:'빙어 · 붕어 · 송어 · 산천어(희귀) · 열목어(전설)',
     mul:{},land:'ice',fore:'pier',snow:true,sea:['#eef6fa','#e2eff6','#d6e8f2','#c9e0ec','#bdd7e6','#b0cee0']}];
 if(!SPOTS.some(s=>s.id===save.spot)||(save.spot==='lake'&&!SMELT_ON()))save.spot='pier';
 if(!save.spotsOwn||typeof save.spotsOwn!=='object')save.spotsOwn={};
@@ -1935,7 +1935,7 @@ function spotMul(f){const s=SPOT();if(s.lake)return f.isle==='lake'?1:0;if(f.isl
 const spotSkew=()=>SPOT().skew||1.8;
 let tripEnd=false;
 function goSpot(id){const s=SPOTS.find(x=>x.id===id);if(!s)return false;
-  if(!spotOpen(s)){toast(s.season?'❄ 빙어 축제는 12월 15일부터 2월 말까지 열려요':'아직 열리지 않은 낚시터예요');return false}
+  if(!spotOpen(s)){toast(s.season?'❄ 빙어 축제는 12월 21일부터 2월 말까지 열려요':'아직 열리지 않은 낚시터예요');return false}
   if(s.lake&&ROOM&&ROOM.code){toast('같이 낚시 방에서는 얼음 호수에 갈 수 없어요');return false}
   if(s.night&&!isNight()){toast('집어등 배는 밤(20시~새벽 5시)에만 나가요');return false}
   if(s.fee&&!(save.trip.spot===s.id&&save.trip.left>0)){if(save.coins<s.fee){toast(`출조비 ${s.fee}코인이 부족해요`);return false}save.coins-=s.fee;save.trip={spot:s.id,left:s.trip};sfx.coin();toast(`${s.ico} ${s.name} 출조! ${s.trip}번 던질 수 있어요`)}
@@ -1946,7 +1946,7 @@ function tripCheck(){if(!tripEnd)return;tripEnd=false;const s=SPOT();save.spot='
 function renderSpot(){const c=$('spotChip');if(!c)return;const s=SPOT(),v=`${s.ico} ${s.name}${s.fee?` ${save.trip.left}회`:''}`;if(c.textContent!==v)c.textContent=v}
 function renderSpotList(){const el=$('spotList');if(!el)return;const night=isNight();
   el.innerHTML=SPOTS.map(s=>{const open=spotOpen(s),cur=save.spot===s.id,tripOn=s.fee&&save.trip.spot===s.id&&save.trip.left>0,closedNow=s.night&&!night;
-    let btn;if(s.season&&!open)btn=`<button type="button" class="buy" disabled>❄ 12월 15일에 열려요</button>`;else if(!open)btn=`<button type="button" class="buy" data-buyspot="${s.id}" ${save.coins>=s.price?'':'disabled'}>점수 ${s.need.toLocaleString('ko-KR')} 달성 또는 ${s.price}코인으로 열기</button>`;
+    let btn;if(s.season&&!open)btn=`<button type="button" class="buy" disabled>❄ 12월 21일에 열려요</button>`;else if(!open)btn=`<button type="button" class="buy" data-buyspot="${s.id}" ${save.coins>=s.price?'':'disabled'}>점수 ${s.need.toLocaleString('ko-KR')} 달성 또는 ${s.price}코인으로 열기</button>`;
     else if(cur)btn=`<button type="button" class="buy on" data-gospot="${s.id}">여기서 낚시하기${tripOn?` (남은 ${save.trip.left}번)`:''}</button>`;
     else if(closedNow)btn=`<button type="button" class="buy" disabled>밤에만 갈 수 있어요</button>`;
     else btn=`<button type="button" class="buy" data-gospot="${s.id}">${tripOn?`이어서 낚시 (남은 ${save.trip.left}번)`:s.fee?`출조비 ${s.fee}코인 내고 가기`:'여기로 가기'}</button>`;
@@ -2822,7 +2822,7 @@ function drawLakeAngler(c,w,h,t,bq,showB){const k=Math.max(2,Math.min(Math.round
   const lh=[x0+7*k,y0+26*k];px(c,lh[0]-k,lh[1]-k,k*3,k*3,'#2a1e24');px(c,lh[0]-k+1,lh[1]-k+1,k*3-2,k*3-2,'#ffd6b2')}
 /* ---------- 이벤트 공지 (예고 / 오픈) ---------- */
 function smeltSeason(){const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1,y=m<=2?d.getUTCFullYear()-1:d.getUTCFullYear();
-  return{id:'smelt'+y,start:Date.UTC(y,11,15)-9*3600e3,end:Date.UTC(y+1,2,1)-9*3600e3,y}}
+  return{id:'smelt'+y,start:Date.UTC(y,11,21)-9*3600e3,end:Date.UTC(y+1,2,1)-9*3600e3,y}}
 function evPhase(){const S=smeltSeason(),now=Date.now();if(window.SMELT_FORCE||(now>=S.start&&now<S.end))return{...S,ph:'open'};if(now>=S.start-14*864e5&&now<S.start)return{...S,ph:'pre'};return null}
 let EVCUR=null;
 function evDrawOpen(){const cv=$('evArt'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;const w=240,h=110;
@@ -2877,8 +2877,9 @@ function evWanted(){const E=evPhase();if(!E)return null;save.evSeen=save.evSeen|
   if(busy)return;const E=evWanted();clearInterval(iv);if(E)evShow(E)},700)}
 /* ================= 공지사항 ================= */
 const NOTICES=[
-  {id:9,date:'2026-12-04',tag:'업데이트',title:'v7.7 우편함 · 쿠폰 · 새 펫 · 공룡 옷',body:'• 공지사항과 우편함이 생겼어요 (홈 오른쪽 위 📢 ✉️)\n• 우편함에서 쿠폰을 등록하면 낚시대·펫을 받을 수 있어요\n• 새 펫 강아지·수달·펭귄! 펫마다 능력이 달라요\n• 상점 › 🎒 내 장비 › 캐릭터에 「공룡 옷」 추가'},
-  {id:8,date:'2026-12-02',tag:'이벤트',title:'❄ 겨울 빙어 축제 (12/15 ~ 2/28)',body:'겨울 한정 낚시터 「얼음 호수」가 열려요!\n• 빙어는 한 번에 최대 5마리 줄줄이\n• 붕어·송어·산천어, 전설의 열목어까지\n• 빙어 100마리: 빙어 축제 방한복\n• 빙어 300마리: 1,000코인 + 어항 「얼음 호수」 액자\n• 빙어 20마리마다 고양이 간식 빙어 튀김'},
+  {id:10,date:'2026-12-05',tag:'안내',title:'❄ 빙어 축제 일정 변경 (12/21 오픈)',body:'겨울 빙어 축제가 12월 15일에서 12월 21일로 미뤄졌어요.\n기다려 주신 모든 분께 우편함으로 🎁 랜덤 펫을 보내드렸어요.\n• 축제 기간: 12월 21일 ~ 2월 28일\n• 이미 모든 펫이 있다면 1,000코인으로 드려요'},
+  {id:9,date:'2026-12-04',tag:'업데이트',title:'v7.7 우편함 · 쿠폰 · 새 펫 · 공룡 후드',body:'• 공지사항과 우편함이 생겼어요 (홈 오른쪽 위 📢 ✉️)\n• 우편함에서 쿠폰을 등록하면 낚시대·펫을 받을 수 있어요\n• 새 펫 강아지·수달·펭귄! 펫마다 능력이 달라요\n• 상점 › 🎒 내 장비 › 캐릭터에 「공룡 옷」 추가'},
+  {id:8,date:'2026-12-02',tag:'이벤트',title:'❄ 겨울 빙어 축제 (12/21 ~ 2/28)',body:'겨울 한정 낚시터 「얼음 호수」가 열려요!\n• 빙어는 한 번에 최대 5마리 줄줄이\n• 붕어·송어·산천어, 전설의 열목어까지\n• 빙어 100마리: 빙어 축제 방한복\n• 빙어 300마리: 1,000코인 + 어항 「얼음 호수」 액자\n• 빙어 20마리마다 고양이 간식 빙어 튀김'},
   {id:7,date:'2026-12-02',tag:'안내',title:'자동 업데이트 안내',body:'새 버전이 나오면 게임을 켤 때 업데이트 창이 떠요.\n플레이 스토어에서 설치한 앱에서만 동작해요. APK로 설치하셨다면 앱을 지우고 테스트 참여 링크로 다시 설치해 주세요.'},
   {id:6,date:'2026-12-01',tag:'업데이트',title:'랭킹 누적 점수 탭 · 캐스팅 거리',body:'• 랭킹에 지금까지 모은 점수로 겨루는 「누적 점수」 탭\n• 던지면 찌가 날아가는 동안 비거리가 표시돼요\n• 낚시대와 강화 단계에 따라 더 멀리 날아가요'},
   {id:5,date:'2026-12-01',tag:'업데이트',title:'홈 화면 · 내 장비',body:'• 홈 화면이 탭바 형식으로 바뀌었어요\n• 왼쪽 위 유저 박스를 누르면 🎒 내 장비에서 낚시대·캐릭터·펫·스킨을 한곳에서 관리해요'},
@@ -2895,17 +2896,19 @@ $('noticeList').addEventListener('click',e=>{const it=e.target.closest('.nitem')
 /* ================= 우편함 · 쿠폰 ================= */
 const KST0=s_=>Date.parse(s_+'T00:00:00+09:00');
 const MAIL_SEED=[
+  {id:'smelt-delay',at:'2026-12-05',until:'2027-01-10',ico:'🙇',from:'보이흐피힝 팀',title:'빙어 축제 일정 변경 · 사과 선물',body:'겨울 빙어 축제가 12월 15일에서 12월 21일로 미뤄졌어요.\n기다리게 해서 정말 미안해요! 사과의 마음으로 랜덤 펫을 보내드려요 🎲',gift:{randPet:1,chum:3}},
   {id:'thx-tester',at:'2026-12-01',until:'2027-03-01',ico:'🎁',from:'보이흐피힝 팀',title:'테스터 감사 선물',body:'테스트에 참여해 주셔서 정말 고마워요!',gift:{coins:500,chum:3}},
   {id:'cpn-thunder',at:'2026-12-01',ico:'🎟',from:'보이흐피힝 팀',title:'낚시대 쿠폰 선물',body:'우편함 위 쿠폰 등록 칸에 아래 번호를 넣어 보세요.\n⚡ 천둥번개 썬더볼트 낚시대를 드려요!',code:'THUNDER-BOLT'},
   {id:'cpn-penguin',at:'2026-12-01',ico:'🎟',from:'보이흐피힝 팀',title:'펫 쿠폰 선물',body:'쿠폰 전용 펫 🐧 펭귄을 받을 수 있는 쿠폰이에요.',code:'HELLO-PENGUIN'},
-  {id:'cpn-gold',at:'2026-12-15',ico:'❄️',from:'보이흐피힝 팀',title:'빙어 축제 기념 쿠폰',body:'축제 오픈 기념! 🐉 황금용왕 골든드래곤 낚시대 쿠폰이에요.',code:'GOLDEN-DRAGON'},
+  {id:'cpn-gold',at:'2026-12-21',ico:'❄️',from:'보이흐피힝 팀',title:'빙어 축제 기념 쿠폰',body:'축제 오픈 기념! 🐉 황금용왕 골든드래곤 낚시대 쿠폰이에요.',code:'GOLDEN-DRAGON'},
   {id:'xmas-2026',at:'2026-12-25',until:'2027-01-10',ico:'🎄',from:'보이흐피힝 팀',title:'메리 크리스마스!',body:'따뜻한 연말 보내세요 🎅',gift:{coins:1000,chum:5}},
   {id:'ny-2027',at:'2027-01-01',until:'2027-01-31',ico:'🎍',from:'보이흐피힝 팀',title:'새해 복 많이 받으세요',body:'올해도 대물 가득하세요!',gift:{coins:1000,chum:3}}];
-const COUPONS={'THUNDERBOLT':{name:'썬더볼트 낚시대',gift:{rod:'thunder'}},'GOLDENDRAGON':{name:'골든드래곤 낚시대',gift:{rod:'gold'}},'HELLOPENGUIN':{name:'펭귄 펫',gift:{pet:'penguin'}},'HELLODOGGY':{name:'강아지 펫',gift:{pet:'dog'}},'BOIHTHANKS':{name:'감사 코인',gift:{coins:300,chum:2}},'DINOROAR':{name:'공룡 옷',gift:{look:'dino'}}};
+const COUPONS={'THUNDERBOLT':{name:'썬더볼트 낚시대',gift:{rod:'thunder'}},'GOLDENDRAGON':{name:'골든드래곤 낚시대',gift:{rod:'gold'}},'HELLOPENGUIN':{name:'펭귄 펫',gift:{pet:'penguin'}},'HELLODOGGY':{name:'강아지 펫',gift:{pet:'dog'}},'BOIHTHANKS':{name:'감사 코인',gift:{coins:300,chum:2}},'DINOROAR':{name:'공룡 후드',gift:{look:'dino'}}};
 save.mail=Array.isArray(save.mail)?save.mail:[];save.cpnUsed=save.cpnUsed||{};save.rodsOwn=save.rodsOwn||{};save.lkBuy=save.lkBuy||{};
+function petRand(g){const pool=PETS.filter(p=>!petOwned(p.id));const o={...g};delete o.randPet;if(pool.length)o.pet=pool[Math.floor(Math.random()*pool.length)].id;else o.coins=(o.coins||0)+1000;return o}
 function mailSync(){const now=Date.now(),have=new Set(save.mail.map(m=>m.id));let added=0;
   save.mailSeen=save.mailSeen||{};
-  for(const m of MAIL_SEED){if(!have.has(m.id)&&!save.mailSeen[m.id]&&now>=KST0(m.at)&&(!m.until||now<KST0(m.until))){save.mailSeen[m.id]=1;save.mail.unshift({id:m.id,ico:m.ico,from:m.from,title:m.title,body:m.body,gift:m.gift||null,code:m.code||null,t:KST0(m.at),got:false});added++}}
+  for(const m of MAIL_SEED){if(!have.has(m.id)&&!save.mailSeen[m.id]&&now>=KST0(m.at)&&(!m.until||now<KST0(m.until))){save.mailSeen[m.id]=1;save.mail.unshift({id:m.id,ico:m.ico,from:m.from,title:m.title,body:m.body,gift:m.gift&&m.gift.randPet?petRand(m.gift):(m.gift||null),code:m.code||null,t:KST0(m.at),got:false});added++}}
   // 매주 월요일 감사 선물
   const d=new Date(now+9*3600e3),dow=(d.getUTCDay()+6)%7,mon=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-dow)),wk='wk-'+mon.toISOString().slice(0,10);
   if(!have.has(wk)&&!save.mailSeen[wk]&&now>=KST0('2026-12-07')){save.mailSeen[wk]=1;save.mail.unshift({id:wk,ico:'💌',from:'보이흐피힝 팀',title:'이번 주 감사 선물',body:'이번 주도 함께 낚시해 줘서 고마워요!',gift:{coins:200,chum:1},t:now,got:false});added++}
@@ -3367,7 +3370,7 @@ setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
     const bs=BAITS.filter(b=>b.price>0);$('baitShop').querySelectorAll('.item').forEach((d,i)=>{const b=bs[i];if(!b)return;d.dataset.tag=`🪙${b.price} · 보유 ${save.baits[b.id]}`});
     $('dex').querySelectorAll('.card').forEach(d=>{const f=FISH.find(x=>x.id===(d.querySelector('canvas')||{}).dataset?.id);if(!f)return;const r=save.dex[f.id];d.dataset.tag=r?`${r.n}마리 · ${r.best.toFixed(r.best<.1?3:1)}kg`:'???'});
     $('spotList').querySelectorAll('.spot').forEach((d,i)=>{const sp=SPOTS[i];if(!sp)return;const open=spotOpen(sp);
-      d.dataset.tag=save.spot===sp.id&&SPOT().id===sp.id?'지금 여기':sp.season&&!open?'❄ 12/15 오픈':sp.season?`❄ 겨울 한정 D-${SMELT_END()}`:!open?`🔒 ${fmt(sp.need)}점`:sp.night&&!isNight()?'🌙 밤에만':sp.fee?`출조 🪙${sp.fee}`:'갈 수 있음'});}
+      d.dataset.tag=save.spot===sp.id&&SPOT().id===sp.id?'지금 여기':sp.season&&!open?'❄ 12/21 오픈':sp.season?`❄ 겨울 한정 D-${SMELT_END()}`:!open?`🔒 ${fmt(sp.need)}점`:sp.night&&!isNight()?'🌙 밤에만':sp.fee?`출조 🪙${sp.fee}`:'갈 수 있음'});}
   const rs=renderSide;renderSide=function(){rs.apply(this,arguments);try{tags()}catch(e){}refresh()};
   const rb=renderBaitShop;renderBaitShop=function(){rb.apply(this,arguments);try{tags()}catch(e){}refresh()};
   const rl=renderSpotList;renderSpotList=function(){rl.apply(this,arguments);try{tags()}catch(e){}refresh()};
