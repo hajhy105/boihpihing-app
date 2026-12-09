@@ -53,11 +53,29 @@ android {
             buildConfigField 'String', 'AD_BANNER', '"ca-app-pub-3940256099942544/9214589741"'
             buildConfigField 'String', 'AD_REWARDED', '"ca-app-pub-3940256099942544/5224354917"'
         }
+        // 시즌2 「보이흐피힝: 전국 낚시 탐험」 — 새 앱, 새 패키지(Play Console 2026-12-10 생성)
+        explore {
+            dimension 'style'
+            applicationId 'com.boihpihing.explore'
+            versionCode 1
+            versionName '8.2'
+            resValue 'string', 'app_name', '보이흐피힝 전국 탐험'
+            // AdMob 테스트 ID — 출시 전에 시즌2용 광고 ID로 바꾼다
+            manifestPlaceholders = [admobAppId: 'ca-app-pub-3940256099942544~3347511713']
+            buildConfigField 'String', 'AD_BANNER', '"ca-app-pub-3940256099942544/9214589741"'
+            buildConfigField 'String', 'AD_REWARDED', '"ca-app-pub-3940256099942544/5224354917"'
+        }
     }
 
     sourceSets {
         store {
             assets.srcDirs = ['src/dot/assets']
+        }
+        // 시즌2: 스토어 빌드와 같은 앱 코드(광고·업데이트), 게임 파일만 시즌2
+        explore {
+            assets.srcDirs = ['src/explore/assets']
+            java.srcDirs = ['src/store/java']
+            manifest.srcFile 'src/store/AndroidManifest.xml'
         }
     }
 
@@ -93,4 +111,8 @@ dependencies {
     storeImplementation 'com.google.android.ump:user-messaging-platform:3.2.0'
     // 인앱 업데이트(스토어 빌드만): 새 버전이 있으면 게임 시작 때 업데이트 화면
     storeImplementation 'com.google.android.play:app-update:2.1.0'
+    // 시즌2(explore)도 스토어 빌드와 같은 광고·업데이트 라이브러리
+    exploreImplementation 'com.google.android.gms:play-services-ads:25.4.0'
+    exploreImplementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+    exploreImplementation 'com.google.android.play:app-update:2.1.0'
 }

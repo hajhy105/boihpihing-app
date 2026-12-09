@@ -30,25 +30,27 @@ jobs:
           curl -fsSL -o app/src/dot/assets/fonts/Jua-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/jua/Jua-Regular.ttf || echo "글꼴 내려받기 실패"
           curl -fsSL -o app/src/dot/assets/fonts/GowunDodum-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/gowundodum/GowunDodum-Regular.ttf || echo "글꼴 내려받기 실패"
           curl -fsSL -o app/src/dot/assets/fonts/OFL.txt https://raw.githubusercontent.com/google/fonts/main/ofl/jua/OFL.txt || echo "글꼴 내려받기 실패"
+          mkdir -p app/src/explore/assets/fonts && cp app/src/dot/assets/fonts/* app/src/explore/assets/fonts/ || true
           python3 - <<'PY'
-          p='app/src/dot/assets/index.html'
-          s=open(p,encoding='utf-8').read()
           import re
-          s=re.sub(r'<link rel="preconnect"[^>]*>\s*','',s)
-          s=re.sub(r'<link href="https://fonts.googleapis.com[^>]*>','<style>@font-face{font-family:Jua;src:url(fonts/Jua-Regular.ttf)}@font-face{font-family:"Gowun Dodum";src:url(fonts/GowunDodum-Regular.ttf)}</style>',s)
-          open(p,'w',encoding='utf-8').write(s)
+          for p in ['app/src/dot/assets/index.html','app/src/explore/assets/index.html']:
+              s=open(p,encoding='utf-8').read()
+              s=re.sub(r'<link rel="preconnect"[^>]*>\s*','',s)
+              s=re.sub(r'<link href="https://fonts.googleapis.com[^>]*>','<style>@font-face{font-family:Jua;src:url(fonts/Jua-Regular.ttf)}@font-face{font-family:"Gowun Dodum";src:url(fonts/GowunDodum-Regular.ttf)}</style>',s)
+              open(p,'w',encoding='utf-8').write(s)
           PY
 
       - name: Build debug APK
         env:
           KMA_API_KEY: ${{ secrets.KMA_API_KEY }}
-        run: gradle assembleClassicDebug assembleDotDebug assembleStoreDebug --no-daemon
+        run: gradle assembleClassicDebug assembleDotDebug assembleStoreDebug assembleExploreDebug --no-daemon
 
       - name: Rename APKs
         run: |
           cp app/build/outputs/apk/classic/debug/app-classic-debug.apk boihpihing-${{ github.run_number }}.apk
           cp app/build/outputs/apk/dot/debug/app-dot-debug.apk boihpihing-dot-${{ github.run_number }}.apk
           cp app/build/outputs/apk/store/debug/app-store-debug.apk boihpihing-store-test-${{ github.run_number }}.apk
+          cp app/build/outputs/apk/explore/debug/app-explore-debug.apk boihpihing-explore-test-${{ github.run_number }}.apk
 
       # 구글 플레이 업로드용 AAB. 업로드 키 비밀값이 등록돼 있을 때만 만든다
       - name: Build signed store AAB
@@ -60,8 +62,9 @@ jobs:
           if [ -z "$KS_B64" ]; then echo "업로드 키 비밀값이 없어서 AAB는 건너뜀"; exit 0; fi
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           export UPLOAD_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
-          gradle bundleStoreRelease --no-daemon
+          gradle bundleStoreRelease bundleExploreRelease --no-daemon
           cp app/build/outputs/bundle/storeRelease/app-store-release.aab boihpihing-store-${{ github.run_number }}.aab
+          cp app/build/outputs/bundle/exploreRelease/app-explore-release.aab boihpihing-explore-${{ github.run_number }}.aab
           rm -f "$RUNNER_TEMP/upload.jks"
 
       - uses: actions/upload-artifact@v4
@@ -72,6 +75,8 @@ jobs:
             boihpihing-dot-${{ github.run_number }}.apk
             boihpihing-store-${{ github.run_number }}.aab
             boihpihing-store-test-${{ github.run_number }}.apk
+            boihpihing-explore-${{ github.run_number }}.aab
+            boihpihing-explore-test-${{ github.run_number }}.apk
           if-no-files-found: warn
 
       - name: Publish release (direct download link for phones)
@@ -83,9 +88,13 @@ jobs:
             boihpihing-N.apk = 3D 버전, boihpihing-dot-N.apk = 도트 버전 (둘은 따로 설치돼요)
             boihpihing-store-N.aab = 구글 플레이 업로드용 (휴대폰에 직접 설치하는 파일이 아니에요)
             boihpihing-store-test-N.apk = 스토어 버전 광고 테스트용 (테스트 광고가 나와요. 플레이 스토어 버전을 설치하기 전에 지워야 해요)
+            boihpihing-explore-N.aab = 시즌2 「전국 낚시 탐험」 구글 플레이 업로드용
+            boihpihing-explore-test-N.apk = 시즌2 휴대폰 시험용 (플레이 스토어 버전을 설치하기 전에 지워야 해요)
           files: |
             boihpihing-${{ github.run_number }}.apk
             boihpihing-dot-${{ github.run_number }}.apk
             boihpihing-store-${{ github.run_number }}.aab
             boihpihing-store-test-${{ github.run_number }}.apk
+            boihpihing-explore-${{ github.run_number }}.aab
+            boihpihing-explore-test-${{ github.run_number }}.apk
           fail_on_unmatched_files: false
