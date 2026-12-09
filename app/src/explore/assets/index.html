@@ -654,6 +654,22 @@ body>.toast{position:fixed!important;z-index:300}
 .mcBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .mcBtns button{height:44px;border:3px solid #1b1f2b;box-shadow:0 4px 0 #1b1f2b;border-radius:6px;background:#fff;font:17px Jua,sans-serif;cursor:pointer}
 .mcBtns button:first-child{background:#ffd23f}
+
+/* 시즌2 포인트 방 목록 */
+.ptHead small{font:12px 'Gowun Dodum',sans-serif;color:#5a6b7d;margin-left:6px}
+.room{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border:3px solid #1b1f2b;box-shadow:3px 3px 0 #1b1f2b;padding:8px 10px;margin:0 0 9px}
+.room.cur{background:#fff6cf}
+.room .rico{font-size:26px;text-align:center}
+.room .rtx b{font:17px Jua,sans-serif;font-weight:400;color:#1b1f2b;margin-right:5px}
+.room .rtx p{margin:2px 0 0;font:12px 'Gowun Dodum',sans-serif;color:#4a5a6a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room .rtx p.rfish{color:#1f7a8c}
+.rtag{display:inline-block;font:11px 'Gowun Dodum',sans-serif;color:#fff;background:#8a8a98;padding:1px 6px;vertical-align:2px}
+.rtag.t_rock{background:#6a5040}.rtag.t_boat{background:#3060b0}.rtag.t_sea{background:#1e4a8a}.rtag.t_ika{background:#2a6a4a}
+.room .here{margin-left:4px;font:11px Jua,sans-serif;color:#e8473a}
+.rside{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.rcnt{font:12px 'Gowun Dodum',sans-serif;color:#3d5266;white-space:nowrap}
+.rbtn{min-width:64px;height:34px;border:2px solid #1b1f2b;box-shadow:0 3px 0 #1b1f2b;background:#ffd23f;font:15px Jua,sans-serif;color:#1b1f2b;cursor:pointer;padding:0 8px}
+.rbtn.on{background:#5fd08a}.rbtn:disabled{background:#d9dde2;color:#7a8794;box-shadow:none}
 </style>
 </head>
 <body class="fs">
@@ -701,8 +717,8 @@ body>.toast{position:fixed!important;z-index:300}
 <div id="npcSay" hidden><canvas id="npcFace" width="64" height="64"></canvas><div class="npcT"><b id="npcName"></b><p id="npcText"></p><small id="npcMore"></small></div></div>
 <div id="spotScreen" class="sheet" hidden>
   <div class="sheet-in">
-    <div class="sheet-head"><h2>어디로 갈까요?</h2><button id="spotClose" class="ghost" type="button">닫기</button></div>
-    <p class="tip" style="margin-top:0">지역을 고르면 그 지역의 실제 날씨로 낚시해요. 포인트마다 잘 나오는 물고기가 달라요.</p>
+    <div class="sheet-head"><h2>어느 포인트로 갈까요?</h2><button id="spotClose" class="ghost" type="button">닫기</button></div>
+    <p class="tip" style="margin-top:0">지역을 고르고 포인트 방에 입장하세요. 그 지역의 실제 날씨로, 같은 방 사람들(최대 8명)과 함께 낚시해요.</p>
     <div id="isleMap"></div>
     <div id="spotList"></div>
   </div>
@@ -2032,7 +2048,7 @@ if(!SPOTS.some(s=>s.id===save.spot)||(save.spot==='lake'&&!SMELT_ON()))save.spot
 if(!save.spotsOwn||typeof save.spotsOwn!=='object')save.spotsOwn={};
 if(!save.trip||typeof save.trip!=='object')save.trip={spot:null,left:0};
 const SPOT=()=>{const rs=ROOM&&ROOM.code&&!ROOM.host&&ROOM.meta&&ROOM.meta.spot;const s=SPOTS.find(x=>x.id===(rs||save.spot))||SPOTS[0];return s.lake&&(ROOM&&ROOM.code||!SMELT_ON())?SPOTS[0]:s};
-const spotOpen=s=>s.season?SMELT_ON():(s.need===0||save.pts>=s.need||!!save.spotsOwn[s.id]);
+const spotOpen=s=>['pier','rock','boat','sea','ika'].includes(s.id); /* 시즌2: 포인트 방은 모두 열림, 시즌1 숨은 낚시터는 닫음 */
 const isNight=()=>typeof tod==='function'&&tod().night>.5;
 function spotMul(f){const s=SPOT();if(s.lake)return f.isle==='lake'?1:0;if(f.isle==='lake')return 0;if(f.isle)return f.isle===s.id?(s.mul[f.id]||1):.0001;let m=s.mul[f.id]||1;if(!s.mul[f.id]){if(s.small&&f.max<1&&f.kind!=='squid')m=s.small;if(s.squid&&f.kind==='squid')m=s.squid;if(s.other)m=s.other}
   if(s.worm&&save.bait==='worm'&&BAITS[1].mul[f.id])m*=s.worm;return m*pointMul(f)}
@@ -2042,48 +2058,78 @@ function goSpot(id){const s=SPOTS.find(x=>x.id===id);if(!s)return false;
   if(!spotOpen(s)){toast(s.season?'❄ 빙어 축제는 12월 21일부터 2월 말까지 열려요':'아직 열리지 않은 낚시터예요');return false}
   if(s.lake&&ROOM&&ROOM.code){toast('같이 낚시 방에서는 얼음 호수에 갈 수 없어요');return false}
   if(s.night&&!isNight()){toast('집어등 배는 밤(20시~새벽 5시)에만 나가요');return false}
-  if(s.fee&&!(save.trip.spot===s.id&&save.trip.left>0)){if(save.coins<s.fee){toast(`출조비 ${s.fee}코인이 부족해요`);return false}save.coins-=s.fee;save.trip={spot:s.id,left:s.trip};sfx.coin();toast(`${s.ico} ${s.name} 출조! ${s.trip}번 던질 수 있어요`)}
+  if(false&&s.fee&&!(save.trip.spot===s.id&&save.trip.left>0)){if(save.coins<s.fee){toast(`출조비 ${s.fee}코인이 부족해요`);return false}save.coins-=s.fee;save.trip={spot:s.id,left:s.trip};sfx.coin();toast(`${s.ico} ${s.name} 출조! ${s.trip}번 던질 수 있어요`)}
   save.spot=s.id;if(save.point&&(POINTS.find(p=>p.id===save.point)||{}).type!==s.id)save.point=null;tripEnd=false;store();renderSide();renderSpot();try{roomHostSync()}catch(e){}return true}
 function buySpot(id){const s=SPOTS.find(x=>x.id===id);if(!s||spotOpen(s)||save.coins<s.price)return;save.coins-=s.price;save.spotsOwn[s.id]=true;store();renderSide();renderSpotList();sfx.coin();toast(`${s.ico} ${s.name}이(가) 열렸어요!`)}
-function tripCast(){const s=SPOT();if(!s.fee||(ROOM&&ROOM.code&&!ROOM.host))return;save.trip.left=Math.max(0,save.trip.left-1);if(save.trip.left<=0)tripEnd=true;store();renderSpot()}
+function tripCast(){const s=SPOT();if(true||!s.fee||(ROOM&&ROOM.code&&!ROOM.host))return;save.trip.left=Math.max(0,save.trip.left-1);if(save.trip.left<=0)tripEnd=true;store();renderSpot()}
 function tripCheck(){if(!tripEnd)return;tripEnd=false;const s=SPOT();save.spot='pier';save.trip={spot:null,left:0};store();renderSide();renderSpot();setTimeout(()=>{$('res').classList.remove('on');playTravel(s.id,'pier',()=>toast(`${s.ico} ${s.name} 출조가 끝났어요. 방파제로 돌아왔어요`,3600))},1800)}
-function renderSpot(){const c=$('spotChip');if(!c)return;const s=SPOT(),P=POINT(),chs=(typeof CH!=='undefined'&&chOn())?` · ${CH.n}채널 ${chCount()}/${CH_MAX}`:'',v=`${s.ico} ${P?regionName(P.r)+' · '+P.name:s.name}${chs}${s.fee?` ${save.trip.left}회`:''}`;if(c.textContent!==v)c.textContent=v}
+function renderSpot(){const c=$('spotChip');if(!c)return;const s=SPOT(),P=POINT(),chs=(typeof CH!=='undefined'&&chOn())?` · ${CH.n}채널 ${chCount()}/${CH_MAX}`:'',v=`${s.ico} ${P?regionName(P.r)+' · '+P.name:s.name}${chs}`;if(c.textContent!==v)c.textContent=v}
 
 /* ====================== 시즌2: 지역(채널) → 실제 포인트 ======================
    지역 = 기상청 날씨 지역(WX_REGIONS). 포인트 종류(type)는 시즌1 낚시터(SPOTS) 규칙을 그대로 씀.
    mul = 그 포인트에서 더 잘 나오는 어종 배율(종류 배율에 곱함). */
 const POINTS=[
- {id:'ic_sj',r:'incheon',type:'pier',name:'선재도 낚시공원',sub:'초보도 편한 낚시공원',mul:{ur:1.5,nr:1.5,md:1.5}},
- {id:'ic_mu',r:'incheon',type:'rock',name:'무의도',sub:'서해 갯바위',mul:{ur:1.6,nr:1.5}},
- {id:'ic_yh',r:'incheon',type:'boat',name:'영흥도 선상',sub:'우럭 배낚시',mul:{ur:2,gw:1.5}},
- {id:'ta_sj',r:'taean',type:'pier',name:'신진도 방파제',sub:'우럭 · 도다리 원투',mul:{ur:1.6,dd:1.8,nr:1.4}},
- {id:'ta_kj',r:'taean',type:'rock',name:'꽃지 갯바위',sub:'할미·할아비바위 노을',mul:{ny:1.5,ur:1.3}},
- {id:'ta_am',r:'taean',type:'boat',name:'안면도 선상',sub:'광어 · 우럭 배낚시',mul:{gw:1.8,ur:1.5,gbo:1.4}},
- {id:'mp_yd',r:'mokpo',type:'pier',name:'유달유원지',sub:'유달산 아래 방파제',mul:{md:1.6,sn:1.5,jeo:1.5}},
- {id:'mp_gh',r:'mokpo',type:'rock',name:'고하도',sub:'케이블카가 지나는 섬',mul:{gs:1.4,ny:1.4}},
- {id:'mp_sh',r:'mokpo',type:'boat',name:'목포 앞바다 선상',sub:'민어 배낚시',mul:{mn:2.2,ny:1.3}},
- {id:'gn_jm',r:'gangneung',type:'pier',name:'주문진항',sub:'학꽁치 떼',mul:{hk:2.2,cgj:1.6,bl:1.3}},
- {id:'gn_sc',r:'gangneung',type:'rock',name:'사천진',sub:'동해 갯바위',mul:{bl:1.6,nr:1.4,yg:1.4}},
- {id:'gn_ss',r:'gangneung',type:'sea',name:'강릉 먼바다',sub:'대구 · 임연수 선상',mul:{dg:2,ims:2,mt:1.6}},
- {id:'ph_df',r:'pohang',type:'pier',name:'영일만 뜬방파제',sub:'배 타고 들어가는 방파제',mul:{hk:2,gd:1.8}},
- {id:'ph_jg',r:'pohang',type:'rock',name:'장길리 낚시공원',sub:'동해 갯바위 · 볼락',mul:{bl:1.6,bd:1.4}},
- {id:'ph_ss',r:'pohang',type:'sea',name:'포항 먼바다',sub:'방어 · 대구',mul:{by:1.6,dg:1.6}},
- {id:'bs_mr',r:'busan',type:'pier',name:'민락 방파제',sub:'광안대교 · 불꽃 축제',mul:{bl:1.5,jg:1.3,hk:1.4}},
- {id:'bs_ig',r:'busan',type:'rock',name:'이기대',sub:'오륙도 · 줄 쓸림 주의',mul:{gs:1.4,bd:1.4,dl:1.3}},
- {id:'bs_gd',r:'busan',type:'boat',name:'가덕도 선상',sub:'거가대교 · 참돔 · 광어',mul:{cd:1.6,gw:1.4,ur:1.2}},
- {id:'ty_mr',r:'tongyeong',type:'pier',name:'미륵도 방파제',sub:'통영 내만 방파제',mul:{gs:1.3,bl:1.3}},
- {id:'ty_bj',r:'tongyeong',type:'rock',name:'비진도',sub:'남해 섬 갯바위',mul:{bd:1.6,gs:1.4,dl:1.3}},
- {id:'ty_sh',r:'tongyeong',type:'boat',name:'소혈도 선상',sub:'가을 감성돔 격전지',mul:{gs:2.2}},
- {id:'ys_kd',r:'yeosu',type:'pier',name:'국동항',sub:'갑오징어 낚시 메카',mul:{gbo:2.5,mno:1.4}},
- {id:'ys_hi',r:'yeosu',type:'rock',name:'향일암 갯바위',sub:'돌산도 끝 갯바위',mul:{gs:1.4,bd:1.4}},
- {id:'ys_nb',r:'yeosu',type:'ika',name:'여수 밤바다 집어등 배',sub:'밤에만 · 갈치 · 오징어',mul:{gc:1.5}},
- {id:'jj_ih',r:'jeju',type:'pier',name:'이호테우 방파제',sub:'말등대 · 한라산',mul:{mno:1.6,bd:1.4}},
- {id:'jj_cg',r:'jeju',type:'rock',name:'차귀도',sub:'제주 서쪽 섬 갯바위',mul:{bd:1.8,dl:1.4,bbr:1.5}},
- {id:'jj_ms',r:'jeju',type:'boat',name:'모슬포 선상',sub:'겨울 방어 배낚시',mul:{by:2.2,bs:1.6,jbe:1.5}}];
+ {id:'ic_yh',r:'incheon',type:'pier',name:'영흥도 바다낚시터',tag:'낚시공원',sub:'유료 해상 낚시터 · 초보 환영',mul:{ur:1.8,nr:1.5,gw:1.3}},
+ {id:'ic_sj',r:'incheon',type:'pier',name:'선재도 바다낚시공원',tag:'낚시공원',sub:'갯벌 위 긴 잔교',mul:{ur:1.5,nr:1.5,md:1.6}},
+ {id:'ic_yb',r:'incheon',type:'pier',name:'연안부두 방파제',tag:'방파제',sub:'도심에서 가까운 방파제',mul:{md:1.8,jeo:1.6,sn:1.5}},
+ {id:'ic_mu',r:'incheon',type:'rock',name:'무의도 광명항 갯바위',tag:'갯바위',sub:'서해 갯바위 · 농어 루어',mul:{ny:1.8,ur:1.5,nr:1.3}},
+ {id:'ic_jd',r:'incheon',type:'boat',name:'영흥도 진두항 선상',tag:'선상',sub:'우럭 · 광어 배낚시',mul:{ur:2.2,gw:1.6}},
+ {id:'ic_dj',r:'incheon',type:'rock',name:'덕적도',tag:'섬 원정',sub:'배 타고 가는 섬 · 농어 · 우럭',mul:{ny:2,ur:1.6,bl:1.3}},
+ {id:'ta_sj',r:'taean',type:'pier',name:'신진도 방파제',tag:'방파제',sub:'흰 등대 앞 도다리 원투',mul:{ur:1.6,dd:1.8,nr:1.4}},
+ {id:'ta_bp',r:'taean',type:'pier',name:'안면도 방포항 방파제',tag:'방파제',sub:'꽃다리 아래 방파제',mul:{gw:1.5,ur:1.4,sb:1.3}},
+ {id:'ta_bs',r:'taean',type:'pier',name:'백사장항 방파제',tag:'방파제',sub:'전어 · 망둥어 손맛',mul:{jeo:1.8,md:1.6,ny:1.2}},
+ {id:'ta_kj',r:'taean',type:'rock',name:'꽃지 남측 갯바위',tag:'갯바위',sub:'할미·할아비바위 노을',mul:{ny:1.6,ur:1.4}},
+ {id:'ta_ym',r:'taean',type:'boat',name:'안면도 영목항 선상',tag:'선상',sub:'광어 · 우럭 · 갑오징어 배',mul:{gw:1.8,ur:1.5,gbo:1.6}},
+ {id:'ta_gr',r:'taean',type:'sea',name:'격렬비열도 원정',tag:'먼바다',sub:'서해 끝 섬 · 대물 원정',mul:{by:1.6,cd:1.5,ur:1.6}},
+ {id:'mp_yd',r:'mokpo',type:'pier',name:'유달유원지',tag:'방파제',sub:'유달산 아래 방파제',mul:{md:1.6,sn:1.5,jeo:1.5}},
+ {id:'mp_gh',r:'mokpo',type:'pier',name:'고하도 선착장',tag:'선착장',sub:'케이블카가 지나는 섬',mul:{gs:1.4,ny:1.4}},
+ {id:'mp_ah',r:'mokpo',type:'pier',name:'압해도 선착장',tag:'선착장',sub:'다리 건너 섬 선착장',mul:{md:1.6,jeo:1.4,nr:1.3}},
+ {id:'mp_od',r:'mokpo',type:'rock',name:'외달도 갯바위',tag:'갯바위',sub:'작은 섬 갯바위 · 감성돔',mul:{gs:1.6,ny:1.4,bd:1.2}},
+ {id:'mp_sh',r:'mokpo',type:'boat',name:'목포 앞바다 선상',tag:'선상',sub:'여름 민어 배낚시',mul:{mn:2.4,ny:1.3}},
+ {id:'mp_gg',r:'mokpo',type:'rock',name:'가거도 원정',tag:'섬 원정',sub:'서남해 끝 섬 · 감성돔 · 돌돔',mul:{gs:2,dl:1.8,bd:1.6}},
+ {id:'gn_jm',r:'gangneung',type:'pier',name:'주문진항',tag:'방파제',sub:'학꽁치 떼',mul:{hk:2.2,cgj:1.6,bl:1.3}},
+ {id:'gn_am',r:'gangneung',type:'pier',name:'안목항 방파제',tag:'방파제',sub:'커피거리 앞 방파제',mul:{jg:1.6,gd:1.6,hk:1.4}},
+ {id:'gn_gj',r:'gangneung',type:'pier',name:'금진항 방파제',tag:'방파제',sub:'조용한 동해 항구',mul:{bl:1.6,cgj:1.5}},
+ {id:'gn_na',r:'gangneung',type:'pier',name:'양양 남애항',tag:'방파제',sub:'동해 3대 미항',mul:{hk:1.8,gd:1.4,bl:1.3}},
+ {id:'gn_sc',r:'gangneung',type:'rock',name:'사천진 갯바위',tag:'갯바위',sub:'동해 갯바위 · 볼락',mul:{bl:1.6,nr:1.4,yg:1.4}},
+ {id:'gn_ss',r:'gangneung',type:'sea',name:'강릉 먼바다 선상',tag:'먼바다',sub:'대구 · 열기 선상',mul:{dg:2,yg:1.6}},
+ {id:'ph_df',r:'pohang',type:'pier',name:'영일만항 북방파제',tag:'뜬방파제',sub:'배 타고 들어가는 방파제',mul:{hk:2,gd:1.8,jg:1.4}},
+ {id:'ph_gr',r:'pohang',type:'pier',name:'구룡포항',tag:'방파제',sub:'과메기 항구',mul:{jg:1.6,gd:1.6,ojg:1.5}},
+ {id:'ph_yp',r:'pohang',type:'pier',name:'양포항 방파제',tag:'방파제',sub:'감성돔 · 볼락 명소',mul:{gs:1.5,bl:1.5}},
+ {id:'ph_jg',r:'pohang',type:'rock',name:'장길리 복합 낚시공원',tag:'낚시공원',sub:'바다 위 데크 · 볼락',mul:{bl:1.6,bd:1.4}},
+ {id:'ph_hm',r:'pohang',type:'rock',name:'호미곶 갯바위',tag:'갯바위',sub:'상생의 손 옆 갯바위',mul:{bd:1.5,gs:1.4,nr:1.3}},
+ {id:'ph_ss',r:'pohang',type:'sea',name:'포항 먼바다',tag:'먼바다',sub:'방어 · 대구 선상',mul:{by:1.8,dg:1.6}},
+ {id:'bs_mr',r:'busan',type:'pier',name:'민락 방파제',tag:'방파제',sub:'광안대교 · 불꽃 축제',mul:{bl:1.5,jg:1.3,hk:1.4}},
+ {id:'bs_jd',r:'busan',type:'pier',name:'조도 방파제',tag:'방파제',sub:'영도 앞 긴 방파제',mul:{gs:1.4,bl:1.4,jg:1.3}},
+ {id:'bs_dv',r:'busan',type:'pier',name:'기장 대변항',tag:'방파제',sub:'멸치 항구 · 고등어',mul:{gd:1.8,jg:1.6,hk:1.3}},
+ {id:'bs_ig',r:'busan',type:'rock',name:'이기대 갯바위',tag:'갯바위',sub:'오륙도 · 줄 쓸림 주의',mul:{gs:1.4,bd:1.4,dl:1.3}},
+ {id:'bs_tj',r:'busan',type:'rock',name:'태종대 갯바위',tag:'갯바위',sub:'영도 절벽 아래 · 벵에돔',mul:{bd:1.6,gs:1.4,cd:1.3}},
+ {id:'bs_gd',r:'busan',type:'boat',name:'가덕도 천성 선상',tag:'선상',sub:'거가대교 · 참돔 · 광어',mul:{cd:1.6,gw:1.4,ur:1.2}},
+ {id:'ty_mr',r:'tongyeong',type:'pier',name:'미륵도 이운항',tag:'방파제',sub:'통영 내만 방파제',mul:{gs:1.3,bl:1.4}},
+ {id:'ty_sd',r:'tongyeong',type:'pier',name:'삼덕항 방파제',tag:'방파제',sub:'등대 두 개가 서 있는 항구',mul:{bl:1.5,jg:1.4}},
+ {id:'ty_bj',r:'tongyeong',type:'rock',name:'비진도',tag:'섬 갯바위',sub:'남해 섬 갯바위',mul:{bd:1.6,gs:1.4,dl:1.3}},
+ {id:'ty_hs',r:'tongyeong',type:'rock',name:'한산도 · 용초도',tag:'섬 갯바위',sub:'이순신 장군의 바다',mul:{gs:1.6,bl:1.4}},
+ {id:'ty_su',r:'tongyeong',type:'rock',name:'수우도',tag:'섬 갯바위',sub:'돌돔 · 참돔 섬',mul:{dl:1.6,cd:1.5,bd:1.3}},
+ {id:'ty_sh',r:'tongyeong',type:'boat',name:'소혈도 · 대혈도 선상',tag:'선상',sub:'가을 감성돔 격전지',mul:{gs:2.2}},
+ {id:'ys_kd',r:'yeosu',type:'pier',name:'국동항',tag:'방파제',sub:'갑오징어 낚시 메카',mul:{gbo:2.5,mno:1.4}},
+ {id:'ys_bc',r:'yeosu',type:'pier',name:'돌산도 백초 방파제',tag:'방파제',sub:'돌산도 동쪽 방파제',mul:{gs:1.4,bl:1.4,gbo:1.4}},
+ {id:'ys_hi',r:'yeosu',type:'rock',name:'향일암 갯바위',tag:'갯바위',sub:'돌산도 끝 갯바위',mul:{gs:1.4,bd:1.4}},
+ {id:'ys_go',r:'yeosu',type:'rock',name:'금오도 갯바위',tag:'섬 갯바위',sub:'비렁길 아래 갯바위',mul:{gs:1.5,bd:1.5,dl:1.3}},
+ {id:'ys_gm',r:'yeosu',type:'sea',name:'거문도 원정',tag:'먼바다',sub:'남해 끝 섬 · 방어 · 부시리',mul:{by:1.8,bs:1.8,ss:1.4}},
+ {id:'ys_nb',r:'yeosu',type:'ika',name:'여수 밤바다 집어등 배',tag:'집어등 배',sub:'밤에만 · 갈치 · 오징어',mul:{gc:1.5}},
+ {id:'jj_ih',r:'jeju',type:'pier',name:'이호테우 방파제',tag:'방파제',sub:'말등대 · 한라산',mul:{mno:1.6,bd:1.4}},
+ {id:'jj_hb',r:'jeju',type:'pier',name:'화북포구 방파제',tag:'방파제',sub:'제주시 동쪽 포구',mul:{bd:1.5,jg:1.4}},
+ {id:'jj_gn',r:'jeju',type:'pier',name:'김녕 방파제',tag:'방파제',sub:'에메랄드 바다 · 무늬오징어',mul:{mno:1.8,bd:1.3}},
+ {id:'jj_sd',r:'jeju',type:'pier',name:'신도포구',tag:'포구',sub:'무늬오징어 에깅 명소',mul:{mno:2.2}},
+ {id:'jj_cg',r:'jeju',type:'rock',name:'차귀도 · 수월봉',tag:'갯바위',sub:'제주 서쪽 섬 갯바위',mul:{bd:1.8,dl:1.4,bbr:1.5}},
+ {id:'jj_sg',r:'jeju',type:'rock',name:'서건도 갯바위',tag:'갯바위',sub:'서귀포 앞 작은 섬',mul:{bd:1.6,ns:1.4}},
+ {id:'jj_ms',r:'jeju',type:'boat',name:'모슬포 방어 선상',tag:'선상',sub:'겨울 방어 배낚시',mul:{by:2.2,bs:1.6,jbe:1.5}}];
 const TYPE_NAME={pier:'방파제',rock:'갯바위',boat:'배낚시',sea:'먼바다',ika:'집어등 배'};
 const TYPE_COL={pier:'#8a8a98',rock:'#6a5040',boat:'#3060b0',sea:'#1e4a8a',ika:'#2a6a4a'};
 if(!save.region)save.region='busan';
 if(save.point&&!POINTS.some(p=>p.id===save.point))save.point=null;
+if(!['pier','rock','boat','sea','ika'].includes(save.spot))save.spot='pier';
+if(!save.point||!POINTS.some(p=>p.id===save.point&&p.type===save.spot)){const P0=POINTS.find(p=>p.r===(save.region||'busan')&&p.type===save.spot)||POINTS.find(p=>p.id==='bs_mr');save.point=P0.id;save.region=P0.r;save.spot=P0.type}
 const POINT=()=>{const p=POINTS.find(x=>x.id===save.point);return p&&p.type===SPOT().id?p:null};
 const regionName=id=>(WX_REGIONS.find(r=>r.id===id)||{}).name||id;
 function pointMul(f){const p=POINT();return p&&p.mul&&p.mul[f.id]||1}
@@ -2095,25 +2141,22 @@ function goPoint(id){const p=POINTS.find(x=>x.id===id);if(!p)return false;
   if(save.wxSet&&save.wxSet.region!==p.r){save.wxSet.region=p.r;WX_REAL=null;try{fetchRealWx(true)}catch(e){}}
   store();renderSpot();return true}
 
+const ROOM_ICO={pier:'🏗️',rock:'🪨',boat:'🚤',sea:'🌊',ika:'💡'};
+const RC={t:{},v:{}};/* 포인트별 접속 인원 (20초 캐시) */
+async function roomCount(pid){const p=POINTS.find(x=>x.id===pid);if(!p)return null;const now=Date.now();if(RC.t[pid]&&now-RC.t[pid]<20e3)return RC.v[pid];RC.t[pid]=now;
+  try{const d=await rt(`cs/${p.r}/${p.id}`);let n=0,ch=0;for(const c in d||{}){let k=0;for(const i in d[c]||{}){const x=d[c][i];if(x&&x.t>now-60e3)k++}if(k){ch++;n+=k}}RC.v[pid]={n,ch};return RC.v[pid]}catch(e){RC.v[pid]=null;return null}}
+function roomCountsPaint(){for(const el of document.querySelectorAll('[data-rcnt]')){const v=RC.v[el.dataset.rcnt];el.textContent=v==null?'👥 -':v.n?`👥 ${v.n}명${v.ch>1?` · ${v.ch}채널`:''}`:'👥 0명'}}
 function renderSpotList(){const el=$('spotList');if(!el)return;const night=isNight();
   const reg=save.region||'busan',cur=POINT();
   const chips=`<div class="regChips">${WX_REGIONS.map(r=>`<button type="button" class="regChip${r.id===reg?' on':''}" data-region="${r.id}">${r.name}</button>`).join('')}</div>`;
-  const pts=POINTS.filter(p=>p.r===reg).map(p=>{const s=SPOTS.find(x=>x.id===p.type),open=spotOpen(s),here=cur&&cur.id===p.id,closedNow=s.night&&!night;
-    let btn;if(!open)btn=`<button type="button" class="buy" data-buyspot="${s.id}" ${save.coins>=s.price?'':'disabled'}>${TYPE_NAME[p.type]} 열기: 점수 ${s.need.toLocaleString('ko-KR')} 또는 ${s.price}코인</button>`;
-    else if(here)btn=`<button type="button" class="buy on" data-gopoint="${p.id}">여기서 낚시하기</button>`;
-    else if(closedNow)btn=`<button type="button" class="buy" disabled>밤에만 갈 수 있어요</button>`;
-    else btn=`<button type="button" class="buy" data-gopoint="${p.id}">${s.fee&&!(save.trip.spot===s.id&&save.trip.left>0)?`출조비 ${s.fee}코인 내고 가기`:'여기로 가기'}</button>`;
+  const list=POINTS.filter(p=>p.r===reg);
+  const rows=list.map(p=>{const here=cur&&cur.id===p.id,closedNow=p.type==='ika'&&!night;
     const best=Object.keys(p.mul||{}).map(id=>(FISH.find(f=>f.id===id)||{}).name).filter(Boolean).join(' · ');
-    return`<div class="spot pt${here?' cur':''}${open?'':' locked'}"><div class="sico">${open?s.ico:'🔒'}</div><div class="stxt"><b>${p.name}</b> <small class="ptype" style="background:${TYPE_COL[p.type]}">${TYPE_NAME[p.type]}</small>${here?' <small class="here">지금 여기</small>':''}
-      <p>${p.sub}</p><p class="sbest">잘 나와요: ${best||s.best}</p>${btn}</div></div>`}).join('');
-  const hidden=SPOTS.filter(s=>['ice','coral','volc','lake'].includes(s.id));
-  el.innerHTML=chips+`<h3 class="ptHead">${regionName(reg)} 포인트</h3>`+pts+(hidden.length?`<h3 class="ptHead">✨ 숨은 낚시터</h3>`:'')+hidden.map(s=>{const open=spotOpen(s),cur=save.spot===s.id,tripOn=s.fee&&save.trip.spot===s.id&&save.trip.left>0,closedNow=s.night&&!night;
-    let btn;if(s.season&&!open)btn=`<button type="button" class="buy" disabled>❄ 12월 21일에 열려요</button>`;else if(!open)btn=`<button type="button" class="buy" data-buyspot="${s.id}" ${save.coins>=s.price?'':'disabled'}>점수 ${s.need.toLocaleString('ko-KR')} 달성 또는 ${s.price}코인으로 열기</button>`;
-    else if(cur)btn=`<button type="button" class="buy on" data-gospot="${s.id}">여기서 낚시하기${tripOn?` (남은 ${save.trip.left}번)`:''}</button>`;
-    else if(closedNow)btn=`<button type="button" class="buy" disabled>밤에만 갈 수 있어요</button>`;
-    else btn=`<button type="button" class="buy" data-gospot="${s.id}">${tripOn?`이어서 낚시 (남은 ${save.trip.left}번)`:s.fee?`출조비 ${s.fee}코인 내고 가기`:'여기로 가기'}</button>`;
-    return`<div class="spot${cur?' cur':''}${open?'':' locked'}"><div class="sico">${open?s.ico:'🔒'}</div><div class="stxt"><b>${s.name}</b>${cur?' <small class="here">지금 여기</small>':''}${s.night?' <small>🌙 밤 전용</small>':''}
-      <p>${s.desc}</p><p class="sbest">잘 나와요: ${s.best}</p>${btn}</div></div>`}).join('')}
+    const btn=closedNow?`<button type="button" class="rbtn" disabled>밤에만</button>`:here?`<button type="button" class="rbtn on" data-gopoint="${p.id}">낚시하기</button>`:`<button type="button" class="rbtn" data-gopoint="${p.id}">입장</button>`;
+    return`<div class="room${here?' cur':''}"><div class="rico">${ROOM_ICO[p.type]||'🎣'}</div><div class="rtx"><b>${p.name}</b><small class="rtag t_${p.type}">${p.tag||TYPE_NAME[p.type]}</small>${here?'<small class="here">지금 여기</small>':''}
+      <p>${p.sub}</p><p class="rfish">🐟 ${best}</p></div><div class="rside"><span class="rcnt" data-rcnt="${p.id}">👥 …</span>${btn}</div></div>`}).join('');
+  el.innerHTML=chips+`<h3 class="ptHead">${regionName(reg)} 낚시 포인트 <small>${list.length}곳 · 방마다 8명</small></h3>`+rows;
+  roomCountsPaint();Promise.all(list.map(p=>roomCount(p.id))).then(roomCountsPaint).catch(()=>{})}
 function openSpots(){renderSpotList();$('spotScreen').hidden=false}
 /* ---------- 보스 · 보물 · 쓰레기 · 꽝 ---------- */
 const BOSSES=[
@@ -3113,7 +3156,7 @@ $('evClose').addEventListener('click',()=>{sfx.click&&sfx.click();evClose()});
 $('evGo').addEventListener('click',()=>{const open=EVCUR&&EVCUR.ph==='open';evClose();if(!open)return;if(ROOM&&ROOM.code){toast('같이 낚시 방에서는 얼음 호수에 갈 수 없어요');return}
   try{['spotScreen','shopScreen','invScreen','friendScreen','aqScreen','dexScreen','rankScreen'].forEach(id=>{const e=$(id);if(e)e.hidden=true})}catch(e){}
   if(goSpot('lake')){spotFromMenu=false;menuEl.hidden=true;WX=weather();renderSide();try{renderWX()}catch(e){}}});
-function evWanted(){const E=evPhase();if(!E)return null;save.evSeen=save.evSeen||{};
+function evWanted(){return null;const E=evPhase();if(!E)return null;save.evSeen=save.evSeen||{};
   if(E.ph==='open')return save.evSeen[E.id+':open']?null:E;
   if(save.evSeen[E.id+':preoff']||save.evSeen[E.id+':pre']===kstDay())return null;return E}
 {let tries=0;const iv=setInterval(()=>{tries++;if(tries>120){clearInterval(iv);return}
