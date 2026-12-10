@@ -702,6 +702,11 @@ body>.toast{position:fixed!important;z-index:300}
 .evtBar{margin:0 0 8px;padding:8px 10px;background:#fff4d6;border:2px solid #1b2230;border-radius:8px;font:13px 'Gowun Dodum',sans-serif;color:#1b2230;line-height:1.45}.evtBar>b:first-child{font-family:Jua,sans-serif;font-weight:400;font-size:15px}.evtBar small{color:#c2571a;font-weight:700}.evtBar.soon{background:#e9f1ff}
 .evtOther{margin:0 0 8px;font:12px 'Gowun Dodum',sans-serif;color:#5a6676}.evtChip{margin:4px 4px 0 0;padding:4px 8px;border:2px solid #1b2230;border-radius:999px;background:#fff;font:13px Jua,sans-serif;color:#1b2230}.evtChip small{color:#6a7686;font-family:'Gowun Dodum',sans-serif}
 .evtRkBtn{float:right;margin:-2px 0 0 6px;padding:2px 8px;border:2px solid #1b2230;border-radius:6px;background:#ffd36b;font:13px Jua,sans-serif;color:#1b2230;min-height:0!important}
+.evtChip{}
+/* v10.8 사장님 요청: 게임 안 모든 버튼 그림자 없애기 (상태 표시용 빛 테두리만 남김) */
+button,button:active,[role=button],.chip,.regChip,.rbtn,.evtChip,.evtRkBtn,.mbtn,.mbtn.main,.chumbtn,.chumbtn:active:not(:disabled),.xraybtn,#act,#act:active,#act.wait,#act.cast,#act.bite,#act.fight,body.fs #act,.upbtn,.adretry,.item .buy,.rod button,.rtabs button,#dexTabs button,.imSpot,#dvShot,#dvShot:active,#dvExit,#dive.fp #dvGo,#dive.fp #dvGo.on,.mbT,.mbS,.mcBtns button,.s2t,#s2Menu,#s2Set,.toInv,.invSlots button,#mTop .tc,.menu.mlA #mQuest,.menu.mlA #mShop,.menu.mlA #mNotice,.menu.mlA #mMail,.menu.s2 #mPlay,#tileDlg .stxt .buy,#tileDlg .stxt .buy:disabled,.bdW{box-shadow:none!important;text-shadow:none!important}
+.items .item,.item,.card,.rod,.rod.on,#dex .card,.room,.mitem,.nitem,.fcard,.imIsle,.aqSlot{box-shadow:none!important}
+#ramenBtn.on{box-shadow:0 0 0 3px #ffd84a!important}#chumBtn.armed{box-shadow:0 0 0 3px #ffd84a,0 0 16px 4px #ffb84a!important}
 </style>
 </head>
 <body class="fs">
@@ -2212,10 +2217,18 @@ function drawWeatherFront(c,w,h,t){if(WX.id==='snow'){const n=Math.round(w*h/500
 /* ---------- 미끼 · 채비 ---------- */
 const BAITS=[
   {id:'krill',name:'크릴',ico:'🦐',price:0,desc:'모든 어종이 고르게 무는 기본 미끼예요. 무제한.'},
-  {id:'worm',name:'갯지렁이',ico:'🪱',price:12,pack:10,desc:'바닥 고기(우럭·노래미·볼락·광어·도다리·감성돔·돌돔)가 2배 잘 물어요. 낚시 화면의 🟤떡밥 버튼으로 원할 때 뿌려요. 1개로 다음 캐스팅 1번에 효과가 있어요.',mul:{ur:2,nr:2,bl:2,gw:2,dd:2,gs:2,dl:2,md:2,bj:2.5,sb:2,ns:1.5}},
+  {id:'worm',name:'갯지렁이',ico:'🪱',price:12,pack:10,use:true,desc:'바닥 고기(우럭·노래미·볼락·광어·도다리·감성돔·돌돔)가 2배 잘 물어요. 낚시 화면의 🟤떡밥 버튼으로 원할 때 뿌려요. 1개로 다음 캐스팅 1번에 효과가 있어요.',mul:{ur:2,nr:2,bl:2,gw:2,dd:2,gs:2,dl:2,md:2,bj:2.5,sb:2,ns:1.5}},
   {id:'egi',name:'에기',ico:'🦑',price:35,pack:1,lure:true,desc:'오징어 전용 루어. 오징어류가 5배 잘 물고 물고기는 잘 안 물어요. 줄이 끊어지면 잃어버려요.',squid:5,fish:.25},
   {id:'chum',name:'떡밥',ico:'🟤',price:30,pack:5,chum:true,desc:'밑밥을 뿌려 고기를 모아요. 꾼들의 로망 어종(부시리·참다랑어 등)이 4배, 기록급 대물도 2배 잘 나와요. 던질 때마다 1개씩 써요.'},
-  {id:'jig',name:'메탈지그',ico:'🐟',price:45,pack:1,lure:true,desc:'회유어(고등어·삼치·방어·부시리·참다랑어)가 2.5배 잘 물고, 작은 고기는 덜 물어요. 줄이 끊어지면 잃어버려요.',mul:{gd:2.5,ss:2.5,by:2.5,bs:2.5,cs:2.5,jg:1.5,hsc:2,dg:1.5},small:.5}];
+  {id:'jig',name:'메탈지그',ico:'🐟',price:45,pack:1,lure:true,desc:'회유어(고등어·삼치·방어·부시리·참다랑어)가 2.5배 잘 물고, 작은 고기는 덜 물어요. 줄이 끊어지면 잃어버려요.',mul:{gd:2.5,ss:2.5,by:2.5,bs:2.5,cs:2.5,jg:1.5,hsc:2,dg:1.5},small:.5},
+  /* v10.8 새 미끼 — use: 던질 때마다 1개씩 씀, lure: 줄이 끊어질 때만 잃어버림 */
+  {id:'shrimp',name:'생새우',ico:'🦐',price:15,pack:10,use:true,desc:'살아 있는 새우. 감성돔·참돔·농어가 2배, 볼락·벵에돔·노래미도 잘 물어요. 던질 때마다 1개씩 써요.',mul:{gs:2,cd:2,ny:2,bl:1.8,bd:1.5,nr:1.5,dl:1.3}},
+  {id:'bread',name:'빵가루 반죽',ico:'🍞',price:8,pack:10,use:true,desc:'빵가루를 뭉친 미끼. 숭어가 2.5배, 벵에돔이 2배, 학꽁치·전어·쥐치도 잘 물어요. 던질 때마다 1개씩 써요.',mul:{sn:2.5,bd:2,hk:1.6,jeo:1.5,jc:1.3}},
+  {id:'saury',name:'꽁치살',ico:'🍣',price:15,pack:10,use:true,desc:'꽁치를 길게 썬 미끼. 갈치가 3배, 붕장어 2배, 쏨뱅이·문어·우럭도 잘 물어요. 던질 때마다 1개씩 써요.',mul:{gc:3,bj:2,sb:1.5,mun:1.5,ur:1.3}},
+  {id:'crab',name:'게·성게',ico:'🦀',price:25,pack:5,use:true,desc:'단단한 껍질 미끼. 돌돔이 3배, 혹돔 2.5배, 능성어·감성돔도 잘 물고 잔챙이는 덜 물어요. 던질 때마다 1개씩 써요.',mul:{dl:3,hd:2.5,ns:1.5,gs:1.3},small:.6},
+  {id:'live',name:'생미끼 전갱이',ico:'🐠',price:45,pack:3,use:true,desc:'살아 있는 전갱이를 통째로 꿰는 대물 미끼. 방어·부시리·잿방어가 2.5배, 광어·농어·참다랑어도 잘 물고 작은 고기는 거의 안 물어요. 던질 때마다 1개씩 써요.',mul:{by:2.5,bs:2.5,jbe:2.5,gw:1.8,cs:1.5,ny:1.5,ns:1.5},small:.3},
+  {id:'softworm',name:'소프트 웜',ico:'🪝',price:25,pack:3,lure:true,desc:'말랑한 고무 루어. 우럭·쏨뱅이·광어가 2배, 노래미·농어도 잘 물어요. 줄이 끊어지면 잃어버려요.',mul:{ur:2,sb:2,gw:2,nr:1.5,ny:1.3},small:.7},
+  {id:'minnow',name:'미노우',ico:'🎏',price:40,pack:1,lure:true,desc:'작은 물고기 모양 루어. 농어가 3배, 삼치 1.8배, 부시리·방어도 잘 물고 작은 고기는 덜 물어요. 줄이 끊어지면 잃어버려요.',mul:{ny:3,ss:1.8,bs:1.3,by:1.2},small:.5}];
 if(!save.baits||typeof save.baits!=='object')save.baits={};for(const b of BAITS)if(b.id!=='krill'&&typeof save.baits[b.id]!=='number')save.baits[b.id]=0;
 if(!save.itemsMigrated){const it=save.items||{};save.baits.chum=(save.baits.chum||0)+(it.chum||0)*5+(save.chumLeft||0);const xr=(it.xray||0);if(xr>0)save.coins+=xr*40;save.items={chum:0,xray:0};save.chumLeft=0;save.itemsMigrated=1;try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 if(!BAITS.some(b=>b.id===save.bait))save.bait='krill';
@@ -2906,7 +2919,7 @@ function cast(){
   const far=grade==='perfect'?1:grade==='great'?.7:grade==='good'?.4:.1;
   castM=xray?0:Math.max(5,Math.round(castMax()*GRADE_F[grade]*rnd(.97,1.01)));if(castM>(save.castBest||0)){save.castBest=castM}
   if(!xray){bx0=rnd(-.2,2.8);bz0=lerp(-1.4,castZFar(),far)+rnd(-.3,.3)}castT=0;st='cast';waitT=rnd(2.2,6.5)*(WX.wait||1)*(save.chair&&save.chairOn?.9:1);waitT0=waitT;tripCast();
-  {const B=bait();if(B.id==='worm'){save.baits.worm=Math.max(0,save.baits.worm-1);if(save.baits.worm<=0){save.bait='krill';toast('🪱 갯지렁이를 다 썼어요. 크릴로 바꿨어요')}store();renderWX()}}
+  {const B=bait();if(B.use){save.baits[B.id]=Math.max(0,(save.baits[B.id]||0)-1);if(save.baits[B.id]<=0){save.bait='krill';toast(`${B.ico} ${eulN(B.name)} 다 썼어요. 크릴로 바꿨어요`)}store();renderWX()}}
   if(grade==='perfect')questEvent('perfect');nibT=rnd(.6,1.4);nib=0;
 }
 function startFight(){fmReset();tapT=0;
