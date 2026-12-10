@@ -1114,6 +1114,7 @@ const LAW={
  gc:{nm:'갈치',season:[7,1,7,31]}, mt:{nm:'명태',all:true}, yeo:{nm:'연어',season:[10,1,11,30]},
  jeo:{nm:'전어',season:[5,1,7,15],ex:['gangneung','pohang']}, ss:{nm:'삼치',season:[5,1,5,31]}};
 const eunN=w=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'은':'는')};
+const eulN=w=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'을':'를')};
 function kstMD(){const d=new Date(Date.now()+9*3600e3);return[d.getUTCMonth()+1,d.getUTCDate()]}
 function inSeason(se){const[m,d]=kstMD(),v=m*100+d,a=se[0]*100+se[1],b=se[2]*100+se[3];return a<=b?(v>=a&&v<=b):(v>=a||v<=b)}
 const fmtSe=se=>`${se[0]}/${se[1]}~${se[2]}/${se[3]}`;
@@ -1756,7 +1757,7 @@ function renderLooks(){const el=$('looks');if(!el)return;
   el.querySelectorAll(':scope>.rod').forEach((d,i)=>{const l=LOOKS[i];if(l)d.dataset.tag=save.look===l.id?'입는 중':l.ok()?'보유':l.price?`🪙${l.price}`:'🔒 '+(l.prog?l.prog():l.cond);else d.dataset.tag=save.petOwn?`Lv.${save.catLv} · `+(save.petOn?'함께하는 중':'쉬는 중'):`🪙${PET.price}`})}
 const looksClick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.look){save.look=b.dataset.look;store();renderSide();roomPush&&roomPush(true);toast(`👕 ${LOOKS.find(l=>l.id===save.look).name}(으)로 갈아입었어요`,1600);sfx.click&&sfx.click();return}
-  if(b.dataset.lkbuy){const l=LOOKS.find(x=>x.id===b.dataset.lkbuy);if(!l||l.ok())return;if(save.coins<l.price){toast('코인이 부족해요');return}save.coins-=l.price;save.lkBuy[l.id]=1;save.look=l.id;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.coin&&sfx.coin();toast(`👕 ${l.name}을(를) 샀어요! 바로 입었어요`,2200);return}
+  if(b.dataset.lkbuy){const l=LOOKS.find(x=>x.id===b.dataset.lkbuy);if(!l||l.ok())return;if(save.coins<l.price){toast('코인이 부족해요');return}save.coins-=l.price;save.lkBuy[l.id]=1;save.look=l.id;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.coin&&sfx.coin();toast(`👕 ${eulN(l.name)} 샀어요! 바로 입었어요`,2200);return}
   if(b.dataset.pet==='buy'){if(save.coins<PET.price){toast('코인이 부족해요');return}save.coins-=PET.price;save.petOwn=true;save.petOn=true;save.pet='cat';store();renderSide();renderLooks();sfx.coin&&sfx.coin();toast('🐱 고양이를 입양했어요! 낚시할 때 옆에 앉아 있어요',2400);roomPush&&roomPush(true);return}
   if(b.dataset.pet==='lvup'){const n=save.catLv+1,L=CAT_LV[n];if(!L)return;const cc=catCost(),fu=catFryUse();if(save.coins<cc){toast('코인이 부족해요');return}save.coins-=cc;if(fu&&save.smelt)save.smelt.fry-=fu;save.catLv=n;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.catch&&sfx.catch(n>=5);buzz([20,40,20]);
     toast(n===3?'🐱 Lv.3! 이제 귀한 어종도 훔쳐 와요':n===5?'🐱👑 Lv.5 최고 레벨! 꾼들의 로망 어종까지 훔쳐 와요':`🐱 Lv.${n}! 훔치는 확률이 올라갔어요`,3000);return}
@@ -2429,7 +2430,7 @@ function specialResult(ok,kind){const f=fish;let html='';
   if(!ok){const what=f.kind==='treasure'?'건질 물건':'무언가';sfx.fail();return`<h3>놓쳤어요</h3><canvas id="rc"></canvas><p class="stat">${what}가 걸려 있었는데…</p><p>${esc(f.name)}이(가) 바닷속으로 다시 가라앉았어요.</p>`}
   save.junk[f.id]=(save.junk[f.id]||0)+1;
   if(f.kind==='junk'){const coin=1+Math.floor(Math.random()*3);save.coins+=coin;talk(f.say,1800);sfx.coin();
-    return`<h3>${esc(f.name)}을(를) 낚았다…</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · 바다 청소</p><p>${f.msg} <b style="color:#c98a00">+${coin}코인</b> (청소 보너스)</p>`}
+    return`<h3>${esc(eulN(f.name))} 낚았다…</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · 바다 청소</p><p>${f.msg} <b style="color:#c98a00">+${coin}코인</b> (청소 보너스)</p>`}
   const coin=f.coin[0]+Math.floor(Math.random()*(f.coin[1]-f.coin[0]+1));save.coins+=coin;talk(f.say,1800);sfx.catch(true);setTimeout(()=>sfx.coin(),650);
   let extra='';if(f.item){const r=Math.random();if(r<.4){save.coins+=40;extra=' · 보너스 40코인'}else if(r<.8){save.baits.chum+=5;extra=' · 떡밥 미끼 5개'}}
   const msg=f.art==='letter'?`편지에는 이렇게 적혀 있어요: ${LETTERS[Math.floor(Math.random()*LETTERS.length)]}`:f.msg;
@@ -2862,7 +2863,7 @@ function finish(ok,kind){
     const seen=kind!=='early'&&kind!=='miss';
     if(seen)save.log.unshift({id:f.id,w:fw,l:len,ok:0,t:Date.now(),k:kind});
     html=`<h3>${msg[0]}</h3>${seen?`<canvas id="rc"></canvas><p class="stat">놓친 고기: ${esc(f.name)} 약 ${fw.toFixed(fw<.1?3:1)}kg</p>`:''}<p>${msg[1]}</p>${seen&&fw>rod().max?`<p>${rod().name} 권장 무게(${rod().max}kg)를 넘는 대물이었어요. 🎒 내 장비에서 더 좋은 낚시대를 노려보세요.</p>`:''}`;
-    if(kind==='break'||kind==='snag'){buzz(120);sfx.snap();const B=bait();if(B.lure){save.baits[B.id]=Math.max(0,save.baits[B.id]-1);const left=save.baits[B.id];if(left<=0)save.bait='krill';setTimeout(()=>toast(`${B.ico} 줄이 끊어지며 ${B.name}을(를) 잃어버렸어요${left>0?` (남은 ${left}개)`:' — 크릴로 바꿨어요'}`,3600),700);renderWX()}}else sfx.fail();
+    if(kind==='break'||kind==='snag'){buzz(120);sfx.snap();const B=bait();if(B.lure){save.baits[B.id]=Math.max(0,save.baits[B.id]-1);const left=save.baits[B.id];if(left<=0)save.bait='krill';setTimeout(()=>toast(`${B.ico} 줄이 끊어지며 ${eulN(B.name)} 잃어버렸어요${left>0?` (남은 ${left}개)`:' — 크릴로 바꿨어요'}`,3600),700);renderWX()}}else sfx.fail();
     if(seen&&['escape','break','snag','tired'].includes(kind)&&ADS()&&!tripEnd){retryInfo={fish:f,fw,bx0,bz0};html+=`<button type="button" id="adRetry" class="adretry">📺 광고 보고 한 번 더 걸기</button>`}else retryInfo=null;
     if(!seen)fish=null;
   }
