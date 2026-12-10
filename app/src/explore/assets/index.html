@@ -755,7 +755,7 @@ body>.toast{position:fixed!important;z-index:300}
       <div class="shop" id="shop"></div></section>
     <section class="invSec" data-is="look" hidden><h2>👕 캐릭터 <small class="dexcount">도전으로 열거나 코인으로 사요</small></h2><div class="shop" id="looks"></div></section>
     <section class="invSec" data-is="pet" hidden><h2>🐾 펫 <small class="dexcount">간식을 주면 레벨이 올라요</small></h2><div class="shop" id="pets"></div></section>
-    <section class="invSec" data-is="skin" hidden><h2>👑 특별 스킨 <small class="dexcount">보스를 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
+    <section class="invSec" data-is="skin" hidden><h2>🎨 커스텀 랩핑 <small class="dexcount">기록급 대물을 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
   </div>
 </div>
 <div id="noticeScreen" class="sheet" hidden>
@@ -813,7 +813,7 @@ body>.toast{position:fixed!important;z-index:300}
 <div id="dexScreen" class="sheet" hidden>
   <div class="sheet-in">
     <div class="sheet-head"><h2>어종 도감 <small id="dexCount" class="dexcount"></small></h2><button id="dexClose" class="ghost" type="button">닫기</button></div>
-    <div id="dexTabs"><button type="button" data-f="" class="on">전체</button><button type="button" data-f="shark">🦈 상어</button><button type="button" data-f="t0">흔함</button><button type="button" data-f="t1">보통</button><button type="button" data-f="t2">희귀</button><button type="button" data-f="t3">전설</button><button type="button" data-f="boss">👑 보스</button><button type="button" data-f="ice">🧊 얼음 곶</button><button type="button" data-f="coral">🌴 산호섬</button><button type="button" data-f="volc">🌋 화산섬</button><button type="button" data-f="lake">❄ 겨울</button><button type="button" data-f="new">못 잡은 것</button></div>
+    <div id="dexTabs"><button type="button" data-f="" class="on">전체</button><button type="button" data-f="shark">🦈 상어</button><button type="button" data-f="t0">흔한 어종</button><button type="button" data-f="t1">가끔</button><button type="button" data-f="t2">귀한 어종</button><button type="button" data-f="t3">꾼들의 로망</button><button type="button" data-f="boss">🏆 기록급</button><button type="button" data-f="new">못 잡은 것</button></div>
     <div class="dex" id="dex"></div>
     <h2>잡동사니·보물</h2>
     <div class="junkbox" id="junkBox"></div>
@@ -1019,9 +1019,18 @@ const FISH=[
  {id:'dwb',name:'대왕바리',isle:'volc',min:50,max:200,rar:1.2,h:.42,col:'#4a4a3a',belly:'#9a9478',fin:'#3a3a2a',pat:'redspot',c:28,hard:true},
  {id:'sgc2',name:'산갈치',isle:'volc',shape:'eel',min:20,max:80,rar:.3,h:.07,col:'#c8d0d8',belly:'#eef2f5',fin:'#e0453a',pat:'none',c:100,hard:true}
 ];
+/* 시즌2: 판타지·비현실 어종 정리 (실제 한국 바다에서 낚싯대로 잡기 어려운 것은 뺌) */
+{const DROP=new Set(['smelt','scs','bng','sng','ymo','ksa','hdg','npf','crg','dwb','sgc2','dwo','gbc','hsc','csa','gsa']);
+ for(let i=FISH.length-1;i>=0;i--)if(DROP.has(FISH[i].id))FISH.splice(i,1);
+ const REG={drm:['gangneung','pohang'],ims:['gangneung','pohang'],mt:['gangneung'],yeo:['gangneung','pohang'],sbg:['jeju'],pbd:['jeju'],msg:['jeju'],gch:['jeju','tongyeong'],grd:['jeju','yeosu','tongyeong'],ndb:['jeju','yeosu','tongyeong','busan']};
+ for(const f of FISH)if(REG[f.id]){delete f.isle;f.reg=REG[f.id]}}
+
 
 const LIMIT=14;
-const tier=f=>f.boss?['👑 보스','#7a2bd0']:f.kind==='junk'?['잡동사니','#8a96a2']:f.kind==='treasure'?['보물','#c98a00']:f.rar>=12?['흔함','#2fae74']:f.rar>=6?['보통','#3b8fd6']:f.rar>=3?['희귀','#e8892b']:['전설','#e8467a'];
+const SIZEG=[['평균','#6a7a8a'],['준수','#2f8fd6'],['대물','#e8892b'],['기록급','#e8467a']];
+function sizeGrade(f,fw){if(f.boss)return 3;const r=(fw-f.min)/Math.max(.001,f.max-f.min);return r>=.92?3:r>=.72?2:r>=.42?1:0}
+function sizeTag(f,fw,len){if(f.kind==='junk'||f.kind==='treasure'||f.kind==='earth')return'';const g=sizeGrade(f,fw),G=SIZEG[g];return` · <b style="color:${G[1]}">${G[0]}</b>${len>=30?` (${Math.floor(len/10)}짜)`:''}`}
+const tier=f=>f.boss?['🏆 기록급','#7a2bd0']:f.kind==='junk'?['바다 쓰레기','#8a96a2']:f.kind==='treasure'?['건진 물건','#c98a00']:f.rar>=12?['흔한 어종','#2fae74']:f.rar>=6?['가끔 잡히는 어종','#3b8fd6']:f.rar>=3?['귀한 어종','#e8892b']:['꾼들의 로망','#e8467a'];
 const KEY='boih.s2'+(()=>{try{const q=new URLSearchParams(location.search).get('slot');return q?'.'+q.replace(/\W/g,''):''}catch(e){return''}})();
 let save={pts:0,dex:{},log:[],rod:'basic',coins:0,items:{chum:0,xray:0},chumLeft:0,xrayArmed:false};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.dex)save=s}catch(e){}
@@ -1198,7 +1207,7 @@ const RODS=[ /* 시즌2: 실제 낚시대 8종류 × 입문·중급·고급 브�
  {id:'sharkk',name:'시마나 오시아 지깅대',type:'지깅대',fx:'jig',tier:3,need:26000,max:29.0,up:2.24,tr:0.33,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'먼바다 대물용 강한 지깅 로드 · 고급',fxd:'방어·부시리·잿방어·참다랑어 2.0배, 상어 습격 −70%',shark:1},
  {id:'k_eun',name:'은성산 돌돔 원투 5.3',type:'돌돔대',fx:'king',tier:1,need:10000,max:22.3,up:1.85,tr:0.54,col:'#333',lw:5.6,guides:4,reel:'#ccc',grip:'#222',desc:'바위틈 돌돔을 끌어내는 튼튼한 대 · 입문',fxd:'돌돔·혹돔·돗돔·다금바리 1.3배'},
  {id:'k_dai',name:'다이화 돌돔 명장',type:'돌돔대',fx:'king',tier:2,need:24000,max:28.1,up:2.19,tr:0.36,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'돌돔 꾼들이 아끼는 고급 돌돔대 · 중급',fxd:'돌돔·혹돔·돗돔·다금바리 1.6배'},
- {id:'posei',name:'가마카치 명인 돌돔대',type:'돌돔대',fx:'king',tier:3,need:50000,max:30.0,up:2.3,tr:0.3,col:'#333',lw:6.2,guides:6,reel:'#ccc',grip:'#222',desc:'장인이 만든 최고급 돌돔 전용 대 · 고급',fxd:'돌돔·혹돔·돗돔·다금바리 2.0배, 전설 1.3배',legend:1}];
+ {id:'posei',name:'가마카치 명인 돌돔대',type:'돌돔대',fx:'king',tier:3,need:50000,max:30.0,up:2.3,tr:0.3,col:'#333',lw:6.2,guides:6,reel:'#ccc',grip:'#222',desc:'장인이 만든 최고급 돌돔 전용 대 · 고급',fxd:'돌돔·혹돔·돗돔·다금바리 2.0배, 꾼들의 로망 어종 1.3배',legend:1}];
 if(!save.newRodsSeen&&false){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 🎒 내 장비에서 확인하세요`,3600),2500)}
 const rodFx=k=>{const R=RODS.find(r=>r.id===save.rod);return !!(R&&R.fx===k)};
 /* ---------- 낚시대 강화 (+0 ~ +10) ---------- */
@@ -1246,8 +1255,8 @@ const ROD_SKIN={
   galaxy:{name:'건메탈 토너먼트',th:3,blank:['#3a3c42','#9aa0aa','#1a1b1f'],weave:'#4a4c54',grip:['#5a1a1a','#3a0e0e'],gripLen:.16,wrap:'#d8b04a',guide:'#f0e0a8',guides:6,tip:'#ffd23f',reel:{body:'#d8b04a',dark:'#7a5a1a',spool:'#3a3c42',knob:'#fff3b0'},cap:'#d8b04a',band:'#d8b04a',aura:'216,176,74'},
   sharkk:{name:'딥블루 지깅',th:3,blank:['#14336a','#4a8ad8','#081a3a'],stripe:'#e8ecf0',grip:['#1a1a1a','#2a2a2a'],gripLen:.24,wrap:'#e8ecf0',guide:'#ffffff',guides:6,tip:'#e8ecf0',reel:{body:'#e8ecf0',dark:'#7a8490',spool:'#14336a',knob:'#14336a'},cap:'#14336a',band:'#e8ecf0',aura:'80,140,220'},
   posei:{name:'옻칠 명인',th:3,blank:['#101014','#4a4a52','#000000'],stripe:'#d8b04a',gem:'#8a1c1c',grip:['#c9a54a','#a8862a'],gripLen:.17,wrap:'#d8b04a',guide:'#ffe27a',guides:6,tip:'#d8b04a',reel:{body:'#d8b04a',dark:'#7a5a1a',spool:'#101014',knob:'#fff3b0'},cap:'#d8b04a',band:'#d8b04a',sparkle:true,aura:'216,176,74'},
-  dragon:{name:'용비늘',th:3,blank:['#2f8f5e','#bfffe0','#14482e'],scale:'#1d6a43',grip:['#3a2a14','#5a4220'],gripLen:.17,wrap:'#d8b04a',guide:'#f0d08a',guides:5,tip:'#9dffcf',reel:{body:'#6fe3a0',dark:'#2e6b4a',spool:'#d8b04a',knob:'#e8fff2'},cap:'#d8b04a',band:'#d8b04a',sparkle:true,aura:'111,227,160',minFx:7},
-  abyss:{name:'심해 발광',th:3,blank:['#121a3a','#2a4a8a','#060a1a'],glowDot:'#7ef0ff',grip:['#0b1024','#16204a'],gripLen:.17,wrap:'#7ef0ff',guide:'#9fd9ff',guides:5,tip:'#7ef0ff',reel:{body:'#3f6ad8',dark:'#1a2a5a',spool:'#7ef0ff',knob:'#7ef0ff'},cap:'#7ef0ff',band:'#7ef0ff',aura:'126,240,255',minFx:7}};
+  dragon:{name:'금장 랩핑',th:3,blank:['#141416','#5a5a62','#000'],stripe:'#d8b04a',grip:['#2a1a10','#3a2414'],gripLen:.18,wrap:'#d8b04a',guide:'#ffe27a',guides:6,tip:'#d8b04a',reel:{body:'#d8b04a',dark:'#7a5a1a',spool:'#141416',knob:'#fff3b0'},cap:'#d8b04a',band:'#d8b04a',aura:'216,176,74'},
+  abyss:{name:'야광 케미',th:2,blank:['#1c2030','#4a5268','#0a0c14'],glowDot:'#9dff6a',grip:['#1a1a1a','#2a2a2a'],gripLen:.16,wrap:'#9dff6a',guide:'#d8dce2',guides:5,tip:'#9dff6a',reel:{body:'#d8dce2',dark:'#5e6b78',spool:'#1c2030',knob:'#9dff6a'},cap:'#9dff6a',band:'#9dff6a',aura:'157,255,106'}};
 /* 시즌2 낚시대 브랜드별 색 */
 ROD_SKIN.p_apis={...ROD_SKIN.basic,name:'아피수',blank:['#3a5a3a','#8ab88a','#1a2e1a'],node:'#d8b04a',tip:'#ffd23f'};
 ROD_SKIN.p_silst={...ROD_SKIN.basic,name:'실스타',th:2,blank:['#1a1a20','#6a6a7a','#000'],node:'#d8b04a',wrap:'#d8b04a',tip:'#ff5a3a',grip:['#c9a54a','#a8862a'],sparkle:true};
@@ -1265,7 +1274,7 @@ ROD_SKIN.j_penn={...ROD_SKIN.sharkk,name:'펜스',blank:['#101012','#5a5a62','#0
 ROD_SKIN.k_eun={...ROD_SKIN.posei,name:'은성산 돌돔',blank:['#3a1e1e','#8a5a5a','#1a0a0a'],stripe:'#e8e8ec',gem:null,wrap:'#e8e8ec',band:'#e8e8ec',grip:['#2a2a2a','#3a3a3a'],sparkle:false};
 ROD_SKIN.k_dai={...ROD_SKIN.posei,name:'다이화 돌돔',blank:['#1a1e2a','#5a6a8a','#060810'],stripe:'#c03a2a',gem:null,wrap:'#c03a2a',band:'#c03a2a',grip:['#8a1c1c','#5a0e0e'],sparkle:false};
 
-const SKINS=[{id:'dragon',name:'용비늘 낚시대',boss:'b_cs',desc:'바다의 주인을 잡으면 해금'},{id:'abyss',name:'심해 발광 낚시대',boss:'b_sgc',desc:'대왕산갈치를 잡으면 해금'}];
+const SKINS=[{id:'dragon',name:'금장 랩핑 커스텀',boss:'b_cs',desc:'기록급 참다랑어를 잡으면 해금'},{id:'abyss',name:'야광 케미 초릿대',boss:'b_sgc',desc:'기록급 돗돔을 잡으면 해금'}];
 if(save.skin===undefined)save.skin=null;
 const skinOwned=k=>{const sk=SKINS.find(x=>x.id===k);return !!(sk&&save.dex&&save.dex[sk.boss]&&save.dex[sk.boss].n>0)};
 function drawRodPx(c,a,b,d,R,t,spin,big,flip){
@@ -1275,9 +1284,9 @@ function drawRodPx(c,a,b,d,R,t,spin,big,flip){
   const n=Math.max(20,Math.round(L*2.2)),pts=[];for(let i=0;i<=n;i++){const tt=i/n,p=qb(a,b,d,tt),p2=qb(a,b,d,Math.min(1,tt+.01)),p1=qb(a,b,d,Math.max(0,tt-.01));let tx=p2[0]-p1[0],ty=p2[1]-p1[1];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;let nx=-ty,ny=tx;if(ny<0){nx=-nx;ny=-ny}pts.push({t:tt,x:p[0],y:p[1],nx,ny})}
   const guideT=[];for(let i=0;i<S.guides;i++)guideT.push(.34+i*(.6/S.guides));
   const thOf=tt=>Math.max(1,Math.round((tt<S.gripLen?S.th+1:Math.max(1,S.th*(1-tt)+.6*tt))*mul))+(tt<.7?add:0);
-  if(LV>=7){const pul=.3+(Math.sin(t*3)+1)*.08;for(let j=0;j<pts.length;j++){const p=pts[j];if(p.t<.02)continue;const r=thOf(p.t)+2+Math.round(2*mul);if(j%Math.max(2,Math.round(r*1.6)))continue;c.fillStyle=LV>=10?`hsla(${(p.t*360+t*120)%360},100%,65%,${pul*.8})`:`rgba(${S.aura},${pul})`;c.fillRect(Math.round(p.x-r/2),Math.round(p.y-r/2),r,r)}}
+  if(false&&LV>=7){const pul=.3+(Math.sin(t*3)+1)*.08;for(let j=0;j<pts.length;j++){const p=pts[j];if(p.t<.02)continue;const r=thOf(p.t)+2+Math.round(2*mul);if(j%Math.max(2,Math.round(r*1.6)))continue;c.fillStyle=LV>=10?`hsla(${(p.t*360+t*120)%360},100%,65%,${pul*.8})`:`rgba(${S.aura},${pul})`;c.fillRect(Math.round(p.x-r/2),Math.round(p.y-r/2),r,r)}}
   c.fillStyle='#14202c';for(const p of pts){const tt=p.t,th=thOf(tt)+2;c.fillRect(Math.round(p.x)-Math.floor(th/2),Math.round(p.y)-Math.floor(th/2),th,th)}
-  if(LV>=10){for(const p of pts){const th=thOf(p.t)+2,o=Math.floor(th/2);c.fillStyle=`hsl(${(p.t*500+t*200)%360},100%,62%)`;c.fillRect(Math.round(p.x-p.nx*o),Math.round(p.y-p.ny*o),1,1);c.fillRect(Math.round(p.x+p.nx*o)-1+1,Math.round(p.y+p.ny*o),1,1)}}
+  if(false&&LV>=10){for(const p of pts){const th=thOf(p.t)+2,o=Math.floor(th/2);c.fillStyle=`hsl(${(p.t*500+t*200)%360},100%,62%)`;c.fillRect(Math.round(p.x-p.nx*o),Math.round(p.y-p.ny*o),1,1);c.fillRect(Math.round(p.x+p.nx*o)-1+1,Math.round(p.y+p.ny*o),1,1)}}
   for(let i=0;i<pts.length;i++){const p=pts[i],tt=p.t;
     const th=Math.max(1,Math.round((tt<S.gripLen?S.th+1:Math.max(1,S.th*(1-tt)+.6*tt))*mul))+(tt<.7?add:0);
     let col,hi=null,sh=null;
@@ -1308,9 +1317,9 @@ function drawRodPx(c,a,b,d,R,t,spin,big,flip){
     px(c,rx-2,ry-1,5,4,Rl.body);px(c,rx-2,ry-1,5,1,Rl.spool);px(c,rx-3,ry,1,2,Rl.dark);px(c,rx+3,ry,1,2,Rl.dark);px(c,rx-1,ry+1,3,1,Rl.dark);
     const ang=spin?t*18:0.8,hx=rx+4+Math.round(Math.cos(ang)*2),hy=ry+1+Math.round(Math.sin(ang)*2);px(c,rx+3,ry+1,1,1,Rl.dark);pline(c,rx+3,ry+1,hx,hy,Rl.dark);px(c,hx,hy,2,2,Rl.knob)}}
   // tip sparkle for the top rod
-  if(LV>=10){for(let k=0;k<6;k++){const fx=d[0]+Math.sin(t*7+k)*1.5,fy=d[1]-k*1.3*mul;const z=k<3?2:1;c.fillStyle=['#fff6a8','#ffd23f','#ff9a3c','#ff5a3c','#ff3c8a','#b44cff'][k];c.fillRect(Math.round(fx)-1,Math.round(fy)-1,z+1,z+1)}}
+  if(false&&LV>=10){for(let k=0;k<6;k++){const fx=d[0]+Math.sin(t*7+k)*1.5,fy=d[1]-k*1.3*mul;const z=k<3?2:1;c.fillStyle=['#fff6a8','#ffd23f','#ff9a3c','#ff5a3c','#ff3c8a','#b44cff'][k];c.fillRect(Math.round(fx)-1,Math.round(fy)-1,z+1,z+1)}}
   else if(LV>=7||S.sparkle){const tw=(Math.sin(t*4)+1)/2;if(tw>.35){const r=tw>.75?2:1;c.fillStyle='#fff6c0';c.fillRect(Math.round(d[0])-r,Math.round(d[1]),r*2+1,1);c.fillRect(Math.round(d[0]),Math.round(d[1])-r,1,r*2+1)}}
-  if(S.sparkle||LV>=10){const N=LV>=10?(spin?16:10):4;for(let k=0;k<N;k++){const L2=pts.length,p=pts[((Math.floor(k*97+t*30)%L2)+L2)%L2];if(!p)continue;const off=((k*37)%9)-4,tw=(Math.sin(t*6+k*1.7)+1)/2;if(tw<.4)continue;const x=Math.round(p.x+p.nx*off*mul*.6),y=Math.round(p.y+p.ny*off*mul*.6-((k*13)%6));c.fillStyle=LV>=10?`hsl(${(k*47+t*90)%360},100%,75%)`:'#fff3b0';c.fillRect(x,y,1,1);if(tw>.85){c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3)}}}
+  if(false&&(S.sparkle||LV>=10)){const N=LV>=10?(spin?16:10):4;for(let k=0;k<N;k++){const L2=pts.length,p=pts[((Math.floor(k*97+t*30)%L2)+L2)%L2];if(!p)continue;const off=((k*37)%9)-4,tw=(Math.sin(t*6+k*1.7)+1)/2;if(tw<.4)continue;const x=Math.round(p.x+p.nx*off*mul*.6),y=Math.round(p.y+p.ny*off*mul*.6-((k*13)%6));c.fillStyle=LV>=10?`hsl(${(k*47+t*90)%360},100%,75%)`:'#fff3b0';c.fillRect(x,y,1,1);if(tw>.85){c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3)}}}
   return pts}
 
 /* ================= pixel-art (도트) renderer — first-person view ================= */
@@ -1532,7 +1541,7 @@ const LOOKS=[
   {id:'vet',name:'베테랑 조사',desc:'밀짚모자와 낚시조끼',cond:'누적 점수 3,000점',ok:()=>save.pts>=3000,prog:()=>`${Math.min(save.pts,3000).toLocaleString('ko-KR')} / 3,000점`},
   {id:'rain',name:'비 오는 날',desc:'노란 비옷과 장화',cond:'비·폭풍 날씨에 5마리 낚기',ok:()=>(save.rainCatch||0)>=5,prog:()=>`${Math.min(save.rainCatch||0,5)} / 5마리`},
   {id:'night',name:'밤낚시 장인',desc:'비니, 헤드랜턴, 패딩',cond:'밤에 5마리 낚기',ok:()=>(save.nightCatch||0)>=5,prog:()=>`${Math.min(save.nightCatch||0,5)} / 5마리`},
-  {id:'pirate',name:'해적 선장',desc:'삼각모자, 안대, 붉은 코트',cond:'보스 3종 처치',ok:()=>lkBossN()>=3,prog:()=>`${Math.min(lkBossN(),3)} / 3종`},
+  {id:'pirate',name:'해적 선장',desc:'삼각모자, 안대, 붉은 코트',cond:'기록급 대물 3종 낚기',ok:()=>lkBossN()>=3,prog:()=>`${Math.min(lkBossN(),3)} / 3종`},
   {id:'santa',name:'산타 낚시꾼',desc:'빨간 산타 옷과 하얀 수염 · 12월에만 얻을 수 있어요',cond:'12월에 출석 7일',ok:()=>!!save.santaOwn,prog:()=>new Date(Date.now()+9*3600e3).getUTCMonth()===11?`${Math.min(save.xmasY===new Date(Date.now()+9*3600e3).getUTCFullYear()?save.xmasN||0:0,7)} / 7일`:'12월에만 모을 수 있어요'},
   {id:'shark',name:'상어 후드',desc:'이빨 달린 상어 잠옷',cond:'상어 4종 모두 낚기',ok:()=>lkSharkN()>=4,prog:()=>`${lkSharkN()} / 4종`},
   {id:'king',name:'낚시왕',desc:'보석 왕관과 보라 망토',cond:'도감 50종 채우기',ok:()=>lkDexN()>=50,prog:()=>`${Math.min(lkDexN(),50)} / 50종`},
@@ -1545,7 +1554,7 @@ const LOOKS=[
   {id:'knit',name:'방울 털모자',desc:'줄무늬 방울 털모자와 초록 목도리 · 패딩',cond:'200코인으로 구매',price:200,ok:()=>!!(save.lkBuy&&save.lkBuy.knit)},
   {id:'captain',name:'선장 세트',desc:'흰 선장 모자와 금단추 남색 재킷',cond:'300코인으로 구매',price:300,ok:()=>!!(save.lkBuy&&save.lkBuy.captain)}];
 function catInfo(){const L=CAT_LV[save.catLv],N=CAT_LV[save.catLv+1];
-  return `<p class="tip">🐾 친구랑 같이 낚시하는 방에서 옆 사람이 고기를 낚으면, 가끔 달려가 <b>진짜로 훔쳐 와요</b>. 보스는 절대 안 건드려요.</p>
+  return `<p class="tip">🐾 친구랑 같이 낚시하는 방에서 옆 사람이 고기를 낚으면, 가끔 달려가 <b>진짜로 훔쳐 와요</b>. 기록급 대물은 절대 안 건드려요.</p>
   <ul class="catlv"><li>훔칠 확률<span>${Math.round(L.p*100)}%</span></li><li>방 하나당<span>${L.max}번까지</span></li><li>훔칠 수 있는 등급<span>${CAT_TN[L.t]}까지</span></li>${N?`<li class="nx">다음 레벨<span>${N.p>L.p?Math.round(N.p*100)+'% ':''}${N.max>L.max?N.max+'번 ':''}${N.t>L.t?'· '+CAT_TN[N.t]+'종 해금!':''}</span></li>`:'<li class="nx">최고 레벨<span>👑</span></li>'}</ul>`}
 function lkBossN(){return FISH.filter(f=>f.boss&&save.dex[f.id]&&save.dex[f.id].n>0).length}
 function lkSharkN(){return FISH.filter(f=>f.shark&&save.dex[f.id]&&save.dex[f.id].n>0).length}
@@ -1555,7 +1564,7 @@ const PET={id:'cat',name:'펫 고양이',price:500};
 let STEAL_P=.08;const STEAL_MAX=3;
 /* 고양이 레벨: p=훔칠 확률, max=방당 횟수, t=훔칠 수 있는 최고 등급(0흔함 1보통 2희귀 3전설) */
 const CAT_LV=[null,{p:.08,max:3,t:1,cost:0},{p:.10,max:3,t:1,cost:300},{p:.10,max:4,t:2,cost:1000},{p:.12,max:4,t:2,cost:2500},{p:.12,max:5,t:3,cost:5000}];
-const CAT_TN=['흔함','보통','희귀','전설'];
+const CAT_TN=['흔한 어종','가끔 잡히는 어종','귀한 어종','꾼들의 로망'];
 save.catLv=Math.floor(+save.catLv);if(!(save.catLv>=1&&save.catLv<=5))save.catLv=1;save.catSteal=save.catSteal||0;
 const catLvOf=m=>Math.max(1,Math.min(5,Math.floor(+(m&&m.cl))||1));
 if(!LOOKS.some(l=>l.id===save.look))save.look='basic';
@@ -1622,7 +1631,7 @@ const looksClick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return
   if(b.dataset.lkbuy){const l=LOOKS.find(x=>x.id===b.dataset.lkbuy);if(!l||l.ok())return;if(save.coins<l.price){toast('코인이 부족해요');return}save.coins-=l.price;save.lkBuy[l.id]=1;save.look=l.id;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.coin&&sfx.coin();toast(`👕 ${l.name}을(를) 샀어요! 바로 입었어요`,2200);return}
   if(b.dataset.pet==='buy'){if(save.coins<PET.price){toast('코인이 부족해요');return}save.coins-=PET.price;save.petOwn=true;save.petOn=true;save.pet='cat';store();renderSide();renderLooks();sfx.coin&&sfx.coin();toast('🐱 고양이를 입양했어요! 낚시할 때 옆에 앉아 있어요',2400);roomPush&&roomPush(true);return}
   if(b.dataset.pet==='lvup'){const n=save.catLv+1,L=CAT_LV[n];if(!L)return;const cc=catCost(),fu=catFryUse();if(save.coins<cc){toast('코인이 부족해요');return}save.coins-=cc;if(fu&&save.smelt)save.smelt.fry-=fu;save.catLv=n;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.catch&&sfx.catch(n>=5);buzz([20,40,20]);
-    toast(n===3?'🐱 Lv.3! 이제 희귀종도 훔쳐 와요':n===5?'🐱👑 Lv.5 최고 레벨! 전설종까지 훔쳐 와요':`🐱 Lv.${n}! 훔치는 확률이 올라갔어요`,3000);return}
+    toast(n===3?'🐱 Lv.3! 이제 귀한 어종도 훔쳐 와요':n===5?'🐱👑 Lv.5 최고 레벨! 꾼들의 로망 어종까지 훔쳐 와요':`🐱 Lv.${n}! 훔치는 확률이 올라갔어요`,3000);return}
   if(b.dataset.pet2){const[a,id]=b.dataset.pet2.split(':'),p=PETS.find(x=>x.id===id);if(!p)return;
     if(a==='buy'){if(petOwned(id)||p.coupon)return;if(save.coins<p.price){toast('코인이 부족해요');return}save.coins-=p.price;save.petsOwn[id]=1;save.pet=id;save.petOn=true;store();renderSide();renderLooks();roomPush&&roomPush(true);sfx.coin&&sfx.coin();toast(`${p.ico} ${p.name}를 입양했어요! 낚시할 때 옆에 있어요`,2400);return}
     if(a==='use'){if(!petOwned(id))return;if(petIs(id))save.petOn=false;else{save.pet=id;save.petOn=true}store();renderSide();renderLooks();roomPush&&roomPush(true);toast(petIs(id)?`${p.ico} ${p.name}를 데려가요`:`${p.ico} ${p.name}가 집에서 쉬어요`,1500);return}}
@@ -1978,7 +1987,7 @@ const WEATHERS={
   clear:{name:'맑음',ico:'☀️',w:40,desc:'전갱이·고등어·학꽁치가 잘 물어요.',mul:{jg:1.5,gd:1.5,hk:1.5}},
   cloudy:{name:'흐림',ico:'☁️',w:25,desc:'경계심 많은 벵에돔·감성돔·돌돔이 더 잘 물어요.',mul:{bd:1.7,gs:1.4,dl:1.3}},
   rain:{name:'비',ico:'🌧️',w:15,desc:'감성돔·농어·우럭이 활발해지고, 입질도 빨리 와요.',mul:{gs:2.5,ny:1.8,ur:1.4},wait:.75},
-  fog:{name:'안개',ico:'🌫️',w:10,desc:'안개 속에서 희귀 등급 어종이 1.5배 잘 나와요.',tierMul:{2:1.5}},
+  fog:{name:'안개',ico:'🌫️',w:10,desc:'안개 낀 날은 경계심이 줄어 귀한 어종이 1.5배 잘 나와요.',tierMul:{2:1.5}},
   snow:{name:'눈',ico:'❄️',w:0,desc:'겨울 손님 대구·방어가 잘 나와요.',mul:{dg:2,by:1.5,bs:1.3,mn:1.3}},
   storm:{name:'파도 높음',ico:'🌊',w:10,desc:'대물(방어·부시리·참다랑어·삼치·광어)이 2배! 대신 줄 장력이 빨리 올라요.',mul:{by:2,bs:2,cs:2,ss:2,gw:1.6,ny:1.5},tr:1.2,amp:1.9}};
 let WX_OVERRIDE=null;
@@ -2068,7 +2077,7 @@ const BAITS=[
   {id:'krill',name:'크릴',ico:'🦐',price:0,desc:'모든 어종이 고르게 무는 기본 미끼예요. 무제한.'},
   {id:'worm',name:'갯지렁이',ico:'🪱',price:12,pack:10,desc:'바닥 고기(우럭·노래미·볼락·광어·도다리·감성돔·돌돔)가 2배 잘 물어요. 낚시 화면의 🟤떡밥 버튼으로 원할 때 뿌려요. 1개로 다음 캐스팅 1번에 효과가 있어요.',mul:{ur:2,nr:2,bl:2,gw:2,dd:2,gs:2,dl:2,md:2,bj:2.5,sb:2,ns:1.5}},
   {id:'egi',name:'에기',ico:'🦑',price:35,pack:1,lure:true,desc:'오징어 전용 루어. 오징어류가 5배 잘 물고 물고기는 잘 안 물어요. 줄이 끊어지면 잃어버려요.',squid:5,fish:.25},
-  {id:'chum',name:'떡밥',ico:'🟤',price:30,pack:5,chum:true,desc:'밑밥을 뿌려 고기를 모아요. 전설 어종(부시리·참다랑어 등)이 4배, 보스도 2배 잘 나와요. 던질 때마다 1개씩 써요.'},
+  {id:'chum',name:'떡밥',ico:'🟤',price:30,pack:5,chum:true,desc:'밑밥을 뿌려 고기를 모아요. 꾼들의 로망 어종(부시리·참다랑어 등)이 4배, 기록급 대물도 2배 잘 나와요. 던질 때마다 1개씩 써요.'},
   {id:'jig',name:'메탈지그',ico:'🐟',price:45,pack:1,lure:true,desc:'회유어(고등어·삼치·방어·부시리·참다랑어)가 2.5배 잘 물고, 작은 고기는 덜 물어요. 줄이 끊어지면 잃어버려요.',mul:{gd:2.5,ss:2.5,by:2.5,bs:2.5,cs:2.5,jg:1.5,hsc:2,dg:1.5},small:.5}];
 if(!save.baits||typeof save.baits!=='object')save.baits={};for(const b of BAITS)if(b.id!=='krill'&&typeof save.baits[b.id]!=='number')save.baits[b.id]=0;
 if(!save.itemsMigrated){const it=save.items||{};save.baits.chum=(save.baits.chum||0)+(it.chum||0)*5+(save.chumLeft||0);const xr=(it.xray||0);if(xr>0)save.coins+=xr*40;save.items={chum:0,xray:0};save.chumLeft=0;save.itemsMigrated=1;try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
@@ -2089,7 +2098,7 @@ function makeQuests(day){const r=hashRng([...day].reduce((s,ch)=>s*31+ch.charCod
     if(t==='rare')return{t,need:1,reward:40};
     if(t==='perfect')return{t,need:3,reward:20};
     return{t:'squid',need:2,reward:30}}).map(q=>({...q,have:0,claimed:false}))}
-function questText(q){const f=q.id&&FISH.find(x=>x.id===q.id);return{species:`${f?f.name:''} ${q.need}마리 낚기`,weight:`${q.w}kg 이상 고기 ${q.need}마리 낚기`,total:`아무 고기나 ${q.need}마리 낚기`,rare:'희귀 등급 이상 1마리 낚기',perfect:`퍼펙트 캐스팅 ${q.need}번`,squid:`오징어류 ${q.need}마리 낚기`}[q.t]}
+function questText(q){const f=q.id&&FISH.find(x=>x.id===q.id);return{species:`${f?f.name:''} ${q.need}마리 낚기`,weight:`${q.w}kg 이상 고기 ${q.need}마리 낚기`,total:`아무 고기나 ${q.need}마리 낚기`,rare:'귀한 어종 이상 1마리 낚기',perfect:`퍼펙트 캐스팅 ${q.need}번`,squid:`오징어류 ${q.need}마리 낚기`}[q.t]}
 function ensureQuests(){const d=kstDay();if(!save.quest||save.quest.day!==d){save.quest={day:d,list:makeQuests(d)};store();if(typeof renderQuest==='function')renderQuest()}}
 ensureQuests();
 function questEvent(kind,f,w){ensureQuests();let done=[];
@@ -2211,7 +2220,7 @@ if(!['pier','rock','boat','sea','ika'].includes(save.spot))save.spot='pier';
 if(!save.point||!POINTS.some(p=>p.id===save.point&&p.type===save.spot)){const P0=POINTS.find(p=>p.r===(save.region||'busan')&&p.type===save.spot)||POINTS.find(p=>p.id==='bs_mr');save.point=P0.id;save.region=P0.r;save.spot=P0.type}
 const POINT=()=>{const p=POINTS.find(x=>x.id===save.point);return p&&p.type===SPOT().id?p:null};
 const regionName=id=>(WX_REGIONS.find(r=>r.id===id)||{}).name||id;
-function pointMul(f){const p=POINT();return p&&p.mul&&p.mul[f.id]||1}
+function pointMul(f){if(f.reg){const P0=POINT();if(!P0||!f.reg.includes(P0.r))return 0}const p=POINT();return p&&p.mul&&p.mul[f.id]||1}
 function goPoint(id){const p=POINTS.find(x=>x.id===id);if(!p)return false;
   const sameRegion=p.r===save.region;
   // 포인트 이동 = 그 종류의 낚시터로 이동 + 그 지역 실제 날씨
@@ -2238,11 +2247,11 @@ function renderSpotList(){const el=$('spotList');if(!el)return;const night=isNig
   roomCountsPaint();Promise.all(list.map(p=>roomCount(p.id))).then(roomCountsPaint).catch(()=>{})}
 function openSpots(){renderSpotList();$('spotScreen').hidden=false}
 /* ---------- 보스 · 보물 · 쓰레기 · 꽝 ---------- */
-const BOSSES=[
-  {id:'b_ur',name:'괴물 우럭',title:'방파제의 전설',boss:true,min:30,max:60,rar:0,h:.42,col:'#3e3630',belly:'#a89a88',fin:'#2e2824',pat:'spot',c:22,hard:true,cond:{spot:'pier',night:true},hint:'방파제 · 밤'},
-  {id:'b_dl',name:'황제 돌돔',title:'갯바위의 수호신',boss:true,min:40,max:90,rar:0,h:.5,col:'#2c2c34',belly:'#d8d4c8',fin:'#1e1e24',pat:'bands',c:20,hard:true,cond:{spot:'rock',wx:['rain','storm']},hint:'갯바위 · 비 또는 파도 높음'},
-  {id:'b_sgc',name:'대왕산갈치',title:'심해의 그림자',boss:true,shape:'eel',min:100,max:300,rar:0,h:.08,col:'#c9d2da',belly:'#eef2f5',fin:'#e0453a',pat:'none',c:110,hard:true,cond:{spot:'ika'},hint:'집어등 배 · 밤'},
-  {id:'b_cs',name:'바다의 주인',title:'전설의 대왕 참다랑어',boss:true,min:300,max:600,rar:0,h:.3,col:'#16263c',belly:'#e7ecf0',fin:'#ffd23f',pat:'tuna',c:40,hard:true,cond:{spot:'sea'},hint:'먼바다'}];
+const BOSSES=[ /* 시즌2: 판타지 보스 대신 실제 「기록급 대물」 */
+  {id:'b_ur',name:'기록급 광어',title:'방파제 바닥의 대물',boss:true,min:7,max:13,rar:0,h:.5,col:'#6b5a44',belly:'#f4efe6',fin:'#5a4a36',pat:'spot',c:38,hard:true,cond:{spot:'pier',night:true},hint:'방파제 · 밤'},
+  {id:'b_dl',name:'기록급 돌돔',title:'갯바위 꾼들의 꿈 · 7짜',boss:true,min:5,max:8,rar:0,h:.5,col:'#2c2c34',belly:'#d8d4c8',fin:'#1e1e24',pat:'bands',c:38,hard:true,cond:{spot:'rock',wx:['rain','storm']},hint:'갯바위 · 비 또는 파도 높음'},
+  {id:'b_sgc',name:'기록급 돗돔',title:'심해의 대물',boss:true,min:40,max:110,rar:0,h:.42,col:'#4a4f58',belly:'#bfc4c8',fin:'#3a3e46',pat:'band',c:42,hard:true,cond:{spot:'ika'},hint:'집어등 배 · 밤'},
+  {id:'b_cs',name:'기록급 참다랑어',title:'먼바다의 대물',boss:true,min:120,max:280,rar:0,h:.3,col:'#16263c',belly:'#e7ecf0',fin:'#ffd23f',pat:'tuna',c:40,hard:true,cond:{spot:'sea'},hint:'먼바다'}];
 const JUNK=[
   {id:'j_boot',name:'낡은 장화',kind:'junk',art:'boot',min:.6,max:1.4,h:.8,c:30,say:'…장화?',msg:'누가 바다에 장화를 버렸을까요. 바다 청소에 한몫했어요!'},
   {id:'j_can',name:'찌그러진 깡통',kind:'junk',art:'can',min:.05,max:.2,h:.6,c:12,say:'에이… 깡통이잖아',msg:'깡통은 분리수거! 바다가 조금 깨끗해졌어요.'},
@@ -2250,11 +2259,11 @@ const JUNK=[
   {id:'j_bottle',name:'페트병',kind:'junk',art:'bottle',min:.05,max:.6,h:.35,c:25,say:'페트병이네…',msg:'라벨 떼고 분리배출하면 완벽해요.'},
   {id:'j_tire',name:'폐타이어',kind:'junk',art:'tire',min:5,max:10,h:1,c:60,say:'무겁더라니…',msg:'엄청 무거웠죠? 바다 대청소 성공!'}];
 const TREASURE=[
-  {id:'t_chest',name:'보물상자',kind:'treasure',art:'chest',min:3,max:8,h:.75,c:45,coin:[80,200],item:true,say:'보물이다!!',msg:'바닷속에 잠들어 있던 보물상자를 건졌어요!'},
-  {id:'t_pearl',name:'진주조개',kind:'treasure',art:'pearl',min:.2,max:.6,h:.7,c:15,coin:[40,80],say:'반짝인다…!',msg:'영롱한 진주가 들어 있었어요.'},
+  {id:'t_chest',name:'잃어버린 태클박스',kind:'treasure',art:'chest',min:1,max:3,h:.75,c:45,coin:[60,150],item:true,say:'태클박스다!',msg:'누군가 떨어뜨린 태클박스예요. 쓸 만한 채비가 들어 있어요.'},
+  {id:'t_pearl',name:'키조개',kind:'treasure',art:'pearl',min:.2,max:.6,h:.7,c:15,coin:[20,50],say:'조개가 걸렸어!',msg:'바늘에 키조개가 걸려 올라왔어요.'},
   {id:'t_letter',name:'유리병 편지',kind:'treasure',art:'letter',min:.3,max:.8,h:.35,c:25,coin:[20,40],say:'편지가 들어있어!',msg:''},
-  {id:'t_gold',name:'옛 금화 꾸러미',kind:'treasure',art:'gold',min:.5,max:2,h:.6,c:20,coin:[30,70],say:'금화다!!',msg:'오래전 침몰선에서 흘러나온 금화예요.'}];
-const LETTERS=['"이 편지를 주운 사람은 오늘 대물을 낚게 될 거예요." — 어느 낚시꾼','"바다야, 우리 엄마 아빠 행복하게 해줘." — 지수(8살)','"2009년 여름, 여기서 첫 감성돔을 잡았다. 행운을 빈다!"','"보물은 갯바위 어딘가에… 비 오는 날을 노려라."'];
+  {id:'t_gold',name:'누가 놓친 메탈지그',kind:'treasure',art:'gold',min:.05,max:.2,h:.6,c:20,coin:[30,70],say:'루어가 걸려 나왔어!',msg:'밑걸림으로 누가 잃어버린 메탈지그를 건졌어요.'}];
+const LETTERS=['"이 편지를 주운 사람은 오늘 대물을 낚게 될 거예요." — 어느 낚시꾼','"바다야, 우리 엄마 아빠 행복하게 해줘." — 지수(8살)','"2009년 여름, 여기서 첫 감성돔을 잡았다. 행운을 빈다!"','"비 오는 날 갯바위 감성돔은 꼭 노려 봐라."'];
 const JICO={boot:'🥾',can:'🥫',bag:'🛍️',bottle:'🧴',tire:'🛞',chest:'🧰',pearl:'🦪',letter:'✉️',gold:'🪙'};
 const EARTH={id:'earth',name:'지구',kind:'earth',min:10,max:20,rar:1,h:.6,c:1};
 if(!save.junk||typeof save.junk!=='object')save.junk={};
@@ -2288,14 +2297,14 @@ function specialResult(ok,kind){const f=fish;let html='';
     html=`<h3>꽝! 지구를 낚았어요 🌏</h3><p class="stat">바닥(밑걸림)에 걸린 거였어요</p><p>그렇게 힘껏 버텼는데… 상대는 지구였네요. 지금까지 지구를 ${save.ggwang}번 낚았어요.</p>`;
     if(kind==='break'||kind==='snag'){sfx.snap();const B=bait();if(B.lure){save.baits[B.id]=Math.max(0,save.baits[B.id]-1);if(save.baits[B.id]<=0)save.bait='krill';renderWX()}}
     return html}
-  if(!ok){const what=f.kind==='treasure'?'보물':'무언가';sfx.fail();return`<h3>놓쳤어요</h3><canvas id="rc"></canvas><p class="stat">${what}가 걸려 있었는데…</p><p>${esc(f.name)}이(가) 바닷속으로 다시 가라앉았어요.</p>`}
+  if(!ok){const what=f.kind==='treasure'?'건질 물건':'무언가';sfx.fail();return`<h3>놓쳤어요</h3><canvas id="rc"></canvas><p class="stat">${what}가 걸려 있었는데…</p><p>${esc(f.name)}이(가) 바닷속으로 다시 가라앉았어요.</p>`}
   save.junk[f.id]=(save.junk[f.id]||0)+1;
   if(f.kind==='junk'){const coin=1+Math.floor(Math.random()*3);save.coins+=coin;talk(f.say,1800);sfx.coin();
     return`<h3>${esc(f.name)}을(를) 낚았다…</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · 바다 청소</p><p>${f.msg} <b style="color:#c98a00">+${coin}코인</b> (청소 보너스)</p>`}
   const coin=f.coin[0]+Math.floor(Math.random()*(f.coin[1]-f.coin[0]+1));save.coins+=coin;talk(f.say,1800);sfx.catch(true);setTimeout(()=>sfx.coin(),650);
   let extra='';if(f.item){const r=Math.random();if(r<.4){save.coins+=40;extra=' · 보너스 40코인'}else if(r<.8){save.baits.chum+=5;extra=' · 떡밥 미끼 5개'}}
   const msg=f.art==='letter'?`편지에는 이렇게 적혀 있어요: ${LETTERS[Math.floor(Math.random()*LETTERS.length)]}`:f.msg;
-  return`<h3>${esc(f.name)} 발견!</h3><canvas id="rc"></canvas><p class="stat">✨ 보물</p><p>${msg}</p><p><b style="color:#c98a00">+${coin}코인</b>${extra}</p>`}
+  return`<h3>${esc(f.name)} 발견!</h3><canvas id="rc"></canvas><p class="stat">🎒 건진 물건</p><p>${msg}</p><p><b style="color:#c98a00">+${coin}코인</b>${extra}</p>`}
 FISH.push(...BOSSES);
 /* ================= 랭킹 (Firebase: 익명 로그인 + Firestore REST) ================= */
 const FB={key:'AIzaSyAGKzQigdP7hL56RFwmtUc1uiGq4IY7ys0',pid:'boihpihing-explore'}; // 시즌2 Firebase
@@ -2670,7 +2679,7 @@ function cast(){
 }
 function startFight(){fmReset();tapT=0;
   st='fight';if(save.ramenFx>0){save.ramenFx--;if(!save.ramenFx)setTimeout(()=>toast('🍜 라면 효과가 끝났어요',1600),800);store()}SHARK=null;sharkDone=false;sharkAcc=0;const jk=fish.kind==='junk'||fish.kind==='treasure';heavy=!jk;BIGF=fw>=2;gauge=0;zeroT=0;tens=0;clock=0;run=0;nextRun=rnd(1.2,2.6)*(fish.hard?.7:1);
-  const fwE=fish.boss?Math.min(effW(fw),32):fish.kind==='junk'||fish.kind==='treasure'?Math.min(fw,6):effW(fw),R=rod();if(fish.kind==='junk'||fish.kind==='treasure')nextRun=1e9;if(fish.boss){setTimeout(()=>toast(`⚠ 보스 출현! ${fish.title} — ${fish.name}`,3200),50);sfx.run()}P=BIGF?{drain:5+fwE*1.4,up:34*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:1,rel:0,rm:2.4,k:1}:{drain:5+fw*1.6,up:27.5*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:heavy?1:0,rel:0,rm:2.4,k:1};
+  const fwE=fish.boss?Math.min(effW(fw),32):fish.kind==='junk'||fish.kind==='treasure'?Math.min(fw,6):effW(fw),R=rod();if(fish.kind==='junk'||fish.kind==='treasure')nextRun=1e9;if(fish.boss){setTimeout(()=>toast(`⚠ 엄청난 입질! ${fish.title} — ${fish.name}`,3200),50);sfx.run()}P=BIGF?{drain:5+fwE*1.4,up:34*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:1,rel:0,rm:2.4,k:1}:{drain:5+fw*1.6,up:27.5*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:heavy?1:0,rel:0,rm:2.4,k:1};
   if(heavy&&P.tr){const B=Math.max(8,P.up-P.drain),r=Math.min(1.6,(BIGF?fwE:fw)/R.max);P.tr=B*(TENS_A+TENS_B*r)*(BIGF?1:Math.min(1,.72+fw*.18))*(TENS_R+(1-TENS_R)*R.tr)*(fwE>R.max?1.2:1)*(WX.tr||1)*(SPOT().tr||1)}
   const b=bobPos();splash(b[0],b[1],b[2],10);ripple(b[0],b[2],2);buzz(40);sfx.hook();
 }
@@ -2716,7 +2725,7 @@ function finish(ok,kind){
     d.n++;if(rec)d.best=fw;save.dex[f.id]=d;const prev=save.pts;save.pts+=pts;try{rkAdd(pts,f,fw)}catch(e){}try{roomCatch(f,fw)}catch(e){}try{lookCount(f)}catch(e){}
     const unl=RODS.filter(r=>prev<r.need&&save.pts>=r.need&&!(save.rodsOwn&&save.rodsOwn[r.id]));
     save.log.unshift({id:f.id,w:fw,l:len,ok:1,t:Date.now()});
-    html=`<h3>${esc(f.name)} 낚았다!</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm</p><p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
+    html=`<h3>${esc(f.name)} 낚았다!</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm${sizeTag(f,fw,len)}</p><p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
     const b=bobPos();splash(b[0],b[1],b[2],18);ripple(b[0],b[2],2.2);flyCatch();buzz([30,40,30]);setTimeout(()=>questEvent('catch',f,fw),900);sfx.catch(tierIx(f)>=2);setTimeout(()=>sfx.coin(),650);
   }else{
     const msg={shark:['🦈 상어가 고기를 채 갔어요!','큰 고기와 싸울 때 상어가 나타나면 정해진 시간 안에 빨리 감아서 따돌리세요.'],miss:['미끼만 털렸어요','느낌표가 뜨면 바로 챔질하세요.'],early:['너무 일찍 챔질했어요','찌가 흔들리는 건 탐색 입질. 느낌표를 기다리세요.'],escape:['바늘이 빠졌어요',`게이지가 0%인 채로 ${rodHas('hook')?3:1.5}초가 지났어요. 저항이 끝나면 바로 다시 감으세요.`],break:['줄이 끊어졌어요!','장력이 한계를 넘었어요. 저항할 땐 잠시 멈추세요.'],snag:['바위에 줄이 쓸려 끊어졌어요','갯바위에서는 장력이 높을 때 줄이 쓸릴 수 있어요. 장력을 낮게 유지하세요.'],tired:['시간 초과','고기를 끌어내지 못했어요.']}[kind];
@@ -2757,7 +2766,7 @@ function update(dt){
     clock+=dt;
     if(heavy){
       if(run>0){run-=dt;if(run<=0)nextRun=rnd(1.2,2.8)*(fish.hard?.7:1)}
-      else{nextRun-=dt;if(nextRun<=0){run=rnd(.6,1.2)+effW(fw)*.03;talk(fish.boss?'보스다..!!':!BIGF?(Math.random()<.5?'앗, 당긴다!':'버틴다..!'):Math.random()<.5?'대물인가..!!':'헉...!!',1300);const b=bobPos();ripple(b[0],b[2],1.8);splash(b[0],0,b[2],5);buzz([320,60,320],255);hapT=.75;sfx.run()}}
+      else{nextRun-=dt;if(nextRun<=0){run=rnd(.6,1.2)+effW(fw)*.03;talk(fish.boss?'엄청난 대물이다..!!':!BIGF?(Math.random()<.5?'앗, 당긴다!':'버틴다..!'):Math.random()<.5?'대물인가..!!':'헉...!!',1300);const b=bobPos();ripple(b[0],b[2],1.8);splash(b[0],0,b[2],5);buzz([320,60,320],255);hapT=.75;sfx.run()}}
     }
     if(holding){gauge+=P.up*(run>0?.5:1)*dt*(save.ramenFx>0?1.15:1);if(heavy&&P.tr)tens+=(P.tr*(run>0?P.rm:1)-P.rel)*P.k*dt}else tens-=45*dt;
     fightHaptic(dt);fishMove(dt);
@@ -3090,7 +3099,7 @@ $('chumBtn').addEventListener('click',()=>{
   if(save.chumArmed){toast('🟤 떡밥은 이미 뿌렸어요. 던지면 효과가 나요',1800);return}
   if(!(st==='idle'||st==='result')){toast('던지기 전에 떡밥을 뿌릴 수 있어요',1600);return}
   if((save.baits.chum||0)<=0){toast('🟤 떡밥이 없어요. 상점의 미끼·채비에서 살 수 있어요',2200);return}
-  save.baits.chum--;save.chumArmed=true;store();renderSide();throwChum();buzz([15,30,15]);sfx.chum();toast('🟤 떡밥을 뿌렸어요! 다음 캐스팅에 전설 어종 4배 · 보스 2배',2200);
+  save.baits.chum--;save.chumArmed=true;store();renderSide();throwChum();buzz([15,30,15]);sfx.chum();toast('🟤 떡밥을 뿌렸어요! 다음 캐스팅에 전설 어종 4배 · 기록급 대물 2배',2200);
   const gEl=$('grade');gEl.textContent='떡밥 투척!';gEl.style.color='#c98a2b';gEl.classList.remove('show');void gEl.offsetWidth;gEl.classList.add('show')});
 let armed=false;
 $('reset').addEventListener('click',e=>{
@@ -3680,7 +3689,7 @@ function makeWeekly(wk){const r=hashRng([...wk].reduce((s,ch)=>s*31+ch.charCodeA
   return ch.map(t=>{if(t==='total')return{t,need:40,reward:150};if(t==='spot'){const sp=pick(open);return{t,spot:sp.id,need:15,reward:170}}if(t==='rare')return{t,need:5,reward:200};if(t==='perfect')return{t,need:15,reward:150};if(t==='big')return{t,need:5,reward:180};return{t:'shark',need:2,reward:240}}).map(q=>({...q,have:0,claimed:false}))}
 function ensureWeekly(){const wk=weekId();if(!save.wq||save.wq.wk!==wk){save.wq={wk,list:makeWeekly(wk)};store()}}
 ensureWeekly();
-function wqText(q){const sp=q.spot&&SPOTS.find(x=>x.id===q.spot);return{total:`이번 주 아무 고기나 ${q.need}마리`,spot:`${sp?sp.name:''}에서 ${q.need}마리`,rare:`희귀 등급 이상 ${q.need}마리`,perfect:`PERFECT 캐스팅 ${q.need}번`,big:`5kg 넘는 대물 ${q.need}마리`,shark:`상어 ${q.need}마리`}[q.t]}
+function wqText(q){const sp=q.spot&&SPOTS.find(x=>x.id===q.spot);return{total:`이번 주 아무 고기나 ${q.need}마리`,spot:`${sp?sp.name:''}에서 ${q.need}마리`,rare:`귀한 어종 이상 ${q.need}마리`,perfect:`PERFECT 캐스팅 ${q.need}번`,big:`5kg 넘는 대물 ${q.need}마리`,shark:`상어 ${q.need}마리`}[q.t]}
 function weeklyEvent(kind,f,w){ensureWeekly();let hit=0;for(const q of save.wq.list){if(q.have>=q.need)continue;let h=false;
   if(kind==='catch'&&f&&!f.kind){if(q.t==='total')h=true;if(q.t==='spot'&&save.spot===q.spot)h=true;if(q.t==='rare'&&tierIx(f)>=2)h=true;if(q.t==='big'&&w>=5)h=true;if(q.t==='shark'&&f.shark)h=true}
   if(kind==='perfect'&&q.t==='perfect')h=true;if(h){q.have++;hit++;if(q.have>=q.need)setTimeout(()=>toast(`📅 주간 퀘스트 완료: ${wqText(q)}! 퀘스트에서 받으세요`,2800),1400)}}
@@ -3726,7 +3735,7 @@ setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
   function tags(){
     const r=rod();$('shop').querySelectorAll('.rod').forEach((d,i)=>{const r0=RODS[i];if(!r0)return;const own=rodOwn(r0),lv=rodLv(r0.id);
       d.dataset.tag=r0.id===r.base.id?'장착 중':own?(lv?`강화 +${lv}`:'보유'):`🔒 ${fmt(r0.need)}점`});
-    $('skins').querySelectorAll('.rod').forEach((d,i)=>{const k=SKINS[i];if(!k)return;d.dataset.tag=save.skin===k.id?'적용 중':skinOwned(k.id)?'보유':'🔒 보스 처치'});
+    $('skins').querySelectorAll('.rod').forEach((d,i)=>{const k=SKINS[i];if(!k)return;d.dataset.tag=save.skin===k.id?'적용 중':skinOwned(k.id)?'보유':'🔒 기록급 대물'});
     const bs=BAITS.filter(b=>b.price>0);$('baitShop').querySelectorAll('.item').forEach((d,i)=>{const b=bs[i];if(!b)return;d.dataset.tag=`🪙${b.price} · 보유 ${save.baits[b.id]}`});
     $('dex').querySelectorAll('.card').forEach(d=>{const f=FISH.find(x=>x.id===(d.querySelector('canvas')||{}).dataset?.id);if(!f)return;const r=save.dex[f.id];d.dataset.tag=r?`${r.n}마리 · ${r.best.toFixed(r.best<.1?3:1)}kg`:'???'});
     if($('spotList').classList.contains('gridv'))$('spotList').querySelectorAll('.spot').forEach((d,i)=>{const sp=SPOTS[i];if(!sp)return;const open=spotOpen(sp);
