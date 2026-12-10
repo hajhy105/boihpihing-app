@@ -674,6 +674,27 @@ body>.toast{position:fixed!important;z-index:300}
 .rbtn.on{background:#5fd08a}.rbtn:disabled{background:#d9dde2;color:#7a8794;box-shadow:none}
 .law{margin:6px 0;padding:6px 8px;background:#e8f6ee;border:2px solid #2f9a5a;color:#1d5a36;font-size:13px;line-height:1.45}.law small{color:#2f6a46}
 .lawBar{margin:0 0 10px;padding:8px 10px;background:#fff3d6;border:2px solid #1b1f2b;font:13px 'Gowun Dodum',sans-serif;color:#5a3a00}
+.bdLead{margin:0 0 10px;font-size:13px;color:#4a5566}
+.bdRegs{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.bdRegs button{flex:none;padding:4px 10px;border:2px solid #1b2230;border-radius:999px;background:#fff;font:12px Jua,sans-serif}.bdRegs button.on{background:#7cc8f0}
+.ntabs .bdR{margin-left:auto}
+.bdW{display:block;width:100%;margin:4px 0 12px;padding:11px;font:16px Jua,sans-serif;background:#ffd23f;border:3px solid #1b2230;border-radius:12px;box-shadow:0 3px 0 #1b2230;color:#1b2230}
+.bdCard{display:block;width:100%;text-align:left;background:#fff;border:2px solid #1b2230;border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;color:#1b2230;cursor:pointer}
+.bdCard b{display:block;font:15px Jua,sans-serif;margin:3px 0}.bdCard small{display:block;color:#4a5566;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bdCard i{display:block;font-style:normal;color:#8a94a2;font-size:11px;margin-top:4px}
+.bdK{display:inline-block;font:11px Jua,sans-serif;padding:1px 7px;border-radius:999px;background:#e6f3fb}.bdK.kc{background:#dff5e6}.bdK.kq{background:#fff1d6}
+.bdEmpty{text-align:center;color:#8a94a2;padding:22px 0;font-size:13px}
+.bdFoot{font-size:11px;color:#8a94a2;line-height:1.6;margin-top:10px}.lnk{background:none;border:0;color:#2f6fb0;text-decoration:underline;font:inherit;padding:0}
+.bdH{margin:4px 0;font:19px Jua,sans-serif}.bdBy{margin:0 0 10px;color:#8a94a2;font-size:12px}
+.bdInfo{width:100%;border-collapse:collapse;background:#fff;border:2px solid #1b2230;border-radius:10px;overflow:hidden;font-size:13px;margin-bottom:10px}.bdInfo th{width:34%;text-align:left;background:#eef6fb;padding:6px 8px;font-weight:normal;color:#4a5566}.bdInfo td{padding:6px 8px}.bdInfo tr+tr th,.bdInfo tr+tr td{border-top:1px solid #dde4ea}
+.bdTxt{white-space:pre-wrap;word-break:break-word;background:#fff;border:2px solid #1b2230;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6}
+.bdAct{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.bdAct .okbtn.on{background:#ffd23f}
+.bdCh{margin:14px 0 6px;font:15px Jua,sans-serif}.bdC{background:#fff;border:1px solid #cfd8e0;border-radius:10px;padding:7px 10px;margin-bottom:6px;font-size:13px;word-break:break-word}.bdC i{display:block;font-style:normal;color:#8a94a2;font-size:11px;margin-top:2px}.bdC a{color:#8a94a2}
+.bdCf{display:flex;gap:6px;margin-top:8px}.bdCf input{flex:1;min-width:0;padding:10px;border:2px solid #1b2230;border-radius:10px;font:14px inherit}
+.bfKinds{display:flex;gap:6px;margin-bottom:10px}.bfKinds label{flex:1;text-align:center;border:2px solid #1b2230;border-radius:10px;padding:8px 0;background:#fff;font:14px Jua,sans-serif}.bfKinds label:has(input:checked){background:#ffd23f}.bfKinds input{display:none}
+.bfL{display:block;font:13px Jua,sans-serif;color:#4a5566;margin-bottom:8px}.bfL input,.bfL select,.bfL textarea{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:9px 10px;border:2px solid #1b2230;border-radius:10px;font:15px "Gowun Dodum",sans-serif;background:#fff}
+.bfRow{display:flex;gap:8px}.bfRow .bfL{flex:1}
+.bdRules{padding-left:18px;font-size:13px;line-height:1.6;text-align:left;margin:8px 0 12px}
+.bdWhys{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+#brdPost,#brdForm{z-index:62}#brdRule,#bdWhy{z-index:70}
 </style>
 </head>
 <body class="fs">
@@ -758,6 +779,59 @@ body>.toast{position:fixed!important;z-index:300}
     <section class="invSec" data-is="look" hidden><h2>👕 캐릭터 <small class="dexcount">도전으로 열거나 코인으로 사요</small></h2><div class="shop" id="looks"></div></section>
     <section class="invSec" data-is="pet" hidden><h2>🐾 펫 <small class="dexcount">간식을 주면 레벨이 올라요</small></h2><div class="shop" id="pets"></div></section>
     <section class="invSec" data-is="skin" hidden><h2>🎨 커스텀 랩핑 <small class="dexcount">기록급 대물을 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
+  </div>
+</div>
+<div id="brdScreen" class="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head"><h2>📋 조황·비법 게시판</h2><button id="brdClose" class="ghost" type="button">닫기</button></div>
+    <p class="bdLead">실제 바다에서 잡은 조황과 낚시 비법을 나눠요. 게임 기록이 아니라 <b>진짜 낚시 이야기</b>를 올려 주세요.</p>
+    <div class="ntabs" id="brdTabs"><button type="button" data-bdtab="all" class="on">전체</button><button type="button" data-bdtab="c">🎣 조황</button><button type="button" data-bdtab="t">💡 비법·질문</button><button type="button" id="bdRefresh" class="bdR">↻</button></div>
+    <div class="bdRegs" id="brdRegs"></div>
+    <button type="button" id="brdWrite" class="bdW">✏️ 글쓰기</button>
+    <div id="brdList"></div>
+    <p class="bdFoot"><span id="bdBlkLine"></span><br>연락처·링크·욕설은 자동으로 막혀요. 신고 3번이면 글이 숨겨지고 운영자가 확인해요.</p>
+  </div>
+</div>
+<div id="brdPost" class="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="bpTitle">글</h2><button id="bpClose" class="ghost" type="button">닫기</button></div>
+    <div id="bpBody"></div>
+  </div>
+</div>
+<form id="brdForm" class="sheet" hidden autocomplete="off">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2>✏️ 글쓰기</h2><button id="bfClose" class="ghost" type="button">취소</button></div>
+    <div class="bfKinds"><label><input type="radio" name="kind" value="c" checked> 🎣 조황</label><label><input type="radio" name="kind" value="t"> 💡 비법</label><label><input type="radio" name="kind" value="q"> ❓ 질문</label></div>
+    <label class="bfL">지역<select name="reg"></select></label>
+    <div class="bfC">
+      <label class="bfL">실제 포인트<input name="pt" maxlength="20" list="bfPts" placeholder="예: 이기대 갯바위"></label><datalist id="bfPts"></datalist>
+      <label class="bfL">어종<select name="fish"></select></label>
+      <div class="bfRow"><label class="bfL">마릿수<input name="cnt" type="number" min="0" max="300" inputmode="numeric" placeholder="0"></label><label class="bfL">최대 크기(cm)<input name="cm" type="number" min="0" max="400" inputmode="numeric" placeholder="0"></label></div>
+      <label class="bfL">미끼·채비<input name="bait" maxlength="20" placeholder="예: 크릴 · 반유동 1호"></label>
+      <div class="bfRow"><label class="bfL">시간<select name="tm"><option value="">-</option><option>새벽</option><option>아침</option><option>낮</option><option>저녁</option><option>밤</option></select></label><label class="bfL">물때<select name="tide"><option>물때 모름</option><option>사리</option><option>조금</option><option>들물</option><option>날물</option></select></label></div>
+      <label class="bfL">한 줄 메모 (40자)<input name="memo" maxlength="40" placeholder="예: 들물 때 발 앞에서 입질"></label>
+    </div>
+    <div class="bfT" hidden>
+      <label class="bfL">제목 (40자)<input name="title" maxlength="40"></label>
+      <label class="bfL">내용 (500자)<textarea name="body" maxlength="500" rows="7"></textarea></label>
+    </div>
+    <p class="err" id="bfErr"></p>
+    <p class="bdFoot">전화번호·링크·아이디·욕설은 올릴 수 없어요. 낚시 금지 구역은 올리지 말아 주세요. 글은 하루 5개까지.</p>
+    <button type="submit" id="bfOk" class="okbtn bdW">올리기</button>
+  </div>
+</form>
+<div id="brdRule" class="modal" hidden>
+  <div class="modal-card">
+    <h3>📋 게시판 이용 규칙</h3>
+    <ol class="bdRules"><li>실제 낚시 조황·비법·질문을 올리는 곳이에요.</li><li>욕설·비방, 광고, 전화번호·링크·메신저 아이디는 올릴 수 없어요.</li><li>낚시 금지 구역·출입 통제 구역, 금어기·금지체장을 어긴 조과는 올리지 말아 주세요.</li><li>신고가 3번 쌓인 글은 자동으로 숨겨지고, 운영자가 확인해 지울 수 있어요. 규칙을 계속 어기면 이용이 막힐 수 있어요.</li><li>보기 싫은 사람은 차단할 수 있고, 내가 쓴 글·댓글은 언제든 지울 수 있어요.</li><li>글에는 닉네임과 쓴 시각이 함께 보여요.</li></ol>
+    <div class="modal-btns"><button type="button" id="brNo" class="ghost">다음에</button><button type="button" id="brAgree" class="okbtn">동의하고 시작</button></div>
+  </div>
+</div>
+<div id="bdWhy" class="modal" hidden>
+  <div class="modal-card">
+    <h3>🚨 신고 이유</h3>
+    <div class="bdWhys"><button type="button" class="ghost" data-bdwhy="욕설·비방">욕설·비방</button><button type="button" class="ghost" data-bdwhy="광고·연락처·링크">광고·연락처·링크</button><button type="button" class="ghost" data-bdwhy="위험·낚시 금지 구역">위험·낚시 금지 구역</button><button type="button" class="ghost" data-bdwhy="거짓 조황">거짓 조황</button><button type="button" class="ghost" data-bdwhy="그 밖">그 밖</button></div>
+    <div class="modal-btns"><button type="button" id="bdWhyNo" class="ghost">취소</button></div>
   </div>
 </div>
 <div id="noticeScreen" class="sheet" hidden>
@@ -3943,7 +4017,7 @@ $('s2Set').addEventListener('click',()=>{sfx.click&&sfx.click();s2Tree(false);$(
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mTree [data-go],#s2Bar [data-go]');
   if(!b){if(!$('mTree').hidden&&!(e.target.closest&&e.target.closest('#s2Menu')))s2Tree(false);return}
   sfx.click&&sfx.click();s2Tree(false);
-  if(b.dataset.go==='board'){toast('📋 자유게시판은 곧 열려요! 실제 조황과 낚시 비법을 나눌 수 있어요',2600);return}
+  if(b.dataset.go==='board'){openBoard();bdBlkLine();return}
   const o=$(b.dataset.go);if(o)o.click()});
 setInterval(()=>{if(!$('menu').hidden)s2Dots()},1500);
 /* 내 정보 카드 */
@@ -4047,6 +4121,98 @@ setInterval(()=>{const S=fwState(),k=fwKst(),key=fwDayKey(k),P=POINT(),inB=P&&P.
   else if(S.skip)say('skip','☔ 부산에 비가 와서 이번 주 광안 불꽃 밤은 쉬어요. 다음 주에 만나요!',3600);
   else if(S.on&&!FW.forceT)say('start',inB?'🎆 광안 불꽃 밤 시작! 15분 동안 판매 코인 ×1.5':'🎆 광안 불꽃 밤 시작! 부산으로 출항하면 판매 코인 ×1.5',3600)},5000);
 window.__fwPreview=(on=true)=>{FW.forceT=on?performance.now():0};
+/* ---------- 시즌2: 조황·비법 게시판 (Firestore posts) ---------- */
+const BD={tab:'all',reg:'all',list:[],at:0,cur:null};
+if(!Array.isArray(save.blk))save.blk=[];
+const BD_KIND={c:'🎣 조황',t:'💡 비법',q:'❓ 질문'};
+const BD_TM=['새벽','아침','낮','저녁','밤'];
+const BD_TIDE=['물때 모름','사리','조금','들물','날물'];
+const BD_WHY=['욕설·비방','광고·연락처·링크','위험·낚시 금지 구역','거짓 조황','그 밖'];
+function bdBad(s){s=String(s||'');const t=s.replace(/\s/g,'');
+  if(/0\d{1,2}[-.]?\d{3,4}[-.]?\d{4}/.test(t)||/\d{8,}/.test(t))return'전화번호처럼 보이는 숫자는 쓸 수 없어요';
+  if(/https?:|www\.|\.(com|kr|net|org|io|me|ly)\b|open\.kakao|t\.me|카톡|카카오톡|오픈채팅|오픈톡|텔레그램|라인아이디|@[a-z0-9_]{3,}/i.test(t))return'링크·연락처·아이디는 쓸 수 없어요';
+  if(/시발|씨발|씨빨|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|개새|개색|좆|존나|졸라|니애미|느금|미친놈|미친년|썅|지랄|꺼져|fuck|shit/i.test(t))return'고운 말을 써 주세요';
+  return''}
+function bdDay(){return Math.floor((Date.now()+9*3600e3)/864e5)}
+function bdAgo(ts){const t=Date.parse(ts||'');if(!t)return'';const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'방금';if(m<60)return m+'분 전';const h=Math.floor(m/60);if(h<24)return h+'시간 전';const d=Math.floor(h/24);if(d<8)return d+'일 전';const D=new Date(t+9*3600e3);return`${D.getUTCMonth()+1}/${D.getUTCDate()}`}
+async function bdQuery(parent,col,dir,lim){const a=await fbAuth();const r=await fetch(`${FS}${parent?'/'+parent:''}:runQuery?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.tok},body:JSON.stringify({structuredQuery:{from:[{collectionId:col}],orderBy:[{field:{fieldPath:'upd'},direction:dir}],limit:lim}})});
+  if(!r.ok)throw new Error('q '+r.status);const j=await r.json();return j.filter(x=>x.document).map(x=>fsObj(x.document))}
+async function bdCount(parent,col){const a=await fbAuth();const r=await fetch(`${FS}/${parent}:runAggregationQuery?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.tok},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:col}]},aggregations:[{alias:'c',count:{}}]}})});
+  if(!r.ok)return 0;const j=await r.json();return +(j[0]&&j[0].result&&j[0].result.aggregateFields.c.integerValue||0)}
+async function bdDel(p){const a=await fbAuth();const r=await fetch(`${FS}/${p}?key=${FB.key}`,{method:'DELETE',headers:{Authorization:'Bearer '+a.tok}});if(!r.ok)throw new Error('del '+r.status)}
+const bdRid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function bdTitle(p){return p.kind==='c'?`[${regionName(p.reg)}${p.pt?'·'+p.pt:''}] ${p.fish||'조황'}${p.cnt?' '+p.cnt+'마리':''}${p.cm?' · '+p.cm+'cm':''}`:p.title}
+/* 열기 */
+function openBoard(){if(!save.brdOk){$('brdRule').hidden=false;return}$('brdScreen').hidden=false;bdRegs();bdLoad(Date.now()-BD.at>20e3)}
+function bdRegs(){$('brdRegs').innerHTML=['all',...WX_REGIONS.map(r=>r.id)].map(id=>`<button type="button" data-bdreg="${id}" class="${BD.reg===id?'on':''}">${id==='all'?'전국':esc(regionName(id))}</button>`).join('')}
+async function bdLoad(force){const el=$('brdList');if(force||!BD.list.length){el.innerHTML='<p class="bdEmpty">불러오는 중…</p>';try{BD.list=await bdQuery('','posts','DESCENDING',80);BD.at=Date.now()}catch(e){el.innerHTML='<p class="bdEmpty">게시판을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>';return}}bdRender()}
+function bdRender(){const me=RK.auth&&RK.auth.uid,L=BD.list.filter(p=>(p.rep||0)<3&&!save.blk.includes(p.uid)&&(BD.tab==='all'||(BD.tab==='c'?p.kind==='c':p.kind!=='c'))&&(BD.reg==='all'||p.reg===BD.reg));
+  $('brdList').innerHTML=L.length?L.map(p=>`<button type="button" class="bdCard" data-bdopen="${esc(p.id)}"><span class="bdK k${esc(p.kind)}">${BD_KIND[p.kind]||''}</span><b>${esc(bdTitle(p))}</b>${p.kind==='c'?`<small>${[p.bait,p.tm].filter(Boolean).map(esc).join(' · ')}${p.body?' — '+esc(p.body):''}</small>`:`<small>${esc((p.body||'').slice(0,60))}</small>`}<i>${esc(p.nick)}${p.uid===me?' (나)':''} · ${bdAgo(p.upd)}</i></button>`).join(''):'<p class="bdEmpty">아직 글이 없어요. 첫 조황을 올려 보세요!</p>'}
+/* 글 보기 */
+async function bdOpen(id){const p=BD.list.find(x=>x.id===id);if(!p)return;BD.cur=p;const me=RK.auth&&RK.auth.uid,mine=p.uid===me;$('bpTitle').textContent=BD_KIND[p.kind]||'';
+  const info=p.kind==='c'?`<table class="bdInfo"><tr><th>지역·포인트</th><td>${esc(regionName(p.reg))}${p.pt?' · '+esc(p.pt):''}</td></tr><tr><th>어종</th><td>${esc(p.fish||'-')}</td></tr><tr><th>마릿수</th><td>${p.cnt||0}마리</td></tr><tr><th>최대 크기</th><td>${p.cm?p.cm+'cm':'-'}</td></tr><tr><th>미끼·채비</th><td>${esc(p.bait||'-')}</td></tr><tr><th>시간·물때</th><td>${esc(p.tm||'-')}</td></tr></table>`:'';
+  $('bpBody').innerHTML=`<h3 class="bdH">${esc(bdTitle(p))}</h3><p class="bdBy">${esc(p.nick)} · ${bdAgo(p.upd)}</p>${info}${p.body?`<p class="bdTxt">${esc(p.body)}</p>`:''}
+   <div class="bdAct"><button type="button" id="bdLike" class="okbtn">👍 추천 <span id="bdLn">…</span></button>${mine?'<button type="button" id="bdDelBtn" class="ghost">삭제</button>':'<button type="button" id="bdRep" class="ghost">🚨 신고</button><button type="button" id="bdBlk" class="ghost">차단</button>'}</div>
+   <h4 class="bdCh">댓글</h4><div id="bdCm"><p class="bdEmpty">불러오는 중…</p></div>
+   <form id="bdCf" class="bdCf" autocomplete="off"><input id="bdCi" maxlength="100" placeholder="댓글 (100자)"><button type="submit" class="okbtn">등록</button></form>`;
+  $('brdPost').hidden=false;$('brdPost').scrollTop=0;bdLikeLoad(p);bdCmLoad(p)}
+async function bdLikeLoad(p){try{const [n,mine]=await Promise.all([bdCount(`posts/${p.id}`,'lk'),fsGetDoc(`posts/${p.id}/lk/${(await fbAuth()).uid}`)]);if(BD.cur!==p)return;$('bdLn').textContent=n;$('bdLike').classList.toggle('on',!!mine);p._lk=!!mine}catch(e){$('bdLn').textContent='-'}}
+async function bdCmLoad(p){try{const L=(await bdQuery(`posts/${p.id}`,'c','ASCENDING',100)).filter(c=>!save.blk.includes(c.uid));if(BD.cur!==p)return;const me=RK.auth&&RK.auth.uid;
+  $('bdCm').innerHTML=L.length?L.map(c=>`<div class="bdC"><b>${esc(c.nick)}</b> ${esc(c.body)}<i>${bdAgo(c.upd)}${c.uid===me?` · <a href="#" data-bdcdel="${esc(c.id)}">삭제</a>`:` · <a href="#" data-bdblk="${esc(c.uid)}">차단</a>`}</i></div>`).join(''):'<p class="bdEmpty">첫 댓글을 남겨 보세요</p>'}catch(e){$('bdCm').innerHTML='<p class="bdEmpty">댓글을 불러오지 못했어요</p>'}}
+/* 하루 한도 문서 + 글 */
+async function bdQuota(col,max){const uid=(await fbAuth()).uid,q=await fsGetDoc(`${col}/${uid}`).catch(()=>null),dn=bdDay(),n=q&&q.dn===dn?q.n+1:1;if(n>max)return null;return fsUpd(`${col}/${uid}`,{dn,n})}
+function bdNeedNick(){if(save.nick)return false;toast('먼저 닉네임을 정해 주세요',1800);openNick();return true}
+async function bdSubmitPost(){if(bdNeedNick())return;const F=$('brdForm'),kind=F.querySelector('[name=kind]:checked').value,v=n=>(F.querySelector(`[name=${n}]`).value||'').trim();
+  const p={uid:(await fbAuth()).uid,nick:save.nick,kind,reg:v('reg'),pt:'',fish:'',cnt:0,cm:0,bait:'',tm:'',title:'',body:'',rep:0};
+  if(kind==='c'){p.pt=v('pt').slice(0,20);p.fish=v('fish').slice(0,12);p.cnt=Math.max(0,Math.min(300,parseInt(v('cnt'))||0));p.cm=Math.max(0,Math.min(400,parseInt(v('cm'))||0));p.bait=v('bait').slice(0,20);p.tm=[v('tm'),v('tide')].filter(x=>x&&x!=='물때 모름').join(' · ').slice(0,12);p.body=v('memo').slice(0,40);
+    if(!p.fish)return bdErr('어종을 골라 주세요');p.title=bdTitle(p).slice(0,40)}
+  else{p.title=v('title').slice(0,40);p.body=v('body').slice(0,500);if(!p.title)return bdErr('제목을 써 주세요');if(p.body.length<5)return bdErr('내용을 조금 더 써 주세요')}
+  for(const s of[p.pt,p.fish,p.bait,p.title,p.body]){const b=bdBad(s);if(b)return bdErr(b)}
+  const btn=$('bfOk');btn.disabled=true;try{const q=await bdQuota('pq',5);if(!q)return bdErr('글은 하루 5개까지 쓸 수 있어요');const id=bdRid();
+    await fsCommitW([q,fsUpd(`posts/${id}`,p,{currentDocument:{exists:false}})]);F.hidden=true;toast('글을 올렸어요 📋',1600);BD.tab=kind==='c'?'c':'t';bdTabs();await bdLoad(true)}
+  catch(e){bdErr(String(e.message||'').includes('403')?'잠시 뒤에 다시 올려 주세요 (30초에 한 번)':'올리지 못했어요. 인터넷 연결을 확인해 주세요')}finally{btn.disabled=false}}
+function bdErr(m){$('bfErr').textContent=m;return false}
+function bdTabs(){for(const b of $('brdTabs').querySelectorAll('button'))b.classList.toggle('on',b.dataset.bdtab===BD.tab)}
+function bdForm(){if(bdNeedNick())return;const F=$('brdForm'),P=POINT(),reg=P?P.r:(save.region||'busan');
+  F.querySelector('[name=reg]').innerHTML=WX_REGIONS.map(r=>`<option value="${r.id}" ${r.id===reg?'selected':''}>${esc(r.name)}</option>`).join('');bdPtList();
+  F.querySelector('[name=fish]').innerHTML='<option value="">어종 고르기</option>'+[...new Set(FISH.filter(f=>!f.boss&&!['junk','treasure','earth'].includes(f.kind)).map(f=>f.name))].map(n=>`<option>${esc(n)}</option>`).join('')+'<option>그 밖</option>';
+  for(const n of['pt','cnt','cm','bait','memo','title','body'])F.querySelector(`[name=${n}]`).value='';$('bfErr').textContent='';bdKind();F.hidden=false;F.scrollTop=0}
+function bdPtList(){const F=$('brdForm'),r=F.querySelector('[name=reg]').value;$('bfPts').innerHTML=POINTS.filter(p=>p.r===r).map(p=>`<option value="${esc(p.name)}">`).join('')}
+function bdKind(){const F=$('brdForm'),c=F.querySelector('[name=kind]:checked').value==='c';F.querySelector('.bfC').hidden=!c;F.querySelector('.bfT').hidden=c}
+/* 이벤트 */
+document.addEventListener('click',async e=>{const T=e.target.closest&&e.target;if(!T)return;let b;
+  if(b=T.closest('[data-bdreg]')){BD.reg=b.dataset.bdreg;bdRegs();bdRender();return}
+  if(b=T.closest('[data-bdtab]')){BD.tab=b.dataset.bdtab;bdTabs();bdRender();return}
+  if(b=T.closest('[data-bdopen]')){sfx.click&&sfx.click();bdOpen(b.dataset.bdopen);return}
+  if(b=T.closest('[data-bdcdel]')){e.preventDefault();const p=BD.cur;if(!p)return;try{await bdDel(`posts/${p.id}/c/${b.dataset.bdcdel}`);bdCmLoad(p)}catch(x){toast('지우지 못했어요')}return}
+  if(b=T.closest('[data-bdblk]')){e.preventDefault();bdBlock(b.dataset.bdblk);return}
+  if(b=T.closest('[data-bdwhy]')){const p=BD.cur,why=b.dataset.bdwhy;$('bdWhy').hidden=true;if(!p)return;try{const uid=(await fbAuth()).uid;
+      await fsCommitW([fsUpd(`reports/${p.id}/u/${uid}`,{why},{currentDocument:{exists:false}}),{update:{name:fsName(`posts/${p.id}`),fields:fsF({rep:(p.rep||0)+1})},updateMask:{fieldPaths:['rep']},currentDocument:{exists:true}}]);
+      p.rep=(p.rep||0)+1;toast('신고했어요. 운영자가 확인할게요',2000)}catch(x){toast(String(x.message).includes('403')||String(x.message).includes('409')?'이미 신고한 글이에요':'신고하지 못했어요',1800)}return}
+  switch(T.id){
+    case'brdClose':$('brdScreen').hidden=true;return;
+    case'bpClose':$('brdPost').hidden=true;BD.cur=null;return;
+    case'bfClose':$('brdForm').hidden=true;return;
+    case'brdWrite':bdForm();return;
+    case'bdRefresh':bdLoad(true);return;
+    case'brAgree':save.brdOk=1;store();$('brdRule').hidden=true;openBoard();return;
+    case'brNo':$('brdRule').hidden=true;return;
+    case'bdRep':$('bdWhy').hidden=false;return;
+    case'bdWhyNo':$('bdWhy').hidden=true;return;
+    case'bdBlk':if(BD.cur)bdBlock(BD.cur.uid);return;
+    case'bdUnblk':save.blk=[];store();toast('차단을 모두 풀었어요',1500);bdRender();bdBlkLine();return;
+    case'bdDelBtn':{const p=BD.cur;if(!p||!confirmDel(T))return;try{await bdDel(`posts/${p.id}`);BD.list=BD.list.filter(x=>x!==p);$('brdPost').hidden=true;bdRender();toast('글을 지웠어요',1400)}catch(x){toast('지우지 못했어요')}return}
+  }
+  if(T.closest('#bdLike')){const p=BD.cur;if(!p)return;try{const uid=(await fbAuth()).uid,path=`posts/${p.id}/lk/${uid}`;if(p._lk)await bdDel(path);else await fsCommitW([fsUpd(path,{})]);bdLikeLoad(p)}catch(x){toast('잠시 뒤에 다시 눌러 주세요')}return}
+});
+function confirmDel(btn){if(btn.dataset.sure){return true}btn.dataset.sure=1;btn.textContent='한 번 더 누르면 삭제';setTimeout(()=>{btn.dataset.sure='';btn.textContent='삭제'},3000);return false}
+function bdBlock(uid){if(!uid||(RK.auth&&uid===RK.auth.uid))return;if(!save.blk.includes(uid))save.blk.push(uid);store();toast('차단했어요. 이 사람의 글과 댓글이 안 보여요',2000);$('brdPost').hidden=true;BD.cur=null;bdRender();bdBlkLine()}
+function bdBlkLine(){const el=$('bdBlkLine');if(el)el.innerHTML=save.blk.length?`차단한 사람 ${save.blk.length}명 · <button type="button" id="bdUnblk" class="lnk">모두 풀기</button>`:''}
+document.addEventListener('submit',async e=>{if(e.target.id==='bdCf'){e.preventDefault();const p=BD.cur,inp=$('bdCi'),body=inp.value.trim().slice(0,100);if(!p||!body)return;if(bdNeedNick())return;const b=bdBad(body);if(b){toast(b,1800);return}
+    try{const q=await bdQuota('cq',30);if(!q){toast('댓글은 하루 30개까지예요',1800);return}const uid=(await fbAuth()).uid;await fsCommitW([q,fsUpd(`posts/${p.id}/c/${bdRid()}`,{uid,nick:save.nick,body},{currentDocument:{exists:false}})]);inp.value='';bdCmLoad(p)}catch(x){toast(String(x.message).includes('403')?'잠시 뒤에 다시 써 주세요 (10초에 한 번)':'댓글을 올리지 못했어요',1800)}}
+  else if(e.target.id==='brdForm'){e.preventDefault();bdSubmitPost()}});
+document.addEventListener('change',e=>{if(e.target.name==='kind'&&e.target.closest('#brdForm'))bdKind();if(e.target.name==='reg'&&e.target.closest('#brdForm'))bdPtList()});
+{const ab=window.appBack;window.appBack=()=>{for(const id of['bdWhy','brdRule','brdForm','brdPost','brdScreen'])if(!$(id).hidden){$(id).hidden=true;if(id==='brdPost')BD.cur=null;return true}return ab?ab():false}}
 }
 </script>
 </body>
