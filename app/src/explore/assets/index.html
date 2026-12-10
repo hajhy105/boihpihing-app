@@ -1174,18 +1174,18 @@ function drawFish(c,x,y,L,f,sil){
 }
 function fishCanvas(cv,f,sil,w,h){const k=2,pw=Math.round(w/k),ph=Math.round(h/k);cv.width=pw;cv.height=ph;cv.style.imageRendering='pixelated';const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const sp=fishSprite(f,pw*.8,sil);c.drawImage(sp,Math.round((pw-sp.width)/2),Math.round((ph-sp.height)/2))}
 
-const RODS=[
- {id:'basic',name:'일반 낚시대',need:0,max:8,up:1,tr:1,col:'#3a3d42',lw:4.5,guides:0,reel:'#c9ccd1',grip:'#232323',desc:'크림색 유리섬유 몸체, 검정 손잡이'},
- {id:'beg',name:'초급 낚시대',need:150,max:10,up:1.15,tr:.85,col:'#2f5a46',lw:4.8,guides:2,reel:'#b8bcc2',grip:'#2a2a2a',desc:'블루 메탈릭 몸체, 노란 초릿대'},
- {id:'mid',name:'중급 낚시대',need:500,max:13,up:1.35,tr:.7,col:'#1f3a5c',lw:5.2,guides:3,reel:'#dfe3e8',grip:'#b8875a',desc:'레드 카본 몸체, 코르크 손잡이'},
- {id:'pro',name:'고급 낚시대',need:1000,max:17,up:1.7,tr:.45,col:'#1a1b20',lw:5.6,guides:4,reel:'#c9a54a',grip:'#3a2a1a',desc:'블랙 카본에 금장 감기, 골드 릴'},
- {id:'thunder',name:'천둥번개 썬더볼트',need:7000,max:20,up:1.85,tr:.42,col:'#2b2f6b',lw:5.6,guides:4,reel:'#ffd23f',grip:'#151840',desc:'번개가 흐르는 남색 몸체',fx:'storm',fxd:'비·폭풍 날씨에 감기 속도 +30%'},
- {id:'gold',name:'황금용왕 골든드래곤',need:10000,max:22,up:1.95,tr:.4,col:'#c99a2e',lw:5.8,guides:5,reel:'#ffe27a',grip:'#8a1c1c',desc:'용비늘 금박에 루비 장식',fx:'coin',fxd:'낚을 때 받는 코인 +50%'},
- {id:'galaxy',name:'별빛은하 갤럭시스타',need:20000,max:24,up:2.05,tr:.37,col:'#2a1450',lw:5.8,guides:5,reel:'#b98cff',grip:'#1a0c33',desc:'별이 반짝이는 보랏빛 몸체',fx:'night',fxd:'밤에 희귀·전설 어종이 1.5배 더 와요'},
- {id:'sharkk',name:'상어사냥꾼 샤크슬레이어',need:45000,max:26,up:2.15,tr:.34,col:'#5e6e7a',lw:6,guides:6,reel:'#e04040',grip:'#1a1a1a',desc:'상어 이빨이 박힌 강철 몸체',fx:'shark',fxd:'상어 습격 −70%, 상어 어종 2배'},
- {id:'posei',name:'바다신 포세이돈',need:70000,max:30,up:2.3,tr:.3,col:'#0f6e8c',lw:6.2,guides:6,reel:'#ffd23f',grip:'#d8b04a',desc:'삼지창 끝에 바다 보석이 빛나요',fx:'hook',fxd:'바늘 빠짐 유예 1.5초→3초, 전설 1.3배'}
+const RODS=[ /* 시즌2: 실제 낚시대 9단계 (브랜드는 살짝 바꾼 이름). id는 저장 호환을 위해 그대로 */
+ {id:'basic',name:'금향 바다 민장대',type:'민장대',need:0,max:8,up:1,tr:1,col:'#3a3d42',lw:4.5,guides:0,reel:'#c9ccd1',grip:'#232323',desc:'릴 없이 줄만 묶는 3.6m 입문 대. 방파제 발밑 낚시용'},
+ {id:'beg',name:'해돌 파워 원투대',type:'원투대',need:150,max:10,up:1.15,tr:.85,col:'#2f5a46',lw:4.8,guides:2,reel:'#b8bcc2',grip:'#2a2a2a',desc:'4.5m 원투대. 무거운 봉돌을 멀리 던져 바닥고기를 노려요',fx:'bottom',fxd:'방파제·낚시공원에서 우럭·노래미·도다리·광어·보리멸 1.5배'},
+ {id:'mid',name:'바낙수 갯바위 1호',type:'찌낚시대',need:500,max:13,up:1.35,tr:.7,col:'#1f3a5c',lw:5.2,guides:3,reel:'#dfe3e8',grip:'#b8875a',desc:'5.3m 1호 갯바위 찌낚시대. 감성돔의 기본',fx:'rock',fxd:'갯바위·섬에서 감성돔·벵에돔·돌돔 1.5배'},
+ {id:'pro',name:'엔이스 다크혼 에깅대',type:'에깅대',need:1000,max:17,up:1.7,tr:.45,col:'#1a1b20',lw:5.6,guides:4,reel:'#c9a54a',grip:'#3a2a1a',desc:'8.6피트 에깅 로드. 에기를 툭툭 쳐서 오징어를 꾀어요',fx:'squid',fxd:'오징어·갑오징어·무늬오징어·문어 2배'},
+ {id:'thunder',name:'아부가르샤 솔티 시배스',type:'시배스대',need:3000,max:20,up:1.85,tr:.42,col:'#2b2f6b',lw:5.6,guides:4,reel:'#d8dce2',grip:'#151840',desc:'9.6피트 농어 루어대. 멀리 던져 회유어를 노려요',fx:'runner',fxd:'농어·삼치·고등어·숭어 1.8배, 비 오는 날 감기 +20%'},
+ {id:'gold',name:'JK 참바람 타이라바',type:'선상대',need:6000,max:22,up:1.95,tr:.4,col:'#7a1e2a',lw:5.8,guides:5,reel:'#f0f0f0',grip:'#202020',desc:'끝이 부드러운 참돔 선상대. 타이라바를 천천히 감아요',fx:'boat',fxd:'선상·먼바다에서 참돔·광어·우럭·쏨뱅이 1.8배'},
+ {id:'galaxy',name:'다이화 토너먼토 1.5호',type:'고급 찌낚시대',need:12000,max:24,up:2.05,tr:.37,col:'#2a2a30',lw:5.8,guides:5,reel:'#c9a54a',grip:'#5a1a1a',desc:'명품 갯바위대. 부드러운 초릿대가 바늘을 놓치지 않아요',fx:'hook',fxd:'바늘 빠짐 유예 1.5초→3초, 희귀·전설 1.3배'},
+ {id:'sharkk',name:'시마나 오시아 지깅대',type:'지깅대',need:25000,max:26,up:2.15,tr:.34,col:'#1d3f6e',lw:6,guides:6,reel:'#e8e8ec',grip:'#1a1a1a',desc:'먼바다 대물용 강한 지깅 로드',fx:'jig',fxd:'방어·부시리·잿방어·참다랑어 2배, 상어 습격 −70%'},
+ {id:'posei',name:'가마카치 명인 돌돔대',type:'최고급 갯바위대',need:50000,max:30,up:2.3,tr:.3,col:'#101014',lw:6.2,guides:6,reel:'#d8b04a',grip:'#c9a54a',desc:'장인이 만든 최고급 돌돔 전용 대',fx:'king',fxd:'돌돔·혹돔·돗돔·다금바리 2배, 전설 1.3배'}
 ];
-if(!save.newRodsSeen){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 🎒 내 장비에서 확인하세요`,3600),2500)}
+if(!save.newRodsSeen&&false){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 🎒 내 장비에서 확인하세요`,3600),2500)}
 const rodFx=k=>{const R=RODS.find(r=>r.id===save.rod);return !!(R&&R.fx===k)};
 /* ---------- 낚시대 강화 (+0 ~ +10) ---------- */
 const UPG={maxLv:10,cost:{basic:10,beg:20,mid:35,pro:60,thunder:80,gold:100,galaxy:120,sharkk:150,posei:200},rate:[100,100,100,90,80,70,60,50,40,30]};
@@ -1223,15 +1223,15 @@ function drawRod(c,x0,y0,cx,cy,x1,y1,R,s,t){
 }
 /* ---------- pixel rods: one look per tier ---------- */
 const ROD_SKIN={
-  basic:{name:'대나무',th:2,blank:['#d9b98a','#f6e2b6','#a8864f'],node:'#8a6a3a',grip:['#e9dcc0','#cbbb98'],gripLen:.15,wrap:'#efe6d0',guide:'#c89b3c',guides:3,tip:'#e0403a',reel:{body:'#c9ccd1',dark:'#6c7178',spool:'#eef0f2',knob:'#5a3a1e'},cap:'#5a3a1e',band:'#8a6a3a',aura:'255,220,150'},
-  beg:{name:'메탈릭 블루',th:2,blank:['#2f86d8','#d9f1ff','#1d5f91'],stripe:'#7cc8ff',grip:['#1f2733','#2b3544'],gripLen:.16,wrap:'#e6eef8',guide:'#e6e8ea',guides:4,tip:'#ffd23f',reel:{body:'#e9eef3',dark:'#5e6b78',spool:'#2f86d8',knob:'#2f86d8'},cap:'#1b2a44',band:'#d9f1ff',aura:'95,184,255'},
-  mid:{name:'카본 레드',th:3,blank:['#2a2d33','#8a8f98','#14161a'],weave:'#4a4f58',grip:['#b8322e','#7e1f1c'],gripLen:.17,wrap:'#ff4a4a',guide:'#f2f3f5',guides:5,tip:'#ff5a5a',reel:{body:'#e3b53c',dark:'#8a6416',spool:'#2a2d33',knob:'#fff3b0'},cap:'#111',band:'#ff4a4a',aura:'255,90,90'},
-  pro:{name:'블랙 골드',th:3,blank:['#17151a','#6a5e48','#0b0a0d'],stripe:'#ffd23f',grip:['#2a1a10','#3a2414'],gem:'#e0254a',gripLen:.18,wrap:'#ffd23f',guide:'#ffe27a',guides:6,tip:'#ffd23f',reel:{body:'#e3b53c',dark:'#8a6416',spool:'#17151a',knob:'#fff3b0'},cap:'#ffd23f',band:'#ffd23f',sparkle:true,aura:'255,210,63'},
-  thunder:{name:'썬더볼트',th:3,blank:['#2b2f6b','#ffe95c','#151840'],stripe:'#ffe95c',grip:['#151840','#22265a'],gripLen:.17,wrap:'#ffe95c',guide:'#fff6a8',guides:5,tip:'#ffe95c',reel:{body:'#ffd23f',dark:'#8a6416',spool:'#2b2f6b',knob:'#fff6a8'},cap:'#ffe95c',band:'#ffe95c',sparkle:true,aura:'255,233,92'},
-  gold:{name:'골든드래곤',th:3,blank:['#c99a2e','#fff1b0','#7a5a12'],scale:'#a87c1c',grip:['#8a1c1c','#b8322e'],gem:'#e0254a',gripLen:.18,wrap:'#ffe27a',guide:'#fff1b0',guides:6,tip:'#ffe27a',reel:{body:'#ffe27a',dark:'#8a6416',spool:'#8a1c1c',knob:'#fff3b0'},cap:'#e0254a',band:'#ffe27a',sparkle:true,aura:'255,210,63'},
-  galaxy:{name:'갤럭시스타',th:3,blank:['#2a1450','#b98cff','#120828'],glowDot:'#ffffff',grip:['#1a0c33','#2a1450'],gripLen:.17,wrap:'#b98cff',guide:'#e0ccff',guides:5,tip:'#ff9cf0',reel:{body:'#b98cff',dark:'#4a2a80',spool:'#ff9cf0',knob:'#ffffff'},cap:'#ff9cf0',band:'#b98cff',sparkle:true,aura:'185,140,255'},
-  sharkk:{name:'샤크슬레이어',th:3,blank:['#5e6e7a','#dfe7ee','#2e3a44'],stripe:'#e04040',grip:['#1a1a1a','#2a2a2a'],gripLen:.18,wrap:'#e04040',guide:'#ffffff',guides:6,tip:'#ffffff',reel:{body:'#e04040',dark:'#7a1c1c',spool:'#dfe7ee',knob:'#ffffff'},cap:'#e04040',band:'#e04040',aura:'220,80,80'},
-  posei:{name:'포세이돈',th:3,blank:['#0f6e8c','#9ff3ff','#063a4a'],stripe:'#ffd23f',gem:'#3fe0d0',grip:['#d8b04a','#a8862a'],gripLen:.18,wrap:'#ffd23f',guide:'#ffe27a',guides:6,tip:'#3fe0d0',reel:{body:'#ffd23f',dark:'#8a6416',spool:'#0f6e8c',knob:'#9ff3ff'},cap:'#3fe0d0',band:'#ffd23f',sparkle:true,aura:'63,224,208'},
+  basic:{name:'유리섬유 민장대',th:2,blank:['#c9b98a','#f2e8c8','#9a8a5a'],node:'#7a6a3a',grip:['#2a2a2a','#3a3a3a'],gripLen:.14,wrap:'#e8e0c8',guide:'#9aa0a6',guides:2,tip:'#ff5a3a',reel:{body:'#c9ccd1',dark:'#6c7178',spool:'#eef0f2',knob:'#2a2a2a'},cap:'#2a2a2a',band:'#9a8a5a',aura:'220,210,170'},
+  beg:{name:'화이트 원투',th:2,blank:['#e8ecf0','#ffffff','#9aa4b0'],stripe:'#1f3f7a',grip:['#1a1a1a','#2a2a2a'],gripLen:.18,wrap:'#1f3f7a',guide:'#c8ccd0',guides:4,tip:'#ff8a3a',reel:{body:'#d8dce2',dark:'#5e6b78',spool:'#1f3f7a',knob:'#1a1a1a'},cap:'#1f3f7a',band:'#1f3f7a',aura:'180,200,230'},
+  mid:{name:'와인 레드 갯바위',th:2,blank:['#6a1e2a','#c05a6a','#3a0e16'],weave:'#4a1420',grip:['#c9a06a','#a8804a'],gripLen:.15,wrap:'#e8c070',guide:'#e8e8ec',guides:5,tip:'#ffd23f',reel:{body:'#e8e8ec',dark:'#6c7178',spool:'#6a1e2a',knob:'#2a2a2a'},cap:'#3a0e16',band:'#e8c070',aura:'200,90,110'},
+  pro:{name:'매트 블랙 에깅',th:2,blank:['#1e2024','#5a5e66','#0c0d10'],stripe:'#ff7a2a',grip:['#2a2a2e','#3a3a40'],gripLen:.2,wrap:'#ff7a2a',guide:'#d8dce2',guides:5,tip:'#ff7a2a',reel:{body:'#2a2c30',dark:'#111',spool:'#ff7a2a',knob:'#e8e8ec'},cap:'#ff7a2a',band:'#ff7a2a',aura:'255,140,60'},
+  thunder:{name:'네이비 시배스',th:3,blank:['#1c2a4a','#5a7ab0','#0c1428'],stripe:'#c8d0dc',grip:['#c9a06a','#a8804a'],gripLen:.2,wrap:'#c8d0dc',guide:'#e8ecf0',guides:5,tip:'#e8ecf0',reel:{body:'#d8dce2',dark:'#5e6b78',spool:'#1c2a4a',knob:'#1a1a1a'},cap:'#1c2a4a',band:'#c8d0dc',aura:'120,150,210'},
+  gold:{name:'레드 타이라바',th:2,blank:['#b02a2a','#ff8a8a','#5a1010'],stripe:'#ffb03a',grip:['#1a1a1a','#2a2a2a'],gripLen:.22,wrap:'#ffb03a',guide:'#e8e8ec',guides:6,tip:'#ffb03a',reel:{body:'#1a1a1e',dark:'#000',spool:'#b02a2a',knob:'#e8e8ec'},cap:'#b02a2a',band:'#ffb03a',aura:'240,110,90'},
+  galaxy:{name:'건메탈 토너먼트',th:3,blank:['#3a3c42','#9aa0aa','#1a1b1f'],weave:'#4a4c54',grip:['#5a1a1a','#3a0e0e'],gripLen:.16,wrap:'#d8b04a',guide:'#f0e0a8',guides:6,tip:'#ffd23f',reel:{body:'#d8b04a',dark:'#7a5a1a',spool:'#3a3c42',knob:'#fff3b0'},cap:'#d8b04a',band:'#d8b04a',aura:'216,176,74'},
+  sharkk:{name:'딥블루 지깅',th:3,blank:['#14336a','#4a8ad8','#081a3a'],stripe:'#e8ecf0',grip:['#1a1a1a','#2a2a2a'],gripLen:.24,wrap:'#e8ecf0',guide:'#ffffff',guides:6,tip:'#e8ecf0',reel:{body:'#e8ecf0',dark:'#7a8490',spool:'#14336a',knob:'#14336a'},cap:'#14336a',band:'#e8ecf0',aura:'80,140,220'},
+  posei:{name:'옻칠 명인',th:3,blank:['#101014','#4a4a52','#000000'],stripe:'#d8b04a',gem:'#8a1c1c',grip:['#c9a54a','#a8862a'],gripLen:.17,wrap:'#d8b04a',guide:'#ffe27a',guides:6,tip:'#d8b04a',reel:{body:'#d8b04a',dark:'#7a5a1a',spool:'#101014',knob:'#fff3b0'},cap:'#d8b04a',band:'#d8b04a',sparkle:true,aura:'216,176,74'},
   dragon:{name:'용비늘',th:3,blank:['#2f8f5e','#bfffe0','#14482e'],scale:'#1d6a43',grip:['#3a2a14','#5a4220'],gripLen:.17,wrap:'#d8b04a',guide:'#f0d08a',guides:5,tip:'#9dffcf',reel:{body:'#6fe3a0',dark:'#2e6b4a',spool:'#d8b04a',knob:'#e8fff2'},cap:'#d8b04a',band:'#d8b04a',sparkle:true,aura:'111,227,160',minFx:7},
   abyss:{name:'심해 발광',th:3,blank:['#121a3a','#2a4a8a','#060a1a'],glowDot:'#7ef0ff',grip:['#0b1024','#16204a'],gripLen:.17,wrap:'#7ef0ff',guide:'#9fd9ff',guides:5,tip:'#7ef0ff',reel:{body:'#3f6ad8',dark:'#1a2a5a',spool:'#7ef0ff',knob:'#7ef0ff'},cap:'#7ef0ff',band:'#7ef0ff',aura:'126,240,255',minFx:7}};
 const SKINS=[{id:'dragon',name:'용비늘 낚시대',boss:'b_cs',desc:'바다의 주인을 잡으면 해금'},{id:'abyss',name:'심해 발광 낚시대',boss:'b_sgc',desc:'대왕산갈치를 잡으면 해금'}];
@@ -1613,8 +1613,17 @@ function gotStolen(e){const f=FISH.find(x=>x.id===e.fid);if(!f)return;const kg=+
 
 /* ---------- 상어 습격 ---------- */
 let SHARK=null,sharkDone=false,sharkAcc=0;
-function sharkChance(){if(!fish||fish.shark||fish.boss||fish.kind||fw<3)return 0;const id=SPOT().id;return (id==='sea'?.07:id==='boat'?.025:0)*(rodFx('shark')?.3:1)}
-function rodFishMul(f){let m=1;const ti=tierIx(f);if(rodFx('night')&&ti>=2&&isNight())m*=1.5;if(rodFx('shark')&&f.shark)m*=2;if(rodFx('hook')&&ti===3)m*=1.3;return m}
+function sharkChance(){if(!fish||fish.shark||fish.boss||fish.kind||fw<3)return 0;const id=SPOT().id;return (id==='sea'?.07:id==='boat'?.025:0)*(rodFx('jig')?.3:1)}
+const RODG={bottom:['ur','nr','dd','gw','brm','cgj','sb'],rock:['gs','bd','dl'],squid:['ojg','gbo','mno','mun','dwo'],runner:['ny','ss','gd','sn'],boat:['cd','gw','ur','sb'],jig:['by','bs','jbe','cs'],king:['dl','hd','ddm','dgb']};
+function rodFishMul(f){let m=1;const ti=tierIx(f),sp=SPOT().id,in_=k=>RODG[k].includes(f.id);
+  if(rodFx('bottom')&&sp==='pier'&&in_('bottom'))m*=1.5;
+  if(rodFx('rock')&&sp==='rock'&&in_('rock'))m*=1.5;
+  if(rodFx('squid')&&in_('squid'))m*=2;
+  if(rodFx('runner')&&in_('runner'))m*=1.8;
+  if(rodFx('boat')&&(sp==='boat'||sp==='sea')&&in_('boat'))m*=1.8;
+  if(rodFx('jig')&&in_('jig'))m*=2;
+  if(rodFx('king')){if(in_('king'))m*=2;if(ti===3)m*=1.3}
+  if(rodFx('hook')&&ti===3)m*=1.3;return m}
 function sharkTick(dt){
   if(SHARK&&SHARK.away){SHARK.t2+=dt;if(SHARK.t2>1.4)SHARK=null;return false}
   if(SHARK){SHARK.t+=dt;renderSharkUI();
@@ -2632,7 +2641,7 @@ function cast(){
 }
 function startFight(){fmReset();tapT=0;
   st='fight';if(save.ramenFx>0){save.ramenFx--;if(!save.ramenFx)setTimeout(()=>toast('🍜 라면 효과가 끝났어요',1600),800);store()}SHARK=null;sharkDone=false;sharkAcc=0;const jk=fish.kind==='junk'||fish.kind==='treasure';heavy=!jk;BIGF=fw>=2;gauge=0;zeroT=0;tens=0;clock=0;run=0;nextRun=rnd(1.2,2.6)*(fish.hard?.7:1);
-  const fwE=fish.boss?Math.min(effW(fw),32):fish.kind==='junk'||fish.kind==='treasure'?Math.min(fw,6):effW(fw),R=rod();if(fish.kind==='junk'||fish.kind==='treasure')nextRun=1e9;if(fish.boss){setTimeout(()=>toast(`⚠ 보스 출현! ${fish.title} — ${fish.name}`,3200),50);sfx.run()}P=BIGF?{drain:5+fwE*1.4,up:34*R.up*(rodFx('storm')&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:1,rel:0,rm:2.4,k:1}:{drain:5+fw*1.6,up:27.5*R.up*(rodFx('storm')&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:heavy?1:0,rel:0,rm:2.4,k:1};
+  const fwE=fish.boss?Math.min(effW(fw),32):fish.kind==='junk'||fish.kind==='treasure'?Math.min(fw,6):effW(fw),R=rod();if(fish.kind==='junk'||fish.kind==='treasure')nextRun=1e9;if(fish.boss){setTimeout(()=>toast(`⚠ 보스 출현! ${fish.title} — ${fish.name}`,3200),50);sfx.run()}P=BIGF?{drain:5+fwE*1.4,up:34*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:1,rel:0,rm:2.4,k:1}:{drain:5+fw*1.6,up:27.5*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:heavy?1:0,rel:0,rm:2.4,k:1};
   if(heavy&&P.tr){const B=Math.max(8,P.up-P.drain),r=Math.min(1.6,(BIGF?fwE:fw)/R.max);P.tr=B*(TENS_A+TENS_B*r)*(BIGF?1:Math.min(1,.72+fw*.18))*(TENS_R+(1-TENS_R)*R.tr)*(fwE>R.max?1.2:1)*(WX.tr||1)*(SPOT().tr||1)}
   const b=bobPos();splash(b[0],b[1],b[2],10);ripple(b[0],b[2],2);buzz(40);sfx.hook();
 }
@@ -3206,13 +3215,9 @@ function evWanted(){return null;const E=evPhase();if(!E)return null;save.evSeen=
   if(busy)return;const E=evWanted();clearInterval(iv);if(E)evShow(E)},700)}
 /* ================= 공지사항 ================= */
 const NOTICES=[
-  {id:10,date:'2026-12-05',tag:'안내',title:'❄ 빙어 축제 일정 변경 (12/21 오픈)',body:'겨울 빙어 축제가 12월 15일에서 12월 21일로 미뤄졌어요.\n기다려 주신 모든 분께 우편함으로 🎁 랜덤 펫을 보내드렸어요.\n• 축제 기간: 12월 21일 ~ 2월 28일\n• 이미 모든 펫이 있다면 1,000코인으로 드려요'},
-  {id:9,date:'2026-12-04',tag:'업데이트',title:'v7.7 우편함 · 쿠폰 · 새 펫 · 공룡 후드',body:'• 공지사항과 우편함이 생겼어요 (홈 오른쪽 위 📢 ✉️)\n• 우편함에서 쿠폰을 등록하면 낚시대·펫을 받을 수 있어요\n• 새 펫 강아지·수달·펭귄! 펫마다 능력이 달라요\n• 상점 › 🎒 내 장비 › 캐릭터에 「공룡 옷」 추가'},
-  {id:8,date:'2026-12-02',tag:'이벤트',title:'❄ 겨울 빙어 축제 (12/21 ~ 2/28)',body:'겨울 한정 낚시터 「얼음 호수」가 열려요!\n• 빙어는 한 번에 최대 5마리 줄줄이\n• 붕어·송어·산천어, 전설의 열목어까지\n• 빙어 100마리: 빙어 축제 방한복\n• 빙어 300마리: 1,000코인 + 어항 「얼음 호수」 액자\n• 빙어 20마리마다 고양이 간식 빙어 튀김'},
-  {id:7,date:'2026-12-02',tag:'안내',title:'자동 업데이트 안내',body:'새 버전이 나오면 게임을 켤 때 업데이트 창이 떠요.\n플레이 스토어에서 설치한 앱에서만 동작해요. APK로 설치하셨다면 앱을 지우고 테스트 참여 링크로 다시 설치해 주세요.'},
-  {id:6,date:'2026-12-01',tag:'업데이트',title:'랭킹 누적 점수 탭 · 캐스팅 거리',body:'• 랭킹에 지금까지 모은 점수로 겨루는 「누적 점수」 탭\n• 던지면 찌가 날아가는 동안 비거리가 표시돼요\n• 낚시대와 강화 단계에 따라 더 멀리 날아가요'},
-  {id:5,date:'2026-12-01',tag:'업데이트',title:'홈 화면 · 내 장비',body:'• 홈 화면이 탭바 형식으로 바뀌었어요\n• 왼쪽 위 유저 박스를 누르면 🎒 내 장비에서 낚시대·캐릭터·펫·스킨을 한곳에서 관리해요'},
-  {id:4,date:'2026-11-30',tag:'업데이트',title:'새 낚시대 5종 · 새 옷 5종 · 고양이 레벨업',body:'• 썬더볼트·골든드래곤·갤럭시스타·샤크슬레이어·포세이돈\n• 해적 선장·산타·상어 후드·낚시왕·개구리 우비\n• 고양이 Lv.5가 되면 전설종까지 훔쳐 와요'}];
+  {id:103,date:'2026-12-10',tag:'이벤트',title:'🎆 광안 불꽃 밤 (매주 토요일 21:00)',body:'매주 토요일 밤 9시부터 15분 동안 부산 광안대교 위로 불꽃이 올라가요!\n• 부산 포인트 어디서나 같은 불꽃을 함께 봐요\n• 축제 동안 부산에서 낚으면 판매 코인 ×1.5\n• 부산에 비나 눈이 오면 그 주는 쉬어요'},
+  {id:102,date:'2026-12-10',tag:'업데이트',title:'실제 낚시대 9종',body:'민장대부터 원투대, 갯바위 찌낚시대, 에깅대, 시배스대, 타이라바, 지깅대, 명인 돌돔대까지!\n• 낚시대마다 잘 맞는 포인트와 물고기가 달라요\n• 🎒 내 장비에서 강화(+10)도 그대로'},
+  {id:101,date:'2026-12-10',tag:'안내',title:'보이흐피힝: 전국 낚시 탐험에 오신 걸 환영해요!',body:'전국 9개 지역, 55곳의 실제 낚시 포인트에서 다른 낚시꾼들과 함께 낚시해요.\n• 포인트 방마다 최대 8명\n• 지역마다 실제 날씨와 명소, 배경음악이 달라요\n• 컵라면·낚시 의자·선글라스는 상점의 아이템에서'}];
 save.ntcRead=save.ntcRead||0;let NT_TAB='all';
 function renderNotices(){const L=$('noticeList');const items=NOTICES.filter(n=>NT_TAB==='all'||n.tag===NT_TAB);
   L.innerHTML=items.map(n=>`<div class="nitem" data-nid="${n.id}"><div class="nh"><span class="ntag ${n.tag==='이벤트'?'ev':n.tag==='업데이트'?'up':''}">${n.tag}</span><b>${esc(n.title)}</b>${n.id>save.ntcRead?'<i class="nnew"></i>':''}<span class="nd">${n.date.slice(5).replace('-','/')}</span></div><div class="nb">${esc(n.body)}</div></div>`).join('')||'<p class="tip">공지가 없어요.</p>';
@@ -3225,14 +3230,11 @@ $('noticeList').addEventListener('click',e=>{const it=e.target.closest('.nitem')
 /* ================= 우편함 · 쿠폰 ================= */
 const KST0=s_=>Date.parse(s_+'T00:00:00+09:00');
 const MAIL_SEED=[
-  {id:'smelt-delay',at:'2026-12-05',until:'2027-01-10',ico:'🙇',from:'보이흐피힝 팀',title:'빙어 축제 일정 변경 · 사과 선물',body:'겨울 빙어 축제가 12월 15일에서 12월 21일로 미뤄졌어요.\n기다리게 해서 정말 미안해요! 사과의 마음으로 랜덤 펫을 보내드려요 🎲',gift:{randPet:1,chum:3}},
-  {id:'thx-tester',at:'2026-12-01',until:'2027-03-01',ico:'🎁',from:'보이흐피힝 팀',title:'테스터 감사 선물',body:'테스트에 참여해 주셔서 정말 고마워요!',gift:{coins:500,chum:3}},
-  {id:'cpn-thunder',at:'2026-12-01',ico:'🎟',from:'보이흐피힝 팀',title:'낚시대 쿠폰 선물',body:'우편함 위 쿠폰 등록 칸에 아래 번호를 넣어 보세요.\n⚡ 천둥번개 썬더볼트 낚시대를 드려요!',code:'THUNDER-BOLT'},
-  {id:'cpn-penguin',at:'2026-12-01',ico:'🎟',from:'보이흐피힝 팀',title:'펫 쿠폰 선물',body:'쿠폰 전용 펫 🐧 펭귄을 받을 수 있는 쿠폰이에요.',code:'HELLO-PENGUIN'},
-  {id:'cpn-gold',at:'2026-12-21',ico:'❄️',from:'보이흐피힝 팀',title:'빙어 축제 기념 쿠폰',body:'축제 오픈 기념! 🐉 황금용왕 골든드래곤 낚시대 쿠폰이에요.',code:'GOLDEN-DRAGON'},
+  {id:'s2-welcome',at:'2026-12-10',until:'2027-03-01',ico:'🎁',from:'보이흐피힝 팀',title:'전국 탐험 시작 선물',body:'전국 낚시 탐험에 오신 걸 환영해요! 컵라면 먹고 힘내세요 🍜',gift:{coins:300,chum:3}},
+  {id:'cpn-penguin',at:'2026-12-10',ico:'🎟',from:'보이흐피힝 팀',title:'펫 쿠폰 선물',body:'쿠폰 전용 펫 🐧 펭귄을 받을 수 있는 쿠폰이에요.',code:'HELLO-PENGUIN'},
   {id:'xmas-2026',at:'2026-12-25',until:'2027-01-10',ico:'🎄',from:'보이흐피힝 팀',title:'메리 크리스마스!',body:'따뜻한 연말 보내세요 🎅',gift:{coins:1000,chum:5}},
   {id:'ny-2027',at:'2027-01-01',until:'2027-01-31',ico:'🎍',from:'보이흐피힝 팀',title:'새해 복 많이 받으세요',body:'올해도 대물 가득하세요!',gift:{coins:1000,chum:3}}];
-const COUPONS={'THUNDERBOLT':{name:'썬더볼트 낚시대',gift:{rod:'thunder'}},'GOLDENDRAGON':{name:'골든드래곤 낚시대',gift:{rod:'gold'}},'HELLOPENGUIN':{name:'펭귄 펫',gift:{pet:'penguin'}},'HELLODOGGY':{name:'강아지 펫',gift:{pet:'dog'}},'BOIHTHANKS':{name:'감사 코인',gift:{coins:300,chum:2}},'DINOROAR':{name:'공룡 후드',gift:{look:'dino'}}};
+const COUPONS={'HELLOPENGUIN':{name:'펭귄 펫',gift:{pet:'penguin'}},'HELLODOGGY':{name:'강아지 펫',gift:{pet:'dog'}},'BOIHTHANKS':{name:'감사 코인',gift:{coins:300,chum:2}},'DINOROAR':{name:'공룡 후드',gift:{look:'dino'}}};
 save.mail=Array.isArray(save.mail)?save.mail:[];save.cpnUsed=save.cpnUsed||{};save.rodsOwn=save.rodsOwn||{};save.lkBuy=save.lkBuy||{};
 function petRand(g){const pool=PETS.filter(p=>!petOwned(p.id));const o={...g};delete o.randPet;if(pool.length)o.pet=pool[Math.floor(Math.random()*pool.length)].id;else o.coins=(o.coins||0)+1000;return o}
 function mailSync(){const now=Date.now(),have=new Set(save.mail.map(m=>m.id));let added=0;
