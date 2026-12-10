@@ -1174,26 +1174,40 @@ function drawFish(c,x,y,L,f,sil){
 }
 function fishCanvas(cv,f,sil,w,h){const k=2,pw=Math.round(w/k),ph=Math.round(h/k);cv.width=pw;cv.height=ph;cv.style.imageRendering='pixelated';const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const sp=fishSprite(f,pw*.8,sil);c.drawImage(sp,Math.round((pw-sp.width)/2),Math.round((ph-sp.height)/2))}
 
-const RODS=[ /* 시즌2: 실제 낚시대 9단계 (브랜드는 살짝 바꾼 이름). id는 저장 호환을 위해 그대로 */
- {id:'basic',name:'금향 바다 민장대',type:'민장대',need:0,max:8,up:1,tr:1,col:'#3a3d42',lw:4.5,guides:0,reel:'#c9ccd1',grip:'#232323',desc:'릴 없이 줄만 묶는 3.6m 입문 대. 방파제 발밑 낚시용'},
- {id:'beg',name:'해돌 파워 원투대',type:'원투대',need:150,max:10,up:1.15,tr:.85,col:'#2f5a46',lw:4.8,guides:2,reel:'#b8bcc2',grip:'#2a2a2a',desc:'4.5m 원투대. 무거운 봉돌을 멀리 던져 바닥고기를 노려요',fx:'bottom',fxd:'방파제·낚시공원에서 우럭·노래미·도다리·광어·보리멸 1.5배'},
- {id:'mid',name:'바낙수 갯바위 1호',type:'찌낚시대',need:500,max:13,up:1.35,tr:.7,col:'#1f3a5c',lw:5.2,guides:3,reel:'#dfe3e8',grip:'#b8875a',desc:'5.3m 1호 갯바위 찌낚시대. 감성돔의 기본',fx:'rock',fxd:'갯바위·섬에서 감성돔·벵에돔·돌돔 1.5배'},
- {id:'pro',name:'엔이스 다크혼 에깅대',type:'에깅대',need:1000,max:17,up:1.7,tr:.45,col:'#1a1b20',lw:5.6,guides:4,reel:'#c9a54a',grip:'#3a2a1a',desc:'8.6피트 에깅 로드. 에기를 툭툭 쳐서 오징어를 꾀어요',fx:'squid',fxd:'오징어·갑오징어·무늬오징어·문어 2배'},
- {id:'thunder',name:'아부가르샤 솔티 시배스',type:'시배스대',need:3000,max:20,up:1.85,tr:.42,col:'#2b2f6b',lw:5.6,guides:4,reel:'#d8dce2',grip:'#151840',desc:'9.6피트 농어 루어대. 멀리 던져 회유어를 노려요',fx:'runner',fxd:'농어·삼치·고등어·숭어 1.8배, 비·폭풍 날씨에 감기 +30%'},
- {id:'gold',name:'JK 참바람 타이라바',type:'선상대',need:6000,max:22,up:1.95,tr:.4,col:'#7a1e2a',lw:5.8,guides:5,reel:'#f0f0f0',grip:'#202020',desc:'끝이 부드러운 참돔 선상대. 타이라바를 천천히 감아요',fx:'boat',fxd:'선상·먼바다에서 참돔·광어·우럭·쏨뱅이 1.8배'},
- {id:'galaxy',name:'다이화 토너먼토 1.5호',type:'고급 찌낚시대',need:12000,max:24,up:2.05,tr:.37,col:'#2a2a30',lw:5.8,guides:5,reel:'#c9a54a',grip:'#5a1a1a',desc:'명품 갯바위대. 부드러운 초릿대가 바늘을 놓치지 않아요',fx:'hook',fxd:'바늘 빠짐 유예 1.5초→3초, 희귀·전설 1.3배'},
- {id:'sharkk',name:'시마나 오시아 지깅대',type:'지깅대',need:25000,max:26,up:2.15,tr:.34,col:'#1d3f6e',lw:6,guides:6,reel:'#e8e8ec',grip:'#1a1a1a',desc:'먼바다 대물용 강한 지깅 로드',fx:'jig',fxd:'방어·부시리·잿방어·참다랑어 2배, 상어 습격 −70%'},
- {id:'posei',name:'가마카치 명인 돌돔대',type:'최고급 갯바위대',need:50000,max:30,up:2.3,tr:.3,col:'#101014',lw:6.2,guides:6,reel:'#d8b04a',grip:'#c9a54a',desc:'장인이 만든 최고급 돌돔 전용 대',fx:'king',fxd:'돌돔·혹돔·돗돔·다금바리 2배, 전설 1.3배'}
-];
+const RODS=[ /* 시즌2: 실제 낚시대 8종류 × 입문·중급·고급 브랜드 (이름은 살짝 바꿈). 옛 id 9개는 저장 호환 */
+ {id:'basic',name:'금향 바다 민장대',type:'민장대',fx:'pole',tier:1,need:0,max:8.0,up:1.0,tr:1.0,col:'#333',lw:4.5,guides:1,reel:'#ccc',grip:'#222',desc:'릴 없이 줄만 묶는 3.6m 입문 민장대 · 입문',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 1.3배'},
+ {id:'p_apis',name:'아피수 천년지기 바다',type:'민장대',fx:'pole',tier:2,need:800,max:11.8,up:1.23,tr:0.88,col:'#333',lw:4.8,guides:2,reel:'#ccc',grip:'#222',desc:'가볍고 낭창한 국산 인기 민장대 · 중급',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 1.6배'},
+ {id:'p_silst',name:'은성산 실스타 명품 민대',type:'민장대',fx:'pole',tier:3,need:9000,max:21.4,up:1.79,tr:0.57,col:'#333',lw:5.5,guides:4,reel:'#ccc',grip:'#222',desc:'장인이 만든 고급 카본 민장대 · 고급',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 2.0배'},
+ {id:'b_yj',name:'유정바다 원투 4.5',type:'원투대',fx:'bottom',tier:1,need:100,max:9.0,up:1.06,tr:0.97,col:'#333',lw:4.6,guides:1,reel:'#ccc',grip:'#222',desc:'싸고 튼튼한 입문 원투대 · 입문',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 1.3배'},
+ {id:'beg',name:'해돌 파워 원투대',type:'원투대',fx:'bottom',tier:2,need:700,max:10.9,up:1.17,tr:0.91,col:'#333',lw:4.7,guides:2,reel:'#ccc',grip:'#222',desc:'멀리 던지는 4.5m 원투대 · 중급',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 1.6배'},
+ {id:'b_dsurf',name:'다이화 서프 캐스터',type:'원투대',fx:'bottom',tier:3,need:8000,max:20.4,up:1.73,tr:0.6,col:'#333',lw:5.5,guides:4,reel:'#ccc',grip:'#222',desc:'백사장 원투 대회용 고급 서프대 · 고급',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 2.0배'},
+ {id:'mid',name:'바낙수 기가레온 1호',type:'찌낚시대',fx:'rock',tier:1,need:500,max:9.9,up:1.11,tr:0.94,col:'#333',lw:4.6,guides:1,reel:'#ccc',grip:'#222',desc:'5.3m 1호 갯바위 찌낚시대. 감성돔의 기본 · 입문',fxd:'갯바위 감성돔·벵에돔·돌돔 1.3배'},
+ {id:'r_shrad',name:'시마나 라디우스 1.2호',type:'찌낚시대',fx:'rock',tier:2,need:4000,max:16.6,up:1.51,tr:0.73,col:'#333',lw:5.2,guides:3,reel:'#ccc',grip:'#222',desc:'부드럽게 휘는 중급 갯바위대 · 중급',fxd:'갯바위 감성돔·벵에돔·돌돔 1.6배'},
+ {id:'galaxy',name:'다이화 토너먼토 1.5호',type:'찌낚시대',fx:'rock',tier:3,need:13000,max:25.2,up:2.02,tr:0.45,col:'#333',lw:5.8,guides:5,reel:'#ccc',grip:'#222',desc:'명품 갯바위대. 부드러운 초릿대가 바늘을 놓치지 않아요 · 고급',fxd:'갯바위 감성돔·벵에돔·돌돔 2.0배, 바늘 빠짐 유예 1.5초→3초',hook:1},
+ {id:'e_mc',name:'메이저크라프 크로스타 에깅',type:'에깅대',fx:'squid',tier:1,need:900,max:12.8,up:1.28,tr:0.85,col:'#333',lw:4.9,guides:2,reel:'#ccc',grip:'#222',desc:'가성비 좋은 입문 에깅대 · 입문',fxd:'오징어·갑오징어·무늬오징어·문어 1.3배'},
+ {id:'pro',name:'엔이스 다크혼 에깅대',type:'에깅대',fx:'squid',tier:2,need:2500,max:15.7,up:1.45,tr:0.76,col:'#333',lw:5.1,guides:3,reel:'#ccc',grip:'#222',desc:'8.6피트 인기 에깅 로드 · 중급',fxd:'오징어·갑오징어·무늬오징어·문어 1.6배'},
+ {id:'e_yama',name:'야마카 블랭크 에깅 86',type:'에깅대',fx:'squid',tier:3,need:11000,max:23.3,up:1.9,tr:0.51,col:'#333',lw:5.7,guides:4,reel:'#ccc',grip:'#222',desc:'손맛이 예민한 고급 에깅대 · 고급',fxd:'오징어·갑오징어·무늬오징어·문어 2.0배'},
+ {id:'s_ugly',name:'어글리스톡 시배스',type:'시배스대',fx:'runner',tier:1,need:1500,max:13.7,up:1.34,tr:0.82,col:'#333',lw:4.9,guides:2,reel:'#ccc',grip:'#222',desc:'잘 안 부러지는 튼튼한 입문 루어대 · 입문',fxd:'농어·삼치·고등어·숭어 1.3배, 비·폭풍 날씨에 감기 +30%'},
+ {id:'thunder',name:'아부가르샤 솔티 시배스',type:'시배스대',fx:'runner',tier:2,need:4500,max:17.6,up:1.57,tr:0.7,col:'#333',lw:5.2,guides:3,reel:'#ccc',grip:'#222',desc:'9.6피트 농어 루어대 · 중급',fxd:'농어·삼치·고등어·숭어 1.6배, 비·폭풍 날씨에 감기 +30%'},
+ {id:'s_stc',name:'세인트크로아 레전드 시배스',type:'시배스대',fx:'runner',tier:3,need:16000,max:26.2,up:2.07,tr:0.42,col:'#333',lw:5.9,guides:5,reel:'#ccc',grip:'#222',desc:'가볍고 강한 고급 미국산 루어대 · 고급',fxd:'농어·삼치·고등어·숭어 2.0배, 비·폭풍 날씨에 감기 +30%'},
+ {id:'t_aomx',name:'아오맥수 타이라바 180',type:'선상대',fx:'boat',tier:1,need:2200,max:14.7,up:1.4,tr:0.79,col:'#333',lw:5.0,guides:3,reel:'#ccc',grip:'#222',desc:'참돔 입문 선상대 · 입문',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 1.3배'},
+ {id:'gold',name:'JK 참바람 타이라바',type:'선상대',fx:'boat',tier:2,need:6500,max:19.5,up:1.68,tr:0.63,col:'#333',lw:5.4,guides:4,reel:'#ccc',grip:'#222',desc:'끝이 부드러운 참돔 선상대 · 중급',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 1.6배'},
+ {id:'t_nsfr',name:'엔이스 퓨리우스 보론',type:'선상대',fx:'boat',tier:3,need:19000,max:27.1,up:2.13,tr:0.39,col:'#333',lw:6.0,guides:5,reel:'#ccc',grip:'#222',desc:'보론 소재 고급 타이라바대 · 고급',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 2.0배'},
+ {id:'j_tail',name:'테일워커 지깅 B63',type:'지깅대',fx:'jig',tier:1,need:5000,max:18.5,up:1.62,tr:0.67,col:'#333',lw:5.3,guides:3,reel:'#ccc',grip:'#222',desc:'먼바다 입문 지깅대 · 입문',fxd:'방어·부시리·잿방어·참다랑어 1.3배'},
+ {id:'j_penn',name:'펜스 배틀 지깅',type:'지깅대',fx:'jig',tier:2,need:12000,max:24.3,up:1.96,tr:0.48,col:'#333',lw:5.8,guides:5,reel:'#ccc',grip:'#222',desc:'대물에 강한 미국 바다 브랜드 지깅대 · 중급',fxd:'방어·부시리·잿방어·참다랑어 1.6배, 상어 습격 −70%',shark:1},
+ {id:'sharkk',name:'시마나 오시아 지깅대',type:'지깅대',fx:'jig',tier:3,need:26000,max:29.0,up:2.24,tr:0.33,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'먼바다 대물용 강한 지깅 로드 · 고급',fxd:'방어·부시리·잿방어·참다랑어 2.0배, 상어 습격 −70%',shark:1},
+ {id:'k_eun',name:'은성산 돌돔 원투 5.3',type:'돌돔대',fx:'king',tier:1,need:10000,max:22.3,up:1.85,tr:0.54,col:'#333',lw:5.6,guides:4,reel:'#ccc',grip:'#222',desc:'바위틈 돌돔을 끌어내는 튼튼한 대 · 입문',fxd:'돌돔·혹돔·돗돔·다금바리 1.3배'},
+ {id:'k_dai',name:'다이화 돌돔 명장',type:'돌돔대',fx:'king',tier:2,need:24000,max:28.1,up:2.19,tr:0.36,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'돌돔 꾼들이 아끼는 고급 돌돔대 · 중급',fxd:'돌돔·혹돔·돗돔·다금바리 1.6배'},
+ {id:'posei',name:'가마카치 명인 돌돔대',type:'돌돔대',fx:'king',tier:3,need:50000,max:30.0,up:2.3,tr:0.3,col:'#333',lw:6.2,guides:6,reel:'#ccc',grip:'#222',desc:'장인이 만든 최고급 돌돔 전용 대 · 고급',fxd:'돌돔·혹돔·돗돔·다금바리 2.0배, 전설 1.3배',legend:1}];
 if(!save.newRodsSeen&&false){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 🎒 내 장비에서 확인하세요`,3600),2500)}
 const rodFx=k=>{const R=RODS.find(r=>r.id===save.rod);return !!(R&&R.fx===k)};
 /* ---------- 낚시대 강화 (+0 ~ +10) ---------- */
-const UPG={maxLv:10,cost:{basic:10,beg:20,mid:35,pro:60,thunder:80,gold:100,galaxy:120,sharkk:150,posei:200},rate:[100,100,100,90,80,70,60,50,40,30]};
+const UPG={maxLv:10,cost:{basic:10,p_apis:43,p_silst:126,b_yj:18,beg:35,b_dsurf:117,mid:27,r_shrad:84,galaxy:159,e_mc:51,pro:76,e_yama:142,s_ugly:60,thunder:93,s_stc:167,t_aomx:68,gold:109,t_nsfr:175,j_tail:101,j_penn:150,sharkk:192,k_eun:134,k_dai:183,posei:200},rate:[100,100,100,90,80,70,60,50,40,30]};
 if(!save.rodLv||typeof save.rodLv!=='object')save.rodLv={};
 const rodLv=id=>save.rodLv[id]||0;
 const rodStat=(R,lv)=>({...R,lv,base:R,up:R.up*(1+.05*lv),tr:R.tr*Math.pow(.96,lv),max:+(R.max+1.5*lv).toFixed(1),name:(lv?`+${lv} `:'')+R.name});
 /* 캐스팅 거리: 낚시대 기본 + 강화 1단계마다 +5% */
-const ROD_REACH={basic:30,beg:36,mid:42,pro:50,thunder:56,gold:62,galaxy:68,sharkk:75,posei:85};
+const ROD_REACH={basic:30,p_apis:40,p_silst:63,b_yj:32,beg:37,b_dsurf:61,mid:35,r_shrad:52,galaxy:73,e_mc:42,pro:49,e_yama:68,s_ugly:44,thunder:54,s_stc:75,t_aomx:47,gold:59,t_nsfr:78,j_tail:56,j_penn:71,sharkk:83,k_eun:66,k_dai:80,posei:85};
 const reachOf=(id,lv)=>Math.round((ROD_REACH[id]||30)*(1+(lv||0)*.05));
 const castMax=()=>{const R=RODS.find(r=>r.id===save.rod)||RODS[0];return reachOf(R.id,rodLv(R.id))};
 const castZFar=()=>-3.6-1.9*Math.max(0,Math.min(1,(castMax()-30)/98));
@@ -1234,6 +1248,23 @@ const ROD_SKIN={
   posei:{name:'옻칠 명인',th:3,blank:['#101014','#4a4a52','#000000'],stripe:'#d8b04a',gem:'#8a1c1c',grip:['#c9a54a','#a8862a'],gripLen:.17,wrap:'#d8b04a',guide:'#ffe27a',guides:6,tip:'#d8b04a',reel:{body:'#d8b04a',dark:'#7a5a1a',spool:'#101014',knob:'#fff3b0'},cap:'#d8b04a',band:'#d8b04a',sparkle:true,aura:'216,176,74'},
   dragon:{name:'용비늘',th:3,blank:['#2f8f5e','#bfffe0','#14482e'],scale:'#1d6a43',grip:['#3a2a14','#5a4220'],gripLen:.17,wrap:'#d8b04a',guide:'#f0d08a',guides:5,tip:'#9dffcf',reel:{body:'#6fe3a0',dark:'#2e6b4a',spool:'#d8b04a',knob:'#e8fff2'},cap:'#d8b04a',band:'#d8b04a',sparkle:true,aura:'111,227,160',minFx:7},
   abyss:{name:'심해 발광',th:3,blank:['#121a3a','#2a4a8a','#060a1a'],glowDot:'#7ef0ff',grip:['#0b1024','#16204a'],gripLen:.17,wrap:'#7ef0ff',guide:'#9fd9ff',guides:5,tip:'#7ef0ff',reel:{body:'#3f6ad8',dark:'#1a2a5a',spool:'#7ef0ff',knob:'#7ef0ff'},cap:'#7ef0ff',band:'#7ef0ff',aura:'126,240,255',minFx:7}};
+/* 시즌2 낚시대 브랜드별 색 */
+ROD_SKIN.p_apis={...ROD_SKIN.basic,name:'아피수',blank:['#3a5a3a','#8ab88a','#1a2e1a'],node:'#d8b04a',tip:'#ffd23f'};
+ROD_SKIN.p_silst={...ROD_SKIN.basic,name:'실스타',th:2,blank:['#1a1a20','#6a6a7a','#000'],node:'#d8b04a',wrap:'#d8b04a',tip:'#ff5a3a',grip:['#c9a54a','#a8862a'],sparkle:true};
+ROD_SKIN.b_yj={...ROD_SKIN.beg,name:'유정바다',blank:['#d8d0b8','#f4eee0','#9a927a'],stripe:'#3a7a3a',wrap:'#3a7a3a',band:'#3a7a3a',cap:'#3a7a3a'};
+ROD_SKIN.b_dsurf={...ROD_SKIN.beg,name:'서프 캐스터',blank:['#c8ccd2','#ffffff','#7a8088'],stripe:'#c03a2a',wrap:'#c03a2a',band:'#c03a2a',cap:'#c03a2a',reel:{...ROD_SKIN.beg.reel,spool:'#c03a2a'}};
+ROD_SKIN.r_shrad={...ROD_SKIN.mid,name:'라디우스',blank:['#1e3a6a','#6a9ad8','#0c1a3a'],weave:'#2a4a7a',wrap:'#d8dce2',band:'#d8dce2'};
+ROD_SKIN.e_mc={...ROD_SKIN.pro,name:'크로스타',blank:['#3a3e46','#8a8e98','#1a1c20'],stripe:'#3ab0e0',wrap:'#3ab0e0',tip:'#3ab0e0',band:'#3ab0e0',cap:'#3ab0e0'};
+ROD_SKIN.e_yama={...ROD_SKIN.pro,name:'야마카',blank:['#2a1e14','#8a6a4a','#100a06'],stripe:'#e8d8a8',wrap:'#e8d8a8',tip:'#ff5a3a',band:'#e8d8a8',grip:['#c9a06a','#a8804a'],sparkle:true};
+ROD_SKIN.s_ugly={...ROD_SKIN.thunder,name:'어글리스톡',blank:['#e8d890','#fff6c8','#a89a50'],stripe:'#c03a2a',wrap:'#c03a2a',tip:'#ffffff',band:'#c03a2a',grip:['#1a1a1a','#2a2a2a']};
+ROD_SKIN.s_stc={...ROD_SKIN.thunder,name:'세인트크로아',blank:['#2a3a2a','#7a9a7a','#0e1a0e'],stripe:'#d8b04a',wrap:'#d8b04a',band:'#d8b04a',sparkle:true};
+ROD_SKIN.t_aomx={...ROD_SKIN.gold,name:'아오맥수',blank:['#2a4a8a','#7aa0e0','#10204a'],stripe:'#ffd23f',wrap:'#ffd23f',tip:'#ff8a3a',band:'#ffd23f'};
+ROD_SKIN.t_nsfr={...ROD_SKIN.gold,name:'퓨리우스',blank:['#2a2a30','#8a6ab0','#0a0a10'],stripe:'#c03a5a',wrap:'#c03a5a',tip:'#ff6a8a',band:'#c03a5a',sparkle:true};
+ROD_SKIN.j_tail={...ROD_SKIN.sharkk,name:'테일워커',blank:['#3a3a3e','#9a9aa2','#18181c'],stripe:'#ff8a2a',wrap:'#ff8a2a',band:'#ff8a2a',cap:'#ff8a2a'};
+ROD_SKIN.j_penn={...ROD_SKIN.sharkk,name:'펜스',blank:['#101012','#5a5a62','#000'],stripe:'#e8c040',wrap:'#e8c040',band:'#e8c040',cap:'#c0302a',reel:{body:'#1a1a1a',dark:'#000',spool:'#e8c040',knob:'#e8c040'}};
+ROD_SKIN.k_eun={...ROD_SKIN.posei,name:'은성산 돌돔',blank:['#3a1e1e','#8a5a5a','#1a0a0a'],stripe:'#e8e8ec',gem:null,wrap:'#e8e8ec',band:'#e8e8ec',grip:['#2a2a2a','#3a3a3a'],sparkle:false};
+ROD_SKIN.k_dai={...ROD_SKIN.posei,name:'다이화 돌돔',blank:['#1a1e2a','#5a6a8a','#060810'],stripe:'#c03a2a',gem:null,wrap:'#c03a2a',band:'#c03a2a',grip:['#8a1c1c','#5a0e0e'],sparkle:false};
+
 const SKINS=[{id:'dragon',name:'용비늘 낚시대',boss:'b_cs',desc:'바다의 주인을 잡으면 해금'},{id:'abyss',name:'심해 발광 낚시대',boss:'b_sgc',desc:'대왕산갈치를 잡으면 해금'}];
 if(save.skin===undefined)save.skin=null;
 const skinOwned=k=>{const sk=SKINS.find(x=>x.id===k);return !!(sk&&save.dex&&save.dex[sk.boss]&&save.dex[sk.boss].n>0)};
@@ -1614,17 +1645,12 @@ function gotStolen(e){const f=FISH.find(x=>x.id===e.fid);if(!f)return;const kg=+
 
 /* ---------- 상어 습격 ---------- */
 let SHARK=null,sharkDone=false,sharkAcc=0;
-function sharkChance(){if(!fish||fish.shark||fish.boss||fish.kind||fw<3)return 0;const id=SPOT().id;return (id==='sea'?.07:id==='boat'?.025:0)*(rodFx('jig')?.3:1)}
-const RODG={bottom:['ur','nr','dd','gw','brm','cgj','sb'],rock:['gs','bd','dl'],squid:['ojg','gbo','mno','mun','dwo'],runner:['ny','ss','gd','sn'],boat:['cd','gw','ur','sb'],jig:['by','bs','jbe','cs'],king:['dl','hd','ddm','dgb']};
-function rodFishMul(f){let m=1;const ti=tierIx(f),sp=SPOT().id,in_=k=>RODG[k].includes(f.id);
-  if(rodFx('bottom')&&sp==='pier'&&in_('bottom'))m*=1.5;
-  if(rodFx('rock')&&sp==='rock'&&in_('rock'))m*=1.5;
-  if(rodFx('squid')&&in_('squid'))m*=2;
-  if(rodFx('runner')&&in_('runner'))m*=1.8;
-  if(rodFx('boat')&&(sp==='boat'||sp==='sea')&&in_('boat'))m*=1.8;
-  if(rodFx('jig')&&in_('jig'))m*=2;
-  if(rodFx('king')){if(in_('king'))m*=2;if(ti===3)m*=1.3}
-  if(rodFx('hook')&&ti===3)m*=1.3;return m}
+function sharkChance(){if(!fish||fish.shark||fish.boss||fish.kind||fw<3)return 0;const id=SPOT().id;return (id==='sea'?.07:id==='boat'?.025:0)*(rodHas('shark')?.3:1)}
+const RODG={pole:['jg','gd','hk','md','bl'],bottom:['ur','nr','dd','gw','brm','cgj','sb'],rock:['gs','bd','dl'],squid:['ojg','gbo','mno','mun','dwo'],runner:['ny','ss','gd','sn'],boat:['cd','gw','ur','sb'],jig:['by','bs','jbe','cs'],king:['dl','hd','ddm','dgb']};
+const RODM={1:1.3,2:1.6,3:2};const curRod=()=>RODS.find(r=>r.id===save.rod)||RODS[0];const rodHas=k=>!!curRod()[k];
+function rodFishMul(f){let m=1;const R=curRod(),ti=tierIx(f),sp=SPOT().id,G=RODG[R.fx];if(!G)return 1;const mm=RODM[R.tier]||1;
+  if(G.includes(f.id)){const ok=R.fx==='pole'||R.fx==='bottom'?sp==='pier':R.fx==='rock'||R.fx==='king'?sp==='rock':R.fx==='boat'?(sp==='boat'||sp==='sea'):true;if(ok)m*=mm}
+  if((R.hook||R.legend)&&ti===3)m*=1.3;return m}
 function sharkTick(dt){
   if(SHARK&&SHARK.away){SHARK.t2+=dt;if(SHARK.t2>1.4)SHARK=null;return false}
   if(SHARK){SHARK.t+=dt;renderSharkUI();
@@ -2693,7 +2719,7 @@ function finish(ok,kind){
     html=`<h3>${esc(f.name)} 낚았다!</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm</p><p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
     const b=bobPos();splash(b[0],b[1],b[2],18);ripple(b[0],b[2],2.2);flyCatch();buzz([30,40,30]);setTimeout(()=>questEvent('catch',f,fw),900);sfx.catch(tierIx(f)>=2);setTimeout(()=>sfx.coin(),650);
   }else{
-    const msg={shark:['🦈 상어가 고기를 채 갔어요!','큰 고기와 싸울 때 상어가 나타나면 정해진 시간 안에 빨리 감아서 따돌리세요.'],miss:['미끼만 털렸어요','느낌표가 뜨면 바로 챔질하세요.'],early:['너무 일찍 챔질했어요','찌가 흔들리는 건 탐색 입질. 느낌표를 기다리세요.'],escape:['바늘이 빠졌어요',`게이지가 0%인 채로 ${rodFx('hook')?3:1.5}초가 지났어요. 저항이 끝나면 바로 다시 감으세요.`],break:['줄이 끊어졌어요!','장력이 한계를 넘었어요. 저항할 땐 잠시 멈추세요.'],snag:['바위에 줄이 쓸려 끊어졌어요','갯바위에서는 장력이 높을 때 줄이 쓸릴 수 있어요. 장력을 낮게 유지하세요.'],tired:['시간 초과','고기를 끌어내지 못했어요.']}[kind];
+    const msg={shark:['🦈 상어가 고기를 채 갔어요!','큰 고기와 싸울 때 상어가 나타나면 정해진 시간 안에 빨리 감아서 따돌리세요.'],miss:['미끼만 털렸어요','느낌표가 뜨면 바로 챔질하세요.'],early:['너무 일찍 챔질했어요','찌가 흔들리는 건 탐색 입질. 느낌표를 기다리세요.'],escape:['바늘이 빠졌어요',`게이지가 0%인 채로 ${rodHas('hook')?3:1.5}초가 지났어요. 저항이 끝나면 바로 다시 감으세요.`],break:['줄이 끊어졌어요!','장력이 한계를 넘었어요. 저항할 땐 잠시 멈추세요.'],snag:['바위에 줄이 쓸려 끊어졌어요','갯바위에서는 장력이 높을 때 줄이 쓸릴 수 있어요. 장력을 낮게 유지하세요.'],tired:['시간 초과','고기를 끌어내지 못했어요.']}[kind];
     const seen=kind!=='early'&&kind!=='miss';
     if(seen)save.log.unshift({id:f.id,w:fw,l:len,ok:0,t:Date.now(),k:kind});
     html=`<h3>${msg[0]}</h3>${seen?`<canvas id="rc"></canvas><p class="stat">놓친 고기: ${esc(f.name)} 약 ${fw.toFixed(fw<.1?3:1)}kg</p>`:''}<p>${msg[1]}</p>${seen&&fw>rod().max?`<p>${rod().name} 권장 무게(${rod().max}kg)를 넘는 대물이었어요. 🎒 내 장비에서 더 좋은 낚시대를 노려보세요.</p>`:''}`;
@@ -2738,7 +2764,7 @@ function update(dt){
     if(sharkTick(dt))return;
     tens=Math.max(0,tens);gauge=Math.max(0,gauge-P.drain*(run>0?1.8:1)*dt);zeroT=gauge<=0?zeroT+dt:0;
     if(gauge>=100)finish(true);
-    else if(zeroT>=(rodFx('hook')?3:1.5)&&!SPOT().lake)finish(false,'escape');
+    else if(zeroT>=(rodHas('hook')?3:1.5)&&!SPOT().lake)finish(false,'escape');
     else if(tens>=100)finish(false,'break');
     else if(clock>=LIMIT)finish(false,'tired');
   }
