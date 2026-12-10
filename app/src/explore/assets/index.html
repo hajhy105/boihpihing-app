@@ -672,6 +672,8 @@ body>.toast{position:fixed!important;z-index:300}
 .rcnt{font:12px 'Gowun Dodum',sans-serif;color:#3d5266;white-space:nowrap}
 .rbtn{min-width:64px;height:34px;border:2px solid #1b1f2b;box-shadow:0 3px 0 #1b1f2b;background:#ffd23f;font:15px Jua,sans-serif;color:#1b1f2b;cursor:pointer;padding:0 8px}
 .rbtn.on{background:#5fd08a}.rbtn:disabled{background:#d9dde2;color:#7a8794;box-shadow:none}
+.law{margin:6px 0;padding:6px 8px;background:#e8f6ee;border:2px solid #2f9a5a;color:#1d5a36;font-size:13px;line-height:1.45}.law small{color:#2f6a46}
+.lawBar{margin:0 0 10px;padding:8px 10px;background:#fff3d6;border:2px solid #1b1f2b;font:13px 'Gowun Dodum',sans-serif;color:#5a3a00}
 </style>
 </head>
 <body class="fs">
@@ -1027,6 +1029,28 @@ const FISH=[
 
 
 const LIMIT=14;
+
+/* ===== 금어기 · 금지체장 (수산자원관리법 시행령 별표 1·2, 2024.6.4 개정 기준 — 출시 전 최신 법령 다시 확인) =====
+   size: 이 길이(cm) 이하면 놓아줘야 함 / season: [시작월,일,끝월,일] (끝이 시작보다 앞이면 해를 넘김) / all: 연중 금지 / ex: 제외 지역 */
+const LAW={
+ gs:{nm:'감성돔',size:25,season:[5,1,5,31]}, dl:{nm:'돌돔',size:24}, cd:{nm:'참돔',size:24}, gw:{nm:'넙치(광어)',size:35},
+ ny:{nm:'농어',size:30}, dg:{nm:'대구',size:35,season:[1,16,2,15]}, drm:{nm:'도루묵',size:11}, mn:{nm:'민어',size:33},
+ by:{nm:'방어',size:30}, bl:{nm:'볼락',size:15}, bj:{nm:'붕장어',size:35}, ur:{nm:'조피볼락(우럭)',size:23},
+ nr:{nm:'쥐노래미',size:20,season:[11,1,12,31]}, dd:{nm:'문치가자미(도다리)',size:20,season:[12,1,1,31]}, cgj:{nm:'참가자미',size:20},
+ gc:{nm:'갈치',season:[7,1,7,31]}, mt:{nm:'명태',all:true}, yeo:{nm:'연어',season:[10,1,11,30]},
+ jeo:{nm:'전어',season:[5,1,7,15],ex:['gangneung','pohang']}, ss:{nm:'삼치',season:[5,1,5,31]}};
+const eunN=w=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'은':'는')};
+function kstMD(){const d=new Date(Date.now()+9*3600e3);return[d.getUTCMonth()+1,d.getUTCDate()]}
+function inSeason(se){const[m,d]=kstMD(),v=m*100+d,a=se[0]*100+se[1],b=se[2]*100+se[3];return a<=b?(v>=a&&v<=b):(v>=a||v<=b)}
+const fmtSe=se=>`${se[0]}/${se[1]}~${se[2]}/${se[3]}`;
+function lawCheck(f,len){const L=LAW[f.id];if(!L||f.boss)return null;const P=POINT();
+  if(L.all)return{why:'연중 포획 금지',tip:`${eunN(L.nm)} 자원 회복을 위해 1년 내내 잡을 수 없어요.`};
+  if(L.season&&inSeason(L.season)&&!(L.ex&&P&&L.ex.includes(P.r)))return{why:`금어기 (${fmtSe(L.season)})`,tip:`지금은 ${L.nm} 산란기라 놓아줘야 해요.`};
+  if(L.size&&len<=L.size)return{why:`금지체장 (${L.size}cm 이하)`,tip:`${eunN(L.nm)} ${L.size}cm 이하면 놓아줘야 해요. 더 자라서 다시 만나요!`};
+  return null}
+function closedNow(reg){return Object.entries(LAW).filter(([id,L])=>(L.all||(L.season&&inSeason(L.season)&&!(L.ex&&L.ex.includes(reg))))&&FISH.some(f=>f.id===id&&(!f.reg||f.reg.includes(reg)))).map(([id,L])=>(FISH.find(f=>f.id===id)||{name:L.nm}).name)}
+/* 작은 개체도 나오게: 금지체장 어종의 최소 무게를 체장 기준 아래로 */
+for(const f of FISH){const L=LAW[f.id];if(L&&L.size&&f.c){const wl=Math.pow(L.size/f.c,3);if(f.min>wl*.8)f.min=+(wl*.55).toFixed(3)}}
 const SIZEG=[['평균','#6a7a8a'],['준수','#2f8fd6'],['대물','#e8892b'],['기록급','#e8467a']];
 function sizeGrade(f,fw){if(f.boss)return 3;const r=(fw-f.min)/Math.max(.001,f.max-f.min);return r>=.92?3:r>=.72?2:r>=.42?1:0}
 function sizeTag(f,fw,len){if(f.kind==='junk'||f.kind==='treasure'||f.kind==='earth')return'';const g=sizeGrade(f,fw),G=SIZEG[g];return` · <b style="color:${G[1]}">${G[0]}</b>${len>=30?` (${Math.floor(len/10)}짜)`:''}`}
@@ -2243,7 +2267,7 @@ function renderSpotList(){const el=$('spotList');if(!el)return;const night=isNig
     const btn=closedNow?`<button type="button" class="rbtn" disabled>밤에만</button>`:here?`<button type="button" class="rbtn on" data-gopoint="${p.id}">낚시하기</button>`:`<button type="button" class="rbtn" data-gopoint="${p.id}">입장</button>`;
     return`<div class="room${here?' cur':''}"><div class="rico">${ROOM_ICO[p.type]||'🎣'}</div><div class="rtx"><b>${p.name}</b><small class="rtag t_${p.type}">${p.tag||TYPE_NAME[p.type]}</small>${here?'<small class="here">지금 여기</small>':''}
       <p>${p.sub}</p><p class="rfish">🐟 ${best}</p></div><div class="rside"><span class="rcnt" data-rcnt="${p.id}">👥 …</span>${btn}</div></div>`}).join('');
-  el.innerHTML=chips+`<h3 class="ptHead">${regionName(reg)} 낚시 포인트 <small>${list.length}곳 · 방마다 8명</small></h3>`+rows;
+  const cl=closedNow(reg);el.innerHTML=chips+`<h3 class="ptHead">${regionName(reg)} 낚시 포인트 <small>${list.length}곳 · 방마다 8명</small></h3>`+(cl.length?`<p class="lawBar">🚫 지금 금어기: <b>${cl.join(' · ')}</b> — 잡히면 놓아줘야 해요</p>`:'')+rows;
   roomCountsPaint();Promise.all(list.map(p=>roomCount(p.id))).then(roomCountsPaint).catch(()=>{})}
 function openSpots(){renderSpotList();$('spotScreen').hidden=false}
 /* ---------- 보스 · 보물 · 쓰레기 · 꽝 ---------- */
@@ -2720,12 +2744,13 @@ function finish(ok,kind){
   }
   else if(ok){retryInfo=null;
     const pts=f.boss?3000+Math.round(fw*5):Math.round(Math.min(fw,30)*10*Math.sqrt(20/f.rar));
-    let coin=f.boss?300+Math.floor(Math.random()*201):fw<2?1+Math.floor(Math.random()*4):fw<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(fw,40)*2)+1));if(rodFx('coin'))coin=Math.round(coin*1.5);if(window.__fwOn&&__fwOn())coin=Math.round(coin*1.5);save.coins+=coin;
+    const lenL=Math.round(f.c*Math.cbrt(fw)),LAWX=lawCheck(f,lenL);
+    let coin=f.boss?300+Math.floor(Math.random()*201):fw<2?1+Math.floor(Math.random()*4):fw<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(fw,40)*2)+1));if(rodFx('coin'))coin=Math.round(coin*1.5);if(window.__fwOn&&__fwOn())coin=Math.round(coin*1.5);if(LAWX){coin=2;save.released=(save.released||0)+1}save.coins+=coin;
     const d=save.dex[f.id]||{n:0,best:0};const rec=fw>d.best;
     d.n++;if(rec)d.best=fw;save.dex[f.id]=d;const prev=save.pts;save.pts+=pts;try{rkAdd(pts,f,fw)}catch(e){}try{roomCatch(f,fw)}catch(e){}try{lookCount(f)}catch(e){}
     const unl=RODS.filter(r=>prev<r.need&&save.pts>=r.need&&!(save.rodsOwn&&save.rodsOwn[r.id]));
     save.log.unshift({id:f.id,w:fw,l:len,ok:1,t:Date.now()});
-    html=`<h3>${esc(f.name)} 낚았다!</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm${sizeTag(f,fw,len)}</p><p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
+    html=`<h3>${esc(f.name)} ${LAWX?'놓아줬어요':'낚았다!'}</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm${sizeTag(f,fw,len)}</p>${LAWX?`<p class="law">🐟 방생 · <b>${LAWX.why}</b><br><small>${LAWX.tip} 판매 대신 방생 칭찬 +2코인</small></p>`:''}<p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
     const b=bobPos();splash(b[0],b[1],b[2],18);ripple(b[0],b[2],2.2);flyCatch();buzz([30,40,30]);setTimeout(()=>questEvent('catch',f,fw),900);sfx.catch(tierIx(f)>=2);setTimeout(()=>sfx.coin(),650);
   }else{
     const msg={shark:['🦈 상어가 고기를 채 갔어요!','큰 고기와 싸울 때 상어가 나타나면 정해진 시간 안에 빨리 감아서 따돌리세요.'],miss:['미끼만 털렸어요','느낌표가 뜨면 바로 챔질하세요.'],early:['너무 일찍 챔질했어요','찌가 흔들리는 건 탐색 입질. 느낌표를 기다리세요.'],escape:['바늘이 빠졌어요',`게이지가 0%인 채로 ${rodHas('hook')?3:1.5}초가 지났어요. 저항이 끝나면 바로 다시 감으세요.`],break:['줄이 끊어졌어요!','장력이 한계를 넘었어요. 저항할 땐 잠시 멈추세요.'],snag:['바위에 줄이 쓸려 끊어졌어요','갯바위에서는 장력이 높을 때 줄이 쓸릴 수 있어요. 장력을 낮게 유지하세요.'],tired:['시간 초과','고기를 끌어내지 못했어요.']}[kind];
