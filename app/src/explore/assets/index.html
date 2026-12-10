@@ -1179,7 +1179,7 @@ const RODS=[ /* 시즌2: 실제 낚시대 9단계 (브랜드는 살짝 바꾼 �
  {id:'beg',name:'해돌 파워 원투대',type:'원투대',need:150,max:10,up:1.15,tr:.85,col:'#2f5a46',lw:4.8,guides:2,reel:'#b8bcc2',grip:'#2a2a2a',desc:'4.5m 원투대. 무거운 봉돌을 멀리 던져 바닥고기를 노려요',fx:'bottom',fxd:'방파제·낚시공원에서 우럭·노래미·도다리·광어·보리멸 1.5배'},
  {id:'mid',name:'바낙수 갯바위 1호',type:'찌낚시대',need:500,max:13,up:1.35,tr:.7,col:'#1f3a5c',lw:5.2,guides:3,reel:'#dfe3e8',grip:'#b8875a',desc:'5.3m 1호 갯바위 찌낚시대. 감성돔의 기본',fx:'rock',fxd:'갯바위·섬에서 감성돔·벵에돔·돌돔 1.5배'},
  {id:'pro',name:'엔이스 다크혼 에깅대',type:'에깅대',need:1000,max:17,up:1.7,tr:.45,col:'#1a1b20',lw:5.6,guides:4,reel:'#c9a54a',grip:'#3a2a1a',desc:'8.6피트 에깅 로드. 에기를 툭툭 쳐서 오징어를 꾀어요',fx:'squid',fxd:'오징어·갑오징어·무늬오징어·문어 2배'},
- {id:'thunder',name:'아부가르샤 솔티 시배스',type:'시배스대',need:3000,max:20,up:1.85,tr:.42,col:'#2b2f6b',lw:5.6,guides:4,reel:'#d8dce2',grip:'#151840',desc:'9.6피트 농어 루어대. 멀리 던져 회유어를 노려요',fx:'runner',fxd:'농어·삼치·고등어·숭어 1.8배, 비 오는 날 감기 +20%'},
+ {id:'thunder',name:'아부가르샤 솔티 시배스',type:'시배스대',need:3000,max:20,up:1.85,tr:.42,col:'#2b2f6b',lw:5.6,guides:4,reel:'#d8dce2',grip:'#151840',desc:'9.6피트 농어 루어대. 멀리 던져 회유어를 노려요',fx:'runner',fxd:'농어·삼치·고등어·숭어 1.8배, 비·폭풍 날씨에 감기 +30%'},
  {id:'gold',name:'JK 참바람 타이라바',type:'선상대',need:6000,max:22,up:1.95,tr:.4,col:'#7a1e2a',lw:5.8,guides:5,reel:'#f0f0f0',grip:'#202020',desc:'끝이 부드러운 참돔 선상대. 타이라바를 천천히 감아요',fx:'boat',fxd:'선상·먼바다에서 참돔·광어·우럭·쏨뱅이 1.8배'},
  {id:'galaxy',name:'다이화 토너먼토 1.5호',type:'고급 찌낚시대',need:12000,max:24,up:2.05,tr:.37,col:'#2a2a30',lw:5.8,guides:5,reel:'#c9a54a',grip:'#5a1a1a',desc:'명품 갯바위대. 부드러운 초릿대가 바늘을 놓치지 않아요',fx:'hook',fxd:'바늘 빠짐 유예 1.5초→3초, 희귀·전설 1.3배'},
  {id:'sharkk',name:'시마나 오시아 지깅대',type:'지깅대',need:25000,max:26,up:2.15,tr:.34,col:'#1d3f6e',lw:6,guides:6,reel:'#e8e8ec',grip:'#1a1a1a',desc:'먼바다 대물용 강한 지깅 로드',fx:'jig',fxd:'방어·부시리·잿방어·참다랑어 2배, 상어 습격 −70%'},
@@ -1785,18 +1785,20 @@ function drawFrame(c,w,h,t,menu){
   const R=rod(),happy=!menu&&st==='result'&&mood==='happy';
   let hand=[w*.34,h*.9],tip=[w*.6,h*.16];
   if(!menu){const G=angGeo(w,h);G.base=[G.x0+23*G.k,G.y0+19*G.k];hand=G.base.slice();tip=[w*.7,h*.46];ANG_BASE=G.base}
-  if(!menu&&st==='aim'){const k=aimPos();tip=[w*(.7-k*.46),h*(.46-k*.26)];hand=[hand[0]-w*.02*k,hand[1]-h*.02*k]}
+  if(!menu&&st==='aim'){const k=aimPos(),gk=angGeo(w,h).k;tip=[w*(.7-k*.3),h*(.46-k*.16)];hand=[hand[0]-3*gk*k,hand[1]-2*gk*k]}
   if(!menu&&st==='cast'){const k=Math.min(1,castT/.25);tip=[lerp(w*.26,w*.7,k),lerp(h*.2,h*.46,k)]}
   let bend=0;if(!menu&&st==='fight')bend=Math.min(1,.25+tens/100*.7+(run>0?.2:0));else if(!menu&&st==='bite')bend=.15;
   if(bend){tip=[lerp(tip[0],bq[0],bend*(st==='fight'?.5:.35)),tip[1]+bend*h*.16]}
   if(!menu){tip=[hand[0]+(tip[0]-hand[0])*S2_ROD,hand[1]+(tip[1]-hand[1])*S2_ROD]} // 시즌2: 낚시대 60%
   // 팔: 고기가 끄는 쪽으로 같이 끌려가고, 차고 나가면 앞으로 당겨지며 떨리고, 감을 때는 몸 쪽으로 버틴다
   if(!menu&&st==='fight'){const side=Math.max(-1,Math.min(1,(bq[0]-w*.5)/(w*.35))),R=run>0,tn=tens/100,sh=(R?2.2:.8)+tn*1.6;
-    hand=[hand[0]+side*w*(R?.1:.06)+Math.sin(T*(R?37:23))*sh,hand[1]+(R?-h*.035:holding?h*.012:0)+Math.sin(T*(R?41:29)+1)*sh*.8];
+    const gk=angGeo(w,h).k;hand=[hand[0]+side*gk*(R?6:4)+Math.sin(T*(R?37:23))*sh*gk/2,hand[1]+(R?-3*gk:holding?gk:0)+Math.sin(T*(R?41:29)+1)*sh*.4*gk];
     if(holding)hand[1]+=Math.sin(T*16)*1.2;
     tip=[tip[0]+side*w*.05,tip[1]]}
   else if(!menu&&st==='bite'){const j=biteAge<.25?Math.sin(biteAge*60)*(1-biteAge/.25)*3:0;hand=[hand[0]+j,hand[1]-Math.abs(j)*.6]}
   if(happy){hand=[hand[0],hand[1]-Math.abs(Math.sin(T*6))*3]}
+  if(!menu){const G=angGeo(w,h),k=G.k,sh=[G.x0+20*k,G.y0+22*k],dx=hand[0]-sh[0],dy=hand[1]-sh[1],d=Math.hypot(dx,dy),L=9*k; // 시즌2: 작은 캐릭터 팔 길이 제한
+    if(d>L){const tx=tip[0]-hand[0],ty=tip[1]-hand[1];hand=[sh[0]+dx/d*L,sh[1]+dy/d*L];tip=[hand[0]+tx,hand[1]+ty]}}
   const ctrl=[lerp(hand[0],tip[0],.45)-2,lerp(hand[1],tip[1],.45)+bend*h*.06-h*.02];
   const showB=!menu&&(st==='cast'||st==='wait'||st==='bite'||st==='fight');
   // line
