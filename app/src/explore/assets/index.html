@@ -701,6 +701,7 @@ body>.toast{position:fixed!important;z-index:300}
 .ecoBar{margin:-2px 0 8px;padding:6px 10px;background:#e8f6ff;border:2px solid #1b2230;border-radius:8px;font:13px 'Gowun Dodum',sans-serif;color:#1b2230}.ecoBar b{font-family:Jua,sans-serif;font-weight:400}.ecoBar small{color:#6a7686}
 .evtBar{margin:0 0 8px;padding:8px 10px;background:#fff4d6;border:2px solid #1b2230;border-radius:8px;font:13px 'Gowun Dodum',sans-serif;color:#1b2230;line-height:1.45}.evtBar>b:first-child{font-family:Jua,sans-serif;font-weight:400;font-size:15px}.evtBar small{color:#c2571a;font-weight:700}.evtBar.soon{background:#e9f1ff}
 .evtOther{margin:0 0 8px;font:12px 'Gowun Dodum',sans-serif;color:#5a6676}.evtChip{margin:4px 4px 0 0;padding:4px 8px;border:2px solid #1b2230;border-radius:999px;background:#fff;font:13px Jua,sans-serif;color:#1b2230}.evtChip small{color:#6a7686;font-family:'Gowun Dodum',sans-serif}
+.evtRkBtn{float:right;margin:-2px 0 0 6px;padding:2px 8px;border:2px solid #1b2230;border-radius:6px;background:#ffd36b;font:13px Jua,sans-serif;color:#1b2230;min-height:0!important}
 </style>
 </head>
 <body class="fs">
@@ -870,8 +871,8 @@ body>.toast{position:fixed!important;z-index:300}
 <div id="rankScreen" class="sheet" hidden>
   <div class="sheet-in">
     <div class="sheet-head"><h2>🏆 랭킹</h2><button id="rankClose" class="ghost" type="button">닫기</button></div>
-    <div class="rtabs"><button type="button" data-rt="week" class="on">주간 점수</button><button type="button" data-rt="all">누적 점수</button><button type="button" data-rt="fish">어종별 최대어</button></div>
-    <div id="rankFishSel" class="rsel" hidden><select id="rankFish"></select></div>
+    <div class="rtabs"><button type="button" data-rt="week" class="on">주간</button><button type="button" data-rt="all">누적</button><button type="button" data-rt="fish">최대어</button><button type="button" data-rt="evt">🎉 이벤트</button></div>
+    <div id="rankFishSel" class="rsel" hidden><select id="rankFish"></select></div><div id="rankEvtSel" class="rsel" hidden><select id="rankEvt"></select></div>
     <p class="tip" id="rankInfo"></p>
     <div id="rankMe" class="rme"></div>
     <ol id="rankList" class="rlist"></ol>
@@ -2410,9 +2411,9 @@ function roomCountsPaint(){for(const el of document.querySelectorAll('[data-rcnt
    from/to = [월, 일] (한국 시간, 해를 넘겨도 됨). mul = 그 지역에서 어종 출현 배율, coin = 그 지역 판매 코인 배율,
    goal = {f: 어종 id, steps: [[마리, 보상]]} — 보상은 우편 선물과 같은 꼴 {coins, chum}. */
 const EVENTS=[
- {id:'bangeo',name:'모슬포 방어철',ico:'🐟',reg:'jeju',from:[11,15],to:[1,31],mul:{by:3,bs:1.4,jbe:1.3},coin:1.3,
+ {id:'bangeo',name:'모슬포 방어철',ico:'🐟',reg:'jeju',from:[11,15],to:[1,31],mul:{by:3,bs:1.4,jbe:1.3},coin:1.3,rk:{f:'by',by:'kg',lbl:'가장 큰 방어'},
   goal:{f:'by',steps:[[3,{chum:3}],[10,{coins:1000}]]},desc:'살 오른 겨울 방어가 제주 앞바다로 몰려와요'},
- {id:'ice',name:'강원 얼음 빙어 마당',ico:'❄️',reg:'gangneung',from:[12,21],to:[2,28],point:'gn_ice',
+ {id:'ice',name:'강원 얼음 빙어 마당',ico:'❄️',reg:'gangneung',from:[12,21],to:[2,28],point:'gn_ice',rk:{f:'smelt',by:'n',lbl:'빙어 마릿수'},
   desc:'꽁꽁 언 호수에서 빙어를 줄줄이 낚아요 · 100마리 방한복, 300마리 1,000코인'}
 ];
 function kstNowMD(){const d=new Date(Date.now()+9*3600e3);return{y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate()}}
@@ -2431,11 +2432,26 @@ function evtCatch(f,n){const out=[];for(const e of evtActive(evtRegion())){if(!e
      out.push(`${e.ico} ${e.name} ${f.name} ${need}마리 달성! ${g.coins?`+${g.coins.toLocaleString('ko-KR')}코인`:''}${g.chum?`떡밥 +${g.chum}`:''}`)}});
    const last=e.goal.steps[e.goal.steps.length-1][0];if(!out.length&&P.n<=last)out.push(`${e.ico} ${e.name} · ${f.name} ${P.n}/${last}`)}
  if(out.length){store();setTimeout(()=>toast(out.join('\n'),3000),900)}}
+/* 이벤트 랭킹: Firestore evt/{id-해}/u/{uid} = {nick, n(마릿수), kg(최대 무게), upd} */
+const evtDocId=e=>evtKey(e).replace(':','-');
+if(!save.evtRk||typeof save.evtRk!=='object')save.evtRk={};
+function evtRkAdd(f,n,kg){let any=false;for(const e of evtActive(evtRegion())){if(!e.rk||e.rk.f!==f.id)continue;const id=evtDocId(e),R=save.evtRk[id]||(save.evtRk[id]={n:0,kg:0,sn:0,skg:0,last:0,nick:''});
+   R.n+=n||1;if(kg>R.kg)R.kg=+(+kg).toFixed(2);any=true}if(any){store();evtRkFlush()}}
+let evtRkBusy=false,evtRkT=0;
+async function evtRkFlush(){if(!rkReady()||evtRkBusy)return;clearTimeout(evtRkT);evtRkBusy=true;let again=false;
+  try{for(const[id,R]of Object.entries(save.evtRk)){if(R.n<=R.sn&&R.kg<=R.skg&&R.nick===save.nick)continue;if(R.hold&&Date.now()<R.hold)continue;
+      const wait=(R.last||0)+16e3-Date.now();if(wait>0){again=true;continue}
+      const n=Math.min(R.n,R.sn+20),kg=Math.min(R.kg,100);
+      try{await fsCommit(`evt/${id}/u/${(await fbAuth()).uid}`,{nick:save.nick,n,kg:Math.max(kg,R.skg)});R.sn=n;R.skg=Math.max(kg,R.skg);R.nick=save.nick;R.last=Date.now();store();if(R.n>R.sn)again=true}
+      catch(e){R.last=Date.now();if(/403/.test(e.message))R.hold=Date.now()+36e5;else again=true}}}
+  finally{evtRkBusy=false}if(again)evtRkT=setTimeout(evtRkFlush,17e3)}
+setTimeout(evtRkFlush,5000);
+function evtRankList(){const n=kstNowMD();return EVENTS.filter(e=>e.rk&&(evtOn(e)||save.evtRk[evtDocId(e)]))}
 function evtBarHtml(reg){const here=evtActive(reg),others=EVENTS.filter(e=>e.reg!==reg&&(evtOn(e)||evtSoon(e)));let h='';
  for(const e of here){let g='';if(e.goal){const P=evtProg(e),last=e.goal.steps[e.goal.steps.length-1][0],fn=(FISH.find(x=>x.id===e.goal.f)||{}).name;g=` · 🎯 ${fn} <b>${Math.min(P.n,last)}/${last}</b>`}
    if(e.id==='ice'&&save.smelt)g=` · 🎯 빙어 <b>${save.smelt.n}</b>마리`;
    const fx=e.mul?` · ${Object.keys(e.mul).slice(0,1).map(id=>(FISH.find(x=>x.id===id)||{}).name).join('')} 잘 나와요`:'';
-   h+=`<div class="evtBar"><b>${e.ico} ${e.name}</b> <small>D-${evtLeft(e)}</small><br>${e.desc}${fx}${e.coin?` · 판매 코인 ×${e.coin}`:''}${g}</div>`}
+   h+=`<div class="evtBar"><b>${e.ico} ${e.name}</b> <small>D-${evtLeft(e)}</small>${e.rk?`<button type="button" class="evtRkBtn" data-evrank="${e.id}">🏆 랭킹</button>`:''}<br>${e.desc}${fx}${e.coin?` · 판매 코인 ×${e.coin}`:''}${g}</div>`}
  for(const e of EVENTS.filter(e=>e.reg===reg&&!evtOn(e)&&evtSoon(e)))h+=`<div class="evtBar soon"><b>${e.ico} ${e.name}</b> <small>${e.from[0]}/${e.from[1]} 오픈</small><br>${e.desc}</div>`;
  if(others.length)h+=`<div class="evtOther">다른 지역 이벤트 ${others.map(e=>`<button type="button" class="evtChip" data-region="${e.reg}">${e.ico} ${e.name} <small>${regionName(e.reg)}${evtOn(e)?'':` · ${e.from[0]}/${e.from[1]} 오픈`}</small></button>`).join('')}</div>`;
  return h}
@@ -2527,7 +2543,7 @@ async function fsCommit(path,fields){const a=await fbAuth();const f={};for(const
   const r=await fetch(`${FS}:commit?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+a.tok},body:JSON.stringify({writes:[{update:{name:`projects/${FB.pid}/databases/(default)/documents/${path}`,fields:f},updateTransforms:[{fieldPath:'upd',setToServerValue:'REQUEST_TIME'}]}]})});
   if(!r.ok)throw new Error('commit '+r.status);return true}
 async function fsTop(parent,field,lim){const r=await fetch(`${FS}/${parent}:runQuery?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'u'}],orderBy:[{field:{fieldPath:field},direction:'DESCENDING'}],limit:lim}})});
-  if(!r.ok)throw new Error('query '+r.status);const j=await r.json();return j.filter(x=>x.document).map(x=>{const f=x.document.fields,v=o=>o?(o.stringValue??+(o.integerValue??o.doubleValue)):0;return{uid:x.document.name.split('/').pop(),nick:v(f.nick),pts:v(f.pts),fish:v(f.fish),kg:v(f.kg)}})}
+  if(!r.ok)throw new Error('query '+r.status);const j=await r.json();return j.filter(x=>x.document).map(x=>{const f=x.document.fields,v=o=>o?(o.stringValue??+(o.integerValue??o.doubleValue)):0;return{uid:x.document.name.split('/').pop(),nick:v(f.nick),pts:v(f.pts),fish:v(f.fish),kg:v(f.kg),n:v(f.n)}})}
 async function fsAbove(parent,field,val){const r=await fetch(`${FS}/${parent}:runAggregationQuery?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'u'}],where:{fieldFilter:{field:{fieldPath:field},op:'GREATER_THAN',value:field==='kg'?{doubleValue:val}:{integerValue:String(val)}}}},aggregations:[{alias:'c',count:{}}]}})});
   if(!r.ok)return null;const j=await r.json();return +(j[0]&&j[0].result&&j[0].result.aggregateFields.c.integerValue||0)}
 const rkReady=()=>RK.on&&!!save.nick;
@@ -2553,7 +2569,7 @@ setTimeout(rkFlush,3000);
 /* 랭킹 화면 */
 let rkTab='week';
 async function renderRank(){const L=$('rankList'),me=$('rankMe'),info=$('rankInfo');L.innerHTML='<li>불러오는 중…</li>';me.innerHTML='';
-  $('rankFishSel').hidden=rkTab!=='fish';
+  $('rankFishSel').hidden=rkTab!=='fish';$('rankEvtSel').hidden=rkTab!=='evt';
   if(!save.nick){me.innerHTML='닉네임을 정하면 내 기록도 랭킹에 올라가요. <button type="button" class="ghost" id="rkNick">닉네임 정하기</button>';setTimeout(()=>{const b=$('rkNick');b&&b.addEventListener('click',()=>{$('rankScreen').hidden=true;openNick()})})}
   else if(!RK.on)me.textContent='설정에서 랭킹 참여가 꺼져 있어요. 내 기록은 올라가지 않아요.';
   const uid=RK.auth&&RK.auth.uid;
@@ -2568,18 +2584,29 @@ async function renderRank(){const L=$('rankList'),me=$('rankMe'),info=$('rankInf
       L.innerHTML=rows.length?rows.map((r,i)=>`<li class="${r.uid===uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.nick)}</span><span class="sc">${r.pts.toLocaleString('ko-KR')}점<small>${r.fish}마리</small></span></li>`).join(''):'<li>아직 기록이 없어요.</li>';
       if(save.nick&&RK.on&&(RK.aPts||0)>0){const i=rows.findIndex(r=>r.uid===uid);const rank=i>=0?i+1:((await fsAbove('lb/all','pts',RK.aPts))??0)+1;me.innerHTML=`내 순위 <b>${rank}위</b> · ${RK.aPts.toLocaleString('ko-KR')}점${save.pts>RK.aPts?` <small>(${Math.round(save.pts).toLocaleString('ko-KR')}점까지 올리는 중…)</small>`:''}`}
       else if(save.nick&&RK.on)me.innerHTML=save.pts>0?'내 점수를 올리는 중이에요. 잠시 뒤 다시 열어 보세요.':'고기를 낚으면 누적 랭킹에 올라가요!'}
+    else if(rkTab==='evt'){const sel=$('rankEvt'),evs=evtRankList();if(!evs.length){info.textContent='';L.innerHTML='<li>지금 열린 이벤트 랭킹이 없어요.</li>';return}
+      const cur=sel.value;sel.innerHTML=evs.map(e=>`<option value="${e.id}">${e.ico} ${e.name}${evtOn(e)?'':' (끝남)'}</option>`).join('');if(evs.some(e=>e.id===cur))sel.value=cur;
+      const e=evs.find(x=>x.id===sel.value)||evs[0],id=evtDocId(e),by=e.rk.by;
+      info.textContent=`${e.name} · ${e.rk.lbl} 순위 · ${evtOn(e)?`D-${evtLeft(e)} · ${regionName(e.reg)}에서 낚은 것만`:'끝난 이벤트'}`;
+      const rows=(await fsTop(`evt/${id}`,by,50)).filter(r=>r.nick);
+      const sc=r=>by==='kg'?`${(+r.kg).toFixed(2)}kg<small>${r.n}마리</small>`:`${(+r.n).toLocaleString('ko-KR')}마리<small>최대 ${(+r.kg||0).toFixed(3)}kg</small>`;
+      L.innerHTML=rows.length?rows.map((r,i)=>`<li class="${r.uid===uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.nick)}</span><span class="sc">${sc(r)}</span></li>`).join(''):'<li>아직 기록이 없어요. 첫 번째 주인공이 돼 보세요!</li>';
+      const R=save.evtRk[id];if(save.nick&&RK.on&&R&&(R.sn||R.skg)){const mine=by==='kg'?R.skg:R.sn;const i=rows.findIndex(r=>r.uid===uid);const rank=i>=0?i+1:((await fsAbove(`evt/${id}`,by,mine))??0)+1;
+        me.innerHTML=`내 순위 <b>${rank}위</b> · ${by==='kg'?`${(+R.skg).toFixed(2)}kg`:`${R.sn.toLocaleString('ko-KR')}마리`}${R.n>R.sn?' <small>(최근 기록 올리는 중…)</small>':''}`}
+      else if(save.nick&&RK.on)me.textContent=`${regionName(e.reg)}에서 ${(FISH.find(f=>f.id===e.rk.f)||{}).name||''}를 낚으면 랭킹에 올라가요!`}
     else{const sel=$('rankFish');if(!sel.options.length)sel.innerHTML=FISH.filter(f=>!f.boss||save.dex[f.id]).map(f=>`<option value="${f.id}">${f.boss?'👑 ':''}${f.name}</option>`).join('');
       const f=FISH.find(x=>x.id===sel.value)||FISH[0];info.textContent=`${f.name} 역대 최대어 (전체 기간)`;
       const rows=await fsTop(`best/${f.id}`,'kg',50);
       L.innerHTML=rows.length?rows.map((r,i)=>`<li class="${r.uid===uid?'me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="nm">${esc(r.nick)}</span><span class="sc">${(+r.kg).toFixed(2)}kg</span></li>`).join(''):'<li>아직 기록이 없어요.</li>';
       const mine=RK.best[f.id];if(save.nick&&RK.on&&mine){const i=rows.findIndex(r=>r.uid===uid);const rank=i>=0?i+1:((await fsAbove(`best/${f.id}`,'kg',mine))??0)+1;me.innerHTML=`내 기록 <b>${mine.toFixed(2)}kg</b> · <b>${rank}위</b>`}}
   }catch(e){L.innerHTML='<li>랭킹을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</li>'}}
-function openRank(){$('rankScreen').hidden=false;rkFlush();renderRank()}
+function openRank(tab,evId){$('rankScreen').hidden=false;rkFlush();try{evtRkFlush()}catch(e){}if(tab){rkTab=tab;document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x.dataset.rt===tab));if(evId){const s=$('rankEvt');s.innerHTML=`<option value="${evId}"></option>`;s.value=evId}}renderRank()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-evrank]');if(!b)return;sfx.click&&sfx.click();openRank('evt',b.dataset.evrank)});
 setTimeout(()=>{
   $('mRank').addEventListener('click',()=>{sfx.click&&sfx.click();openRank()});
   $('rankClose').addEventListener('click',()=>{$('rankScreen').hidden=true});
   document.querySelectorAll('[data-rt]').forEach(b=>b.addEventListener('click',()=>{rkTab=b.dataset.rt;document.querySelectorAll('[data-rt]').forEach(x=>x.classList.toggle('on',x===b));renderRank()}));
-  $('rankFish').addEventListener('change',renderRank);
+  $('rankFish').addEventListener('change',renderRank);$('rankEvt').addEventListener('change',renderRank);
 },0);
 
 /* ================= 친구 · 같이 낚시 (Firestore + Realtime Database REST) ================= */
@@ -3421,7 +3448,7 @@ const LAKE_P=[['scs',.05],['sng',.06],['bng',.09]];
   const prevPts=save.pts;save.pts+=pts;try{rkAdd(pts,f,best)}catch(e){}try{lookCount(f)}catch(e){}
   save.log.unshift({id:f.id,w:best,l:len,ok:1,t:Date.now()});
   let extra='';
-  if(f.id==='smelt'){const before=save.smelt.n;save.smelt.n+=n;const fry=Math.floor(save.smelt.n/20)-Math.floor(before/20);if(fry>0){save.smelt.fry+=fry;extra+=`<p class="unl">🍤 빙어 튀김 +${fry} (고양이 간식)</p>`}
+  if(f.id==='smelt'){try{evtRkAdd(f,n,best)}catch(e){}const before=save.smelt.n;save.smelt.n+=n;const fry=Math.floor(save.smelt.n/20)-Math.floor(before/20);if(fry>0){save.smelt.fry+=fry;extra+=`<p class="unl">🍤 빙어 튀김 +${fry} (고양이 간식)</p>`}
     if(before<100&&save.smelt.n>=100){extra+='<p class="unl">🧥 「얼음 빙어 방한복」을 얻었어요! 🎒 내 장비 › 캐릭터</p>'}
     if(before<300&&save.smelt.n>=300&&!save.smelt.c300){save.smelt.c300=true;save.smelt.frame=true;save.coins+=1000;extra+='<p class="unl">🏆 빙어 300마리! +1,000코인</p>'}}
   const hooks=Array.from({length:5},(_,i)=>i<n?'🐟':'▫').join('');
@@ -3521,7 +3548,7 @@ function evWanted(){return null;const E=evPhase();if(!E)return null;save.evSeen=
   if(busy)return;const E=evWanted();clearInterval(iv);if(E)evShow(E)},700)}
 /* ================= 공지사항 ================= */
 const NOTICES=[
-{id:104,date:'2026-12-11',tag:'이벤트',title:'❄️ 겨울 지역 이벤트 2가지',body:'🐟 모슬포 방어철 (제주 · ~1/31)\n• 제주에서 방어가 훨씬 잘 나오고 판매 코인 ×1.3\n• 방어 3마리 떡밥 3개, 10마리 1,000코인\n\n❄️ 강원 얼음 빙어 마당 (강릉 · 12/21~2/28)\n• 강릉 「강원 내륙 얼음낚시터」에서 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이!\n• 빙어 100마리 「얼음 빙어 방한복」, 300마리 1,000코인\n• 붕어·송어·산천어도 나와요'},
+{id:104,date:'2026-12-11',tag:'이벤트',title:'❄️ 겨울 지역 이벤트 2가지',body:'🐟 모슬포 방어철 (제주 · ~1/31)\n• 제주에서 방어가 훨씬 잘 나오고 판매 코인 ×1.3\n• 방어 3마리 떡밥 3개, 10마리 1,000코인\n• 🏆 이벤트 랭킹: 가장 큰 방어 순위\n\n❄️ 강원 얼음 빙어 마당 (강릉 · 12/21~2/28)\n• 강릉 「강원 내륙 얼음낚시터」에서 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이!\n• 빙어 100마리 「얼음 빙어 방한복」, 300마리 1,000코인\n• 붕어·송어·산천어도 나와요\n• 🏆 이벤트 랭킹: 빙어 마릿수 순위'},
   {id:103,date:'2026-12-10',tag:'이벤트',title:'🎆 광안 불꽃 밤 (매주 토요일 21:00)',body:'매주 토요일 밤 9시부터 15분 동안 부산 광안대교 위로 불꽃이 올라가요!\n• 부산 포인트 어디서나 같은 불꽃을 함께 봐요\n• 축제 동안 부산에서 낚으면 판매 코인 ×1.5\n• 부산에 비나 눈이 오면 그 주는 쉬어요'},
   {id:102,date:'2026-12-10',tag:'업데이트',title:'실제 낚시대 9종',body:'민장대부터 원투대, 갯바위 찌낚시대, 에깅대, 시배스대, 타이라바, 지깅대, 명인 돌돔대까지!\n• 낚시대마다 잘 맞는 포인트와 물고기가 달라요\n• 🎒 내 장비에서 강화(+10)도 그대로'},
   {id:101,date:'2026-12-10',tag:'안내',title:'보이흐피힝: 전국 낚시 탐험에 오신 걸 환영해요!',body:'전국 9개 지역, 55곳의 실제 낚시 포인트에서 다른 낚시꾼들과 함께 낚시해요.\n• 포인트 방마다 최대 8명\n• 지역마다 실제 날씨와 명소, 배경음악이 달라요\n• 컵라면·낚시 의자·선글라스는 상점의 아이템에서'}];
@@ -3601,7 +3628,7 @@ setTimeout(()=>mailRemote(true),2500);document.addEventListener('visibilitychang
 /* 수달·펭귄: 가끔 물에 뛰어들어 물고기를 잡아 와요 */
 function petCatchPick(){for(let n=0;n<20;n++){const f=pickFish('good',false);if(f&&!f.boss&&!f.kind&&tierIx(f)<=1)return f}return FISH.find(f=>f.id==='jg')||FISH[0]}
 function petCatchGive(f){const kg=+(f.min+(f.max-f.min)*Math.random()*.6).toFixed(f.max<.1?3:2),pts=Math.max(1,Math.round(stealPts(f,kg)*.6)),coin=Math.max(1,Math.round(stealCoin(kg)*.6));
-  save.pts+=pts;save.coins+=coin;const d=save.dex[f.id]||{n:0,best:0};const isNew=!d.n;d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;save.petFish=(save.petFish||0)+1;try{if(!f.boss)evtCatch(f,1)}catch(e){}if(f.id==='smelt'&&save.smelt){const b0=save.smelt.n;save.smelt.n++;save.smelt.fry+=Math.floor(save.smelt.n/20)-Math.floor(b0/20)}store();renderSide();
+  save.pts+=pts;save.coins+=coin;const d=save.dex[f.id]||{n:0,best:0};const isNew=!d.n;d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;save.petFish=(save.petFish||0)+1;try{if(!f.boss){evtCatch(f,1);evtRkAdd(f,1,kg)}}catch(e){}if(f.id==='smelt'&&save.smelt){const b0=save.smelt.n;save.smelt.n++;save.smelt.fry+=Math.floor(save.smelt.n/20)-Math.floor(b0/20)}store();renderSide();
   const P0=PETS.find(p=>p.id===save.pet);sfx.coin&&sfx.coin();toast(`${P0.ico} ${P0.name}${jo(P0.name)} ${esc(f.name)} ${kg.toFixed(kg<.1?3:2)}kg을 잡아 왔어요! +${pts}점 · +${coin}코인${isNew?' · 도감 신규!':''}`,3200)}
 let PET_BUSY=0;
 function petDive(){if(Date.now()<PET_BUSY||!(petIs('otter')||petIs('penguin'))||CAT||menuEl.hidden===false||(ROOM&&ROOM.code&&false))return;const f=petCatchPick();
