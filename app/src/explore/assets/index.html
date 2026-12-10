@@ -698,6 +698,7 @@ body>.toast{position:fixed!important;z-index:300}
 /* 시즌2 첫 화면: 버튼 그림자 없애기 (사용자 요청 12/10) */
 .menu.s2 button,.menu.s2 .prof,.menu.s2 #mPlay,#s2Menu,#s2Set,.s2t,#s2Bar,#s2Bar .s2b,.menu.s2 .s2sub,.s2sub{box-shadow:none!important}
 .menu.s2 .logo,.menu.s2 .s2sub,.s2sub{text-shadow:none!important}
+.ecoBar{margin:-2px 0 8px;padding:6px 10px;background:#e8f6ff;border:2px solid #1b2230;border-radius:8px;font:13px 'Gowun Dodum',sans-serif;color:#1b2230}.ecoBar b{font-family:Jua,sans-serif;font-weight:400}.ecoBar small{color:#6a7686}
 </style>
 </head>
 <body class="fs">
@@ -2272,7 +2273,7 @@ const SPOT=()=>{const rs=ROOM&&ROOM.code&&!ROOM.host&&ROOM.meta&&ROOM.meta.spot;
 const spotOpen=s=>['pier','rock','boat','sea','ika'].includes(s.id); /* 시즌2: 포인트 방은 모두 열림, 시즌1 숨은 낚시터는 닫음 */
 const isNight=()=>typeof tod==='function'&&tod().night>.5;
 function spotMul(f){const s=SPOT();if(s.lake)return f.isle==='lake'?1:0;if(f.isle==='lake')return 0;if(f.isle)return f.isle===s.id?(s.mul[f.id]||1):.0001;let m=s.mul[f.id]||1;if(!s.mul[f.id]){if(s.small&&f.max<1&&f.kind!=='squid')m=s.small;if(s.squid&&f.kind==='squid')m=s.squid;if(s.other)m=s.other}
-  if(s.worm&&save.bait==='worm'&&BAITS[1].mul[f.id])m*=s.worm;return m*pointMul(f)}
+  if(s.worm&&save.bait==='worm'&&BAITS[1].mul[f.id])m*=s.worm;return m*pointMul(f)*ecoMul(f)}
 const spotSkew=()=>SPOT().skew||1.8;
 let tripEnd=false;
 function goSpot(id){const s=SPOTS.find(x=>x.id===id);if(!s)return false;
@@ -2353,6 +2354,41 @@ if(!['pier','rock','boat','sea','ika'].includes(save.spot))save.spot='pier';
 if(!save.point||!POINTS.some(p=>p.id===save.point&&p.type===save.spot)){const P0=POINTS.find(p=>p.r===(save.region||'busan')&&p.type===save.spot)||POINTS.find(p=>p.id==='bs_mr');save.point=P0.id;save.region=P0.r;save.spot=P0.type}
 const POINT=()=>{const p=POINTS.find(x=>x.id===save.point);return p&&p.type===SPOT().id?p:null};
 const regionName=id=>(WX_REGIONS.find(r=>r.id===id)||{}).name||id;
+/* ---------- 시즌2: 해역·제철·수온 (실제 바다처럼) ----------
+   ECO[id] = [사는 바다, 제철 달, 좋아하는 수온 최저, 최고]
+   바다: W 서해, S 남해, E 동해, J 제주 (대문자 = 많이, 소문자 = 조금, 없음 = 거의 안 나옴) */
+const ECO={jg:['SEJ',[6,7,8,9,10],15,28],gd:['wSEJ',[9,10,11,12],12,26],bl:['wSEJ',[12,1,2,3,4],8,20],nr:['WSEj',[11,12,1,2,3],6,20],
+ ur:['WSEj',[4,5,6,9,10,11,12],8,22],gs:['WSeJ',[10,11,12,1,3,4],10,24],gw:['WSEJ',[4,5,9,10,11,12],10,24],cd:['wSeJ',[4,5,6,9,10,11],12,25],
+ ny:['WSEJ',[6,7,8,9,10],10,25],by:['wSEJ',[11,12,1,2],10,22],bs:['SeJ',[6,7,8,9,10,11,12],16,28],hk:['wSEJ',[11,12,1,2,3],8,20],
+ jc:['wSEJ',[7,8,9,10],15,27],yg:['SEj',[11,12,1,2,3],6,16],dd:['WSe',[2,3,4,5],8,20],gc:['wSJ',[7,8,9,10,11,12],15,27],
+ bd:['SeJ',[6,7,8,11,12,1],14,26],ss:['WSeJ',[9,10,11,12],12,25],dl:['SeJ',[6,7,8,9,10],16,27],cs:['sJe',[7,8,9,10],18,29],
+ md:['WSe',[9,10,11],10,26],jeo:['WSe',[8,9,10,11],12,26],sb:['wSEJ',[11,12,1,2,3],8,22],sn:['WSEJ',[11,12,1,2,3],6,24],
+ sd:['WS',[12,1,2,3],8,20],bj:['WSe',[6,7,8,9],12,26],mn:['Ws',[6,7,8,9],15,27],dg:['wsE',[12,1,2],2,12],
+ ns:['SJ',[6,7,8,9],17,29],hd:['SeJ',[5,6,7,8,9,10],14,26],dgb:['sJ',[6,7,8,9,10,11],16,28],ddm:['SJ',[5,6,7],14,24],
+ ojg:['sEJ',[7,8,9,10,11],12,24],gbo:['WS',[3,4,5,9,10],12,24],mno:['SeJ',[4,5,9,10,11],15,28],ycn:['SEJ',[6,7,8,9],15,27],
+ brm:['wSEJ',[6,7,8,9],16,27],cgj:['sE',[12,1,2,3,4],3,15],bjr:['sJ',[6,7,8],17,28],mun:['wSEJ',[],8,24],
+ agu:['WSe',[11,12,1,2,3],5,18],jbe:['sJ',[7,8,9,10],18,29],bbr:['sJ',[6,7,8,9],18,29],bsa:['WS',[5,6,7,8,9],10,24],kcs:['WS',[5,6,7,8,9],10,24],
+ drm:['WSEJ',[11,12,1],2,12],ims:['WSEJ',[11,12,1,2],3,14],mt:['WSEJ',[12,1,2],1,10],yeo:['WSEJ',[10,11],4,15],
+ sbg:['WSEJ',[6,7,8,9,10],18,29],pbd:['WSEJ',[6,7,8,9,10],18,29],msg:['WSEJ',[6,7,8,9,10],19,29],gch:['WSEJ',[11,12,1,2],12,24],
+ grd:['WSEJ',[12,1,2,3],12,22],ndb:['WSEJ',[9,10,11,12,1],12,22]};
+const REG_SEA={incheon:'W',taean:'W',mokpo:'WS',gangneung:'E',pohang:'E',busan:'SE',tongyeong:'S',yeosu:'S',jeju:'J'};
+/* 실제 수온을 못 받을 때 쓰는 해역별 평년 수온(월별, 대략) */
+const SST_CLIM={W:[5,4,5,8,12,17,21,24,22,18,13,8],S:[12,11,12,14,17,20,24,26,24,21,17,14],E:[10,9,10,12,15,18,22,24,22,19,15,12],J:[15,14,15,16,18,21,25,27,26,23,20,17]};
+if(!save.sst||typeof save.sst!=='object')save.sst={};
+function kstMon(){return new Date(Date.now()+9*3600e3).getUTCMonth()+1}
+function seaTemp(reg){reg=reg||(POINT()||{}).r||save.region;const c=save.sst[reg];if(c&&Date.now()-c.at<6*3600e3&&typeof c.t==='number')return{t:c.t,real:true};
+  const seas=REG_SEA[reg]||'S',m=kstMon()-1;let t=0;for(const ch of seas)t+=SST_CLIM[ch][m];return{t:Math.round(t/seas.length),real:false}}
+let sstBusy={};
+async function fetchSst(reg){reg=reg||save.region;if(!(save.wxSet&&save.wxSet.real))return;const R=WX_REGIONS.find(r=>r.id===reg);if(!R||sstBusy[reg])return;const c=save.sst[reg];if(c&&Date.now()-c.at<3*3600e3)return;sstBusy[reg]=1;
+  try{const r=await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${R.slat}&longitude=${R.slon}&hourly=sea_surface_temperature&forecast_days=1&timezone=Asia%2FSeoul`);
+    if(r.ok){const j=await r.json(),h=new Date(Date.now()+9*3600e3).getUTCHours(),arr=(j.hourly&&j.hourly.sea_surface_temperature)||[];let v=arr[h];if(typeof v!=='number')v=arr.find(x=>typeof x==='number');
+      if(typeof v==='number'){save.sst[reg]={t:Math.round(v*10)/10,at:Date.now()};store();try{renderSpotList()}catch(e){}}}}catch(e){}finally{sstBusy[reg]=0}}
+function ecoMul(f){const e=ECO[f.id];if(!e||f.boss||f.kind==='junk'||f.kind==='treasure'||f.kind==='earth')return 1;const P=POINT();const reg=P?P.r:save.region;
+  let sea=1;if(!f.reg){const seas=REG_SEA[reg]||'S';sea=.04;for(const ch of seas){if(e[0].includes(ch))sea=1;else if(e[0].includes(ch.toLowerCase()))sea=Math.max(sea,.4)}}
+  const m=kstMon();let sn=1;if(e[1].length){if(e[1].includes(m))sn=1.6;else if(e[1].includes(m%12+1)||e[1].includes((m+10)%12+1))sn=1;else sn=.4}
+  const T=seaTemp(reg).t;let tm=1;if(T<e[2])tm=Math.max(.2,1-.12*(e[2]-T));else if(T>e[3])tm=Math.max(.2,1-.12*(T-e[3]));
+  return sea*sn*tm}
+function seasonPicks(reg){const m=kstMon(),seas=REG_SEA[reg]||'S';let cl=[];try{cl=closedNow(reg)}catch(e){}return FISH.filter(f=>{if(cl.includes(f.name))return false;const e=ECO[f.id];if(!e||!e[1].includes(m))return false;if(f.reg)return f.reg.includes(reg);return [...seas].some(ch=>e[0].includes(ch))}).sort((a,b)=>b.rar-a.rar).map(f=>f.name)}
 function pointMul(f){if(f.reg){const P0=POINT();if(!P0||!f.reg.includes(P0.r))return 0}const p=POINT();return p&&p.mul&&p.mul[f.id]||1}
 function goPoint(id){const p=POINTS.find(x=>x.id===id);if(!p)return false;
   const sameRegion=p.r===save.region;
@@ -2376,7 +2412,7 @@ function renderSpotList(){const el=$('spotList');if(!el)return;const night=isNig
     const btn=closedNow?`<button type="button" class="rbtn" disabled>밤에만</button>`:here?`<button type="button" class="rbtn on" data-gopoint="${p.id}">낚시하기</button>`:`<button type="button" class="rbtn" data-gopoint="${p.id}">입장</button>`;
     return`<div class="room${here?' cur':''}"><div class="rico">${ROOM_ICO[p.type]||'🎣'}</div><div class="rtx"><b>${p.name}</b><small class="rtag t_${p.type}">${p.tag||TYPE_NAME[p.type]}</small>${here?'<small class="here">지금 여기</small>':''}
       <p>${p.sub}</p><p class="rfish">🐟 ${best}</p></div><div class="rside"><span class="rcnt" data-rcnt="${p.id}">👥 …</span>${btn}</div></div>`}).join('');
-  const cl=closedNow(reg);el.innerHTML=chips+`<h3 class="ptHead">${regionName(reg)} 낚시 포인트 <small>${list.length}곳 · 방마다 8명</small></h3>`+(cl.length?`<p class="lawBar">🚫 지금 금어기: <b>${cl.join(' · ')}</b> — 잡히면 놓아줘야 해요</p>`:'')+rows;
+  const cl=closedNow(reg);el.innerHTML=chips+`<h3 class="ptHead">${regionName(reg)} 낚시 포인트 <small>${list.length}곳 · 방마다 8명</small></h3>`+(()=>{try{fetchSst(reg);const T=seaTemp(reg),pk=seasonPicks(reg).slice(0,5);return `<p class="ecoBar">🌡️ 바다 수온 <b>${T.t}℃</b>${T.real?'':' <small>(평년값)</small>'}${pk.length?` · ${kstMon()}월 제철: <b>${pk.join(' · ')}</b>`:''}</p>`}catch(e){return''}})()+(cl.length?`<p class="lawBar">🚫 지금 금어기: <b>${cl.join(' · ')}</b> — 잡히면 놓아줘야 해요</p>`:'')+rows;
   roomCountsPaint();Promise.all(list.map(p=>roomCount(p.id))).then(roomCountsPaint).catch(()=>{})}
 function openSpots(){renderSpotList();$('spotScreen').hidden=false}
 /* ---------- 보스 · 보물 · 쓰레기 · 꽝 ---------- */
