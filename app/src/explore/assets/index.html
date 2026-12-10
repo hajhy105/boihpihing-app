@@ -1805,6 +1805,7 @@ function drawFrame(c,w,h,t,menu){
   // aim marker on the water
   drawWeatherFront(c,w,h,t);
   applyTOD(c,w,h,t,TD,bobGlow);
+  if(!menu)try{window.__fwDraw&&__fwDraw(c,w,h,t)}catch(e){}
   if(!menu)drawSpotLights(c,w,h,t);
   if(!menu)drawSpotFX(c,w,h,t);
   if(XR)c.drawImage(vignette(w,h),0,0);
@@ -2672,7 +2673,7 @@ function finish(ok,kind){
   }
   else if(ok){retryInfo=null;
     const pts=f.boss?3000+Math.round(fw*5):Math.round(Math.min(fw,30)*10*Math.sqrt(20/f.rar));
-    let coin=f.boss?300+Math.floor(Math.random()*201):fw<2?1+Math.floor(Math.random()*4):fw<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(fw,40)*2)+1));if(rodFx('coin'))coin=Math.round(coin*1.5);save.coins+=coin;
+    let coin=f.boss?300+Math.floor(Math.random()*201):fw<2?1+Math.floor(Math.random()*4):fw<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(fw,40)*2)+1));if(rodFx('coin'))coin=Math.round(coin*1.5);if(window.__fwOn&&__fwOn())coin=Math.round(coin*1.5);save.coins+=coin;
     const d=save.dex[f.id]||{n:0,best:0};const rec=fw>d.best;
     d.n++;if(rec)d.best=fw;save.dex[f.id]=d;const prev=save.pts;save.pts+=pts;try{rkAdd(pts,f,fw)}catch(e){}try{roomCatch(f,fw)}catch(e){}try{lookCount(f)}catch(e){}
     const unl=RODS.filter(r=>prev<r.need&&save.pts>=r.need&&!(save.rodsOwn&&save.rodsOwn[r.id]));
@@ -3849,6 +3850,45 @@ $('ramenBtn').addEventListener('click',()=>{
   if(save.ramen<=0){toast('🍜 컵라면이 없어요. 상점의 아이템에서 살 수 있어요',2000);return}
   const cold=coldNow();save.ramen--;save.ramenFx=cold?RAMEN.cold:RAMEN.n;store();renderRamenBtn();buzz&&buzz([20,40,20]);sfx.coin&&sfx.coin();
   toast(cold?`🍜 추운 날 라면은 최고! 다음 ${RAMEN.cold}번 챔질 게이지 +15%`:`🍜 후루룩! 다음 ${RAMEN.n}번 챔질 게이지 +15%`,2400)});
+
+/* ===== 광안 불꽃 밤 — 부산 전용, 매주 토요일 21:00~21:15 (한국 시간). 부산에 비·눈이면 그 주는 쉼 ===== */
+const FW={dow:6,h:21,len:15,skip:{},forceT:0,said:{}};
+const fwKst=()=>new Date(Date.now()+9*3600e3);
+function fwDayKey(k){return k.getUTCFullYear()+'-'+(k.getUTCMonth()+1)+'-'+k.getUTCDate()}
+function fwRainy(){try{const W=weather();return W.id==='rain'||W.id==='snow'}catch(e){return false}}
+function fwState(){if(FW.forceT)return{on:true,t:(performance.now()-FW.forceT)/1000};const k=fwKst();if(k.getUTCDay()!==FW.dow)return{on:false};
+  const m=(k.getUTCHours()-FW.h)*60+k.getUTCMinutes();if(m<-10||m>=FW.len)return{on:false};const key=fwDayKey(k);
+  if(m<0)return{on:false,soon:-m};
+  if(FW.skip[key]===undefined)FW.skip[key]=fwRainy();if(FW.skip[key])return{on:false,skip:true};
+  return{on:true,t:m*60+k.getUTCSeconds()+k.getUTCMilliseconds()/1000}}
+window.__fwOn=()=>{const P=POINT();return !!(P&&P.r==='busan'&&fwState().on)};
+const FWC=['#ff60a0','#60c8ff','#ffdc5a','#8cffaa','#c882ff','#ff8c46'];
+function fwH(i,s){let x=(i*2654435761+s*40503)>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;x^=x>>>13;return(x>>>0)/4294967296}
+const FW_GAP=.9,FW_RISE=.63,FW_LIFE=1.8;
+function fwShell(i){return{t0:i*FW_GAP+fwH(i,1)*.5,x:20+fwH(i,2)*120,by:8+fwH(i,3)*18,c:FWC[Math.floor(fwH(i,4)*FWC.length)],kind:Math.floor(fwH(i,5)*3)}}
+window.__fwDraw=function(c,w,h,T){const P=POINT();if(!P||P.r!=='busan')return;const S=fwState();if(!S.on)return;
+  const k=Math.max(1,Math.round(w*.82/160*2)/2),ox=Math.round((w-160*k)/2),oy=Math.round(yH-56*k),t=S.t,HYc=yH-2;
+  let glow=0;const i0=Math.max(0,Math.floor((t-FW_RISE-FW_LIFE)/FW_GAP)-1),i1=Math.floor(t/FW_GAP)+1;
+  for(let i=i0;i<=i1;i++){const sh=fwShell(i),tt=t-sh.t0;if(tt<0)continue;const X=ox+sh.x*k,BY=oy+sh.by*k-6*k;
+    if(tt<FW_RISE){const y=HYc-(HYc-BY)*tt/FW_RISE;c.fillStyle='#ffe6aa';c.fillRect(Math.round(X),Math.round(y),Math.max(1,k),Math.max(1,k));c.fillStyle='rgba(200,140,90,.7)';c.fillRect(Math.round(X),Math.round(y+2*k),Math.max(1,k),Math.max(1,k));continue}
+    const u=(tt-FW_RISE)/.09;if(u>20)continue;if(u<3)glow=Math.max(glow,3-u);
+    const n=sh.kind===1?36:28,r=(3+24*(1-Math.exp(-u/4)))*k,fade=Math.max(0,1-(u/20)**2),sz=Math.max(2,Math.round(k*1.6));
+    c.globalAlpha=fade;for(let j=0;j<n;j++){if(u>16&&(j+Math.floor(T*12))%2)continue;const a=Math.PI*2*j/n,xx=X+Math.cos(a)*r,yy=BY+Math.sin(a)*r*.9+u*u*.03*k;if(yy>=HYc)continue;
+      c.fillStyle=sh.kind===2&&j%2===0?'#ffffff':sh.c;c.fillRect(Math.round(xx),Math.round(yy),sz,sz);
+      if(sh.kind===1){c.fillStyle='#fff';c.fillRect(Math.round(X+Math.cos(a+.2)*r*.55),Math.round(BY+Math.sin(a+.2)*r*.5+u*u*.03*k),Math.max(1,k),Math.max(1,k))}
+      if(sh.kind===0&&u>3){c.globalAlpha=fade*.45;c.fillStyle=sh.c;c.fillRect(Math.round(X+Math.cos(a)*(r-2*k)),Math.round(BY+Math.sin(a)*(r-2*k)*.9+u*u*.03*k),Math.max(1,k),Math.max(1,k));c.globalAlpha=fade}}
+    if(u<2){c.fillStyle='#fff';c.fillRect(Math.round(X)-k,Math.round(BY)-k,3*k,3*k)}
+    if(u<17){c.globalAlpha=fade*.7;c.fillStyle=sh.c;const H2=Math.min(h-yH,(h-yH)*.4);for(let yy=yH+2*k;yy<yH+H2;yy+=3*k){const xx=X+(fwH(i*97+yy,7)-.5)*12*k;c.fillRect(Math.round(xx),Math.round(yy),Math.max(2,2*k),Math.max(1,k))}}
+    c.globalAlpha=1}
+  if(glow){c.fillStyle=`rgba(255,240,220,${.035*glow})`;c.fillRect(0,0,w,yH)}
+  if(Math.floor(t/FW_GAP)!==FW.lastBoom){FW.lastBoom=Math.floor(t/FW_GAP);try{sfx.chum&&0}catch(e){}}};
+/* 알림: 10분 전 · 시작 · 취소 */
+setInterval(()=>{const S=fwState(),k=fwKst(),key=fwDayKey(k),P=POINT(),inB=P&&P.r==='busan';
+  const say=(id,msg,ms)=>{if(FW.said[key+id])return;FW.said[key+id]=1;toast(msg,ms)};
+  if(S.soon&&S.soon<=10)say('soon',inB?'🎆 10분 뒤 광안대교에서 「광안 불꽃 밤」이 시작돼요!':'🎆 10분 뒤 부산 「광안 불꽃 밤」! 부산 포인트로 출항해 보세요',3200);
+  else if(S.skip)say('skip','☔ 부산에 비가 와서 이번 주 광안 불꽃 밤은 쉬어요. 다음 주에 만나요!',3600);
+  else if(S.on&&!FW.forceT)say('start',inB?'🎆 광안 불꽃 밤 시작! 15분 동안 판매 코인 ×1.5':'🎆 광안 불꽃 밤 시작! 부산으로 출항하면 판매 코인 ×1.5',3600)},5000);
+window.__fwPreview=(on=true)=>{FW.forceT=on?performance.now():0};
 }
 </script>
 </body>
