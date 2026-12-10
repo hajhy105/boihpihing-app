@@ -1418,11 +1418,39 @@ function spawnSea(){if(typeof SPOT==='function'&&SPOT().lake)return;const f=FISH
   if(Math.random()<.45){const z=rnd(-6,-1.5),x=rnd(-1.5,4);sea.push({k:'jump',f,dir,x,z,t:0,dur:rnd(.9,1.3),h:rnd(.8,1.5),L:rnd(.5,.9)});splash(x,0,z,6);ripple(x,z,1.2)}
   else{const cnt=Math.random()<.35?3:1,z=rnd(-5.5,-.5),L=rnd(.4,.8),v=rnd(.5,1.1);for(let i=0;i<cnt;i++)sea.push({k:'swim',f,dir,x:dir>0?-4-i*.7:6+i*.7,z:z+i*.25,t:i,v,L:cnt>1?L*.8:L})}}
 let RELX=false;
-function relFish(f,L,bx,bz){sea.push({k:'release',f,x0:1.2,z0:2.2,x1:bx+rnd(-.35,.35),z1:Math.max(.25,bz*rnd(.75,1.05)),t:0,dur:1.15,L});setTimeout(()=>{try{talk(['잘 자라서 다시 만나~','바다로 돌아가렴!','내년엔 더 커서 와~'][Math.floor(Math.random()*3)],1900)}catch(e){}},250)}
+let FORE_TOP=0;
+function relFish(f,L,bx,bz){sea.push({k:'release',f,t:0,dur:3.6,L,rp:[]});setTimeout(()=>{try{talk(['잘 자라서 다시 만나~','바다로 돌아가렴!','내년엔 더 커서 와~'][Math.floor(Math.random()*3)],1900)}catch(e){}},250)}
+// 시즌2: 방생 — 손에 들고 → 쪼그려 물가에 내려놓기 → 헤엄쳐 멀어짐 (화면 좌표)
+function relCrouch(){for(const o of sea)if(o.k==='release'&&!o.done){const t=o.t;if(t<.7)return 0;if(t<1.2)return (t-.7)/.5;if(t<2.1)return 1;if(t<2.6)return 1-(t-2.1)/.5}return 0}
+function drawRelease(c,w,h,o){const G=angGeo(w,h),k=G.k,t=o.t,ez=v=>v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;
+  const top=FORE_TOP||Math.round(h*.9),S=proj(1.2,1.2,2.2),size=Math.round(Math.max(18*k,Math.min(28*k,o.L*S[2]*.5))),dy0=Math.round(relCrouch()*4*k);
+  const H=[G.x0+24*k+size*.2,G.y0+17*k+dy0],E=[G.x0+40*k+size*.4,top-Math.round(k)],Z=[E[0]+w*.2,top-h*.2];
+  let x,y,r=0,sc=1,a=1,sub=0,sh=false;
+  if(t<.45){const p=ez(t/.45);x=lerp(S[0],H[0],p);y=lerp(S[1],H[1],p);sc=lerp(1.6,1,p);r=Math.sin(t*30)*.3}
+  else if(t<.9){x=H[0];y=H[1]+Math.sin(t*9)*k;r=Math.sin(t*22)*.25-.2}
+  else if(t<1.6){const p=ez((t-.9)/.7);x=lerp(H[0],E[0],p);y=lerp(H[1],E[1],p);r=lerp(-.2,0,p)+Math.sin(t*20)*.12*(1-p);sub=p*.45}
+  else if(t<2.1){x=E[0]+Math.sin(t*14)*k*.6;y=E[1];sub=.5;r=Math.sin(t*16)*.08}
+  else{const p=Math.min(1,(t-2.1)/1.5),q=1-Math.pow(1-p,2);x=lerp(E[0],Z[0],q);y=lerp(E[1],Z[1],q);sc=lerp(1,.35,q);a=1-p*p;sh=true;r=Math.sin(t*12)*.1;
+    if(!o.lt||t-o.lt>.22){o.lt=t;o.rp.push({x,y,t0:t,s:sc})}}
+  if(t>=1.6&&!o.sp){o.sp=1;o.rp.push({x:E[0],y:E[1],t0:t,s:1.6},{x:E[0],y:E[1],t0:t+.25,s:1.1});for(let i=0;i<7;i++)o.rp.push({x:E[0]+rnd(-1,1)*size*.4,y:E[1],t0:t,s:0,dr:1,vx:rnd(-1,1)*k*14,vy:-rnd(.6,1.4)*k*22})}
+  // 물결·물방울
+  c.save();c.beginPath();c.rect(0,0,w,top);c.clip();
+  for(const q of o.rp){const age=t-q.t0;if(age<0)continue;
+    if(q.dr){if(age>.5)continue;const px2=q.x+q.vx*age,py2=q.y+q.vy*age+60*k*age*age;c.fillStyle='rgba(235,248,255,'+(1-age/.5)+')';c.fillRect(Math.round(px2),Math.round(py2),Math.max(1,k),Math.max(1,k))}
+    else{if(age>1.1)continue;const R=(4+age*18)*k*q.s;c.strokeStyle='rgba(225,245,255,'+(.7*(1-age/1.1))+')';c.lineWidth=Math.max(1,k*.6);c.beginPath();c.ellipse(q.x,q.y,R,R*.3,0,0,Math.PI*2);c.stroke()}}
+  c.restore();
+  if(a<=0)return;
+  const L2=Math.max(4,Math.round(size*sc)),sp=sh&&t>2.5?fishShadow(o.f,L2):fishSprite(o.f,L2);c.save();c.globalAlpha=Math.max(0,a);
+  if(sub>0||sh){c.beginPath();c.rect(0,0,w,sh?top:Math.round(y+sp.height*(.5-sub)));c.clip()}
+  if(sh&&t<=2.5){c.globalAlpha=Math.max(0,a)*(1-(t-2.1)/.4*.5)}
+  drawSprite(c,sp,x,y,false,r);c.restore();
+  // 손(쪼그려 잡는 손)
+  if(t>.35&&t<2.05){const hp=t<1.6?[x-sp.width*.15,y]:[E[0]-sp.width*.15,E[1]];c.fillStyle='#1a1420';c.fillRect(Math.round(hp[0])-k,Math.round(hp[1])-k,Math.round(3*k),Math.round(3*k));c.fillStyle='#f2c79a';c.fillRect(Math.round(hp[0])-Math.round(k*.5),Math.round(hp[1])-Math.round(k*.5),Math.round(2*k),Math.round(2*k))}}
 function flyCatch(){const b=bobPos();sea.push({k:'catch',f:fish,x:b[0],z:b[2],t:0,dur:.9,L:Math.min(1.4,.3+fw*.06)})}
 function updSea(dt){seaT-=dt;if(seaT<=0){spawnSea();seaT=rnd(3.5,8)}
   for(const o of sea){o.t+=dt;if(o.k==='swim'){o.x+=o.dir*o.v*dt;if(o.x<-5||o.x>7)o.done=1}
-    else if(o.t>=o.dur){if(o.k==='jump'){const ex=o.x+o.dir*1.2;splash(ex,0,o.z,8);ripple(ex,o.z,1.6)}if(o.k==='release'){splash(o.x1,0,o.z1,14);ripple(o.x1,o.z1,2.4);setTimeout(()=>ripple(o.x1,o.z1,1.4),250);try{sfx.plop&&sfx.plop()}catch(e){}}o.done=1}}
+    else if(o.k==='release'&&o.t<o.dur){if(!o.dip&&o.t>=1.6){o.dip=1;try{sfx.plop&&sfx.plop()}catch(e){}}}
+    else if(o.t>=o.dur){if(o.k==='jump'){const ex=o.x+o.dir*1.2;splash(ex,0,o.z,8);ripple(ex,o.z,1.6)}o.done=1}}
   sea=sea.filter(o=>!o.done)}
 const pop=$('pop'),resist=$('resist');
 function toScreen(p){const s=PXS,q=proj(p[0],p[1],p[2]);return{x:q[0]*s,y:q[1]*s}}
@@ -1547,7 +1575,7 @@ function drawAnglerBody(c,w,h,hand){const G=angGeo(w,h);G.base=ANG_BASE;const k=
   else if(P==='cast')dx=k;
   else if(P==='aim')dx=-Math.round(k*.5);
   else dy=Math.sin(T*2.2)>.55?-1:0;
-  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);G.dx=dx;G.dy=dy;drawPet(c,G);c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT)drawChair(c,G.x0+dx,G.y0,k);if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
+  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);const RC=relCrouch();if(RC)dy+=Math.round(RC*4*k);G.dx=dx;G.dy=dy;drawPet(c,G);c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT)drawChair(c,G.x0+dx,G.y0,k);if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
 function drawChair(c,x,y,k){const O='#1a1420',u=v=>Math.round(v*k),F='#55585e';c.fillStyle=O;c.fillRect(x+u(5)-1,y+u(24)-1,u(20)+2,u(8)+2);c.fillStyle='#3f8a46';c.fillRect(x+u(5),y+u(24),u(20),u(8));c.fillStyle='#5aa860';c.fillRect(x+u(5),y+u(24),u(20),Math.max(1,u(1)));c.fillStyle='#2f6a36';c.fillRect(x+u(5),y+u(28),u(20),Math.max(1,u(.5)));
   c.fillStyle=O;c.fillRect(x+u(2)-1,y+u(26)-1,u(26)+2,u(1.5)+2);c.fillStyle='#c9ccd2';c.fillRect(x+u(2),y+u(26),u(26),Math.max(1,u(1.5)));c.fillStyle=F;c.fillRect(x+u(3),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(26),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(6),y+u(32),Math.max(1,u(1)),u(4));c.fillRect(x+u(23),y+u(32),Math.max(1,u(1)),u(4))}
 function drawRamen(c,x,y,k){const O='#1a1420',cw=5*k,ch=5*k,yy=y-ch;c.fillStyle=O;c.fillRect(x-1,yy-1,cw+2,ch+1);c.fillStyle='#f4f0e6';c.fillRect(x,yy,cw,ch);c.fillStyle='#e04a3a';c.fillRect(x,yy+Math.round(ch*.35),cw,Math.max(1,Math.round(k*1.2)));c.fillStyle='#d8a04a';c.fillRect(x,yy,cw,Math.max(1,Math.round(k*.6)));
@@ -1841,7 +1869,7 @@ function drawFrame(c,w,h,t,menu){
   c.fillStyle='#8a5a2b';for(const p of chumP){if(p.d>0)continue;const q=proj(p.x,Math.max(p.y,-.05),p.z);c.fillRect(Math.round(q[0]),Math.round(q[1]),q[2]>40?2:1,q[2]>40?2:1)}
   if(!menu&&SPv.land==='none'){const ph=(t%11)/1.7;if(ph<1){const dq=proj(EYE.x+2.5-ph*3,Math.sin(ph*Math.PI)*1.1,-4.5);const sp=dolphin();c.save();c.translate(Math.round(dq[0]),Math.round(dq[1]));c.rotate(-Math.cos(ph*Math.PI)*.8);const k=Math.max(1,Math.round(dq[2]/14));c.scale(-k,k);c.drawImage(sp,-7,-3);c.restore()}}
   if(bobY){c.restore();bq[1]+=bobY}
-  const top=menu?drawPier(c,w,h):drawFore(c,w,h,t);
+  const top=menu?drawPier(c,w,h):drawFore(c,w,h,t);FORE_TOP=top;
   if(!menu)drawFriends(c,w,h,t);
   // rod (from the hands at the bottom, out over the water)
   const R=rod(),happy=!menu&&st==='result'&&mood==='happy';
@@ -1874,7 +1902,7 @@ function drawFrame(c,w,h,t,menu){
     if(st==='cast'&&!menu){px(c,x-s,y-s*2,s*2,s*2,PAL.red);px(c,x-s,y,s*2,s,PAL.white)}
     else{bobGlow=[x,y,s];px(c,x,y-s*4,1,s*2,PAL.yel);px(c,x-s,y-s*2,s*2+1,s*2,PAL.red);px(c,x-s,y,s*2+1,1,'rgba(255,255,255,.8)');if(!menu&&st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,y+1,s*2+5,1,PAL.white)}}
   // caught fish flying toward the viewer
-  for(const o of sea)if(o.k==='release'){const p=Math.min(1,o.t/o.dur),q=proj(lerp(o.x0,o.x1,p),Math.sin(Math.PI*p)*2.4+(1-p)*1.2,lerp(o.z0,o.z1,p));drawSprite(c,fishSprite(o.f,Math.max(4,Math.min(w*.5,o.L*q[2]))),q[0],q[1],o.x1<o.x0,Math.sin(p*10)*.5)}
+  for(const o of sea)if(o.k==='release')drawRelease(c,w,h,o);
   for(const o of sea)if(o.k==='catch'){const p=Math.min(1,o.t/o.dur),q=proj(lerp(o.x,1.2,p),Math.sin(Math.PI*p)*1.8+p*1.2,lerp(o.z,2.2,p));drawSprite(c,fishSprite(o.f,Math.min(w*.6,o.L*q[2])),q[0],q[1],false,Math.sin(p*12)*.3)}
   // aim marker on the water
   drawWeatherFront(c,w,h,t);
@@ -2765,7 +2793,7 @@ function finish(ok,kind){
     if(!seen)fish=null;
   }
   save.log=save.log.slice(0,20);store();tripCheck();
-  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';if(RELX&&ok){RELX=false;setTimeout(()=>{if(st==='result')r.classList.add('on')},2300)}else{RELX=false;r.classList.add('on')}
+  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';if(RELX&&ok){RELX=false;setTimeout(()=>{if(st==='result')r.classList.add('on')},4300)}else{RELX=false;r.classList.add('on')}
   const rc=$('rc');if(rc&&f.kind!=='earth')fishCanvas(rc,f,!ok&&!f.kind,220,100);
   renderSide();
 }
