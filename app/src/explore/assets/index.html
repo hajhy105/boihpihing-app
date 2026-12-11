@@ -4240,9 +4240,13 @@ function lmGo(i){if(i===LM.i)return;LM.prev=LM.i;LM.i=(i+LM.order.length)%LM.ord
 $('lmDots').addEventListener('click',e=>{const d=e.target.closest('[data-lm]');if(d)lmGo(+d.dataset.lm)});
 lmLabel();
 function lmDraw(x,id,w,h,a){const im=LM.img[id];if(!im||!im.complete||!im.naturalWidth)return false;
-  const IW=160,IH=320,HZ=176;let k=Math.max(w/IW,h/IH);k=Math.max(k,Math.ceil(k*2)/2);
-  const dw=IW*k,dh=IH*k;let ox=Math.round((w-dw)/2),oy=Math.round(h*.5-HZ*k);oy=Math.min(0,Math.max(h-dh,oy));
-  x.globalAlpha=a;x.imageSmoothingEnabled=false;x.drawImage(im,ox,oy,dw,dh);x.globalAlpha=1;return true}
+  /* v11.2 명소가 양옆으로 잘리지 않게: 화면 폭에 맞추고, 위(하늘)·아래(바다)는 끝줄을 늘려 채움 */
+  const IW=160,IH=320,HZ=176;const k=w/IW;
+  const dw=w,dh=IH*k;let oy=Math.round(h*.5-HZ*k);oy=Math.min(Math.max(0,h-dh),Math.max(h-dh,oy));if(dh>=h)oy=Math.min(0,Math.max(h-dh,oy));
+  x.globalAlpha=a;x.imageSmoothingEnabled=false;
+  if(oy>0)x.drawImage(im,0,0,IW,1,0,0,dw,oy+1);
+  const bot=oy+dh;if(bot<h)x.drawImage(im,0,IH-1,IW,1,0,bot-1,dw,h-bot+1);
+  x.drawImage(im,0,oy,dw,dh);x.globalAlpha=1;return true}
 drawMenu=function(){if(!mctx)return;const w=Math.ceil(innerWidth/PXS),h=Math.ceil(innerHeight/PXS);
   if(mcv.width!==w||mcv.height!==h){mcv.width=w;mcv.height=h;mcv.style.width=(w*PXS)+'px';mcv.style.height=(h*PXS)+'px'}
   const now=performance.now();if(now-LM.t0>3200)lmGo(LM.i+1);
