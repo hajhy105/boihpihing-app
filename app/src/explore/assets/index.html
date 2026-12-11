@@ -1681,7 +1681,7 @@ function moonPos(w,h){let k=((h<12?h+24:h)-19)/11;return{x:Math.round(w*(.15+.7*
 const STARS=[];for(let i=0;i<70;i++)STARS.push([Math.random(),Math.pow(Math.random(),1.4),Math.random()*6]);
 function drawGlow(c,w,h,TD){if(TD.gs<=.02)return;const [r,g,b]=hex2(TD.glow);for(let y=0;y<h;y++){const dy=Math.abs(y-yH)/(yH*.8),a=TD.gs*Math.max(0,1-dy)*(y>yH?.45:.8);if(a<=.02)continue;c.fillStyle=`rgba(${r},${g},${b},${(a*.75).toFixed(3)})`;c.fillRect(0,y,w,1)}}
 function applyTOD(c,w,h,t,TD,bob){
-  if(TD.tint!=='#ffffff'){if(G3A)G3.tint2d(c,w,h,TD.tint);else{c.save();c.globalCompositeOperation='multiply';c.fillStyle=TD.tint;c.fillRect(0,0,w,h);c.restore()}}
+  if(TD.tint!=='#ffffff'){if(G3A&&c===ctx)G3.tint2d(c,w,h,TD.tint);else{c.save();c.globalCompositeOperation='multiply';c.fillStyle=TD.tint;c.fillRect(0,0,w,h);c.restore()}}
   // warm/pink glow along the horizon at sunrise and sunset
   const N=TD.night;if(N<.05)return;
   // stars
@@ -1786,7 +1786,7 @@ function drawAnglerBody(c,w,h,hand){const G=angGeo(w,h);G.base=ANG_BASE;const k=
   else if(P==='cast')dx=k;
   else if(P==='aim')dx=-Math.round(k*.5);
   else dy=Math.sin(T*2.2)>.55?-1:0;
-  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);const RC=relCrouch();if(RC)dy+=Math.round(RC*4*k);G.dx=dx;G.dy=dy;drawPet(c,G);if(G3B&&c===ctx){G3.angler={sp:angSpr(LKID+key),x:G.x0+dx,y:G.y0+dy,k,P}}else c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT)drawChair(c,G.x0+dx,G.y0,k);if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
+  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);const RC=relCrouch();if(RC)dy+=Math.round(RC*4*k);G.dx=dx;G.dy=dy;drawPet(c,G);if(G3B&&c===ctx){G3.angler={sp:angSpr(LKID+key),x:G.x0+dx,y:G.y0+dy,k,P}}else c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT){if(G3B&&c===ctx){const cc=G3.cap('chair',(x,X,Y)=>drawChair(x,X,Y,1));G3.people.push({sp:cc.cv,x:G.x0+dx+cc.ox*k,y:G.y0+cc.oy*k,W:cc.cv.width*k,H:cc.cv.height*k,d:.57})}else drawChair(c,G.x0+dx,G.y0,k)}if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
 function drawChair(c,x,y,k){const O='#1a1420',u=v=>Math.round(v*k),F='#55585e';c.fillStyle=O;c.fillRect(x+u(5)-1,y+u(24)-1,u(20)+2,u(8)+2);c.fillStyle='#3f8a46';c.fillRect(x+u(5),y+u(24),u(20),u(8));c.fillStyle='#5aa860';c.fillRect(x+u(5),y+u(24),u(20),Math.max(1,u(1)));c.fillStyle='#2f6a36';c.fillRect(x+u(5),y+u(28),u(20),Math.max(1,u(.5)));
   c.fillStyle=O;c.fillRect(x+u(2)-1,y+u(26)-1,u(26)+2,u(1.5)+2);c.fillStyle='#c9ccd2';c.fillRect(x+u(2),y+u(26),u(26),Math.max(1,u(1.5)));c.fillStyle=F;c.fillRect(x+u(3),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(26),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(6),y+u(32),Math.max(1,u(1)),u(4));c.fillRect(x+u(23),y+u(32),Math.max(1,u(1)),u(4))}
 function drawRamen(c,x,y,k){const O='#1a1420',cw=5*k,ch=5*k,yy=y-ch;c.fillStyle=O;c.fillRect(x-1,yy-1,cw+2,ch+1);c.fillStyle='#f4f0e6';c.fillRect(x,yy,cw,ch);c.fillStyle='#e04a3a';c.fillRect(x,yy+Math.round(ch*.35),cw,Math.max(1,Math.round(k*1.2)));c.fillStyle='#d8a04a';c.fillRect(x,yy,cw,Math.max(1,Math.round(k*.6)));
@@ -1851,7 +1851,7 @@ const petNm=k=>(PETS.find(p=>p.id===(k==='dog'?'dog':'cat'))||PETS[0]).name;
 let CAT=null; // {phase:'go'|'back', from, to, t, dur, carry, other, onDone}
 function catRun(toX,opt){if(CAT&&CAT.dive&&CAT.f&&!CAT.given){CAT.given=1;try{petCatchGive(CAT.f)}catch(e){}}CAT={t:0,dur:1.1,toX,phase:'go',carry:false,...opt}}
 function petFishAt(c,x,y,flip,k,cw,rot){if(!CAT||!CAT.f)return;const sp=fishSprite(CAT.f,Math.round(9*k));const mx=flip?x+k:x+cw-k,my=y+7*k;drawSprite(c,sp,mx+(flip?-1:1)*sp.width*.15,my+sp.height*.25,flip,rot||0)}
-function petSprAt(c,im,x,y,cw,ch,flip,rot,clipY){c.save();if(clipY!=null){c.beginPath();c.rect(-1e4,-1e4,2e4,clipY+1e4);c.clip()}c.translate(Math.round(x+cw/2),Math.round(y+ch/2));if(rot)c.rotate(rot);if(flip)c.scale(-1,1);c.drawImage(im,-cw/2,-ch/2,cw,ch);c.restore()}
+function petSprAt(c,im,x,y,cw,ch,flip,rot,clipY){if(G3B&&c===ctx&&clipY==null){G3.people.push({sp:im,x,y,W:cw,H:ch,flip,rot,d:.56});return}c.save();if(clipY!=null){c.beginPath();c.rect(-1e4,-1e4,2e4,clipY+1e4);c.clip()}c.translate(Math.round(x+cw/2),Math.round(y+ch/2));if(rot)c.rotate(rot);if(flip)c.scale(-1,1);c.drawImage(im,-cw/2,-ch/2,cw,ch);c.restore()}
 function petSplash(c,k){const S=CAT&&CAT.spl;if(!S)return;const a=T-S.t;if(a>.7)return;for(let i=0;i<12;i++){const ang=-Math.PI*(.15+.7*(i/11)),v=(5+(i*7%5))*k*7,dx=Math.cos(ang)*v*a,dy=Math.sin(ang)*v*a+60*k*a*a;px(c,Math.round(S.x+dx),Math.round(S.y+dy),k,k,'rgba(230,245,255,.95)')}
   const r=(3+a*14)*k;c.strokeStyle=`rgba(230,245,255,${(1-a/.7).toFixed(2)})`;c.lineWidth=Math.max(1,k*.7);c.beginPath();c.ellipse(S.x,S.y+k,r,r*.3,0,0,7);c.stroke()}
 function drawPet(c,G){const k=G.k,cw=14*k,ch=12*k,homeX=G.x0-Math.round(cw*.95),homeY=G.y0+36*k-ch;let x=homeX,y=homeY,flip=false,show=petActive();
@@ -2066,7 +2066,7 @@ function drawSpotLights(c,w,h,t){const s=SPOT();if(s.boat!=='ika')return;const n
   pline(c,0,wy-u(6),w,wy,'#2b2f36');for(let x=u(10),i=0;x<w;x+=u(22),i++){const y=Math.round(wy-u(6)+(u(6)*x/w))+u(2);px(c,x-u(2),y,u(5),u(6),'#fffbe0');px(c,x-u(1),y+u(6),u(3),u(1),'#d9d2b0');
     c.fillStyle='rgba(255,250,210,.18)';c.fillRect(x-u(6),y-u(4),u(13),u(14))}}
 function drawFrame(c,w,h,t,menu){
-  c.imageSmoothingEnabled=false;TD=tod();let bobGlow=null;G3A=!menu&&c===ctx&&!!G3&&G3.on();G3B=G3A&&!xray;if(G3A){G3.angler=null;G3.people.length=0}
+  c.imageSmoothingEnabled=false;TD=tod();let bobGlow=null;G3A=!!G3&&G3.on()&&(menu?c===mctx&&G3.menuOK:c===ctx);G3B=G3A&&!menu&&!xray;if(G3A&&!menu){G3.angler=null;G3.people.length=0;G3.rod=null;G3.lake=null}
   const SPv=menu?SPOTS[0]:SPOT(),bobY=SPv.boat?Math.round(Math.sin(t*1.25)*u(SPv.boat==='ship'?3:2)):0;if(bobY){if(!G3A){c.fillStyle=PAL.sky[0];c.fillRect(0,0,w,h)}c.save();c.translate(0,bobY)}
   drawWorld(c,w,h,t);
   const XR=!menu&&xray;
@@ -2128,7 +2128,7 @@ function drawFrame(c,w,h,t,menu){
     const sag=(st==='fight'&&!menu)?0:Math.max(4,(bq[1]-tip[1])*.15);pcurve(c,tip,[(tip[0]+bq[0])/2,Math.max(tip[1],bq[1])+sag*.2],[bq[0],bq[1]-Math.max(2,sc*.3)],lc,22)}
   if(menu){drawHomeAngler(c,w,h,T)}
   else if(SPv.lake){drawLakeAngler(c,w,h,t,bq,showB)}
-  else{drawSharkFin(c);try{drawChannelPeople(c,w,h)}catch(e){}drawAnglerBody(c,w,h,hand);drawRodPx(c,hand,ctrl,tip,R,T,st==='fight'&&holding,false,true);drawAnglerArms(c,hand,qb(hand,ctrl,tip,.07))}
+  else{drawSharkFin(c);try{drawChannelPeople(c,w,h)}catch(e){}drawAnglerBody(c,w,h,hand);if(G3B){G3.rod={a:hand,b:ctrl,d:tip,R,up:qb(hand,ctrl,tip,.07),G:ANG_G};if(angPose()==='happy'&&ANG_G){const k=ANG_G.k,ox=ANG_G.x0+ANG_G.dx,oy=ANG_G.y0+ANG_G.dy;px(c,ox+26*k,oy+2*k,k,k,PAL.yel);px(c,ox+2*k,oy+5*k,k,k,PAL.yel)}}else{drawRodPx(c,hand,ctrl,tip,R,T,st==='fight'&&holding,false,true);drawAnglerArms(c,hand,qb(hand,ctrl,tip,.07))}}
   // bobber
   if(showB&&!SPv.lake){const s=Math.max(1,Math.min(Math.round(sc*.09),Math.round(proj(1.2,0,.9)[2]*.09))),x=Math.round(bq[0]),y=Math.round(bq[1]);
     if(st==='cast'&&!menu){if(!G3B){px(c,x-s,y-s*2,s*2,s*2,PAL.red);px(c,x-s,y,s*2,s,PAL.white)}}
@@ -2161,6 +2161,7 @@ const mcv=$('menuCv'),mctx=mcv?mcv.getContext('2d'):null;
 let menuShade=null;
 function drawMenu(){if(!mctx)return;const w=Math.ceil(innerWidth/PXS),h=Math.ceil(innerHeight/PXS);if(mcv.width!==w||mcv.height!==h){mcv.width=w;mcv.height=h;mcv.style.width=(w*PXS)+'px';mcv.style.height=(h*PXS)+'px';menuShade=null}
   const sv=[st,bx0,bz0];st='wait';bx0=1.6;bz0=-3;landAge=9;menuMode=true;
+  if(G3)G3.menuOK=false; // 첫 화면은 명소 그림이 덮고 있어 3D 배경을 그리지 않음
   drawFrame(mctx,w,h,T,true);menuMode=false;st=sv[0];bx0=sv[1];bz0=sv[2];layout(PW,PH);
   if(!menuShade){menuShade=document.createElement('canvas');menuShade.width=w;menuShade.height=h;const m=menuShade.getContext('2d');m.fillStyle='#0b2a3c';for(let y=Math.round(h*.3);y<h;y++){const a=(y-h*.3)/(h*.7)*.8;for(let x=0;x<w;x++)if(BY[(y&3)*4+(x&3)]/16<a)m.fillRect(x,y,1,1)}}
   mctx.drawImage(menuShade,0,0)}
@@ -2993,7 +2994,7 @@ function drawChannelPeople(c,w,h){if(!chOn())return;const ms=chMembers();if(!ms.
     if(m.st==='wait'||m.st==='bite'||m.st==='fight'){pline(c,tx,ty,bx,by,'rgba(255,255,255,.55)');px(c,bx-1,by-2,3,2,PAL.red);px(c,bx-1,by,3,1,'#fff')}
     pline(c,hx,hy,tx,ty,'#2b2c33');
     const ksh=k*sh;if(m.chair){c.drawImage(im,x,yy+Math.round(4*ksh),W,H);drawChair(c,x,yy,ksh)}else if(G3B&&c===ctx)G3.people.push({sp:im,x,y:yy,W,H});else c.drawImage(im,x,yy,W,H);if(m.eat)drawRamen(c,x+Math.round(25*ksh),yy+H,ksh);
-    if(m.pk){try{const pi=angSpr(m.pk);c.drawImage(pi,x-Math.round(15*k*sh),yy+H-Math.round(12*k*sh),Math.round(14*k*sh),Math.round(12*k*sh))}catch(e){}}
+    if(m.pk){try{const pi=angSpr(m.pk);if(G3B&&c===ctx){G3.people.push({sp:pi,x:x-Math.round(15*k*sh),y:yy+H-Math.round(12*k*sh),W:Math.round(14*k*sh),H:Math.round(12*k*sh),d:.62});throw 0}c.drawImage(pi,x-Math.round(15*k*sh),yy+H-Math.round(12*k*sh),Math.round(14*k*sh),Math.round(12*k*sh))}catch(e){}}
     if(m.st==='bite'&&Math.sin(T*10)>-.3){px(c,bx-3,by-15,7,9,'#fff');px(c,bx-3,by-15,7,1,'#1a1420');px(c,bx,by-13,1,4,'#e03030');px(c,bx,by-8,1,1,'#e03030')}
     c.save();c.font=`${Math.max(8,Math.round(7*k))}px Jua,sans-serif`;c.textAlign='center';c.lineWidth=2;c.strokeStyle='rgba(10,12,24,.85)';const nm=String(m.nick||'').slice(0,8);c.strokeText(nm,x+W/2,yy-3);c.fillStyle=m.st==='bite'?'#ffd040':'#fff';c.fillText(nm,x+W/2,yy-3);c.restore()}}
 /* 방장: 낚시터·날씨 바뀌면 방에 알림 */
@@ -3848,7 +3849,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
   function mdl(x,y,z,yaw,rz,sc){const cz=Math.cos(rz),sz=Math.sin(rz),cy=Math.cos(yaw),sy=Math.sin(yaw);
     return new Float32Array([cz*cy*sc,sz*cy*sc,-sy*sc,0, -sz*sc,cz*sc,0,0, cz*sy*sc,sz*sy*sc,cy*sc,0, x,y,z,1])}
   let FD=null;
-  function fishBegin(VP,TD,deep){gl.useProgram(PF.p);gl.uniformMatrix4fv(PF.u.uVP,false,VP);gl.uniform3fv(PF.u.uTint,h2(TD.tint));gl.uniform3fv(PF.u.uEye,[EYE.x,EYE.y,EYE.z]);gl.uniform3fv(PF.u.uDeep,deep);gl.uniform1i(PF.u.uT,0);gl.activeTexture(gl.TEXTURE0)}
+  function fishBegin(VP,TD,deep){gl.useProgram(PF.p);gl.uniformMatrix4fv(PF.u.uVP,false,VP);gl.uniform3fv(PF.u.uTint,MENU?[1,1,1]:h2(TD.tint));gl.uniform3fv(PF.u.uEye,[EYE.x,EYE.y,EYE.z]);gl.uniform3fv(PF.u.uDeep,deep);gl.uniform1i(PF.u.uT,0);gl.activeTexture(gl.TEXTURE0)}
   /* face: +1 오른쪽(+x)을 봄, -1 왼쪽 · rot: 2D 그림의 기울기(화면 시계 방향 +) */
   function fishOne(f,x,y,z,face,rot,L,wig,under){const m=fishModel(f);if(!m)return;
     gl.uniformMatrix4fv(PF.u.uM,false,mdl(x,y,z,(face<0?Math.PI:0)+face*.28,-rot,L));gl.uniform1f(PF.u.uWig,wig);gl.uniform1f(PF.u.uUnder,under?1:0);gl.uniform1f(PF.u.uAlpha,under?under:1);
@@ -3893,11 +3894,62 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
       if(dep(i-1,j)<z)face(c,[-1,0,0],[[x0,y0,-z],[x0,y0,z],[x0,y1,z],[x0,y1,-z]]);if(dep(i+1,j)<z)face(c,[1,0,0],[[x1,y0,z],[x1,y0,-z],[x1,y1,-z],[x1,y1,z]]);
       if(dep(i,j-1)<z)face(c,[0,1,0],[[x0,y1,z],[x1,y1,z],[x1,y1,-z],[x0,y1,-z]]);if(dep(i,j+1)<z)face(c,[0,-1,0],[[x0,y0,-z],[x1,y0,-z],[x1,y0,z],[x0,y0,z]])}
     m={P:buf(new Float32Array(B.P)),N:buf(new Float32Array(B.N)),C:buf(new Float32Array(B.C)),I:ibuf(B.I),n:B.I.length,w,h};voxC.set(cv,m);return m}
-  function drawAngler3(){for(const p of G3.people)drawVox(p.sp,p.x,p.y,p.W/p.sp.width,p.H/p.sp.height,Math.sin(T*.6+p.x)*.12,.6);const A=G3.angler;if(!A||!A.sp)return;drawVox(A.sp,A.x,A.y,A.k,A.k,A.P==='fight'?Math.sin(T*3)*.1:Math.sin(T*.7)*.12,.55)}
-  function drawVox(sp,X,Y,kx,ky,yaw,d){const m=voxModel(sp),sx=kx*d/FX,sy=ky*d/FY,cxs=X+sp.width/2*kx,feet=Y+sp.height*ky;
-    const x=EYE.x+(cxs-CX)*d/FX,y=EYE.y-(feet-yH)*d/FY,z=EYE.z-d,c=Math.cos(yaw),sn=Math.sin(yaw);
-    const M=new Float32Array([c*sx,0,-sn*sx,0, 0,sy,0,0, sn*sx,0,c*sx,0, x,y,z,1]);
+  function drawAngler3(){for(const p of G3.people)drawVox(p.sp,p.x,p.y,p.W/p.sp.width,p.H/p.sp.height,p.front?Math.sin(T*.6)*.08:Math.sin(T*.6+p.x)*.12,p.d||.6,p.flip,p.rot);const A=G3.angler;if(!A||!A.sp)return;drawVox(A.sp,A.x,A.y,A.k,A.k,A.P==='fight'?Math.sin(T*3)*.1:Math.sin(T*.7)*.12,.55)}
+  function drawVox(sp,X,Y,kx,ky,yaw,d,flip,rot){const m=voxModel(sp),sx=kx*d/FX*(flip?-1:1),sy=ky*d/FY,cxs=X+sp.width/2*kx,feet=Y+sp.height*ky;
+    const x=EYE.x+(cxs-CX)*d/FX,y=EYE.y-(feet-yH)*d/FY,z=EYE.z-d,c=Math.cos(yaw),sn=Math.sin(yaw),cr=Math.cos(-(rot||0)),sr=Math.sin(-(rot||0)),hh=sp.height/2*sy;
+    const M=new Float32Array([c*sx*cr,sx*sr,-sn*sx*cr,0, -c*sy*sr,sy*cr,sn*sy*sr,0, sn*Math.abs(sx),0,c*Math.abs(sx),0, x+hh*sr,y+hh*(1-cr),z,1]);
     gl.uniformMatrix4fv(PL.u.uM,false,M);attr(PL,'aP',m.P,3);attr(PL,'aN',m.N,3);attr(PL,'aC',m.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.I);gl.drawElements(gl.TRIANGLES,m.n,m.I.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0)}
+
+  /* ---------- 2D 도트 그림을 잘라 캡처(의자 등) ---------- */
+  const capC={};function cap(key,fn){if(capC[key])return capC[key];const S=96,o=document.createElement('canvas');o.width=S;o.height=S;const x=o.getContext('2d');x.imageSmoothingEnabled=false;fn(x,S/2,S/2);
+    const d=x.getImageData(0,0,S,S).data;let x0=S,y0=S,x1=-1,y1=-1;for(let j=0;j<S;j++)for(let i=0;i<S;i++)if(d[(j*S+i)*4+3]>100){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j)}
+    if(x1<0)return capC[key]={cv:o,ox:0,oy:0};const cv=document.createElement('canvas');cv.width=x1-x0+1;cv.height=y1-y0+1;cv.getContext('2d').drawImage(o,-x0,-y0);return capC[key]={cv,ox:x0-S/2,oy:y0-S/2}}
+  /* ---------- 움직이는 튜브(낚싯대·팔) ---------- */
+  function tubeM(N,S){const n=(N+1)*(S+1),I=[];for(let j=0;j<N;j++)for(let k=0;k<S;k++){const a=j*(S+1)+k,b=a+S+1;I.push(a,b,a+1,a+1,b,b+1)}
+    const mk=()=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,n*4*4,gl.DYNAMIC_DRAW);return b};
+    return{N,S,P:mk(),N_:mk(),C:mk(),I:ibuf(I),n:I.length,p:new Float32Array(n*3),nn:new Float32Array(n*3),c:new Float32Array(n*4)}}
+  function tubeSet(m,pts,rad,col){const{N,S}=m;for(let j=0;j<=N;j++){const a=pts[Math.max(0,j-1)],b=pts[Math.min(N,j+1)],t=nz([b[0]-a[0],b[1]-a[1],b[2]-a[2]]);
+      const u=nz([t[1]*0-t[2]*1,t[2]*0-t[0]*0,t[0]*1-t[1]*0]),uu=Math.hypot(u[0],u[1],u[2])>.1?u:[1,0,0],v=[t[1]*uu[2]-t[2]*uu[1],t[2]*uu[0]-t[0]*uu[2],t[0]*uu[1]-t[1]*uu[0]],r=rad[j],cl=col[j];
+      for(let k=0;k<=S;k++){const an=k/S*Math.PI*2,ca=Math.cos(an),sa=Math.sin(an),nx=uu[0]*ca+v[0]*sa,ny=uu[1]*ca+v[1]*sa,nzz=uu[2]*ca+v[2]*sa,o=j*(S+1)+k;
+        m.p[o*3]=pts[j][0]+nx*r;m.p[o*3+1]=pts[j][1]+ny*r;m.p[o*3+2]=pts[j][2]+nzz*r;m.nn[o*3]=nx;m.nn[o*3+1]=ny;m.nn[o*3+2]=nzz;m.c[o*4]=cl[0];m.c[o*4+1]=cl[1];m.c[o*4+2]=cl[2];m.c[o*4+3]=.3}}
+    for(const [b,d] of [[m.P,m.p],[m.N_,m.nn],[m.C,m.c]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,d)}
+    gl.uniformMatrix4fv(PL.u.uM,false,I4);attr(PL,'aP',m.P,3);attr(PL,'aN',m.N_,3);attr(PL,'aC',m.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.I);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+  const un3=(sx,sy,d)=>[EYE.x+(sx-CX)*d/FX,EYE.y-(sy-yH)*d/FY,EYE.z-d];
+  let rodT=null,armT=null,ballM=null;
+  function ball(x,y,z,r,col){if(!ballM)ballM=mkMesh(B=>put(B,SPH,q=>q,q=>q,[1,1,1],.3));gl.uniformMatrix4fv(PL.u.uM,false,mdl(x,y,z,0,0,r));
+    gl.disableVertexAttribArray(PL.a.aC);gl.vertexAttrib4f(PL.a.aC,col[0],col[1],col[2],.3);attr(PL,'aP',ballM.P,3);attr(PL,'aN',ballM.N,3);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ballM.I);gl.drawElements(gl.TRIANGLES,ballM.n,gl.UNSIGNED_SHORT,0)}
+  function drawRod3(){const Rd=G3.rod;if(!Rd||!Rd.G)return;const S=ROD_SKIN[Rd.R.skin||Rd.R.id]||ROD_SKIN.basic,G=Rd.G,k=G.k,N=40;if(!rodT){rodT=tubeM(N,6);armT=tubeM(8,6)}
+    const pts=[],rad=[],col=[],gT=[];for(let i=0;i<S.guides;i++)gT.push(.34+i*(.6/S.guides));
+    for(let i=0;i<=N;i++){const t=i/N,p=qb(Rd.a,Rd.b,Rd.d,t),d=lerp(.47,1.3,t);pts.push(un3(p[0],p[1],d));
+      const th=(t<S.gripLen?(S.th+1)*.62:Math.max(.75,(S.th*(1-t)+.6*t)*.62))*.62+.3;rad.push(th*d/FY);
+      let c=t<.012?S.cap:t<S.gripLen?(S.cork&&i%2?S.grip[1]:S.grip[0]):(S.band&&t<S.gripLen+.025)?S.band:t>.975?S.tip:gT.some(g=>Math.abs(t-g)<.014)?S.wrap:(S.stripe&&i%5===0)?S.stripe:(S.node&&i%7===0)?S.node:S.blank[0];col.push(h2(c))}
+    tubeSet(rodT,pts,rad,col);
+    const ri=Math.round(S.gripLen*.7*N),rp=pts[ri],rr=1.8*.5/FY;ball(rp[0],rp[1]-rr*1.4,rp[2]+.005,rr,h2(S.reel.body));ball(rp[0]-rr*.9,rp[1]-rr*1.4,rp[2]+.005,rr*.7,h2(S.reel.spool));
+    /* 팔과 손 */
+    const ox=G.x0+G.dx,oy=G.y0+G.dy,sR=[ox+20*k,oy+22*k],Sh=h2(LK_ARM[save.look]||LK_ARM.basic),A=[],AR=[],AC=[];
+    for(let i=0;i<=8;i++){const t=i/8;A.push(un3(lerp(sR[0],Rd.a[0],t),lerp(sR[1],Rd.a[1],t),lerp(.52,.48,t)));AR.push(k*1.05*.5/FY);AC.push(Sh)}tubeSet(armT,A,AR,AC);
+    const sk=h2('#ffd6b2');for(const q of [Rd.a,Rd.up]){const w=un3(q[0],q[1],.465);ball(w[0],w[1],w[2],k*1.15*.465/FY,sk)}}
+  /* ---------- 얼음 호수 ---------- */
+  let lakeM=null,lakeKey='';
+  function buildLake(){const B=Bld(),snow=h2('#eef6fa');const hx=LAKE_HOLE[0],hz=LAKE_HOLE[1];
+    put(B,BOX,...TR(400,1,400,EYE.x,-.5,hz-195),(x,y)=>y>.4?h2('#d6e8f0'):h2('#b8d0dc'),2);
+    put(B,gCyl(.17,.22,20),...TR(1,.05,.45,hx,-.01,hz),snow,2);put(B,gCyl(.115,.115,20),...TR(1,.006,.45,hx,.038,hz),h2('#1e5a7a'),0);
+    for(const [x,z,col] of [[-3.2,-6.5,'#e85a3a'],[2.6,-7.2,'#3a7ad8'],[4.6,-6,'#f2b134'],[-6,-11,'#3fb27f'],[7,-13,'#e85a3a']]){put(B,gCyl(0,.42,4),...TR(1,.65,1,x,0,z),h2(col),0);put(B,BOX,...TR(.13,.27,.02,x,.13,z+.3),h2('#1b2230'),0)}
+    for(const [x,z,col,hat] of [[-2.6,-3.2,'#2a2a3a','#e85a3a'],[-.8,-4.4,'#3a5a9a','#f2b134'],[1.8,-3.6,'#1e2a3a','#3fb27f'],[3.4,-5,'#6a2a3a','#ffffff'],[-3.8,-5.6,'#2a3a2a','#3a7ad8']]){
+      put(B,BOX,...TR(.2,.025,.14,x,.1,z),h2('#4fc0b0'),0);put(B,BOX,...TR(.15,.2,.1,x,.21,z),h2(col),0);put(B,SPH,...TR(.05,.05,.05,x,.35,z),h2('#ffd6b2'),0);put(B,SPH,...TR(.055,.028,.055,x,.39,z),h2(hat),0);
+      put(B,gCyl(.01,.01,6),...TR(1,.16,1,x+.06,.16,z-.07),h2('#3a8a3a'),0)}
+    for(const [x0,z0,x1,z1] of [[-3,-2,-1,-4],[2.5,-1.5,4,-3.5],[-1.5,-1.2,-3.5,-1.8],[3,-4,1.6,-5.2]]){const L=Math.hypot(x1-x0,z1-z0),a=Math.atan2(z1-z0,x1-x0);
+      put(B,BOX,q=>{const xx=q[0]*L,zz=q[2]*.025;return[(x0+x1)/2+xx*Math.cos(a)-zz*Math.sin(a),.002,(z0+z1)/2+xx*Math.sin(a)+zz*Math.cos(a)]},q=>[0,1,0],h2('#96bed7'),0)}
+    return mkMesh2(B)}
+  function mkMesh2(B){return{P:buf(new Float32Array(B.P)),N:buf(new Float32Array(B.N)),C:buf(new Float32Array(B.C)),I:ibuf(B.I),n:B.I.length}}
+  function drawLake3(S){if(!S.lake)return false;if(!lakeM)lakeM=buildLake();drawMesh(lakeM,I4);
+    const frozen=save.smelt&&save.smelt.ice>0;if(frozen)drawMesh(mkFrozen(),mdl(LAKE_HOLE[0],.072,LAKE_HOLE[1],0,0,1));
+    const L=G3.lake;if(L){/* 앉은 의자 */const d=.9,k=L.k,c1=h2('#4fc0b0'),c2=h2('#2a8a80');const bx=(x,y,w,h,c,dd)=>{const a=un3(x,y,d),b=un3(x+w,y+h,d);put1(Math.abs(b[0]-a[0]),Math.abs(a[1]-b[1]),dd,(a[0]+b[0])/2,(a[1]+b[1])/2,EYE.z-d-.06,c)};
+      bx(L.x0+4*k,L.sy,22*k,2*k,c1,.18);bx(L.x0+4*k,L.sy+2*k,22*k,k,c2,.18);bx(L.x0+5*k,L.sy+3*k,k,L.feet-L.sy-2*k,c2,.02);bx(L.x0+24*k,L.sy+3*k,k,L.feet-L.sy-2*k,c2,.02)}
+    return true}
+  let frzM=null;function mkFrozen(){if(!frzM)frzM=mkMesh(B=>put(B,gCyl(.115,.115,20),...TR(1,.008,.45,0,-.03,0),h2('#a8d0e4'),0));return frzM}
+  let boxM=null;function put1(w,h,dd,x,y,z,col){if(!boxM)boxM=mkMesh(B=>put(B,BOX,q=>q,q=>q,[1,1,1],0));const M=new Float32Array([w,0,0,0,0,h,0,0,0,0,dd,0,x,y,z,1]);
+    gl.uniformMatrix4fv(PL.u.uM,false,M);gl.disableVertexAttribArray(PL.a.aC);gl.vertexAttrib4f(PL.a.aC,col[0],col[1],col[2],.3);attr(PL,'aP',boxM.P,3);attr(PL,'aN',boxM.N,3);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,boxM.I);gl.drawElements(gl.TRIANGLES,boxM.n,gl.UNSIGNED_SHORT,0)}
   /* 2D proj()와 같은 행렬 (열 우선) */
   function camMat(cy){const n=.25,f=1500,a=2*FX/PW,b=1-2*CX/PW,c=2*FY/PH,d=-(1-2*cy/PH),A=(f+n)/(n-f),Bz=2*f*n/(n-f),ex=EYE.x,ey=EYE.y,ez=EYE.z;
     return new Float32Array([a,0,0,0, 0,c,0,0, b,d,A,-1, -(a*ex+b*ez),-(c*ey+d*ez),-A*ez+Bz,ez])}
@@ -3909,13 +3961,15 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
   function setSky(P,t,TD,cy){const s=sky5();gl.uniform3fv(P.u.uSky,new Float32Array([].concat(...s)));
     const SP=sunPos(PW,TD.h),dir=nz([(SP.x-CX)/FX,(cy-SP.y)/FY,-1]);gl.uniform3fv(P.u.uSun,dir);gl.uniform1f(P.u.uSunUp,SP.up&&TD.night<.9?1-TD.night:0);
     gl.uniform1f(P.u.uTime,t);gl.uniform4f(P.u.uCam,cy,FY,CX,FX);const wx=typeof WX==='object'&&WX?WX.id:'';gl.uniform1f(P.u.uCloud,/cloud|rain|snow|storm|fog/.test(wx||'')?1:.15);
-    const tn=h2(TD.tint);gl.uniform3fv(P.u.uTint,tn)}
+    const tn=MENU?[1,1,1]:h2(TD.tint);gl.uniform3fv(P.u.uTint,tn)}
   function attr(P,name,b,n){const l=P.a[name];if(l==null||l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)}
-  function draw(t){if(!on()){cv3.style.display='none';return}
-    if(!$('menu').hidden)return;
-    cv3.style.display='block';size();
-    const S=SPOT(),TD=tod(),bobY=S.boat?Math.round(Math.sin(t*1.25)*u(S.boat==='ship'?3:2)):0,cy=yH+bobY;
-    G3P=foreKind(S);
+  let MENU=false;
+  function drawMenu(c2,w,h,t){if(!on())return false;const sp=[PW,PH];MENU=true;try{PW=w;PH=h;draw(t,true);c2.save();c2.setTransform(1,0,0,1,0,0);c2.imageSmoothingEnabled=true;c2.drawImage(cv3,0,0,w,h);c2.restore()}finally{PW=sp[0];PH=sp[1];MENU=false}return true}
+  function draw(t,menu){if(!on()){cv3.style.display='none';return}
+    if(!menu&&!$('menu').hidden)return;
+    if(!menu)cv3.style.display='block';size();
+    const S=menu?SPOTS[0]:SPOT(),TD=tod(),bobY=S.boat?Math.round(Math.sin(t*1.25)*u(S.boat==='ship'?3:2)):0,cy=yH+bobY;
+    G3P=menu?'pier':foreKind(S);
     const key=[S.id,S.land,G3P,PW,PH,Math.round(FX),Math.round(FY),yH].join('|');if(key!==sceneKey){sceneKey=key;scene=build(S)}
     gl.viewport(0,0,cv3.width,cv3.height);gl.disable(gl.BLEND);
     const VP=camMat(cy);
@@ -3929,13 +3983,13 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
       gl.uniform3fv(PL.u.uHaze,new Float32Array(sky5()[4].map((v,i)=>v*.8+far[i]*.2)));gl.uniform1f(PL.u.uBlink,Math.sin(t*3)>0?1.25:.8);
       gl.uniformMatrix4fv(PL.u.uM,false,I4);for(const [g,vp] of [[scene.far,VP],[scene.fore,VP0]]){if(!g.n)continue;gl.uniformMatrix4fv(PL.u.uVP,false,vp);attr(PL,'aP',g.P,3);attr(PL,'aN',g.N,3);attr(PL,'aC',g.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.I);gl.drawElements(gl.TRIANGLES,g.n,g.I.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0)}}
     /* 바다 (얼음 호수는 2D 얼음판이 덮음) */
-    gl.useProgram(PW3.p);gl.uniformMatrix4fv(PW3.u.uVP,false,VP);gl.uniform3fv(PW3.u.uEye,eye);setSky(PW3,t,TD,cy);
+    if(!S.lake){gl.useProgram(PW3.p);gl.uniformMatrix4fv(PW3.u.uVP,false,VP);gl.uniform3fv(PW3.u.uEye,eye);setSky(PW3,t,TD,cy);
     gl.uniform1f(PW3.u.uAmp,typeof WXA==='number'?WXA:1);gl.uniform3fv(PW3.u.uDeep,sea[sea.length-1]);gl.uniform3fv(PW3.u.uMid,sea[1]||sea[0]);gl.uniform3fv(PW3.u.uFar,far);
     gl.uniform1f(PW3.u.uCalm,S.calm?1:0);gl.uniform1f(PW3.u.uFlow,S.flow?1:0);
-    attr(PW3,'aP',seaM.p,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,seaM.i);gl.drawElements(gl.TRIANGLES,seaM.n,gl.UNSIGNED_SHORT,0);
+    attr(PW3,'aP',seaM.p,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,seaM.i);gl.drawElements(gl.TRIANGLES,seaM.n,gl.UNSIGNED_SHORT,0)}
     for(const l of [0,1,2,3])gl.disableVertexAttribArray(l);
-    try{drawFish3(S,VP,TD,sea[sea.length-1]);for(const l of [0,1,2,3])gl.disableVertexAttribArray(l);
-      gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);drawBob(S);gl.uniformMatrix4fv(PL.u.uVP,false,VP0);drawAngler3()}catch(e){if(!G3.err){G3.err=1;console.warn('3D 물고기·찌',e)}}
+    try{if(!menu)drawFish3(S,VP,TD,sea[sea.length-1]);for(const l of [0,1,2,3])gl.disableVertexAttribArray(l);
+      gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);if(!MENU)drawBob(S);gl.uniformMatrix4fv(PL.u.uVP,false,VP0);if(!MENU){drawLake3(S);drawAngler3();drawRod3()}}catch(e){if(!G3.err){G3.err=1;console.warn('3D 물고기·찌',e)}}
     for(const l of [0,1,2,3])gl.disableVertexAttribArray(l)}
   /* 등대 불빛 자리(2D 빔 그리기용) */
   function lh(){if(!lamp)return null;const q=proj(lamp[0],lamp[1],lamp[2]);return[Math.round(q[0]),Math.round(q[1])]}
@@ -3944,7 +3998,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     o.globalCompositeOperation='copy';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='multiply';o.fillStyle=tint;o.fillRect(0,0,w,h);o.globalCompositeOperation='destination-in';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='source-over';
     c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.drawImage(oc,0,0);c.restore()}
   init();
-  const api={on,draw,lh,tint2d,mode,pier:()=>G3P==='pier',fk:()=>G3P,canvas:cv3,angler:null,people:[]};return api})();
+  const api={on,draw,lh,tint2d,mode,pier:()=>G3P==='pier',fk:()=>G3P,canvas:cv3,angler:null,people:[],rod:null,lake:null,menuOK:false,cap,drawMenu};return api})();
 
 $('tg3d')&&$('tg3d').addEventListener('click',()=>{const m=G3.mode();save.g3=(m+1)%3;store();renderSet();sfx.click&&sfx.click()});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const pz=gamePaused()&&!(st==='idle'||st==='result');if(pz)holding=false;else{T+=dt;update(dt)}if(gl){syncWorld();render()}hud();requestAnimationFrame(loop)}
@@ -4008,11 +4062,11 @@ function drawLakeAngler(c,w,h,t,bq,showB){const k=Math.max(2,Math.min(Math.round
   const bob=happy?-Math.round(Math.abs(Math.sin(T*6))*k*2):(Math.sin(T*2.2)>.6?-1:0);
   const y0=feet-H+k*4+bob;ANG_BASE=[x0+22*k,y0+27*k];
   // 의자(캐릭터 뒤)
-  const sy=y0+27*k;px(c,x0+4*k,sy,22*k,2*k,'#4fc0b0');px(c,x0+4*k,sy+2*k,22*k,k,'#2a8a80');px(c,x0+5*k,sy+3*k,k,feet-sy-2*k,'#2a8a80');px(c,x0+24*k,sy+3*k,k,feet-sy-2*k,'#2a8a80');
+  const sy=y0+27*k,L3=G3B&&c===ctx;if(L3)G3.lake={x0,y0,W,H,k,sy,feet};else{px(c,x0+4*k,sy,22*k,2*k,'#4fc0b0');px(c,x0+4*k,sy+2*k,22*k,k,'#2a8a80');px(c,x0+5*k,sy+3*k,k,feet-sy-2*k,'#2a8a80');px(c,x0+24*k,sy+3*k,k,feet-sy-2*k,'#2a8a80')}
   // 펫 고양이(의자 왼쪽)
-  if(petActive()){const ci=angSpr(petKey()),ck=Math.max(1,k-1);c.drawImage(ci,x0-ci.width*ck+k,feet-ci.height*ck+k,ci.width*ck,ci.height*ck)}
+  if(petActive()){const ci=angSpr(petKey()),ck=Math.max(1,k-1);if(L3)G3.people.push({sp:ci,x:x0-ci.width*ck+k,y:feet-ci.height*ck+k,W:ci.width*ck,H:ci.height*ck,d:.9});else c.drawImage(ci,x0-ci.width*ck+k,feet-ci.height*ck+k,ci.width*ck,ci.height*ck)}
   // 캐릭터(정면)
-  c.drawImage(im,x0,y0,W,H);
+  if(L3)G3.people.push({sp:im,x:x0,y:y0,W,H,d:.88,front:1});else c.drawImage(im,x0,y0,W,H);
   if(sad){px(c,x0+12*k,y0+16*k,6*k,k,'rgba(40,60,90,.35)')}
   // 짧은 견짓대: 오른손(화면 오른쪽) → 구멍 위
   const bite=st==='bite',fight=st==='fight';let hand=[x0+24*k,y0+25*k];
@@ -4184,7 +4238,7 @@ function smeltChip(){const e=$('smeltChip');if(!e)return;const on=SPOT().lake;e.
 {const rs=renderSide;renderSide=function(){rs.apply(this,arguments);try{smeltChip()}catch(e){}}}
 setInterval(()=>{if(save.spot==='lake'&&!SMELT_ON()&&(st==='idle'||st==='result')){save.spot='pier';store();renderSide();toast('❄ 강원 얼음 빙어 마당이 끝났어요. 내년 겨울에 다시 만나요!',3200)}},60e3);
 /* 얼음 호수 그리기: 구멍 · 텐트 · 얼음 밑 창 */
-function drawLake(c,w,h,t){
+function drawLake(c,w,h,t){if(G3A&&c===ctx)return;
   // 금 간 얼음 무늬
   c.fillStyle='rgba(150,190,215,.55)';for(const[x0,z0,x1,z1]of[[-3,-2,-1,-4],[2.5,-1.5,4,-3.5],[-1.5,-1.2,-3.5,-1.8],[3,-4,1.6,-5.2]]){for(let k=0;k<=20;k++){const q=proj(x0+(x1-x0)*k/20,0,z0+(z1-z0)*k/20);c.fillRect(Math.round(q[0]),Math.round(q[1]),1,1)}}
   // 멀리 텐트 3개
