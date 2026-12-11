@@ -780,10 +780,16 @@ button,button:active,[role=button],.chip,.regChip,.rbtn,.evtChip,.evtRkBtn,.mbtn
     <div class="sheet-head"><h2>🛒 상점</h2><button id="shopClose" class="ghost" type="button">닫기</button></div>
     <div class="wallet"><span>⭐ 점수 <b id="shopPts2">0</b></span><span>🪙 코인 <b id="shopCoins2">0</b></span></div>
     <button type="button" class="toInv" id="shopToInv"><span>🎒</span><b>낚시대 · 옷 · 펫은 <u>내 장비</u>에서</b><small>가진 것과 열 수 있는 것을 한눈에</small></button>
-    <h2>미끼·채비 <small class="dexcount">떡밥도 여기서 · 보유 코인 <b id="shopCoins">0</b></small></h2>
+    <h2>미끼·떡밥 <small class="dexcount">떡밥도 여기서 · 보유 코인 <b id="shopCoins">0</b></small></h2>
     <div class="items" id="baitShop"></div>
     <h2>아이템 · 꾸미기 <small class="dexcount">컵라면 · 낚시 의자 · 선글라스</small></h2>
     <div class="items" id="s2Items"></div>
+    <h2>🧰 채비 <small class="dexcount">릴 · 봉돌 · 낚싯줄 · 뜰채 · 한 번 사면 계속 내 것</small></h2>
+    <p class="tkNow" id="tkNow2"></p>
+    <h3 class="tkH">🎣 릴 <small id="tkReelNote2"></small></h3><div class="shop" id="shReel"></div>
+    <h3 class="tkH">⚫ 봉돌 <small id="tkSinkNote2"></small></h3><div class="shop" id="shSink"></div>
+    <h3 class="tkH">🧵 낚싯줄</h3><div class="shop" id="shLine"></div>
+    <h3 class="tkH">🥅 뜰채</h3><div class="shop" id="shNet"></div>
     <h2 class="adhead">📺 코인 받기</h2>
     <div class="items" id="items"></div>
     <div class="items" id="adShop" hidden></div>
@@ -4233,7 +4239,7 @@ function menuHello(){if(storyIntro())return;if(!attShown&&attNext()>0){attShown=
 setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
 
 /* ---------- 상점·낚시터 아이콘 그리드 + 자세히 보기 ---------- */
-(function(){const GRIDS=['shop','skins','looks','pets','baitShop','s2Items','dex','tkReel','tkSink','tkLine','tkNet']; /* 시즌2: 포인트 목록은 격자 대신 목록 */let cur=null,FWD=false;
+(function(){const GRIDS=['shop','skins','looks','pets','baitShop','s2Items','dex','tkReel','tkSink','tkLine','tkNet','shReel','shSink','shLine','shNet']; /* 시즌2: 포인트 목록은 격자 대신 목록 */let cur=null,FWD=false;
   for(const id of GRIDS){const el=$(id);if(el)el.classList.add('gridv')}
   const fmt=n=>n.toLocaleString('ko-KR');
   function tags(){
@@ -4293,7 +4299,7 @@ function openInv(t){if(t)INV_T=t;try{__tileClose()}catch(e){}renderSide();$('inv
 hudMeDraw();
 
 /* ---------- v11.5 채비 화면 ---------- */
-const TK_EL={reel:'tkReel',sink:'tkSink',line:'tkLine',net:'tkNet'};
+const TK_EL={reel:'tkReel',sink:'tkSink',line:'tkLine',net:'tkNet'},TK_EL2={reel:'shReel',sink:'shSink',line:'shLine',net:'shNet'};
 
 /* 채비 도트 그림 (24×24 → 캔버스 48) */
 function tkPix(cv,g,it){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const u=cv.width/24;
@@ -4318,19 +4324,19 @@ function tkPix(cv,g,it){const x=cv.getContext('2d');x.imageSmoothingEnabled=fals
     const L=it.id==='nt_l',r=L?7:5,cx=L?9:10,cy=L?9:10;R(O,cx-r,cy-r,r*2,r*2);R('#cfe8f0',cx-r+1,cy-r+1,r*2-2,r*2-2);for(let i=-r+2;i<r-1;i+=2){R('#5a7a8a',cx+i,cy-r+1,1,r*2-2);R('#5a7a8a',cx-r+1,cy+i,r*2-2,1)}
     R(O,cx+r-2,cy+r-2,3,3);for(let i=0;i<(L?8:6);i++)R('#8a5a30',cx+r+i,cy+r+i,2,2)}}
 function renderTackle(){const R=curRod(),fmt=n=>n.toLocaleString('ko-KR');if(!$('tkReel'))return;
-  for(const g in TK){const el=$(TK_EL[g]);
+  for(const g in TK){const el=$(TK_EL[g]),el2=$(TK_EL2[g]);
     el.innerHTML=TK[g].map(it=>{const cur=tkEq(g),own=tkOwn(g,it),on=cur?cur.id===it.id:save.tk.eq[g]===it.id,lock=save.pts<it.need,fit=tkFits(g,it,R);
       const btn=own?`<button type="button" data-tk="eq:${g}:${it.id}" ${on?'disabled':''}>${on?'끼우는 중':'끼우기'}</button>`
         :lock?`<button type="button" disabled>🔒 ${fmt(it.need)}점에 열려요</button>`
         :`<button type="button" class="buy" data-tk="buy:${g}:${it.id}" ${save.coins>=it.price?'':'disabled'}>🪙 ${fmt(it.price)} 코인에 구매</button>`;
       const tag=on?(fit?'끼우는 중':'끼움 · 안 맞는 대'):own?'보유':lock?`🔒 ${fmt(it.need)}점`:`🪙${fmt(it.price)}`;
-      return `<div class="rod${on?' on':''}${lock&&!own?' lock':''}${own&&!fit?' nofit':''}" data-tag="${tag}"><canvas class="tkcv" data-tki="${g}:${it.id}" width="48" height="48"></canvas><b>${it.name}</b><small>${it.desc}</small><p class="tip tkfx">✨ ${it.fx}</p>${!fit?`<p class="tip tkwarn">⚠ 지금 낚싯대(${R.type})에는 안 맞아요${g==='reel'&&tkNoReel(R)?' — 릴 없이 쓰는 대예요':''}</p>`:''}${btn}</div>`}).join('')}
+      return `<div class="rod${on?' on':''}${lock&&!own?' lock':''}${own&&!fit?' nofit':''}" data-tag="${tag}"><canvas class="tkcv" data-tki="${g}:${it.id}" width="48" height="48"></canvas><b>${it.name}</b><small>${it.desc}</small><p class="tip tkfx">✨ ${it.fx}</p>${!fit?`<p class="tip tkwarn">⚠ 지금 낚싯대(${R.type})에는 안 맞아요${g==='reel'&&tkNoReel(R)?' — 릴 없이 쓰는 대예요':''}</p>`:''}${btn}</div>`}).join('');if(el2)el2.innerHTML=el.innerHTML}
   for(const cv of document.querySelectorAll('canvas[data-tki]')){const[g,id]=cv.dataset.tki.split(':');tkPix(cv,g,TK[g].find(t=>t.id===id))}
   const n=Object.keys(TK).reduce((a,g)=>a+TK[g].filter(it=>tkOwn(g,it)).length,0),tot=Object.keys(TK).reduce((a,g)=>a+TK[g].length,0);
   $('tkN').textContent=`${n} / ${tot} 보유`;
-  $('tkNow').innerHTML=`지금 채비: <b>${R.name}</b> · ${tkLabel()}`;
+  $('tkNow').innerHTML=`지금 채비: <b>${R.name}</b> · ${tkLabel()}`;if($('tkNow2'))$('tkNow2').innerHTML=$('tkNow').innerHTML;
   $('tkReelNote').textContent=tkNoReel(R)?'(지금 낚싯대는 릴 없이 써요)':'';
-  $('tkSinkNote').textContent=tkLureNow()?'(루어를 쓰는 중이라 봉돌은 안 써요)':''}
+  $('tkSinkNote').textContent=tkLureNow()?'(루어를 쓰는 중이라 봉돌은 안 써요)':'';if($('tkReelNote2')){$('tkReelNote2').textContent=$('tkReelNote').textContent;$('tkSinkNote2').textContent=$('tkSinkNote').textContent}}
 function tkSet(g,it){save.tk.eq[g]=it.id;if(tkFits(g,it)){if(!save.tk.by)save.tk.by={};save.tk.by[curRod().fx+':'+g]=it.id}}
 function tkChipPaint(){const c=$('tkChip');if(c)c.textContent='🧰 '+tkLabel()}
 function tkClick(e){const b=e.target.closest('button[data-tk]');if(!b||b.disabled)return;const[a,g,id]=b.dataset.tk.split(':'),it=TK[g]&&TK[g].find(x=>x.id===id);if(!it)return;
@@ -4339,7 +4345,7 @@ function tkClick(e){const b=e.target.closest('button[data-tk]');if(!b||b.disable
     toast(`${it.ico} ${eulN(it.name)} 샀어요! 바로 끼웠어요${tkFits(g,it)?'':' (지금 낚싯대엔 안 맞아요)'}`,2400)}
   else if(a==='eq'){if(!tkOwn(g,it))return;tkSet(g,it);store();sfx.click&&sfx.click();toast(`${it.ico} ${eulN(it.name)} 끼웠어요${tkFits(g,it)?'':' — 지금 낚싯대엔 안 맞아서 기본 채비로 낚아요'}`,2200)}
   renderSide()}
-for(const g in TK_EL){const el=$(TK_EL[g]);if(el)el.addEventListener('click',tkClick)}
+for(const g in TK_EL){for(const id of[TK_EL[g],TK_EL2[g]]){const el=$(id);if(el)el.addEventListener('click',tkClick)}}
 $('tkChip').addEventListener('click',()=>{sfx.click&&sfx.click();openInv('tackle')});
 {const rs=renderSide;renderSide=function(){rs.apply(this,arguments);try{renderTackle()}catch(e){}try{tkChipPaint()}catch(e){}}}
 $('invSlots').addEventListener('click',e=>{const b=e.target.closest('button[data-it]');if(!b)return;INV_T=b.dataset.it;sfx.click&&sfx.click();invDraw()});
