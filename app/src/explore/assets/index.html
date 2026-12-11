@@ -710,6 +710,7 @@ button,button:active,[role=button],.chip,.regChip,.rbtn,.evtChip,.evtRkBtn,.mbtn
 .waterTabs{display:flex;gap:6px;margin:0 0 8px}.waterTabs button{flex:1;padding:8px 6px;border:3px solid #1a1420;border-radius:10px;background:#fff;font:17px Jua,sans-serif;color:#1a1420}.waterTabs button.on{background:#ffd23f}.waterTabs button[data-water=fresh].on{background:#9be07a}
 .law.inv{background:#fff1e0;border-color:#c0581a}
 .evtPop{border:2px solid #1b2230;border-radius:10px;background:#fff4d6;padding:10px;margin:0 0 10px;font:13px 'Gowun Dodum',sans-serif;color:#1b2230;line-height:1.45}.evtPop.soon{background:#e9f1ff}.evtPop>b{font:17px Jua,sans-serif}.evtPop small{color:#c2571a;font-weight:700}.evtPop p{margin:4px 0}.evtGo{margin-top:4px;padding:6px 12px;border:2px solid #1b2230;border-radius:8px;background:#ffd23f;font:14px Jua,sans-serif;color:#1b2230}
+.room.cur{position:relative;margin-top:16px}.room .here{position:absolute;left:8px;top:-12px;white-space:nowrap;margin:0;padding:2px 8px;font:12px Jua,sans-serif;color:#fff;background:#e8473a;border:2px solid #1b1f2b;line-height:1.2}
 </style>
 </head>
 <body class="fs">
@@ -2595,7 +2596,7 @@ function renderSpotList(){const el=$('spotList');if(!el)return;const night=isNig
   const rows=list.map(p=>{const here=cur&&cur.id===p.id,closedNow=p.type==='ika'&&!night,iceShut=p.ice&&!evtOn(iceE);
     const best=Object.keys(p.mul||{}).map(id=>(FISH.find(f=>f.id===id)||{}).name).filter(Boolean).join(' · ');
     const btn=iceShut?`<button type="button" class="rbtn" disabled>${iceE.from[0]}/${iceE.from[1]} 오픈</button>`:closedNow?`<button type="button" class="rbtn" disabled>밤에만</button>`:here?`<button type="button" class="rbtn on" data-gopoint="${p.id}">낚시하기</button>`:`<button type="button" class="rbtn" data-gopoint="${p.id}">입장</button>`;
-    return`<div class="room${here?' cur':''}"><div class="rico">${ROOM_ICO[p.type]||'🎣'}</div><div class="rtx"><b>${p.name}</b><small class="rtag t_${p.type}">${p.tag||TYPE_NAME[p.type]}</small>${here?'<small class="here">지금 여기</small>':''}
+    return`<div class="room${here?' cur':''}">${here?'<small class="here">📍 지금 여기</small>':''}<div class="rico">${ROOM_ICO[p.type]||'🎣'}</div><div class="rtx"><b>${p.name}</b><small class="rtag t_${p.type}">${p.tag||TYPE_NAME[p.type]}</small>
       <p>${p.sub}</p><p class="rfish">🐟 ${best}</p></div><div class="rside"><span class="rcnt" data-rcnt="${p.id}">👥 …</span>${btn}</div></div>`}).join('');
   const cl=closedNow(reg);el.innerHTML=chips+(()=>{try{return evtBarHtml(reg)}catch(e){return''}})()+`<h3 class="ptHead">${(WX_REGIONS.find(r=>r.id===reg)||{}).full||regionName(reg)} 낚시 포인트 <small>${list.length}곳 · 방마다 8명</small></h3>`+(()=>{try{fetchSst(reg);const T=seaTemp(reg),pk=seasonPicks(reg).slice(0,5);return `<p class="ecoBar">🌡️ ${T.fresh?'물 온도':'바다 수온'} <b>${T.t}℃</b>${T.real?'':' <small>(평년값)</small>'}${pk.length?` · ${kstMon()}월 제철: <b>${pk.join(' · ')}</b>`:''}</p>`}catch(e){return''}})()+(cl.length?`<p class="lawBar">🚫 지금 금어기: <b>${cl.join(' · ')}</b> — 잡히면 놓아줘야 해요</p>`:'')+rows;
   roomCountsPaint();Promise.all(list.map(p=>roomCount(p.id))).then(roomCountsPaint).catch(()=>{})}
