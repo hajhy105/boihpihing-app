@@ -2066,7 +2066,7 @@ function drawSpotLights(c,w,h,t){const s=SPOT();if(s.boat!=='ika')return;const n
   pline(c,0,wy-u(6),w,wy,'#2b2f36');for(let x=u(10),i=0;x<w;x+=u(22),i++){const y=Math.round(wy-u(6)+(u(6)*x/w))+u(2);px(c,x-u(2),y,u(5),u(6),'#fffbe0');px(c,x-u(1),y+u(6),u(3),u(1),'#d9d2b0');
     c.fillStyle='rgba(255,250,210,.18)';c.fillRect(x-u(6),y-u(4),u(13),u(14))}}
 function drawFrame(c,w,h,t,menu){
-  c.imageSmoothingEnabled=false;TD=tod();let bobGlow=null;G3A=!menu&&c===ctx&&!!G3&&G3.on();
+  c.imageSmoothingEnabled=false;TD=tod();let bobGlow=null;G3A=!menu&&c===ctx&&!!G3&&G3.on();G3B=G3A&&!xray;
   const SPv=menu?SPOTS[0]:SPOT(),bobY=SPv.boat?Math.round(Math.sin(t*1.25)*u(SPv.boat==='ship'?3:2)):0;if(bobY){if(!G3A){c.fillStyle=PAL.sky[0];c.fillRect(0,0,w,h)}c.save();c.translate(0,bobY)}
   drawWorld(c,w,h,t);
   const XR=!menu&&xray;
@@ -2077,7 +2077,7 @@ function drawFrame(c,w,h,t,menu){
   // chum cloud
   if(!menu&&(save.chumArmed||(chumUsed&&st!=='idle'&&st!=='result'))){const q=proj(1.1,0,-2.8),r=q[2]*1.6;for(let i=0;i<60;i++){const a=i*2.4+t*.25,rr=(i%10)/10*r;px(c,q[0]+Math.cos(a)*rr*1.4,q[1]+Math.sin(a)*rr*.35,2,1,'rgba(122,79,38,.35)')}}
   // swimming shadows
-  for(const o of sea)if(o.k==='swim'&&!SPv.lake){const q=proj(o.x,-.2,o.z);if(q[1]<=yH)continue;c.globalAlpha=XR?1:.45;drawSprite(c,(XR?fishSprite:fishShadow)(o.f,o.L*q[2]),q[0],q[1]+Math.sin(T*2+o.t),o.dir<0,0);c.globalAlpha=1}
+  for(const o of sea)if(o.k==='swim'&&!SPv.lake&&!G3B){const q=proj(o.x,-.2,o.z);if(q[1]<=yH)continue;c.globalAlpha=XR?1:.45;drawSprite(c,(XR?fishSprite:fishShadow)(o.f,o.L*q[2]),q[0],q[1]+Math.sin(T*2+o.t),o.dir<0,0);c.globalAlpha=1}
   // ripples (perspective ellipses)
   for(const r of ripples){const q=proj(r.x,0,r.z),rx=r.r*r.s*q[2],ry=Math.max(1,rx*.28);c.fillStyle=`rgba(255,255,255,${Math.max(0,r.a)})`;
     for(let i=0;i<24;i++){const a=i/24*Math.PI*2;c.fillRect(Math.round(q[0]+Math.cos(a)*rx),Math.round(q[1]+Math.sin(a)*ry),1,1)}}
@@ -2089,12 +2089,12 @@ function drawFrame(c,w,h,t,menu){
     drawSprite(c,fishSprite(fish,L*q[2]),q[0]+(st==='fight'?Math.sin(T*(run>0?10:4))*q[2]*.1:0),q[1],st==='wait'?!tg[3]:false,st==='fight'?Math.sin(T*(run>0?14:6))*.25:0);
     if(st==='wait'||st==='bite'){const s=PXS,tt=tier(fish);xtag.innerHTML=`<b style="color:${tt[1]}">●</b> ${esc(fish.name)} <b style="color:#9fe7f2">${tt[0]}</b>`;xtag.style.transform=`translate(${q[0]*s}px,${(q[1]-L*q[2]*.45)*s}px) translate(-50%,-115%)`;xtag.hidden=false}else xtag.hidden=true}
   else if(xtag&&!xtag.hidden)xtag.hidden=true;
-  if(!XR&&!menu&&!SPv.lake&&fish&&(st==='bite'||st==='fight'||(st==='wait'&&nib>0))){const L=Math.min(1.6,.35+fw*.07)*sc,wq=proj(b[0]+.35,-.3,b[2]-.25);
+  if(!G3B&&!XR&&!menu&&!SPv.lake&&fish&&(st==='bite'||st==='fight'||(st==='wait'&&nib>0))){const L=Math.min(1.6,.35+fw*.07)*sc,wq=proj(b[0]+.35,-.3,b[2]-.25);
     c.globalAlpha=st==='wait'?.3:.6;drawSprite(c,fishShadow(fish,L),wq[0]+(st==='fight'?Math.sin(T*(run>0?16:7))*sc*.05:0),wq[1],st==='fight'&&FM.face<0,st==='fight'?Math.max(-.5,Math.min(.5,FM.vx*.12))+Math.sin(T*(run>0?18:8))*.12:0);c.globalAlpha=1;
     if(st==='fight'&&run>0&&Math.sin(T*5)>.6){const sp=fishSprite(fish,L);drawSprite(c,sp,wq[0],bq[1]-sp.height*.4,FM.face<0,Math.sin(T*9)*.4)}}
   if(!menu&&fish&&fish.kind==='squid'&&st==='fight'&&run>0){const iq=proj(b[0]+.3,-.35,b[2]-.2),r=iq[2]*.35;for(let i=0;i<26;i++){const a=i*2.39+T*.6,rr=r*((i%7)/7);px(c,iq[0]+Math.cos(a)*rr*1.3,iq[1]+Math.sin(a)*rr*.5,2,2,'rgba(16,14,22,.55)')}}
   // jumping fish
-  for(const o of sea)if(o.k==='jump'){const p=Math.min(1,o.t/o.dur),q=proj(o.x+o.dir*1.2*p,Math.sin(Math.PI*p)*o.h,o.z);drawSprite(c,fishSprite(o.f,o.L*q[2]),q[0],q[1],o.dir<0,-Math.cos(Math.PI*p)*o.dir*.9)}
+  for(const o of sea)if(o.k==='jump'&&!G3B){const p=Math.min(1,o.t/o.dur),q=proj(o.x+o.dir*1.2*p,Math.sin(Math.PI*p)*o.h,o.z);drawSprite(c,fishSprite(o.f,o.L*q[2]),q[0],q[1],o.dir<0,-Math.cos(Math.PI*p)*o.dir*.9)}
   // splash drops
   c.fillStyle=PAL.white;for(const d of drops){if(d.a<=0)continue;const q=proj(d.x,d.y,d.z),s=q[2]>40?2:1;c.fillRect(Math.round(q[0]),Math.round(q[1]),s,s)}
   // chum particles
@@ -2131,17 +2131,17 @@ function drawFrame(c,w,h,t,menu){
   else{drawSharkFin(c);try{drawChannelPeople(c,w,h)}catch(e){}drawAnglerBody(c,w,h,hand);drawRodPx(c,hand,ctrl,tip,R,T,st==='fight'&&holding,false,true);drawAnglerArms(c,hand,qb(hand,ctrl,tip,.07))}
   // bobber
   if(showB&&!SPv.lake){const s=Math.max(1,Math.min(Math.round(sc*.09),Math.round(proj(1.2,0,.9)[2]*.09))),x=Math.round(bq[0]),y=Math.round(bq[1]);
-    if(st==='cast'&&!menu){px(c,x-s,y-s*2,s*2,s*2,PAL.red);px(c,x-s,y,s*2,s,PAL.white)}
+    if(st==='cast'&&!menu){if(!G3B){px(c,x-s,y-s*2,s*2,s*2,PAL.red);px(c,x-s,y,s*2,s,PAL.white)}}
     else if(!menu&&SPv.fresh&&bait().lure){bobGlow=null;if(st==='wait'){const k=Math.max(1,s);px(c,x-k*3,y+k,k*2,1,'rgba(235,248,250,.8)');px(c,x+k,y+k,k*2,1,'rgba(235,248,250,.8)');px(c,x-k*4,y+k*2,k*2,1,'rgba(235,248,250,.5)');px(c,x+k*2,y+k*2,k*2,1,'rgba(235,248,250,.5)');px(c,x-1,y,2,2,'#c0c8cc')}else if(st==='bite')px(c,x-s*2,y+1,s*4+1,1,PAL.white)}
-    else if(!menu&&SPv.fresh){/* 민물 붕어찌: 가늘고 긴 찌톱 마디, 밤엔 케미 불빛 */const wy=Math.round(proj(b[0],wave(b[0],b[2],T),b[2])[1]),tp=y-s*6,nt=isNight();bobGlow=nt?[x,tp,s]:null;const sg=['#ff3a2a','#ffd23f','#2fbf6a','#ff3a2a','#ffd23f','#2fbf6a','#ff7a2a','#ff7a2a'];
+    else if(!menu&&SPv.fresh){/* 민물 붕어찌: 가늘고 긴 찌톱 마디, 밤엔 케미 불빛 */const wy=Math.round(proj(b[0],wave(b[0],b[2],T),b[2])[1]),tp=y-s*6,nt=isNight();bobGlow=nt?[x,tp,s]:null;if(!G3B){const sg=['#ff3a2a','#ffd23f','#2fbf6a','#ff3a2a','#ffd23f','#2fbf6a','#ff7a2a','#ff7a2a'];
       for(let yy=tp;yy<wy;yy++){const i=Math.floor((yy-tp)/Math.max(1,s)),col=sg[Math.min(sg.length-1,i)];px(c,x,yy,Math.max(1,Math.round(s*.6)),1,col)}
       if(wy-tp>s*7)px(c,x-1,wy-Math.round(s*1.5),Math.max(1,Math.round(s*.6))+2,Math.round(s*1.5),'#e8762a');
       if(nt){px(c,x-1,tp-1,Math.max(1,Math.round(s*.6))+2,s+1,'#c8ff6a');px(c,x-2,tp-2,Math.max(1,Math.round(s*.6))+4,1,'rgba(200,255,106,.45)')}
-      px(c,x-s,wy,s*2+1,1,'rgba(255,255,255,.75)');if(st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,wy+1,s*2+5,1,PAL.white)}
-    else{bobGlow=[x,y,s];px(c,x,y-s*4,1,s*2,PAL.yel);px(c,x-s,y-s*2,s*2+1,s*2,PAL.red);px(c,x-s,y,s*2+1,1,'rgba(255,255,255,.8)');if(!menu&&st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,y+1,s*2+5,1,PAL.white)}}
+      px(c,x-s,wy,s*2+1,1,'rgba(255,255,255,.75)');if(st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,wy+1,s*2+5,1,PAL.white)}}
+    else{bobGlow=[x,y,s];if(!G3B){px(c,x,y-s*4,1,s*2,PAL.yel);px(c,x-s,y-s*2,s*2+1,s*2,PAL.red);px(c,x-s,y,s*2+1,1,'rgba(255,255,255,.8)');if(!menu&&st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,y+1,s*2+5,1,PAL.white)}}}
   // caught fish flying toward the viewer
   for(const o of sea)if(o.k==='release')drawRelease(c,w,h,o);
-  for(const o of sea)if(o.k==='catch'){const p=Math.min(1,o.t/o.dur),q=proj(lerp(o.x,1.2,p),Math.sin(Math.PI*p)*1.8+p*1.2,lerp(o.z,2.2,p));drawSprite(c,fishSprite(o.f,Math.min(w*.6,o.L*q[2])),q[0],q[1],false,Math.sin(p*12)*.3)}
+  for(const o of sea)if(o.k==='catch'&&!G3B){const p=Math.min(1,o.t/o.dur),q=proj(lerp(o.x,1.2,p),Math.sin(Math.PI*p)*1.8+p*1.2,lerp(o.z,2.2,p));drawSprite(c,fishSprite(o.f,Math.min(w*.6,o.L*q[2])),q[0],q[1],false,Math.sin(p*12)*.3)}
   // aim marker on the water
   drawWeatherFront(c,w,h,t);
   applyTOD(c,w,h,t,TD,bobGlow);
@@ -3628,7 +3628,7 @@ const gamePaused=()=>!$('evtModal').hidden||!$('travel').hidden||!$('dexScreen')
    2D 게임의 proj()와 똑같은 카메라(눈 EYE, 수평선 yH, 초점 FX·FY)를 행렬로 만들어,
    3D 캔버스(#gl3)를 2D 캔버스(#cv) 아래에 깔고 그 위 2D 캐릭터·찌·물고기가 정확히 겹치게 한다.
    save.g3: 0 꺼짐 · 1 선명 · 2 도트풍 (기본 1) */
-var G3A=false;
+var G3A=false,G3B=false;
 var G3=(function(){
   const stageEl=$('stage');let cv3=$('gl3');
   if(!cv3){cv3=document.createElement('canvas');cv3.id='gl3';cv3.setAttribute('aria-hidden','true');stageEl.insertBefore(cv3,$('cv'))}
@@ -3653,7 +3653,7 @@ vec3 skyCol(vec3 d,bool cl){float hl=max(length(d.xz),1e-3),e=d.y/hl;
  if(cl&&d.y>0.){vec2 q=d.xz/(d.y+.06)*.9+vec2(uTime*.012,uTime*.004);float n=fbm(q*1.3);float m=smoothstep(.52-uCloud*.25,.78,n)*smoothstep(0.,.12,e);
   vec3 cc=mix(vec3(.80,.86,.93),vec3(1.,.99,.97),smoothstep(.5,.85,fbm(q*1.3+vec2(.25,.4))));c=mix(c,cc,m*.92);}
  return c;}`;
-  let PS=null,PL=null,PW3=null,ok=false,triB=null,seaM=null,scene=null,sceneKey='';
+  let PS=null,PL=null,PW3=null,PF=null,ok=false,triB=null,seaM=null,scene=null,sceneKey='';
   function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
   function prog(vs,fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));const u={},a={};
@@ -3684,8 +3684,8 @@ void main(){float t=uTime;vec2 p=vW.xz;if(uFlow>.5)p.x-=t*.9;
  float hz=smoothstep(40.,320.,dist);c=mix(c,uFar,hz*.85);
  gl_FragColor=vec4(c*uTint,1.);}`);
     /* 육지·방파제: 정점 색 + 재질(1 콘크리트, 2 바위·숲, 3 빛남) */
-    PL=prog(`attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;uniform mat4 uVP;varying vec3 vW;varying vec3 vN;varying vec4 vC;
-void main(){vW=aP;vN=aN;vC=aC;gl_Position=uVP*vec4(aP,1.);}`,
+    PL=prog(`attribute vec3 aP;attribute vec3 aN;attribute vec4 aC;uniform mat4 uVP;uniform mat4 uM;varying vec3 vW;varying vec3 vN;varying vec4 vC;
+void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vC=aC;gl_Position=uVP*w;}`,
       HEAD+SKYF+`varying vec3 vW;varying vec3 vN;varying vec4 vC;uniform vec3 uEye;uniform vec3 uTint;uniform vec3 uHaze;uniform float uBlink;
 float vn3(vec3 p){return vn(p.xz+p.y*1.7);}
 void main(){vec3 n=normalize(vN);vec3 b=vC.rgb;float m=vC.a;
@@ -3696,6 +3696,12 @@ void main(){vec3 n=normalize(vN);vec3 b=vC.rgb;float m=vC.a;
  vec3 c=b*(amb*.75+vec3(1.,.95,.85)*.62*d);
  float dist=length(vW-uEye);c=mix(c,uHaze,smoothstep(8.,260.,dist)*.78);
  gl_FragColor=vec4(c*uTint,1.);}`);
+    PF=prog(`attribute vec3 aP;attribute vec3 aN;attribute vec2 aU;uniform mat4 uVP;uniform mat4 uM;uniform float uWig;varying vec2 vU;varying vec3 vN;varying vec3 vW;
+void main(){vec3 p=aP;float k=.5-p.x;p.z+=uWig*k*k*.32;vec4 w=uM*vec4(p,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vU=aU;gl_Position=uVP*w;}`,
+      HEAD+`varying vec2 vU;varying vec3 vN;varying vec3 vW;uniform sampler2D uT;uniform vec3 uTint;uniform vec3 uEye;uniform vec3 uDeep;uniform float uUnder;uniform float uAlpha;
+void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 V=normalize(uEye-vW);if(dot(n,V)<0.)n=-n;
+ vec3 L=normalize(vec3(.45,.8,.4));float d=max(dot(n,L),0.);vec3 c=t.rgb*(.55+.62*d)+vec3(1.,.97,.9)*pow(max(dot(n,normalize(L+V)),0.),40.)*.35*(1.-uUnder);
+ c=mix(c,uDeep*.9,uUnder*.6);gl_FragColor=vec4(c*uTint,uAlpha);}`);
     triB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,triB);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     /* 바다 격자 */
     const R=140,C=72,P=[],I=[];
@@ -3769,6 +3775,66 @@ void main(){vec3 n=normalize(vN);vec3 b=vC.rgb;float m=vC.a;
       put(B,BOX,...TR(cw,ch,cw*.55,cx,top+ch/2,cz),h2(PAL.white),0);put(B,BOX,...TR(cw*1.02,ch*.25,cw*.57,cx,top+ch*.95,cz),h2('#2f6fb0'),0)}
     const g={P:buf(new Float32Array(B.P)),N:buf(new Float32Array(B.N)),C:buf(new Float32Array(B.C)),I:ibuf(B.I),n:B.I.length,big:B.P.length/3>65000};return g}
 
+
+  /* ---------- 어종 그림 윤곽을 부풀린 입체 물고기 (어종마다 한 번 만들어 둠) ---------- */
+  const fishM={};
+  function fishModel(f){if(!f)return null;const id=f.id+'|'+(f.kind||'');if(fishM[id]!==undefined)return fishM[id];
+    try{const len=120,w=len+8,h=Math.max(12,Math.round(len*Math.max(.32,f.h||.35)*1.25)+10),o=document.createElement('canvas');o.width=w;o.height=h;const c=o.getContext('2d');
+      drawFish(c,w*.53,h*.5,len*.98,f,false);const im=c.getImageData(0,0,w,h).data,A=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&im[(y*w+x)*4+3]>110;
+      const g=3,nx=Math.ceil(w/g)+1,ny=Math.ceil(h/g)+1,inn=new Uint8Array(nx*ny),D=new Float32Array(nx*ny).fill(1e9);let any=0;
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let k=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(A(i*g+dx,j*g+dy))k++;if(k>=5){inn[j*nx+i]=1;any++}}
+      if(!any)return fishM[id]=null;
+      /* 가장자리에서 떨어진 거리(격자 칸) */
+      const q=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;if(!inn[k]){D[k]=0;q.push(k)}}
+      for(let h0=0;h0<q.length;h0++){const k=q[h0],i=k%nx,j=(k-i)/nx;for(const [dx,dy,cst] of [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.41],[-1,1,1.41],[1,-1,1.41],[-1,-1,1.41]]){const a=i+dx,b=j+dy;if(a<0||b<0||a>=nx||b>=ny)continue;const kk=b*nx+a;if(D[kk]>D[k]+cst){D[kk]=D[k]+cst;q.push(kk)}}}
+      let Dm=1;for(let k=0;k<D.length;k++)if(inn[k])Dm=Math.max(Dm,D[k]);
+      const th=new Float32Array(nx*ny),use=new Uint8Array(nx*ny),half=h*.2;
+      for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;if(inn[k])th[k]=Math.max(.6,half*Math.sqrt(Math.min(D[k],Dm)/Dm));
+        let near=inn[k];for(let dy=-1;dy<=1&&!near;dy++)for(let dx=-1;dx<=1;dx++){const a=i+dx,b=j+dy;if(a>=0&&b>=0&&a<nx&&b<ny&&inn[b*nx+a]){near=1;break}}use[k]=near}
+      const P=[],N=[],UV=[],I=[],idx=new Int32Array(nx*ny*2).fill(-1),cx=w*.53,cy=h*.5;
+      for(const side of [1,-1])for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;if(!use[k])continue;
+        const t=th[k],tx=(th[Math.min(nx-1,i+1)+j*nx]-th[Math.max(0,i-1)+j*nx])/(2*g),ty=(th[i+Math.min(ny-1,j+1)*nx]-th[i+Math.max(0,j-1)*nx])/(2*g);
+        idx[k*2+(side>0?0:1)]=P.length/3;P.push((i*g-cx)/len,-(j*g-cy)/len,side*t/len);const nn=nz([-tx*side*1.4,ty*side*1.4,side]);N.push(nn[0],nn[1],nn[2]);UV.push(Math.min(1,i*g/w),Math.min(1,j*g/h))}
+      for(const sd of [0,1])for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=idx[(j*nx+i)*2+sd],b=idx[(j*nx+i+1)*2+sd],cc=idx[((j+1)*nx+i)*2+sd],d=idx[((j+1)*nx+i+1)*2+sd];
+        if(a<0||b<0||cc<0||d<0)continue;if(sd===0)I.push(a,cc,b,b,cc,d);else I.push(a,b,cc,b,d,cc)}
+      const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,o);
+      for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,mode()===2?gl.NEAREST:gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+      return fishM[id]={p:buf(new Float32Array(P)),nb:buf(new Float32Array(N)),u:buf(new Float32Array(UV)),i:ibuf(I),n:I.length,tex}}catch(e){console.warn('물고기 3D',e);return fishM[id]=null}}
+  function mdl(x,y,z,yaw,rz,sc){const cz=Math.cos(rz),sz=Math.sin(rz),cy=Math.cos(yaw),sy=Math.sin(yaw);
+    return new Float32Array([cz*cy*sc,sz*cy*sc,-sy*sc,0, -sz*sc,cz*sc,0,0, cz*sy*sc,sz*sy*sc,cy*sc,0, x,y,z,1])}
+  let FD=null;
+  function fishBegin(VP,TD,deep){gl.useProgram(PF.p);gl.uniformMatrix4fv(PF.u.uVP,false,VP);gl.uniform3fv(PF.u.uTint,h2(TD.tint));gl.uniform3fv(PF.u.uEye,[EYE.x,EYE.y,EYE.z]);gl.uniform3fv(PF.u.uDeep,deep);gl.uniform1i(PF.u.uT,0);gl.activeTexture(gl.TEXTURE0)}
+  /* face: +1 오른쪽(+x)을 봄, -1 왼쪽 · rot: 2D 그림의 기울기(화면 시계 방향 +) */
+  function fishOne(f,x,y,z,face,rot,L,wig,under){const m=fishModel(f);if(!m)return;
+    gl.uniformMatrix4fv(PF.u.uM,false,mdl(x,y,z,(face<0?Math.PI:0)+face*.28,-rot,L));gl.uniform1f(PF.u.uWig,wig);gl.uniform1f(PF.u.uUnder,under?1:0);gl.uniform1f(PF.u.uAlpha,under?under:1);
+    gl.bindTexture(gl.TEXTURE_2D,m.tex);attr(PF,'aP',m.p,3);attr(PF,'aN',m.nb,3);attr(PF,'aU',m.u,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+  /* ---------- 찌 ---------- */
+  let bobM=null,floatM=null,glowM=null;
+  function mkMesh(fn){const B=Bld();fn(B);return{P:buf(new Float32Array(B.P)),N:buf(new Float32Array(B.N)),C:buf(new Float32Array(B.C)),I:ibuf(B.I),n:B.I.length}}
+  function bobbers(){if(bobM)return;
+    bobM=mkMesh(B=>{put(B,SPH,...TR(1,1.05,1,0,1,0),(x,y)=>y<-.55?h2(PAL.white):h2(PAL.red),0);put(B,gCyl(1.03,1.03,14),...TR(1,.28,1,0,.05,0),h2(PAL.white),0);put(B,gCyl(.16,.2,8),...TR(1,2.1,1,0,1.95,0),h2(PAL.yel),0)});
+    floatM=mkMesh(B=>{const sg=['#ff3a2a','#ffd23f','#2fbf6a','#ff3a2a','#ffd23f','#2fbf6a'];for(let i=0;i<6;i++)put(B,gCyl(.3,.3,8),...TR(1,1,1,0,5-i,0),h2(sg[i]),0);
+      put(B,SPH,...TR(.62,.9,.62,0,.6,0),h2('#e8762a'),0);put(B,gCyl(.16,.3,8),...TR(1,.8,1,0,-.7,0),h2('#3a2a1a'),0)});
+    glowM=mkMesh(B=>put(B,SPH,...TR(.45,.55,.45,0,6.2,0),h2('#c8ff6a'),3))}
+  function drawMesh(m,M){gl.uniformMatrix4fv(PL.u.uM,false,M);attr(PL,'aP',m.P,3);attr(PL,'aN',m.N,3);attr(PL,'aC',m.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.I);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+  const I4=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+  function drawBob(S){if(!G3B||S.lake)return;const showB=st==='cast'||st==='wait'||st==='bite'||st==='fight';if(!showB)return;let lure=false;try{lure=!!S.fresh&&!!bait().lure}catch(e){}if(lure)return;
+    bobbers();const b=bobPos(),d=Math.max(.6,EYE.z-b[2]),sc=FY/d,s=Math.max(1,Math.min(Math.round(sc*.09),Math.round(proj(1.2,0,.9)[2]*.09))),un=s*d/FY;
+    if(S.fresh&&st!=='cast'){drawMesh(floatM,mdl(b[0],b[1]-un*1.2,b[2],0,0,un));if(isNight())drawMesh(glowM,mdl(b[0],b[1]-un*1.2,b[2],0,0,un))}
+    else drawMesh(bobM,mdl(b[0],b[1]-un*.35,b[2],T*.3,st==='bite'?Math.sin(T*25)*.15:0,un))}
+  function drawFish3(S,VP,TD,deep){if(!G3B||S.lake)return;fishBegin(VP,TD,deep);
+    /* 물속(반투명) */
+    gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    for(const o of sea)if(o.k==='swim')fishOne(o.f,o.x,-.32,o.z,o.dir,0,o.L*.9,Math.sin(T*6+o.t*3)*.5,.42);
+    const b=bobPos();
+    if(fish&&(st==='bite'||st==='fight'||(st==='wait'&&nib>0))){const L=Math.min(1.6,.35+fw*.07)*.87,fx=b[0]+.35+(st==='fight'?Math.sin(T*(run>0?16:7))*.05:0);
+      const surf=st==='fight'&&run>0&&Math.sin(T*5)>.6;
+      if(!surf)fishOne(fish,fx,-.3,b[2]-.25,st==='fight'&&FM.face<0?-1:1,st==='fight'?Math.max(-.5,Math.min(.5,FM.vx*.12))+Math.sin(T*(run>0?18:8))*.12:0,L,Math.sin(T*(st==='fight'?(run>0?18:9):4))*.7,st==='wait'?.3:.6)}
+    gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);
+    /* 물 밖 */
+    if(fish&&st==='fight'&&run>0&&Math.sin(T*5)>.6){const L=Math.min(1.6,.35+fw*.07)*.87;fishOne(fish,b[0]+.2,b[1]+L*.18,b[2]-.1,FM.face<0?-1:1,Math.sin(T*9)*.4,L,Math.sin(T*20)*.8,0)}
+    for(const o of sea)if(o.k==='jump'){const p=Math.min(1,o.t/o.dur);fishOne(o.f,o.x+o.dir*1.2*p,Math.sin(Math.PI*p)*o.h,o.z,o.dir,-Math.cos(Math.PI*p)*o.dir*.9,o.L*.9,Math.sin(T*14)*.5,0)}
+    for(const o of sea)if(o.k==='catch'){const p=Math.min(1,o.t/o.dur),L=Math.min(o.L,1.2)*.9;fishOne(o.f,lerp(o.x,1.2,p),Math.sin(Math.PI*p)*1.8+p*1.2,lerp(o.z,2.2,p),1,Math.sin(p*12)*.3,L*(.7+p*.3),Math.sin(T*22)*.9,0)}}
   /* 2D proj()와 같은 행렬 (열 우선) */
   function camMat(cy){const n=.25,f=1500,a=2*FX/PW,b=1-2*CX/PW,c=2*FY/PH,d=-(1-2*cy/PH),A=(f+n)/(n-f),Bz=2*f*n/(n-f),ex=EYE.x,ey=EYE.y,ez=EYE.z;
     return new Float32Array([a,0,0,0, 0,c,0,0, b,d,A,-1, -(a*ex+b*ez),-(c*ey+d*ez),-A*ez+Bz,ez])}
@@ -3797,12 +3863,15 @@ void main(){vec3 n=normalize(vN);vec3 b=vC.rgb;float m=vC.a;
     /* 육지 */
     if(scene&&scene.n){gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);
       gl.uniform3fv(PL.u.uHaze,new Float32Array(sky5()[4].map((v,i)=>v*.8+far[i]*.2)));gl.uniform1f(PL.u.uBlink,Math.sin(t*3)>0?1.25:.8);
-      attr(PL,'aP',scene.P,3);attr(PL,'aN',scene.N,3);attr(PL,'aC',scene.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,scene.I);gl.drawElements(gl.TRIANGLES,scene.n,scene.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0)}
+      gl.uniformMatrix4fv(PL.u.uM,false,I4);attr(PL,'aP',scene.P,3);attr(PL,'aN',scene.N,3);attr(PL,'aC',scene.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,scene.I);gl.drawElements(gl.TRIANGLES,scene.n,scene.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0)}
     /* 바다 (얼음 호수는 2D 얼음판이 덮음) */
     gl.useProgram(PW3.p);gl.uniformMatrix4fv(PW3.u.uVP,false,VP);gl.uniform3fv(PW3.u.uEye,eye);setSky(PW3,t,TD,cy);
     gl.uniform1f(PW3.u.uAmp,typeof WXA==='number'?WXA:1);gl.uniform3fv(PW3.u.uDeep,sea[sea.length-1]);gl.uniform3fv(PW3.u.uMid,sea[1]||sea[0]);gl.uniform3fv(PW3.u.uFar,far);
     gl.uniform1f(PW3.u.uCalm,S.calm?1:0);gl.uniform1f(PW3.u.uFlow,S.flow?1:0);
     attr(PW3,'aP',seaM.p,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,seaM.i);gl.drawElements(gl.TRIANGLES,seaM.n,gl.UNSIGNED_SHORT,0);
+    for(const l of [0,1,2,3])gl.disableVertexAttribArray(l);
+    try{drawFish3(S,VP,TD,sea[sea.length-1]);for(const l of [0,1,2,3])gl.disableVertexAttribArray(l);
+      gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);drawBob(S)}catch(e){if(!G3.err){G3.err=1;console.warn('3D 물고기·찌',e)}}
     for(const l of [0,1,2,3])gl.disableVertexAttribArray(l)}
   /* 등대 불빛 자리(2D 빔 그리기용) */
   function lh(){if(!lamp)return null;const q=proj(lamp[0],lamp[1],lamp[2]);return[Math.round(q[0]),Math.round(q[1])]}
