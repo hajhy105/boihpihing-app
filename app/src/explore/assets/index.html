@@ -2019,7 +2019,7 @@ function xTarget(b){ // where the biting fish is under the water
   return[b[0]+.3,-.45,b[2]-.1,false]}
 /* ---------- 낚시터별 앞쪽 풍경 ---------- */
 function drawRocks(c,w,h,t){const base=Math.round(h*.88);let top=h;
-  for(let x=0;x<w;x++){const n=Math.sin(x*.045)*u(5)+Math.sin(x*.13+1.7)*u(3)+Math.sin(x*.31)*u(1.5)+(x<w*.12||x>w*.85?-u(8):0),y=Math.round(base+n);top=Math.min(top,y);
+  if(!(G3A&&G3.fk()==='rock'))for(let x=0;x<w;x++){const n=Math.sin(x*.045)*u(5)+Math.sin(x*.13+1.7)*u(3)+Math.sin(x*.31)*u(1.5)+(x<w*.12||x>w*.85?-u(8):0),y=Math.round(base+n);top=Math.min(top,y);
     px(c,x,y,1,h-y,'#3b3d42');px(c,x,y,1,u(2),'#6a6c72');if((x*7)%13===0)px(c,x,y+u(4)+(x%5),1,1,'#2a2b2f');if((x*11)%17===0)px(c,x,y+u(1),1,1,'#4f7a4a')}
   // foam bursting against the rocks
   for(let i=0;i<26;i++){const ph=(t*.7+i*.137)%1,x=Math.round((i*61.3)%w),y0=Math.round(base+Math.sin(x*.045)*u(5)+Math.sin(x*.13+1.7)*u(3))-u(2);if(ph>.6)continue;
@@ -2056,7 +2056,7 @@ function drawJwa(c,w,h,t){const top=Math.round(h*.9),nt=typeof isNight==='functi
 function drawGravel(c,w,h,t){const top=Math.round(h*.91);px(c,0,top,w,h-top,'#8c887a');px(c,0,top-u(1),w,u(1),'rgba(235,245,245,.7)');
   for(let i=0;i<110;i++){const x=(i*37)%w,y=top+u(1)+((i*53)%Math.max(1,h-top-u(1))),r=1+(i%3)*Math.max(1,Math.round(U/2));px(c,x,y,r+1,r,['#a8a494','#6e6a5e','#b8b4a4','#7c786a'][i%4])}
   return top}
-function drawFore(c,w,h,t){const s=SPOT();if(s.lake)return drawSnowBank(c,w,h,t);if(s.fore==='bank')return drawBank(c,w,h,t);if(s.fore==='jwa')return drawJwa(c,w,h,t);if(s.fore==='gravel')return drawGravel(c,w,h,t);if(s.land==='rock'||s.fore==='rock')return drawRocks(c,w,h,t);if(s.boat)return drawBoatRail(c,w,h,t,s.boat);return drawPier(c,w,h)}
+function drawFore(c,w,h,t){const s=SPOT();if(G3A){const k=G3.fk();if(k==='bank'||k==='jwa')return Math.round(h*.9);if(k==='gravel')return Math.round(h*.91);if(k&&k.startsWith('boat'))return Math.round(h*(s.boat==='ship'?.86:.89))}if(s.lake)return drawSnowBank(c,w,h,t);if(s.fore==='bank')return drawBank(c,w,h,t);if(s.fore==='jwa')return drawJwa(c,w,h,t);if(s.fore==='gravel')return drawGravel(c,w,h,t);if(s.land==='rock'||s.fore==='rock')return drawRocks(c,w,h,t);if(s.boat)return drawBoatRail(c,w,h,t,s.boat);return drawPier(c,w,h)}
 function drawSpotFX(c,w,h,t){const s=SPOT();
   if(s.snow){for(let i=0;i<46;i++){const sp=.3+(i%5)*.08,x=Math.round(((i*53.7+Math.sin(t*.8+i)*12+t*6)%w+w)%w),y=Math.round(((i*97.3+t*sp*h*.18)%h));px(c,x,y,i%7===0?u(2):u(1),i%7===0?u(2):u(1),'rgba(255,255,255,.85)')}}
   if(s.ember){for(let i=0;i<22;i++){const ph=((t*.25+i*.13)%1),x=Math.round(w*.62+Math.sin(i*2.1+t)*w*.3),y=Math.round(yH-ph*yH*.8);px(c,x,y,u(1),u(1),ph<.5?'#ffb04a':'rgba(255,90,40,.7)')}}}
@@ -3711,7 +3711,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     ok=true}catch(e){console.warn('3D 시작 실패',e);ok=false}}
   function buf(d){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b}
   const U32=!!(gl&&gl.getExtension('OES_element_index_uint'));
-  function ibuf(I){const b=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I.length>65000&&U32?new Uint32Array(I):new Uint16Array(I),gl.STATIC_DRAW);return b}
+  function ibuf(I){const b=gl.createBuffer(),big=I.some?I.some(v=>v>65535):false;gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big&&U32?new Uint32Array(I):new Uint16Array(I),gl.STATIC_DRAW);b.big=big&&U32;return b}
 
   /* ---------- 모양 만들기 (한 장면 = 정점 한 묶음) ---------- */
   function Bld(){return{P:[],N:[],C:[],I:[]}}
@@ -3740,6 +3740,49 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
       for(const yy of [-1,hh]){B.P.push(x,yy,z);B.N.push(0,.45,1);B.C.push(col[0],col[1],col[2],mat)}}
     for(let k=0;k<n;k++){const a=s+k*2;B.I.push(a,a+2,a+1,a+1,a+2,a+3)}}
 
+
+  function foreKind(S){if(S.lake)return null;if(S.fore==='bank')return 'bank';if(S.fore==='jwa')return 'jwa';if(S.fore==='gravel')return 'gravel';if(S.land==='rock'||S.fore==='rock')return 'rock';if(S.boat)return 'boat:'+S.boat;return 'pier'}
+  /* 화면 높이 비율 fr 에 높이 yS 인 가장자리가 보이려면 얼마나 떨어져야 하나 */
+  const dAt=(fr,yS)=>FY*(EYE.y-yS)/Math.max(1,fr*PH-yH);
+  function hn(x,z){return Math.sin(x*2.1+z*.7)*.5+Math.sin(x*5.3-z*2.9+1.3)*.3+Math.sin(x*11.7+z*7.1)*.2}
+  function field(B,x0,x1,z0,z1,nx,nz,hf,cf,mat){const s0=B.P.length/3;for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx,z=z0+(z1-z0)*j/nz,y=hf(x,z),e=.02;
+      const n=nz3([-(hf(x+e,z)-hf(x-e,z))/(2*e),1,-(hf(x,z+e)-hf(x,z-e))/(2*e)]);B.P.push(x,y,z);B.N.push(n[0],n[1],n[2]);const c=cf(x,y,z);B.C.push(c[0],c[1],c[2],mat)}
+    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=s0+j*(nx+1)+i,b=a+nx+1;B.I.push(a,b,a+1,a+1,b,b+1)}}
+  const nz3=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]};
+  function slab(B,top,ez,col,mat,edgeCol){put(B,BOX,...TR(80,6,14,EYE.x,top-3,ez+7),col,mat);if(edgeCol)put(B,BOX,...TR(80,.03,.018,EYE.x,top+.003,ez+.009),edgeCol,mat)}
+  function buildFore(B,k){if(!k)return;const top0=.8;
+    if(k==='pier'){const top=top0,ez=EYE.z-dAt(.9,top),con=h2(PAL.con);slab(B,top,ez,con,1,h2(PAL.con3));
+      for(let i=-20;i<=20;i++)put(B,BOX,...TR(.012,.01,14,EYE.x+i*.42+.2,top+.004,ez+7),h2(PAL.con2),1);
+      const yE=top-.02;tetrapod(B,XW(.03,1.3),yE,ez-.08,.15,.7,con);tetrapod(B,XW(.97,1.4),yE-.03,ez-.12,.17,2.1,con);
+      tetrapod(B,XW(.0,2.3),.12,ez-.9,.3,1.4,h2(PAL.con2));tetrapod(B,XW(1.0,2.5),.1,ez-1.05,.32,3.3,h2(PAL.con2));
+      const cz=ez+.12,cw=WW(18*U,.75)*.95,ch=HY(9*U,.75),cx=XW(.79,.75)+cw/2;
+      put(B,BOX,...TR(cw,ch,cw*.55,cx,top+ch/2,cz),h2(PAL.white),0);put(B,BOX,...TR(cw*1.02,ch*.25,cw*.57,cx,top+ch*.95,cz),h2('#2f6fb0'),0)}
+    if(k==='rock'){const top=.85,ez=EYE.z-dAt(.88,top),L=XW(-.1,1.2),R=XW(1.1,1.2);
+      const edge=x=>ez+hn(x,0)*.12-.05,side=x=>{const f=(x-L)/(R-L);return f<.18||f>.8?.12:0};
+      const hf=(x,z)=>{const e=edge(x),fall=Math.min(1,Math.max(0,(e-z)*5));return top-side(x)+hn(x*1.7,z*1.7)*.06+hn(x*6,z*6)*.015-fall*1.4};
+      field(B,EYE.x-6,EYE.x+6,ez-.45,ez+5,120,40,hf,(x,y,z)=>{const n=hn(x*9,z*9);return n>.62?h2('#4f7a4a'):y>top-side(x)-.02&&z<edge(x)+.15?h2('#6a6c72'):h2('#3b3d42')},2)}
+    if(k==='bank'){const top=.72,ez=EYE.z-dAt(.9,top);slab(B,top,ez,h2('#6a5434'),2,null);put(B,BOX,...TR(80,.05,.03,EYE.x,top+.02,ez+.015),h2('#6c9a3e'),2);put(B,BOX,...TR(80,.02,.03,EYE.x,top+.005,ez+.045),h2('#4e7a2c'),2);
+      for(const [x0,dir] of [[.01,1],[.99,-1]])for(let i=0;i<8;i++){const d=1.15+((i*3)%4)*.08,x=XW(x0,d)+dir*i*WW(3*U,d),hh=HY((18+((i*7)%5)*3)*U,d),r=WW(.6*U,d);
+        put(B,gCyl(r*.2,r*.6,5),q=>[x+q[0]+Math.sin(i)*q[1]*hh*.08,top+q[1]*hh,ez+.05+q[2]],q=>q,h2(i%2?'#6a8a3a':'#86a24a'),0);put(B,gCyl(r*.9,r*.9,6),...TR(1,HY(4*U,d),1,x+Math.sin(i)*hh*.08,top+hh,ez+.05),h2('#8a5a2a'),0)}
+      for(const [px0,pz0] of [[-2.2,-.6],[-1.6,-.2],[2.6,-.9],[3.1,-.4],[-2.8,.3]])for(let k2=0;k2<5;k2++){const r=.09+.03*(k2%2);put(B,gCyl(r,r,7),...TR(1.3,.06,.5,px0+Math.cos(k2*1.3)*.16,-.03,pz0+Math.sin(k2*1.3)*.05),h2(k2%2?'#5a8a3a':'#4a7a30'),0)}
+      const sx=XW(.86,.9);put(B,BOX,...TR(WW(16*U,.9),.02,.03,sx,top+.06,ez+.12),h2('#3a3a3a'),0);for(const o of [-.4,.4])put(B,BOX,...TR(.012,.07,.012,sx+o*WW(16*U,.9),top+.03,ez+.12),h2('#3a3a3a'),0)}
+    if(k==='jwa'){const top=.72,ez=EYE.z-dAt(.9,top),nt=typeof isNight==='function'&&isNight();slab(B,top,ez,h2('#9a6a3a'),1,h2('#c08a52'));
+      for(let i=-24;i<=24;i++)put(B,BOX,...TR(.012,.01,14,EYE.x+i*.2,top+.004,ez+7),h2('#6a4420'),0);
+      const d=1.0,cw=WW(26*U,d),ch=HY(66*U,d),cx=XW(.86,d)+cw*.5,cz=ez+.05;put(B,BOX,...TR(cw,ch,cw*1.2,cx,top+ch/2,cz+cw*.6),h2('#e2d8c4'),0);
+      put(B,BOX,...TR(cw*1.2,ch*.07,cw*1.45,cx,top+ch+ch*.02,cz+cw*.6),h2('#4a6a8a'),0);put(B,BOX,...TR(cw*.45,ch*.16,.01,cx-cw*.1,top+ch*.72,cz-.002),h2(nt?'#ffd86a':'#9cc4dc'),nt?3:0);
+      const lx0=XW(-.02,.9),lx1=XW(.14,.9);put(B,BOX,...TR(lx1-lx0,.015,.015,(lx0+lx1)/2,top+HY(10*U,.9),ez+.06),h2('#6a4420'),0);for(let i=0;i<3;i++)put(B,BOX,...TR(.015,HY(10*U,.9),.015,lx0+(lx1-lx0)*i/2,top+HY(5*U,.9),ez+.06),h2('#6a4420'),0)}
+    if(k==='gravel'){const top=.6,ez=EYE.z-dAt(.91,top);slab(B,top,ez,h2('#8c887a'),2,h2('#d8e2e0'));
+      const C=['#a8a494','#6e6a5e','#b8b4a4','#7c786a'];for(let i=0;i<160;i++){const x=EYE.x+(((i*37.7)%60)/60-.5)*2.6,z=ez+.01+((i*53.3)%40)/40*.5,r=.012+(i%3)*.006;put(B,SPH,...TR(r*1.3,r*.55,r,x,top+r*.2,z),h2(C[i%4]),0)}}
+    if(k.startsWith('boat')){const kind=k.slice(5);
+      if(kind==='ship'){const top=.9,ez=EYE.z-dAt(.86,top);slab(B,top,ez,h2('#26324a'),1,h2('#3c4c6c'));put(B,BOX,...TR(80,.04,.02,EYE.x,top-.05,ez+.01),h2('#8a3b2a'),0);
+        const rh=HY(12*U,dAt(.86,top));for(const yy of [rh,rh*.55])put(B,gCyl(.012,.012,6),q=>[EYE.x+(q[1]-.5)*40,top+yy+q[0],ez+.02+q[2]],q=>[0,q[0],q[2]],h2('#c9cdd3'),0);
+        for(let i=-30;i<=30;i++)put(B,gCyl(.012,.012,6),...TR(1,rh,1,EYE.x+i*.32,top,ez+.02),h2('#b8bec6'),0)}
+      else{const top=1.0,ez=EYE.z-dAt(.89,top),hull=h2(kind==='ika'?'#e8e2d4':'#f1ede3');
+        put(B,BOX,...TR(80,1.6,.04,EYE.x,top-.8,ez+.04),hull,0);put(B,BOX,...TR(80,.03,.05,EYE.x,top+.015,ez+.025),h2('#c9a27a'),0);put(B,BOX,...TR(80,.008,.004,EYE.x,top-.004,ez+.052),h2('#8a6a4a'),0);
+        put(B,BOX,...TR(80,.035,.01,EYE.x,top-.11,ez+.065),h2(kind==='ika'?'#c0392b':'#2f6fb0'),0);
+        for(let i=-6;i<=6;i++)put(B,BOX,...TR(.05,.015,.015,EYE.x+i*.75,top+.035,ez+.02),h2('#9aa0a8'),0);
+        const px0=XW(.9,1.1);put(B,gCyl(.012,.012,8),...TR(1,.35,1,px0,top,ez+.025),h2('#6c7178'),0);put(B,gCyl(.02,.02,8),...TR(1,.02,1,px0,top+.35,ez+.025),h2('#9aa0a8'),0);
+        const rx=XW(.12,1.0);for(let i=0;i<3;i++)put(B,gCyl(.05-i*.013,.05-i*.013,14),...TR(1,.012,1,rx,top+.03+i*.012,ez+.025),h2('#b89a6a'),0)}}}
   /* 화면 비율로 놓을 자리 구하기: 2D 그림과 같은 곳에 보이도록 */
   const XW=(fr,d)=>EYE.x+(fr*PW-CX)*d/FX,HY=(px,d)=>px*d/FY,WW=(px,d)=>px*d/FX;
   let lamp=null;
@@ -3764,7 +3807,8 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     if(land==='volc'){const d=200,x=XW(.75,d),z=EYE.z-d,rr=WW(18*U,d);put(B,gCyl(rr*.16,rr,20),...TR(1,HY(22*U,d),1,x,-.5,z),(px,py)=>py>.95?h2('#ff7a3a'):h2('#3a2e34'),2);
       put(B,gCyl(rr*.15,rr*.15,12),...TR(1,HY(.6*U,d),1,x,HY(22*U,d)-.5,z),h2('#ff9a3a'),3);
       hill(B,XW(.08,130),EYE.z-130,WW(16*U,130),HY(8*U,130),WW(9*U,130),h2('#3a2e34'),null,5)}
-    if(G3P){/* 방파제: 위 0.8m, 앞 가장자리 z=2.42 → 2D 방파제 선(화면 90%)과 같은 높이 */
+    const far=B;const FB=Bld();buildFore(FB,G3P);
+    if(false){/* (예전 방파제 자리): 위 0.8m, 앞 가장자리 z=2.42 → 2D 방파제 선(화면 90%)과 같은 높이 */
       const top=.8,ez=EYE.z-1.7*(EYE.y-top)/EYE.y,con=h2(PAL.con);
       put(B,BOX,...TR(80,6,14,EYE.x,top-3,ez+7),con,1);
       put(B,BOX,...TR(80,.035,.08,EYE.x,top+.005,ez+.04),h2(PAL.con3),1);
@@ -3773,7 +3817,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
       tetrapod(B,XW(.0,2.3),.12,ez-.9,.3,1.4,h2(PAL.con2));tetrapod(B,XW(1.0,2.5),.1,ez-1.05,.32,3.3,h2(PAL.con2));
       const cz=ez+.12,cw=WW(18*U,.75)*.95,ch=HY(9*U,.75),cx=XW(.79,.75)+cw/2;
       put(B,BOX,...TR(cw,ch,cw*.55,cx,top+ch/2,cz),h2(PAL.white),0);put(B,BOX,...TR(cw*1.02,ch*.25,cw*.57,cx,top+ch*.95,cz),h2('#2f6fb0'),0)}
-    const g={P:buf(new Float32Array(B.P)),N:buf(new Float32Array(B.N)),C:buf(new Float32Array(B.C)),I:ibuf(B.I),n:B.I.length,big:B.P.length/3>65000};return g}
+    const pk=X=>({P:buf(new Float32Array(X.P)),N:buf(new Float32Array(X.N)),C:buf(new Float32Array(X.C)),I:ibuf(X.I),n:X.I.length,big:!!(X.I.length&&0)});return{far:pk(far),fore:pk(FB)}}
 
 
   /* ---------- 어종 그림 윤곽을 부풀린 입체 물고기 (어종마다 한 번 만들어 둠) ---------- */
@@ -3852,7 +3896,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     if(!$('menu').hidden)return;
     cv3.style.display='block';size();
     const S=SPOT(),TD=tod(),bobY=S.boat?Math.round(Math.sin(t*1.25)*u(S.boat==='ship'?3:2)):0,cy=yH+bobY;
-    G3P=!S.lake&&!S.boat&&S.fore!=='bank'&&S.fore!=='jwa'&&S.fore!=='gravel'&&S.fore!=='rock'&&S.land!=='rock';
+    G3P=foreKind(S);
     const key=[S.id,S.land,G3P,PW,PH,Math.round(FX),Math.round(FY),yH].join('|');if(key!==sceneKey){sceneKey=key;scene=build(S)}
     gl.viewport(0,0,cv3.width,cv3.height);gl.disable(gl.BLEND);
     const VP=camMat(cy);
@@ -3861,9 +3905,10 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clear(gl.DEPTH_BUFFER_BIT);
     const eye=[EYE.x,EYE.y,EYE.z],sea=(S.sea||PAL.sea).map(h2),far=sea[0].map((v,i)=>v*.55+h2('#bfe6f5')[i]*.45);
     /* 육지 */
-    if(scene&&scene.n){gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);
+    const VP0=bobY?camMat(yH):VP;
+    if(scene){gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);
       gl.uniform3fv(PL.u.uHaze,new Float32Array(sky5()[4].map((v,i)=>v*.8+far[i]*.2)));gl.uniform1f(PL.u.uBlink,Math.sin(t*3)>0?1.25:.8);
-      gl.uniformMatrix4fv(PL.u.uM,false,I4);attr(PL,'aP',scene.P,3);attr(PL,'aN',scene.N,3);attr(PL,'aC',scene.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,scene.I);gl.drawElements(gl.TRIANGLES,scene.n,scene.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0)}
+      gl.uniformMatrix4fv(PL.u.uM,false,I4);for(const [g,vp] of [[scene.far,VP],[scene.fore,VP0]]){if(!g.n)continue;gl.uniformMatrix4fv(PL.u.uVP,false,vp);attr(PL,'aP',g.P,3);attr(PL,'aN',g.N,3);attr(PL,'aC',g.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.I);gl.drawElements(gl.TRIANGLES,g.n,g.I.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0)}}
     /* 바다 (얼음 호수는 2D 얼음판이 덮음) */
     gl.useProgram(PW3.p);gl.uniformMatrix4fv(PW3.u.uVP,false,VP);gl.uniform3fv(PW3.u.uEye,eye);setSky(PW3,t,TD,cy);
     gl.uniform1f(PW3.u.uAmp,typeof WXA==='number'?WXA:1);gl.uniform3fv(PW3.u.uDeep,sea[sea.length-1]);gl.uniform3fv(PW3.u.uMid,sea[1]||sea[0]);gl.uniform3fv(PW3.u.uFar,far);
@@ -3880,7 +3925,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     o.globalCompositeOperation='copy';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='multiply';o.fillStyle=tint;o.fillRect(0,0,w,h);o.globalCompositeOperation='destination-in';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='source-over';
     c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.drawImage(oc,0,0);c.restore()}
   init();
-  return{on,draw,lh,tint2d,mode,pier:()=>G3P,canvas:cv3}})();
+  return{on,draw,lh,tint2d,mode,pier:()=>G3P==='pier',fk:()=>G3P,canvas:cv3}})();
 
 $('tg3d')&&$('tg3d').addEventListener('click',()=>{const m=G3.mode();save.g3=(m+1)%3;store();renderSet();sfx.click&&sfx.click()});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const pz=gamePaused()&&!(st==='idle'||st==='result');if(pz)holding=false;else{T+=dt;update(dt)}if(gl){syncWorld();render()}hud();requestAnimationFrame(loop)}
