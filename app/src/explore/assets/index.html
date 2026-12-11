@@ -3849,7 +3849,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
   function mdl(x,y,z,yaw,rz,sc){const cz=Math.cos(rz),sz=Math.sin(rz),cy=Math.cos(yaw),sy=Math.sin(yaw);
     return new Float32Array([cz*cy*sc,sz*cy*sc,-sy*sc,0, -sz*sc,cz*sc,0,0, cz*sy*sc,sz*sy*sc,cy*sc,0, x,y,z,1])}
   let FD=null;
-  function fishBegin(VP,TD,deep){gl.useProgram(PF.p);gl.uniformMatrix4fv(PF.u.uVP,false,VP);gl.uniform3fv(PF.u.uTint,MENU?[1,1,1]:h2(TD.tint));gl.uniform3fv(PF.u.uEye,[EYE.x,EYE.y,EYE.z]);gl.uniform3fv(PF.u.uDeep,deep);gl.uniform1i(PF.u.uT,0);gl.activeTexture(gl.TEXTURE0)}
+  function fishBegin(VP,TD,deep){gl.useProgram(PF.p);gl.uniformMatrix4fv(PF.u.uVP,false,VP);gl.uniform3fv(PF.u.uTint,MENU?[1,1,1]:liftRGB(TD.tint,TD.night));gl.uniform3fv(PF.u.uEye,[EYE.x,EYE.y,EYE.z]);gl.uniform3fv(PF.u.uDeep,deep);gl.uniform1i(PF.u.uT,0);gl.activeTexture(gl.TEXTURE0)}
   /* face: +1 오른쪽(+x)을 봄, -1 왼쪽 · rot: 2D 그림의 기울기(화면 시계 방향 +) */
   function fishOne(f,x,y,z,face,rot,L,wig,under){const m=fishModel(f);if(!m)return;
     gl.uniformMatrix4fv(PF.u.uM,false,mdl(x,y,z,(face<0?Math.PI:0)+face*.28,-rot,L));gl.uniform1f(PF.u.uWig,wig);gl.uniform1f(PF.u.uUnder,under?1:0);gl.uniform1f(PF.u.uAlpha,under?under:1);
@@ -3958,10 +3958,15 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     const w=dot?PW:Math.round(css[0]*dpr),h=dot?PH:Math.round(css[1]*dpr),k=w+'x'+h+dot;
     if(k!==lastSize){lastSize=k;cv3.width=w;cv3.height=h;cv3.style.width=css[0]+'px';cv3.style.height=css[1]+'px';cv3.style.imageRendering=dot?'pixelated':'auto'}}
   function sky5(){return PAL.sky.map(h2)}
+  /* 3D에서는 밤을 덜 어둡게(밤일수록 시간대 색을 흰색 쪽으로) */
+  const LIFT=.42;function liftRGB(tint,n){const k=LIFT*Math.min(1,n*1.2);return h2(tint).map(v=>v+(1-v)*k)}
+  function liftHex(tint,n){return '#'+liftRGB(tint,n).map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
   function setSky(P,t,TD,cy){const s=sky5();gl.uniform3fv(P.u.uSky,new Float32Array([].concat(...s)));
-    const SP=sunPos(PW,TD.h),dir=nz([(SP.x-CX)/FX,(cy-SP.y)/FY,-1]);gl.uniform3fv(P.u.uSun,dir);gl.uniform1f(P.u.uSunUp,SP.up&&TD.night<.9?1-TD.night:0);
+    const SP=sunPos(PW,TD.h);let dir=nz([(SP.x-CX)/FX,(cy-SP.y)/FY,-1]),up=SP.up&&TD.night<.9?1-TD.night:0;
+    if(up<.2&&TD.night>.4){try{const m=moonPos(PW,TD.h);if(m.up){dir=nz([(m.x-CX)/FX,(cy-m.y)/FY,-1]);up=.45*TD.night}}catch(e){}}
+    gl.uniform3fv(P.u.uSun,dir);gl.uniform1f(P.u.uSunUp,up);
     gl.uniform1f(P.u.uTime,t);gl.uniform4f(P.u.uCam,cy,FY,CX,FX);const wx=typeof WX==='object'&&WX?WX.id:'';gl.uniform1f(P.u.uCloud,/cloud|rain|snow|storm|fog/.test(wx||'')?1:.15);
-    const tn=MENU?[1,1,1]:h2(TD.tint);gl.uniform3fv(P.u.uTint,tn)}
+    const tn=MENU?[1,1,1]:liftRGB(TD.tint,TD.night);gl.uniform3fv(P.u.uTint,tn)}
   function attr(P,name,b,n){const l=P.a[name];if(l==null||l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)}
   let MENU=false;
   function drawMenu(c2,w,h,t){if(!on())return false;const sp=[PW,PH];MENU=true;try{PW=w;PH=h;draw(t,true);c2.save();c2.setTransform(1,0,0,1,0,0);c2.imageSmoothingEnabled=true;c2.drawImage(cv3,0,0,w,h);c2.restore()}finally{PW=sp[0];PH=sp[1];MENU=false}return true}
@@ -3994,7 +3999,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
   /* 등대 불빛 자리(2D 빔 그리기용) */
   function lh(){if(!lamp)return null;const q=proj(lamp[0],lamp[1],lamp[2]);return[Math.round(q[0]),Math.round(q[1])]}
   /* 3D 위에서는 2D 캔버스에 그린 것만 시간대 색을 입힌다 */
-  let oc=null;function tint2d(c,w,h,tint){if(!oc)oc=document.createElement('canvas');if(oc.width!==w||oc.height!==h){oc.width=w;oc.height=h}const o=oc.getContext('2d');
+  let oc=null;function tint2d(c,w,h,tint){try{tint=liftHex(tint,tod().night)}catch(e){}if(!oc)oc=document.createElement('canvas');if(oc.width!==w||oc.height!==h){oc.width=w;oc.height=h}const o=oc.getContext('2d');
     o.globalCompositeOperation='copy';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='multiply';o.fillStyle=tint;o.fillRect(0,0,w,h);o.globalCompositeOperation='destination-in';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='source-over';
     c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.drawImage(oc,0,0);c.restore()}
   init();
