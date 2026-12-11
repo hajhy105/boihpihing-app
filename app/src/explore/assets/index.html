@@ -1786,7 +1786,7 @@ function drawAnglerBody(c,w,h,hand){const G=angGeo(w,h);G.base=ANG_BASE;const k=
   else if(P==='cast')dx=k;
   else if(P==='aim')dx=-Math.round(k*.5);
   else dy=Math.sin(T*2.2)>.55?-1:0;
-  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);const RC=relCrouch();if(RC)dy+=Math.round(RC*4*k);G.dx=dx;G.dy=dy;drawPet(c,G);c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT)drawChair(c,G.x0+dx,G.y0,k);if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
+  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);const RC=relCrouch();if(RC)dy+=Math.round(RC*4*k);G.dx=dx;G.dy=dy;drawPet(c,G);if(G3B&&c===ctx){G3.angler={sp:angSpr(LKID+key),x:G.x0+dx,y:G.y0+dy,k,P}}else c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT)drawChair(c,G.x0+dx,G.y0,k);if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
 function drawChair(c,x,y,k){const O='#1a1420',u=v=>Math.round(v*k),F='#55585e';c.fillStyle=O;c.fillRect(x+u(5)-1,y+u(24)-1,u(20)+2,u(8)+2);c.fillStyle='#3f8a46';c.fillRect(x+u(5),y+u(24),u(20),u(8));c.fillStyle='#5aa860';c.fillRect(x+u(5),y+u(24),u(20),Math.max(1,u(1)));c.fillStyle='#2f6a36';c.fillRect(x+u(5),y+u(28),u(20),Math.max(1,u(.5)));
   c.fillStyle=O;c.fillRect(x+u(2)-1,y+u(26)-1,u(26)+2,u(1.5)+2);c.fillStyle='#c9ccd2';c.fillRect(x+u(2),y+u(26),u(26),Math.max(1,u(1.5)));c.fillStyle=F;c.fillRect(x+u(3),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(26),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(6),y+u(32),Math.max(1,u(1)),u(4));c.fillRect(x+u(23),y+u(32),Math.max(1,u(1)),u(4))}
 function drawRamen(c,x,y,k){const O='#1a1420',cw=5*k,ch=5*k,yy=y-ch;c.fillStyle=O;c.fillRect(x-1,yy-1,cw+2,ch+1);c.fillStyle='#f4f0e6';c.fillRect(x,yy,cw,ch);c.fillStyle='#e04a3a';c.fillRect(x,yy+Math.round(ch*.35),cw,Math.max(1,Math.round(k*1.2)));c.fillStyle='#d8a04a';c.fillRect(x,yy,cw,Math.max(1,Math.round(k*.6)));
@@ -2066,7 +2066,7 @@ function drawSpotLights(c,w,h,t){const s=SPOT();if(s.boat!=='ika')return;const n
   pline(c,0,wy-u(6),w,wy,'#2b2f36');for(let x=u(10),i=0;x<w;x+=u(22),i++){const y=Math.round(wy-u(6)+(u(6)*x/w))+u(2);px(c,x-u(2),y,u(5),u(6),'#fffbe0');px(c,x-u(1),y+u(6),u(3),u(1),'#d9d2b0');
     c.fillStyle='rgba(255,250,210,.18)';c.fillRect(x-u(6),y-u(4),u(13),u(14))}}
 function drawFrame(c,w,h,t,menu){
-  c.imageSmoothingEnabled=false;TD=tod();let bobGlow=null;G3A=!menu&&c===ctx&&!!G3&&G3.on();G3B=G3A&&!xray;
+  c.imageSmoothingEnabled=false;TD=tod();let bobGlow=null;G3A=!menu&&c===ctx&&!!G3&&G3.on();G3B=G3A&&!xray;if(G3A)G3.angler=null;
   const SPv=menu?SPOTS[0]:SPOT(),bobY=SPv.boat?Math.round(Math.sin(t*1.25)*u(SPv.boat==='ship'?3:2)):0;if(bobY){if(!G3A){c.fillStyle=PAL.sky[0];c.fillRect(0,0,w,h)}c.save();c.translate(0,bobY)}
   drawWorld(c,w,h,t);
   const XR=!menu&&xray;
@@ -3690,6 +3690,7 @@ void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=(uM*vec4(aN,0.)).xyz;vC=aC;gl_Posi
 float vn3(vec3 p){return vn(p.xz+p.y*1.7);}
 void main(){vec3 n=normalize(vN);vec3 b=vC.rgb;float m=vC.a;
  if(m>2.5){gl_FragColor=vec4(b*mix(1.,uBlink,step(3.5,m))*mix(uTint,vec3(1.),.7),1.);return;}
+ if(abs(m-.3)<.05){vec3 L2=normalize(vec3(.45,.8,.4));float d2=max(dot(n,L2),0.);gl_FragColor=vec4(b*(.74+.42*d2+.12*n.z)*uTint,1.);return;}
  if(m>.5&&m<1.5){b*=.86+.2*vn3(vW*38.)+.08*vn3(vW*5.);}
  if(m>1.5){b*=.78+.36*vn3(vW*2.2)*vn3(vW*.7+3.);}
  vec3 L=normalize(vec3(.45,.8,.4));float d=max(dot(n,L),0.);vec3 amb=mix(vec3(.42,.44,.5),vec3(.62,.72,.85),n.y*.5+.5);
@@ -3879,6 +3880,23 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     if(fish&&st==='fight'&&run>0&&Math.sin(T*5)>.6){const L=Math.min(1.6,.35+fw*.07)*.87;fishOne(fish,b[0]+.2,b[1]+L*.18,b[2]-.1,FM.face<0?-1:1,Math.sin(T*9)*.4,L,Math.sin(T*20)*.8,0)}
     for(const o of sea)if(o.k==='jump'){const p=Math.min(1,o.t/o.dur);fishOne(o.f,o.x+o.dir*1.2*p,Math.sin(Math.PI*p)*o.h,o.z,o.dir,-Math.cos(Math.PI*p)*o.dir*.9,o.L*.9,Math.sin(T*14)*.5,0)}
     for(const o of sea)if(o.k==='catch'){const p=Math.min(1,o.t/o.dur),L=Math.min(o.L,1.2)*.9;fishOne(o.f,lerp(o.x,1.2,p),Math.sin(Math.PI*p)*1.8+p*1.2,lerp(o.z,2.2,p),1,Math.sin(p*12)*.3,L*(.7+p*.3),Math.sin(T*22)*.9,0)}}
+
+  /* ---------- 도트 캐릭터를 블록(복셀)으로 쌓은 3D 낚시꾼 ---------- */
+  const voxC=new WeakMap();
+  function voxModel(cv){let m=voxC.get(cv);if(m)return m;const w=cv.width,h=cv.height,d=cv.getContext('2d').getImageData(0,0,w,h).data,on=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&d[(j*w+i)*4+3]>100;
+    const D=new Float32Array(w*h),q=[];for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;if(!on(i,j)){D[k]=0;q.push(k)}else D[k]=1e9}
+    for(let a=0;a<q.length;a++){const k=q[a],i=k%w,j=(k-i)/w;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i+dx,y=j+dy;if(x<0||y<0||x>=w||y>=h)continue;const kk=y*w+x;if(D[kk]>D[k]+1){D[kk]=D[k]+1;q.push(kk)}}}
+    const dep=(i,j)=>on(i,j)?Math.min(5.5,1.2+D[j*w+i]*1.1):0,B=Bld();
+    const face=(c,n,pts)=>{const s0=B.P.length/3;for(const p of pts){B.P.push(p[0],p[1],p[2]);B.N.push(n[0],n[1],n[2]);B.C.push(c[0],c[1],c[2],.3)}B.I.push(s0,s0+1,s0+2,s0,s0+2,s0+3)};
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){if(!on(i,j))continue;const o=(j*w+i)*4,c=[d[o]/255,d[o+1]/255,d[o+2]/255],z=dep(i,j),x0=i-w/2,x1=x0+1,y1=h-j,y0=y1-1;
+      face(c,[0,0,1],[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]]);face(c.map(v=>v*.8),[0,0,-1],[[x1,y0,-z],[x0,y0,-z],[x0,y1,-z],[x1,y1,-z]]);
+      if(dep(i-1,j)<z)face(c,[-1,0,0],[[x0,y0,-z],[x0,y0,z],[x0,y1,z],[x0,y1,-z]]);if(dep(i+1,j)<z)face(c,[1,0,0],[[x1,y0,z],[x1,y0,-z],[x1,y1,-z],[x1,y1,z]]);
+      if(dep(i,j-1)<z)face(c,[0,1,0],[[x0,y1,z],[x1,y1,z],[x1,y1,-z],[x0,y1,-z]]);if(dep(i,j+1)<z)face(c,[0,-1,0],[[x0,y0,-z],[x1,y0,-z],[x1,y0,z],[x0,y0,z]])}
+    m={P:buf(new Float32Array(B.P)),N:buf(new Float32Array(B.N)),C:buf(new Float32Array(B.C)),I:ibuf(B.I),n:B.I.length,w,h};voxC.set(cv,m);return m}
+  function drawAngler3(){const A=G3.angler;if(!A||!A.sp)return;const m=voxModel(A.sp),d=.55,sx=A.k*d/FX,sy=A.k*d/FY,cxs=A.x+15*A.k,feet=A.y+36*A.k;
+    const x=EYE.x+(cxs-CX)*d/FX,y=EYE.y-(feet-yH)*d/FY,z=EYE.z-d,yaw=A.P==='fight'?Math.sin(T*3)*.1:Math.sin(T*.7)*.12,c=Math.cos(yaw),sn=Math.sin(yaw);
+    const M=new Float32Array([c*sx,0,-sn*sx,0, 0,sy,0,0, sn*sx,0,c*sx,0, x,y,z,1]);
+    gl.uniformMatrix4fv(PL.u.uM,false,M);attr(PL,'aP',m.P,3);attr(PL,'aN',m.N,3);attr(PL,'aC',m.C,4);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.I);gl.drawElements(gl.TRIANGLES,m.n,m.I.big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0)}
   /* 2D proj()와 같은 행렬 (열 우선) */
   function camMat(cy){const n=.25,f=1500,a=2*FX/PW,b=1-2*CX/PW,c=2*FY/PH,d=-(1-2*cy/PH),A=(f+n)/(n-f),Bz=2*f*n/(n-f),ex=EYE.x,ey=EYE.y,ez=EYE.z;
     return new Float32Array([a,0,0,0, 0,c,0,0, b,d,A,-1, -(a*ex+b*ez),-(c*ey+d*ez),-A*ez+Bz,ez])}
@@ -3916,7 +3934,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     attr(PW3,'aP',seaM.p,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,seaM.i);gl.drawElements(gl.TRIANGLES,seaM.n,gl.UNSIGNED_SHORT,0);
     for(const l of [0,1,2,3])gl.disableVertexAttribArray(l);
     try{drawFish3(S,VP,TD,sea[sea.length-1]);for(const l of [0,1,2,3])gl.disableVertexAttribArray(l);
-      gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);drawBob(S)}catch(e){if(!G3.err){G3.err=1;console.warn('3D 물고기·찌',e)}}
+      gl.useProgram(PL.p);gl.uniformMatrix4fv(PL.u.uVP,false,VP);gl.uniform3fv(PL.u.uEye,eye);setSky(PL,t,TD,cy);drawBob(S);gl.uniformMatrix4fv(PL.u.uVP,false,VP0);drawAngler3()}catch(e){if(!G3.err){G3.err=1;console.warn('3D 물고기·찌',e)}}
     for(const l of [0,1,2,3])gl.disableVertexAttribArray(l)}
   /* 등대 불빛 자리(2D 빔 그리기용) */
   function lh(){if(!lamp)return null;const q=proj(lamp[0],lamp[1],lamp[2]);return[Math.round(q[0]),Math.round(q[1])]}
@@ -3925,7 +3943,7 @@ void main(){vec4 t=texture2D(uT,vU);if(t.a<.5)discard;vec3 n=normalize(vN);vec3 
     o.globalCompositeOperation='copy';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='multiply';o.fillStyle=tint;o.fillRect(0,0,w,h);o.globalCompositeOperation='destination-in';o.drawImage(c.canvas,0,0);o.globalCompositeOperation='source-over';
     c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.drawImage(oc,0,0);c.restore()}
   init();
-  return{on,draw,lh,tint2d,mode,pier:()=>G3P==='pier',fk:()=>G3P,canvas:cv3}})();
+  const api={on,draw,lh,tint2d,mode,pier:()=>G3P==='pier',fk:()=>G3P,canvas:cv3,angler:null};return api})();
 
 $('tg3d')&&$('tg3d').addEventListener('click',()=>{const m=G3.mode();save.g3=(m+1)%3;store();renderSet();sfx.click&&sfx.click()});
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;const pz=gamePaused()&&!(st==='idle'||st==='result');if(pz)holding=false;else{T+=dt;update(dt)}if(gl){syncWorld();render()}hud();requestAnimationFrame(loop)}
