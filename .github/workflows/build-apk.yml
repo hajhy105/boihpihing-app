@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, season2-3d ]
   workflow_dispatch:
 
 permissions:
@@ -83,7 +83,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: 보이흐피힝 빌드 ${{ github.run_number }}
+          name: 보이흐피힝 빌드 ${{ github.run_number }}${{ github.ref != 'refs/heads/main' && ' (시즌2 3D 시험)' || '' }}
+          prerelease: ${{ github.ref != 'refs/heads/main' }}
+          make_latest: ${{ github.ref == 'refs/heads/main' && 'true' || 'false' }}
           body: |
             boihpihing-N.apk = 3D 버전, boihpihing-dot-N.apk = 도트 버전 (둘은 따로 설치돼요)
             boihpihing-store-N.aab = 구글 플레이 업로드용 (휴대폰에 직접 설치하는 파일이 아니에요)
