@@ -4407,8 +4407,6 @@ function myCard(){const fmt=n=>(+n||0).toLocaleString('ko-KR'),R=rod(),lk=LOOKS.
   <span class="mcCode" id="mcCode">${code?'친구 코드 '+esc(code):'친구 코드는 닉네임을 정하면 생겨요'}</span></div></div>
   <div class="mcRows"><div>점수<b>${fmt(save.pts)}점</b></div><div>코인<b>🪙 ${fmt(save.coins)}</b></div><div>낚시대<b>${esc(R.name)}</b></div>
   <div>최대어<b>${top?esc(top.name)+' '+top.kg.toFixed(2)+'kg':'아직 없어요'}</b></div><div>전체 도감<b>${Object.keys(save.dex).length} / ${FISH.length}종</b></div></div>
-  <p class="mcH">지역 대표 어종 ${got} / ${tot}</p>${bars}
-  <p class="mcH">장비</p><div class="mcEq"><div><small>낚시대</small>${esc(R.name.replace(' 낚시대',''))}</div><div><small>옷</small>${esc(lk.name)}</div><div><small>펫</small>${pet&&petOn?esc(pet.name):'없음'}</div><div><small>의자</small>${save.chair?(save.chairOn?'앉는 중':'보유'):'없음'}</div></div>
   <div class="mcBtns"><button type="button" id="mcLook">옷 바꾸기</button><button type="button" id="mcInv">내 장비 자세히</button></div>`;
   try{const im=angSpr(lk.id+'f'),cv=$('mcFace'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,60,60);const k=Math.min(60/im.width,60/im.height);x.drawImage(im,(60-im.width*k)/2,(60-im.height*k)/2,im.width*k,im.height*k)}catch(e){}
   $('myCard').hidden=false}
@@ -4595,7 +4593,7 @@ document.addEventListener('change',e=>{if(e.target.name==='kind'&&e.target.close
 function evtPopHtml(){const fm=d=>`${d[0]}/${d[1]}`;return EVENTS.filter(e=>evtOn(e)||evtSoon(e)).map(e=>{const R=WX_REGIONS.find(r=>r.id===e.reg)||{},on=evtOn(e);
   return`<div class="evtPop${on?'':' soon'}"><b>${e.ico} ${e.name}</b> <small>${on?`진행 중 · D-${evtLeft(e)}`:`${fm(e.from)} 오픈`}</small><p>${R.fresh?'🏞️ 민물':'🌊 바다'} · ${R.full||R.name||e.reg} · ${fm(e.from)}~${fm(e.to)}</p><p>${e.desc}</p><button type="button" class="evtGo" data-evgo="${e.reg}">${on?'바로 가기':'미리 보기'} ▶</button></div>`}).join('')}
 function evtPopTry(force){const html=evtPopHtml();if(!html)return;if(!force&&save.evtPopDay===kstDay())return;
-  let n=0;const tick=()=>{const busy=[...document.querySelectorAll('.modal')].some(m=>!m.hidden&&m.id!=='evtModal')||($('menu')&&$('menu').hidden&&st!=='idle');
+  let n=0;const tick=()=>{const busy=[...document.querySelectorAll('.modal,.sheet,#myCard,#tileDlg')].some(m=>!m.hidden&&m.id!=='evtModal')||($('menu')&&$('menu').hidden&&st!=='idle');
     if(busy){if(++n<40)setTimeout(tick,700);return}$('evtMList').innerHTML=html;$('evtModal').hidden=false;save.evtPopDay=kstDay();store()};setTimeout(tick,1600)}
 $('evtMClose').addEventListener('click',()=>{$('evtModal').hidden=true});
 $('evtModal').addEventListener('click',e=>{if(e.target.id==='evtModal'){$('evtModal').hidden=true;return}const g=e.target.closest('[data-evgo]');if(!g)return;$('evtModal').hidden=true;save.region=g.dataset.evgo;store();try{sfx.click()}catch(x){}try{openSpots()}catch(x){}});
