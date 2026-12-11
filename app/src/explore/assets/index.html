@@ -718,6 +718,9 @@ button,button:active,[role=button],.chip,.regChip,.rbtn,.evtChip,.evtRkBtn,.mbtn
 .rod .tkfx{color:#1a6a8a;font-size:12px}
 .rod.nofit{opacity:.55}
 .gridv>* canvas.tkcv{max-width:64px;image-rendering:pixelated}
+#tileDlg canvas.tkcv{width:88px!important;height:88px!important;max-width:88px!important;margin:2px auto 6px!important;align-self:center;image-rendering:pixelated}
+#tileDlg .rod.nofit{opacity:1}
+#tileDlg .rod .tkwarn{color:#b5541c}
 </style>
 </head>
 <body class="fs">
@@ -4321,7 +4324,7 @@ function renderTackle(){const R=curRod(),fmt=n=>n.toLocaleString('ko-KR');if(!$(
         :lock?`<button type="button" disabled>🔒 ${fmt(it.need)}점에 열려요</button>`
         :`<button type="button" class="buy" data-tk="buy:${g}:${it.id}" ${save.coins>=it.price?'':'disabled'}>🪙 ${fmt(it.price)} 코인에 구매</button>`;
       const tag=on?(fit?'끼우는 중':'끼움 · 안 맞는 대'):own?'보유':lock?`🔒 ${fmt(it.need)}점`:`🪙${fmt(it.price)}`;
-      return `<div class="rod${on?' on':''}${lock&&!own?' lock':''}${own&&!fit?' nofit':''}" data-tag="${tag}"><canvas class="tkcv" data-tki="${g}:${it.id}" width="48" height="48"></canvas><b>${it.name}</b><small>${it.desc}</small><p class="tip tkfx">✨ ${it.fx}</p>${!fit?`<p class="tip">⚠ 지금 낚싯대(${R.type})에는 안 맞아요${g==='reel'&&tkNoReel(R)?' — 릴 없이 쓰는 대예요':''}</p>`:''}${btn}</div>`}).join('')}
+      return `<div class="rod${on?' on':''}${lock&&!own?' lock':''}${own&&!fit?' nofit':''}" data-tag="${tag}"><canvas class="tkcv" data-tki="${g}:${it.id}" width="48" height="48"></canvas><b>${it.name}</b><small>${it.desc}</small><p class="tip tkfx">✨ ${it.fx}</p>${!fit?`<p class="tip tkwarn">⚠ 지금 낚싯대(${R.type})에는 안 맞아요${g==='reel'&&tkNoReel(R)?' — 릴 없이 쓰는 대예요':''}</p>`:''}${btn}</div>`}).join('')}
   for(const cv of document.querySelectorAll('canvas[data-tki]')){const[g,id]=cv.dataset.tki.split(':');tkPix(cv,g,TK[g].find(t=>t.id===id))}
   const n=Object.keys(TK).reduce((a,g)=>a+TK[g].filter(it=>tkOwn(g,it)).length,0),tot=Object.keys(TK).reduce((a,g)=>a+TK[g].length,0);
   $('tkN').textContent=`${n} / ${tot} 보유`;
