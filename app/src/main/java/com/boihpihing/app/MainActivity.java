@@ -12,6 +12,9 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
+import android.content.Intent;
 import android.widget.FrameLayout;
 
 import androidx.core.view.WindowCompat;
@@ -27,6 +30,8 @@ public class MainActivity extends Activity {
     private volatile int safeTop = 0, safeBottom = 0;
 
     private WebView webView;
+    private ValueCallback<Uri[]> fileCb;          // 게시판 사진 고르기
+    private static final int PICK_IMG = 7301;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -50,6 +55,21 @@ public class MainActivity extends Activity {
         webView.setLongClickable(false);
         webView.setOnLongClickListener(v -> true);   // 꾹 누르기 중 복사 메뉴가 뜨지 않게
         webView.setHapticFeedbackEnabled(false);
+
+        // 게시판 「조과 사진 붙이기」: <input type=file accept=image/*> → 갤러리(사진 선택기). 카메라·저장소 권한은 쓰지 않음
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("image/*");
+                try { startActivityForResult(Intent.createChooser(i, "사진 고르기"), PICK_IMG); }
+                catch (Exception e) { fileCb = null; cb.onReceiveValue(null); return false; }
+                return true;
+            }
+        });
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -95,6 +115,19 @@ public class MainActivity extends Activity {
         hideSystemBars();
         if (savedInstanceState != null) webView.restoreState(savedInstanceState);
         else webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        if (req == PICK_IMG) {
+            if (fileCb != null) {
+                Uri u = (res == RESULT_OK && data != null) ? data.getData() : null;
+                fileCb.onReceiveValue(u != null ? new Uri[]{u} : null);
+                fileCb = null;
+            }
+            return;
+        }
+        super.onActivityResult(req, res, data);
     }
 
     @Override
