@@ -5567,6 +5567,10 @@ function rodSubApply(){const g=$('shop');if(!g||!g.parentElement)return;
   rodSortApply(g,bar)}
 document.addEventListener('click',e=>{const b=e.target.closest('.rodSub [data-rs]');if(!b)return;rodSubSel=b.dataset.rs;try{sfx.click()}catch(_){}rodSubApply()});
 try{new MutationObserver(()=>{if(rodSortBusy)return;if(!rodSubBusy){rodSubBusy=1;requestAnimationFrame(()=>{rodSubBusy=0;rodSubApply()})}}).observe($('shop'),{childList:true})}catch(e){}
+/* 낚시대 목록(#shop)이 상점↔내 장비로 옮겨질 때마다 버튼도 따라가게 */
+try{const mv=new MutationObserver(ms=>{if(rodSortBusy)return;if(ms.some(m=>[...m.addedNodes].includes($('shop')))){requestAnimationFrame(()=>{try{rodSubApply()}catch(e){}})}});
+  [$('shRodHost'),document.querySelector('.invSec[data-is="rod"]')].forEach(e=>{if(e)mv.observe(e,{childList:true})})}catch(e){}
+{const ost=shTab;shTab=function(){const r=ost.apply(this,arguments);try{rodSubApply()}catch(e){}return r}}
 {const os2=openShop;openShop=function(){rodSubSel=null;const r=os2.apply(this,arguments);try{rodSubApply()}catch(e){}return r}}
 {const oi=openInv;openInv=function(){rodSubSel=null;const r=oi.apply(this,arguments);try{rodSubApply()}catch(e){}return r}}
 
