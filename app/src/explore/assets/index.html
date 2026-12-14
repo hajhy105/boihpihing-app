@@ -1295,6 +1295,17 @@ h2,h3,b{text-wrap:balance}
 #invWear .iwBtn{display:block;width:100%;margin-top:6px;min-height:32px;padding:0 6px;border:2px solid #1b2230;border-radius:999px;background:#ffd23f;font:14px Jua,sans-serif;color:#1b2230;box-shadow:0 2px 0 #1b2230}
 #invWear .iwBtn.off{background:#fff;color:#5a6478;border-color:#8a96a8;box-shadow:0 2px 0 #8a96a8}
 #invWear .iwBtn:active{transform:translateY(2px);box-shadow:none}
+#hotBar{margin:0 0 10px}
+.hotHd{font:16px Jua,sans-serif;color:#1a1420;margin:0 2px 6px}
+.hotRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hotC{display:flex;flex-direction:column;gap:2px;padding:9px 10px 10px;border:3px solid #1a1420;border-radius:12px;background:#e8f4ff;min-width:0}
+.hotC.fresh{background:#eaf8df}
+.hotC small{font:12px 'Gowun Dodum',sans-serif;color:#4a5a6c}
+.hotC b{font:15px Jua,sans-serif;color:#1a1420;line-height:1.25;word-break:keep-all}
+.hotC em{font:12px 'Gowun Dodum',sans-serif;font-style:normal;color:#3a4a5c}
+.hotC.none b{color:#5a6478}.hotC .hotWait{color:#8a96a8}
+.hotGo{margin-top:6px;min-height:34px;border:2px solid #1a1420!important;border-radius:999px!important;background:#ffd23f;font:14px Jua,sans-serif;color:#1a1420}
+.hotC.fresh .hotGo{background:#9be07a}
 </style>
 </head>
 <body class="fs">
@@ -5700,6 +5711,26 @@ $('invWear').addEventListener('click',e=>{const d=e.target.closest('[data-iw]');
   store();try{sfx.click()}catch(_){}toast(msg,1400);try{ANG_C&&Object.keys(ANG_C).forEach(k=>delete ANG_C[k])}catch(_){}
   renderSide();try{renderWear()}catch(_){}try{renderS2Items()}catch(_){}try{roomPush&&roomPush(true)}catch(_){}try{chPush(true)}catch(_){}invDraw()});
 {const oid2=invDraw;invDraw=function(){const r=oid2.apply(this,arguments);try{invWearDraw();const b=document.querySelector('#invSlots [data-it="wear"]');if(b){const L=invWearList(),s=L.find(x=>x.k.startsWith('w:')&&x.on)||L.find(x=>x.on);b.querySelector('b').textContent=s?s.name:'기본 복장';b.dataset.n=L.length+'개';b.classList.toggle('on',INV_T==='wear')}}catch(e){}return r}}
+/* 게임하기 → 포인트 고르기 위에 「지금 가장 붐비는 곳」 바다·민물 (12/15) */
+const HOT={t:0,busy:false,v:null};
+function hotOpenOk(p){try{const iceE=EVENTS.find(e=>e.id==='ice');if(p.ice&&!evtOn(iceE))return false;if(p.type==='ika'&&!isNight())return false}catch(e){}return true}
+async function hotFetch(){const now=Date.now();if(HOT.busy||(HOT.v&&now-HOT.t<45e3))return HOT.v;HOT.busy=true;
+  try{let cnt={};if(window.__hotDemo)cnt=window.__hotDemo();else{const L=POINTS.filter(hotOpenOk);let k=0;
+      const work=async()=>{while(k<L.length){const p=L[k++];const v=await roomCount(p.id);if(v)cnt[p.id]=v.n}};
+      await Promise.all(Array.from({length:8},work))}
+    const best={sea:null,fresh:null};let any=false;
+    for(const p of POINTS){const n=cnt[p.id]||0;if(n)any=true;if(!n||!hotOpenOk(p))continue;const w=isFreshReg(p.r)?'fresh':'sea';if(!best[w]||n>best[w].n)best[w]={p,n}}
+    HOT.v={best,ok:any||Object.keys(cnt).length>0};HOT.t=Date.now();return HOT.v}
+  catch(e){return HOT.v}finally{HOT.busy=false}}
+function hotHtml(){const v=HOT.v;const card=(w,ico,lab)=>{const b=v&&v.best[w];
+    if(!v)return `<div class="hotC ${w}"><small>${ico} ${lab}</small><b class="hotWait">찾는 중…</b></div>`;
+    if(!b)return `<div class="hotC ${w} none"><small>${ico} ${lab}</small><b>지금은 조용해요</b><em>먼저 들어가서 자리 잡아 보세요</em></div>`;
+    const here=save.point===b.p.id;
+    return `<div class="hotC ${w}"><small>${ico} ${lab}</small><b>${esc(b.p.name)}</b><em>${regionName(b.p.r)} · 👥 ${b.n}명 낚시 중</em><button type="button" class="hotGo" data-gopoint="${b.p.id}">${here?'여기서 낚시하기':'바로 가기 ▶'}</button></div>`};
+  return `<div class="hotHd">🔥 지금 가장 붐비는 곳</div><div class="hotRow">${card('sea','🌊','바다낚시')}${card('fresh','🏞️','민물낚시')}</div>`}
+function hotPaint(){const el=$('hotBar');if(el)el.innerHTML=hotHtml()}
+{const o=renderSpotList;renderSpotList=function(){const r=o.apply(this,arguments);try{const L=$('spotList');if(L&&!$('hotBar')){const d=document.createElement('div');d.id='hotBar';L.prepend(d)}hotPaint();hotFetch().then(()=>{if(!$('spotScreen').hidden)hotPaint()})}catch(e){}return r}}
+
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
