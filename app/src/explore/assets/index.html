@@ -1121,6 +1121,8 @@ h3.tkH:has(+#shHook),h3.tkH:has(+#tkHook){--cc:#c0504d}h3.tkH:has(+#shFloat),h3.
 #trPick .tpC .tf{flex:0 0 auto;text-align:right;font:15px Jua,sans-serif;color:#c98a00}#trPick .tpC .tf small{display:block;font:11px 'Gowun Dodum',sans-serif;color:#8a7a6a}
 #trPick .tpX{display:block;margin:4px auto 0;border:0!important;box-shadow:none!important;background:transparent;color:#7a6a58;font-size:13px;text-decoration:underline}
 #trPick .tpNo{font-size:12px;color:#9a8a78;margin:2px 2px 10px}
+
+#mcNick.mcNickBtn{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 9px;border:2px solid #1d2b3a;border-radius:999px;background:#fff;color:#1d2b3a;font:700 12px/1.2 inherit;cursor:pointer}
 </style>
 </head>
 <body class="fs">
@@ -4077,11 +4079,35 @@ $('toMenu').addEventListener('click',()=>{if(canLeave()){$('res').classList.remo
 $('shopClose').addEventListener('click',()=>{shopEl.hidden=true});
 $('nickCancel').addEventListener('click',()=>{nickEl.hidden=true});
 nickEl.addEventListener('click',e=>{if(e.target===nickEl)nickEl.hidden=true});
-$('nickForm').addEventListener('submit',e=>{e.preventDefault();
-  const v=$('nickInput').value.replace(/\s+/g,' ').trim();
-  if(v.length<2||v.length>10){$('nickErr').textContent='2~10자로 입력해 주세요.';return}
-  if(!/^[가-힣A-Za-z0-9 ]+$/.test(v)){$('nickErr').textContent='한글·영문·숫자만 쓸 수 있어요.';return}
-  save.nick=v;store();renderSide();nickEl.hidden=true;try{rkFlush()}catch(e){}try{pushProfile().catch(()=>{});pushStatus(true)}catch(e){}});
+/* 닉네임 중복 방지 (12/14): 서버 nicks/{키}에 한 사람만. 키 = 소문자 + 띄어쓰기 뺌 */
+const nickKey=v=>String(v||'').toLowerCase().replace(/ /g,'');
+async function nickClaim(v){const a=await fbAuth(),k=nickKey(v),path='nicks/'+encodeURIComponent(k);
+  const d=await fsGetDoc(path);
+  if(d&&d.uid!==a.uid&&Date.parse(d.exp)>Date.now())return'dup';
+  const w={update:{name:fsName('nicks/'+k),fields:fsF({uid:a.uid,nick:v,exp:new Date(Date.now()+60*864e5)})},updateTransforms:[{fieldPath:'upd',setToServerValue:'REQUEST_TIME'}]};
+  if(!d)w.currentDocument={exists:false};
+  try{await fsCommitW([w])}catch(e){const d2=await fsGetDoc(path).catch(()=>null);if(d2&&d2.uid!==a.uid)return'dup';throw e}
+  const old=save.nickKey;save.nickKey=k;save.nickChk=Date.now();store();
+  if(old&&old!==k)fsCommitW([{delete:fsName('nicks/'+old)}]).catch(()=>{});
+  return'ok'}
+let nickBusy=false;
+$('nickForm').addEventListener('submit',async e=>{e.preventDefault();if(nickBusy)return;
+  const v=$('nickInput').value.replace(/\s+/g,' ').trim(),err=$('nickErr');
+  if(v.length<2||v.length>10){err.textContent='2~10자로 입력해 주세요.';return}
+  if(!/^[가-힣A-Za-z0-9 ]+$/.test(v)){err.textContent='한글·영문·숫자만 쓸 수 있어요.';return}
+  const btn=$('nickForm').querySelector('.okbtn');
+  if(!window.__nickLocal&&!(save.nick&&save.nickKey===nickKey(v)&&save.nick===v)){
+    nickBusy=true;btn.disabled=true;err.style.color='#8aa';err.textContent='같은 닉네임이 있는지 확인하고 있어요…';
+    let r;try{r=await nickClaim(v)}catch(x){r='net'}
+    nickBusy=false;btn.disabled=false;err.style.color='';
+    if(r==='dup'){err.textContent='이미 다른 분이 쓰고 있는 닉네임이에요. 다른 닉네임을 정해 주세요.';return}
+    if(r==='net'){err.textContent='인터넷에 연결된 상태에서 다시 저장해 주세요. (닉네임이 겹치는지 확인해야 해요)';return}}
+  err.textContent='';save.nick=v;store();renderSide();try{hudMeDraw();renderMenu()}catch(e){}nickEl.hidden=true;toast('닉네임을 「'+v+'」(으)로 정했어요',1600);
+  try{rkFlush()}catch(e){}try{pushProfile().catch(()=>{});pushStatus(true)}catch(e){}});
+/* 예전에 정한 닉네임: 켤 때 장부에 올리고(하루 한 번 기간 연장), 이미 다른 분이 쓰고 있으면 새 닉네임을 정하라고 안내 */
+setTimeout(async()=>{if(window.__nickLocal||!save.nick)return;const k=nickKey(save.nick);
+  if(save.nickKey===k&&Date.now()-(save.nickChk||0)<864e5)return;
+  try{const r=await nickClaim(save.nick);if(r==='dup'){toast('다른 분이 먼저 쓰고 있는 닉네임이에요. 새 닉네임을 정해 주세요',3200);setTimeout(()=>{try{if(menuEl&&!menuEl.hidden)openNick()}catch(e){}},1200)}}catch(e){}},6000);
 function renderMenu(){
   $('hello').textContent=save.nick?`반가워요, ${save.nick}님`:'반가워요! 닉네임을 정해 보세요';
   $('mStat').textContent=`점수 ${save.pts.toLocaleString('ko-KR')} · 코인 ${save.coins.toLocaleString('ko-KR')} · ${rod().name} · 도감 ${Object.keys(save.dex).length}/${FISH.length}`;
@@ -5289,7 +5315,7 @@ function myCard(){const fmt=n=>(+n||0).toLocaleString('ko-KR'),R=rod(),lk=LOOKS.
     return`<div class="mcBar${r===save.region?' me':''}"><span>${regionName(r)}</span><i><s style="width:${L.length?n/L.length*100:0}%"></s></i><u>${n}/${L.length}</u></div>`}).join('')+(()=>{const L=FISH.filter(f=>f.water==='fresh'&&!f.boss).map(f=>f.id),n=L.filter(id=>save.dex[id]&&save.dex[id].n>0).length;tot+=L.length;got+=n;return`<div class="mcBar${isFreshReg(save.region)?' me':''}"><span>🏞️ 민물</span><i><s style="width:${n/L.length*100}%"></s></i><u>${n}/${L.length}</u></div>`})();
   const code=(typeof SOC!=='undefined'&&SOC.code)||'';
   $('myCardIn').innerHTML=`<h3>내 정보</h3><button type="button" class="s2x" data-close="myCard" aria-label="닫기">X</button>
-  <div class="mcTop"><canvas id="mcFace" width="60" height="60"></canvas><div><b>${esc(save.nick||'유저')}</b><small>내 지역 ${esc(regionName(save.region||'busan'))}${POINT()?' · '+esc(POINT().name):''}</small>
+  <div class="mcTop"><canvas id="mcFace" width="60" height="60"></canvas><div><b>${esc(save.nick||'유저')} <button type="button" id="mcNick" class="mcNickBtn">✏️ ${save.nick?'바꾸기':'정하기'}</button></b><small>내 지역 ${esc(regionName(save.region||'busan'))}${POINT()?' · '+esc(POINT().name):''}</small>
   <span class="mcCode" id="mcCode">${code?'친구 코드 '+esc(code):'친구 코드는 닉네임을 정하면 생겨요'}</span></div></div>
   <div class="mcRows"><div>점수<b>${fmt(save.pts)}점</b></div><div>코인<b>🪙 ${fmt(save.coins)}</b></div><div>낚시대<b>${esc(R.name)}</b></div>
   <div>최대어<b>${top?esc(top.name)+' '+top.kg.toFixed(2)+'kg':'아직 없어요'}</b></div><div>전체 도감<b>${Object.keys(save.dex).length} / ${FISH.length}종</b></div></div>
@@ -5297,6 +5323,7 @@ function myCard(){const fmt=n=>(+n||0).toLocaleString('ko-KR'),R=rod(),lk=LOOKS.
   try{const im=angSpr(lk.id+'f'),cv=$('mcFace'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,60,60);const k=Math.min(60/im.width,60/im.height);x.drawImage(im,(60-im.width*k)/2,(60-im.height*k)/2,im.width*k,im.height*k)}catch(e){}
   $('myCard').hidden=false}
 $('myCard').addEventListener('click',e=>{if(e.target.id==='myCard'||e.target.closest('[data-close]')){$('myCard').hidden=true;return}
+  if(e.target.closest('#mcNick')){$('myCard').hidden=true;openNick();return}
   if(e.target.id==='mcLook'){$('myCard').hidden=true;openInv('look')}
   else if(e.target.id==='mcInv'){$('myCard').hidden=true;openInv()}
   else if(e.target.closest('#mcCode')){const c=(typeof SOC!=='undefined'&&SOC.code)||'';if(c){try{navigator.clipboard.writeText(c);toast('친구 코드를 복사했어요',1400)}catch(e){toast('코드: '+c,2000)}}else{openNick&&openNick()}}});
