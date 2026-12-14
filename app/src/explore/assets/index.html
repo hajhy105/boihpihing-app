@@ -2178,7 +2178,7 @@ function spawnSea(){if(typeof SPOT==='function'&&SPOT().lake)return;const f=FISH
   else{const cnt=Math.random()<.35?3:1,z=rnd(-5.5,-.5),L=rnd(.4,.8),v=rnd(.5,1.1);for(let i=0;i<cnt;i++)sea.push({k:'swim',f,dir,x:dir>0?-4-i*.7:6+i*.7,z:z+i*.25,t:i,v,L:cnt>1?L*.8:L})}}
 let RELX=false;
 let FORE_TOP=0;
-function relFish(f,L,bx,bz){sea.push({k:'release',f,t:0,dur:3.6,L,rp:[]});setTimeout(()=>{try{talk(['잘 자라서 다시 만나~','바다로 돌아가렴!','내년엔 더 커서 와~'][Math.floor(Math.random()*3)],1900)}catch(e){}},250)}
+function relFish(f,L,bx,bz){sea.push({k:'release',f,t:0,dur:3.6,L,rp:[]});setTimeout(()=>{try{talk(['잘 자라서 다시 만나~',(()=>{const S=SPOT();if(!S.fresh)return'바다로 돌아가렴!';return({river:'강으로 돌아가렴!',res:'저수지로 돌아가렴!',dam:'호수로 돌아가렴!',jwa:'물속으로 돌아가렴!'})[S.id]||'물로 돌아가렴!'})(),'내년엔 더 커서 와~'][Math.floor(Math.random()*3)],1900)}catch(e){}},250)}
 // 시즌2: 방생 — 손에 들고 → 쪼그려 물가에 내려놓기 → 헤엄쳐 멀어짐 (화면 좌표)
 function relCrouch(){for(const o of sea)if(o.k==='release'&&!o.done){const t=o.t;if(t<.7)return 0;if(t<1.2)return (t-.7)/.5;if(t<2.1)return 1;if(t<2.6)return 1-(t-2.1)/.5}return 0}
 function drawRelease(c,w,h,o){const G=angGeo(w,h),k=G.k,t=o.t,ez=v=>v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;
@@ -2316,12 +2316,33 @@ function drawWorld(c,w,h,t){
   for(let i=0;i<sea.length;i++){const yb=Math.round(yH+(h-yH)*Math.pow((i+1)/sea.length,1.6));px(c,0,prev,w,yb-prev+1,sea[i]);
     if(i<sea.length-1){c.fillStyle=sea[i+1];for(let x=(i%2);x<w;x+=2)c.fillRect(x,yb,1,1)}prev=yb}
   px(c,0,yH,w,1,'#bfe6f5');
-  // perspective wave dashes
-  for(let r=0;r<16;r++){if(SPw.calm&&r%2)continue;const z=-7+r*.56+((t*(SPw.calm?.12:.25))%.56),q=proj(0,0,z),y=Math.round(q[1]);if(y<=yH+1||y>=h)continue;
+  // perspective wave dashes (강은 riverSurf: 맞은편 둑 + 흐름 + 여울 바위)
+  if(SPw.flow)riverSurf(c,w,h,t);else for(let r=0;r<16;r++){if(SPw.calm&&r%2)continue;const z=-7+r*.56+((t*(SPw.calm?.12:.25))%.56),q=proj(0,0,z),y=Math.round(q[1]);if(y<=yH+1||y>=h)continue;
     const len=Math.max(1,Math.round(q[2]*(SPw.flow?.9:.35))),gap=Math.max(u(11),Math.round(q[2]*2.2)),off=((Math.round(r*17+Math.sin(t+r)*q[2]*.3+(SPw.flow?t*q[2]*1.2:0))%gap)+gap)%gap;
     for(let x=-gap+off;x<w;x+=gap){const lit=((x*7+r*13)%5)===0;px(c,x,y,len,1,lit?'#d8f1fa':'rgba(18,60,96,.3)');if(!lit&&len>2)px(c,x+1,y-1,len-2,1,'rgba(200,235,250,.35)')}}
   // sun glint column
   if(SP.up&&TD.night<.7)for(let i=0;i<34;i++){const yy=yH+2+Math.round(Math.pow(i/34,1.5)*(h-yH)*.8),ww=1+Math.round(i/6*U),xx=sxp+Math.round(Math.sin(t*3+i*1.7)*(2+i*.4)*U);if(((i*5+Math.floor(t*8))%3)!==0)px(c,xx,yy,ww,1,TD.gs>.3?'#ffc070':'#fff6d0')}}
+function riverSurf(c,w,h,t){
+  const P=typeof POINT==='function'?POINT():null,rapid=!!(P&&/여울/.test(P.name||'')),spd=rapid?1.6:.6;
+  /* 맞은편 강둑: 풀·자갈 띠 + 덤불 + 물가 선 */
+  const bk=Math.max(3,u(5));px(c,0,yH,w,bk,'#7d8a63');px(c,0,yH,w,1,'#9eac7c');
+  for(let x=0;x<w;x+=2){const n=(x*29+7)%11;if(n<2)px(c,x,yH+bk-2,2,1,'#a9a48c')}
+  for(let x=0;x<w;x+=u(3)){const n=(x*13+5)%9;if(n>4){const hh=u(1)+(n>7?u(2):n>5?u(1):0);px(c,x,yH-hh+1,u(2)+(n>7?u(1):0),hh,n>7?'#3f5c36':'#56724a')}}
+  px(c,0,yH+bk,w,1,'#d4e6df');px(c,0,yH+bk+1,w,1,'rgba(60,90,80,.35)');
+  /* 흐르는 물결: 짧은 줄이 왼쪽에서 오른쪽으로 흘러감 */
+  for(let r=0;r<24;r++){const z=-7+r*.4,q=proj(0,0,z),y=Math.round(q[1]);if(y<=yH+bk+2||y>=h)continue;
+    const len=Math.max(2,Math.round(q[2]*(rapid?.6:.38))),gap=Math.max(u(14),Math.round(q[2]*(rapid?2.6:3.6))),sh=(r*37)%gap,off=(((Math.round(sh+t*q[2]*spd))%gap)+gap)%gap;
+    for(let x=-gap+off,k=0;x<w;x+=gap,k++){const lit=((k+r)%3)===0;
+      if(lit){px(c,x,y,len,1,'rgba(226,244,242,.55)');if(len>3)px(c,x+len,y,Math.max(1,len>>2),1,'rgba(226,244,242,.25)')}
+      else px(c,x,y,len,1,'rgba(14,56,66,.26)')}}
+  /* 여울: 물 위로 솟은 바위와 하얀 물살 */
+  if(rapid)for(const [fx,z] of [[.14,-5.2],[.66,-4.2],[.88,-6.2],[.30,-3.0],[.78,-1.8]]){const q=proj(0,0,z),y=Math.round(q[1]);if(y<=yH+bk+3||y>=h)continue;
+    const x=Math.round(w*fx),rw=Math.max(2,Math.round(q[2]*.16)),rh=Math.max(2,Math.round(q[2]*.08));
+    px(c,x-rw,y-rh,rw*2,rh,'#5b605c');px(c,x-rw+1,y-rh-1,rw*2-2,1,'#5b605c');px(c,x-rw+1,y-rh-1,rw,1,'#868c87');
+    px(c,x-rw-1,y,rw*2+2,1,'rgba(240,250,250,.85)');
+    for(let j=0;j<4;j++){const ph=(t*spd*.7+j*.25)%1,fx2=x+rw+Math.round(ph*rw*4),fw=Math.max(1,Math.round(rw*(1-ph)));c.globalAlpha=1-ph;
+      px(c,fx2,y-1-Math.round(ph*rh*.8),fw,1,'#eef8f8');px(c,fx2,y+1+Math.round(ph*rh*.5),fw,1,'#eef8f8');c.globalAlpha=1}}
+}
 function drawSnowBank(c,w,h,t){const top=Math.round(h*.975);
   for(let i=0;i<40;i++){const x=(i*37)%w,y=Math.round(h*.8)+((i*53)%Math.round(h*.2));px(c,x,y,u(2),1,i%3?'#ffffff':'#c4d8e4')}
   // 내 작은 텐트(왼쪽)와 아이스박스(오른쪽)
