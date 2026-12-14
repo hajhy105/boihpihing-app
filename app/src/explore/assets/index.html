@@ -1292,6 +1292,9 @@ h2,h3,b{text-wrap:balance}
 #invWear .iwIco{font-size:30px;line-height:1.2;margin:4px 0 2px}
 #invWear canvas{width:44px!important;height:44px!important;max-width:44px;image-rendering:pixelated}
 #invWear small.iwCat{display:block!important;font:10.5px 'Gowun Dodum',sans-serif;color:#6b7c90}
+#invWear .iwBtn{display:block;width:100%;margin-top:6px;min-height:32px;padding:0 6px;border:2px solid #1b2230;border-radius:999px;background:#ffd23f;font:14px Jua,sans-serif;color:#1b2230;box-shadow:0 2px 0 #1b2230}
+#invWear .iwBtn.off{background:#fff;color:#5a6478;border-color:#8a96a8;box-shadow:0 2px 0 #8a96a8}
+#invWear .iwBtn:active{transform:translateY(2px);box-shadow:none}
 </style>
 </head>
 <body class="fs">
@@ -1397,7 +1400,7 @@ h2,h3,b{text-wrap:balance}
       <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="tkLine"></div>
       <h3 class="tkH">🪝 바늘 <small id="tkHookNote"></small></h3><div class="shop" id="tkHook"></div>
       <h3 class="tkH">🎈 찌 <small id="tkFloatNote"></small></h3><div class="shop" id="tkFloat"></div></section>
-    <section class="invSec" data-is="wear" hidden><h2>🧥 복장 <small class="dexcount" id="invWrN"></small></h2><p class="tip" style="margin-top:0">내가 산 옷·모자·안경·소품이에요. 눌러서 입고 벗어요. 새 복장은 상점 › 복장에서 사요.</p><div class="shop gridv" id="invWear"></div></section>
+    <section class="invSec" data-is="wear" hidden><h2>🧥 복장 <small class="dexcount" id="invWrN"></small></h2><p class="tip" style="margin-top:0">내가 산 옷·모자·안경·소품이에요. 눌러서 입기·벗기 버튼으로 바꿔요. 새 복장은 상점 › 복장에서 사요.</p><div class="shop gridv" id="invWear"></div></section>
     <section class="invSec" data-is="skin" hidden><h2>🎨 커스텀 랩핑 <small class="dexcount">기록급 대물을 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
   </div>
 </div>
@@ -5375,7 +5378,7 @@ setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
     const at=[...b.attributes].find(a=>a.name.startsWith('data-'));const o=src();if(!o||!at)return;
     const ob=o.querySelector(`button[${at.name}="${at.value}"]`);if(!ob||ob.disabled)return;FWD=true;try{ob.click()}finally{FWD=false}
     setTimeout(refresh,30)});
-  document.addEventListener('click',e=>{if(FWD)return;const t=e.target.closest&&e.target.closest('.gridv>*');if(!t||t.closest('#tileDlg'))return;
+  document.addEventListener('click',e=>{if(FWD)return;const t=e.target.closest&&e.target.closest('.gridv>*');if(!t||t.closest('#tileDlg')||e.target.closest('.iwBtn'))return;
     e.stopPropagation();e.preventDefault();cur={g:t.parentElement.id,i:[...t.parentElement.children].indexOf(t)};sfx.click&&sfx.click();show()},true);
   window.__tileClose=close;tags()})();
 
@@ -5682,9 +5685,10 @@ function invWearList(){const L=[],ow=(save.wear&&save.wear.own)||{},on=(save.wea
   if(save.vest)L.push({k:'v',ico:'🦺',name:'구명조끼',cat:'안전',on:!!save.vestOn});
   if(save.chair)L.push({k:'c',ico:'🪑',name:'낚시 의자',cat:'소품',on:!!save.chairOn});
   return L}
+function iwVerb(k,on){const t=k[0];return t==='h'?(on?'벗기':'쓰기'):t==='g'?(on?'빼기':'끼기'):t==='c'?(on?'접기':'펴기'):(on?'벗기':'입기')}
 function invWearDraw(){const el=$('invWear');if(!el)return;const L=invWearList();
   $('invWrN').textContent=`${L.length}개 보유 · ${L.filter(x=>x.on).length}개 착용`;
-  el.innerHTML=L.length?L.map(x=>`<div class="rod${x.on?' on':''}" data-iw="${x.k}" data-tag="${x.on?'입는 중':'보유'}">${x.wear?`<canvas data-iwc="${x.wear.id}" width="48" height="48"></canvas>`:`<span class="iwIco">${x.ico}</span>`}<b>${esc(x.name)}</b><small class="iwCat">${x.cat}</small></div>`).join(''):'';
+  el.innerHTML=L.length?L.map(x=>`<div class="rod${x.on?' on':''}" data-iw="${x.k}" data-tag="${x.on?'입는 중':'보유'}">${x.wear?`<canvas data-iwc="${x.wear.id}" width="48" height="48"></canvas>`:`<span class="iwIco">${x.ico}</span>`}<b>${esc(x.name)}</b><small class="iwCat">${x.cat}</small><button type="button" class="iwBtn${x.on?' off':''}" data-iwb="${x.k}">${iwVerb(x.k,x.on)}</button></div>`).join(''):'';
   el.querySelectorAll('canvas[data-iwc]').forEach(cv=>{try{wearIcon(cv,WEAR.find(w=>w.id===cv.dataset.iwc))}catch(e){}});
   let n=el.nextElementSibling;if(!L.length){if(!n||!n.classList.contains('invEmpty')){n=document.createElement('div');n.className='invEmpty';el.after(n)}n.innerHTML='<span>아직 산 복장이 없어요</span><button type="button" data-invshop="wear">🛒 상점에서 보기</button>'}else if(n&&n.classList.contains('invEmpty'))n.remove()}
 $('invWear').addEventListener('click',e=>{const d=e.target.closest('[data-iw]');if(!d)return;const[t,id]=d.dataset.iw.split(':');let msg='';
