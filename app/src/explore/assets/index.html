@@ -5692,9 +5692,9 @@ function invWearDraw(){const el=$('invWear');if(!el)return;const L=invWearList()
   el.querySelectorAll('canvas[data-iwc]').forEach(cv=>{try{wearIcon(cv,WEAR.find(w=>w.id===cv.dataset.iwc))}catch(e){}});
   let n=el.nextElementSibling;if(!L.length){if(!n||!n.classList.contains('invEmpty')){n=document.createElement('div');n.className='invEmpty';el.after(n)}n.innerHTML='<span>아직 산 복장이 없어요</span><button type="button" data-invshop="wear">🛒 상점에서 보기</button>'}else if(n&&n.classList.contains('invEmpty'))n.remove()}
 $('invWear').addEventListener('click',e=>{const d=e.target.closest('[data-iw]');if(!d)return;const[t,id]=d.dataset.iw.split(':');let msg='';
-  if(t==='w'){const w=WEAR.find(x=>x.id===id);save.wear.on[w.cat]=save.wear.on[w.cat]===id?'':id;msg=save.wear.on[w.cat]?`${w.name} 입었어요`:`${w.name} 벗었어요`}
+  if(t==='w'){const w=WEAR.find(x=>x.id===id);save.wear.on[w.cat]=save.wear.on[w.cat]===id?'':id;if(w.cat==='polar'&&save.wear.on.polar)save.glass=null;msg=save.wear.on[w.cat]?`${w.name} 입었어요`:`${w.name} 벗었어요`}
   else if(t==='h'){save.hat=save.hat===id?'':id;const H=HATS.find(x=>x.id===id);msg=save.hat?`🧢 ${H.name} 썼어요`:`🧢 ${H.name} 벗었어요`}
-  else if(t==='g'){save.glass=save.glass===id?null:id;const G=GLASSES.find(x=>x.id===id);msg=save.glass?`🕶️ ${G.name} 꼈어요`:`🕶️ ${G.name} 벗었어요`}
+  else if(t==='g'){save.glass=save.glass===id?null:id;if(save.glass)save.wear.on.polar='';const G=GLASSES.find(x=>x.id===id);msg=save.glass?`🕶️ ${G.name} 꼈어요`:`🕶️ ${G.name} 벗었어요`}
   else if(t==='v'){save.vestOn=!save.vestOn;msg=save.vestOn?'🦺 구명조끼를 입었어요':'🦺 구명조끼를 벗었어요'}
   else if(t==='c'){save.chairOn=!save.chairOn;msg=save.chairOn?'🪑 낚시 의자를 폈어요':'🪑 낚시 의자를 접었어요'}
   store();try{sfx.click()}catch(_){}toast(msg,1400);try{ANG_C&&Object.keys(ANG_C).forEach(k=>delete ANG_C[k])}catch(_){}
@@ -5780,12 +5780,12 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   if(t.dataset.s2buy){const id=t.dataset.s2buy,G=GLASSES.find(g=>g.id===id),HT=HATS.find(h=>h.id===id),pr=id==='ramen'?RAMEN.price:id==='chair'?CHAIR.price:G?G.price:HT?HT.price:0;if(!pr||save.coins<pr)return;save.coins-=pr;
     if(id==='ramen'){save.ramen+=RAMEN.pack;toast(`🍜 컵라면 ${RAMEN.pack}개를 샀어요! 낚시 화면의 🍜 버튼으로 먹어요`,2400)}
     else if(id==='chair'){save.chair=true;save.chairOn=true;toast('🪑 낚시 의자를 샀어요! 이제 앉아서 낚시해요',2200)}
-    else if(G){save.glasses[id]=true;save.glass=id;toast(`🕶️ ${G.name}를 썼어요!`,2000)}
+    else if(G){save.glasses[id]=true;save.glass=id;save.wear.on.polar='';toast(`🕶️ ${G.name}를 썼어요!`,2000)}
     else if(HT){save.hats[id]=true;save.hat=id;toast(`🧢 ${HT.name}를 썼어요!`,2000)}
     sfx.coin&&sfx.coin()}
   else if(t.dataset.s2chair){save.chairOn=!save.chairOn;toast(save.chairOn?'🪑 의자에 앉았어요':'의자에서 일어났어요',1400)}
   else if(t.dataset.s2hat){const id=t.dataset.s2hat;save.hat=save.hat===id?'':id;toast(save.hat?'🧢 모자를 썼어요':'모자를 벗었어요 (원래 모자로 돌아가요)',1600)}
-  else if(t.dataset.s2glass){const id=t.dataset.s2glass;save.glass=save.glass===id?'':id;toast(save.glass?'🕶️ 선글라스를 썼어요':'선글라스를 벗었어요',1400)}
+  else if(t.dataset.s2glass){const id=t.dataset.s2glass;save.glass=save.glass===id?'':id;if(save.glass)save.wear.on.polar='';toast(save.glass?'🕶️ 선글라스를 썼어요':'선글라스를 벗었어요',1400)}
   store();renderS2Items();renderSide();try{renderMenu()}catch(e){}try{chPush(true)}catch(e){}try{lookPush(true)}catch(e){}});
 function renderRamenBtn(){const b=$('ramenBtn');if(!b)return;if(!b.hidden)b.hidden=true;return;const show=save.ramen>0||save.ramenFx>0;if(b.hidden===show)b.hidden=!show;b.classList.toggle('on',save.ramenFx>0);const v=save.ramenFx>0?`${save.ramenFx}번`:`${save.ramen}개`;const e=$('ramenCnt');if(e.textContent!==v)e.textContent=v}
 setInterval(renderRamenBtn,500);renderRamenBtn();
@@ -6261,8 +6261,8 @@ function renderWear(){const el=$('wearShop');if(!el)return;const c=save.coins,fm
   el.innerHTML=h;for(const cv of el.querySelectorAll('canvas[data-wr]'))wearIcon(cv,WEAR.find(w=>w.id===cv.dataset.wr))}
 {const rb=renderBaitShop;renderBaitShop=function(){rb.apply(this,arguments);try{renderWear()}catch(e){}}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-wear]');if(!t||t.disabled)return;const[a,id]=t.dataset.wear.split(':'),w=WEAR.find(x=>x.id===id);if(!w)return;
-  if(a==='buy'){if(save.wear.own[id]||save.coins<w.price)return;save.coins-=w.price;save.wear.own[id]=1;save.wear.on[w.cat]=id;sfx.coin&&sfx.coin();toast(`${WEAR_CAT.find(x=>x[0]===w.cat)[1]} ${w.name}을(를) 샀어요! 바로 입었어요`,2200)}
-  else{save.wear.on[w.cat]=save.wear.on[w.cat]===id?'':id;toast(save.wear.on[w.cat]?`${w.name} 입었어요`:`${w.name} 벗었어요`,1400)}
+  if(a==='buy'){if(save.wear.own[id]||save.coins<w.price)return;save.coins-=w.price;save.wear.own[id]=1;save.wear.on[w.cat]=id;if(w.cat==='polar')save.glass=null;sfx.coin&&sfx.coin();toast(`${WEAR_CAT.find(x=>x[0]===w.cat)[1]} ${w.name}을(를) 샀어요! 바로 입었어요`,2200)}
+  else{save.wear.on[w.cat]=save.wear.on[w.cat]===id?'':id;if(w.cat==='polar'&&save.wear.on.polar)save.glass=null;toast(save.wear.on[w.cat]?`${w.name} 입었어요`:`${w.name} 벗었어요`,1400)}
   store();try{renderWear()}catch(_){}renderSide();try{chPush(true)}catch(_){}});
 
 /* ===== 갯바위 찌낚시대 호수 기준 (낚시누리 「호수별 대상어 비교」 표 참고) ===== */
@@ -6399,6 +6399,7 @@ function drawFerry(c,w,h,t){const u=w/180,K=v=>Math.max(1,Math.round(v*u)),R=(co
 })();
 
 /* 정면 캐릭터에도 복장 보이게 (12/15) */
+try{if(save.glass&&save.wear&&save.wear.on&&save.wear.on.polar){save.glass=null;store()}}catch(e){}
 function wearFrontSig(){try{const o=(save.wear&&save.wear.on)||{};return ['suit','shoes','polar','lamp','glove'].map(c=>o[c]||'').join(',')+(vestOn()?',v':'')}catch(e){return ''}}
 function wearFront(x){const F=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)},O='#2a1e24';
   const su=wearOn('suit');if(su){const[c1,c2,c3]=su.c;
