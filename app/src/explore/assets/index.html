@@ -1226,6 +1226,19 @@ h3.tkH:has(+#shHook),h3.tkH:has(+#tkHook){--cc:#c0504d}h3.tkH:has(+#shFloat),h3.
 #attBox .atHelp{margin-top:4px!important;font-size:11px!important}
 #questModal .modal-btns{margin-top:6px!important}
 #questModal .modal-btns .okbtn{min-height:38px!important}
+
+/* 읽기 편한 줄바꿈 (12/14): 한국어는 단어 단위로, 마지막 줄에 한두 글자만 남지 않게 */
+body{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+p,small,.mhelp,li,.tpReal,.tpFx,.atHelp,label,h3,h4{text-wrap:pretty}
+h2,h3,b{text-wrap:balance}
+.qMeta{display:flex!important;flex-wrap:wrap;gap:2px 10px}
+.qMeta span{white-space:nowrap}
+#questModal .qtxt{min-width:0;flex:1}
+#questModal .qtxt b{display:block;line-height:1.3}
+
+/* 4칸 타일: 이름은 단어 중간에서 안 끊기게 조금 작게, 가격표는 잘리지 않게 */
+.gridv>* b{font-size:12px!important;letter-spacing:-.4px;overflow-wrap:normal!important;word-break:keep-all!important;text-wrap:balance;max-width:100%}
+.gridv>*::after{text-overflow:clip!important;padding:1px 4px!important;letter-spacing:-.3px;font-size:10px!important}
 </style>
 </head>
 <body class="fs">
@@ -4144,7 +4157,7 @@ function renderSide(){
   for(const cv2 of [...$('shop').querySelectorAll('canvas'),...$('skins').querySelectorAll('canvas')]){const sk=cv2.dataset.skin,R0=RODS.find(x=>x.id===(cv2.dataset.rod||'pro')),R=sk?{...R0,lv:0,skin:sk}:{...R0,lv:rodLv(R0.id)};cv2.width=108;cv2.height=44;cv2.style.imageRendering='pixelated';const k=cv2.getContext('2d');k.imageSmoothingEnabled=false;k.clearRect(0,0,108,44);drawRodPx(k,[8,35],[51,23],[102,8],R,T||1.2,false,true)}
   if(typeof renderMenu==='function')renderMenu();
   $('dex').innerHTML=FISH.map(f=>{const d=save.dex[f.id],t=tier(f);
-    return `<div class="card${d?'':' lock'}" data-g="${f.water==='fresh'?'fresh ':'seaw '}${f.shark?'shark ':''}${f.isle?f.isle+' ':''}${f.boss?'boss':'t'+tierIx(f)}${d?' got':''}"><canvas data-id="${f.id}"></canvas><b>${d?esc(f.name):'???'}</b>${f.boss?`<small style="color:#7a2bd0">${f.title}</small>`:''}<small>${d?`${d.n}마리 · 최고 ${d.best.toFixed(2)}kg`:`${f.min}–${f.max}kg`}</small><span class="tag" style="color:${t[1]}">${t[0]}${f.boss?' · '+f.hint:''}${f.night>=2&&!f.boss?' · 🌙밤':''}${f.hard&&!f.boss?' · 🔥':''}</span></div>`}).join('');
+    return `<div class="card${d?'':' lock'}" data-g="${f.water==='fresh'?'fresh ':'seaw '}${f.shark?'shark ':''}${f.isle?f.isle+' ':''}${f.boss?'boss':'t'+tierIx(f)}${d?' got':''}"><canvas data-id="${f.id}"></canvas><b>${d?esc(f.name):'???'}</b>${f.boss?`<small style="color:#7a2bd0">${f.title}</small>`:''}<small>${d?`${d.n}마리 · 최고 ${d.best.toFixed(2)}kg`:`${f.min}–${f.max}kg`}</small><span class="tag" style="color:${t[1]}">${t[0]}${f.boss?' · '+f.hint:''}${f.night>=2&&!f.boss?' ·\u00a0🌙밤':''}${f.hard&&!f.boss?' ·\u00a0🔥':''}</span></div>`}).join('');
   {const jb=$('junkBox');if(jb){const all=[...JUNK,...TREASURE];jb.innerHTML=all.map(j=>{const n=save.junk[j.id]||0;return `<span style="opacity:${n?1:.35};margin-right:12px;white-space:nowrap">${JICO[j.art]} ${n?esc(j.name):'???'} ×${n}</span>`}).join('')+`<span style="margin-right:12px;white-space:nowrap">🌏 지구 ×${save.ggwang}</span>`}}
   for(const c of $('dex').querySelectorAll('canvas')){const f=FISH.find(x=>x.id===c.dataset.id);fishCanvas(c,f,!save.dex[f.id],120,56)}
   $('log').innerHTML=save.log.length?save.log.slice(0,8).map(r=>{const f=FISH.find(x=>x.id===r.id);if(!f)return'';const tm=new Date(r.t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
@@ -4257,7 +4270,7 @@ function renderQuest(){if(!save.quest)return;const L=save.quest.list,done=L.filt
   const mq=$('mQuest');if(mq)mq.classList.toggle('claim',claim);
   const el=$('qList');if(!el)return;
   el.innerHTML=L.map((q,i)=>{const p=Math.min(1,q.have/q.need),ok=q.have>=q.need;
-    return`<div class="qrow${q.claimed?' got':''}"><div class="qtxt"><b>${questText(q)}</b><div class="qbar"><i style="width:${p*100}%"></i></div><small>${Math.min(q.have,q.need)}/${q.need} · 보상 ${q.reward}코인</small></div>
+    return`<div class="qrow${q.claimed?' got':''}"><div class="qtxt"><b>${questText(q)}</b><div class="qbar"><i style="width:${p*100}%"></i></div><small class="qMeta"><span>${Math.min(q.have,q.need)}/${q.need}</span><span>🪙 ${(+q.reward).toLocaleString('ko-KR')}코인</span></small></div>
     <button type="button" class="tg${ok&&!q.claimed?' on':''}" data-claim="${i}" ${ok&&!q.claimed?'':'disabled'}>${q.claimed?'받음':ok?'받기':'진행 중'}</button></div>`}).join('')}
 function renderWX(){try{renderSpot()}catch(e){}const c=$('wxChip');if(c){const tm=(todTxt||'').replace(/^\S+\s+/,'');const v=`${wxIco(WX)} ${tm?tm+' · ':''}${WX.name}${WX.real?` ${WX.temp}°`:''}`;if(c.textContent!==v)c.textContent=v}
   const b=$('baitChip');if(b){const B=bait(),v=`${B.ico} ${B.name}${B.price===0?'':' '+save.baits[B.id]}`;if(b.textContent!==v)b.textContent=v}}
@@ -5251,7 +5264,7 @@ function wqClaim(i){const q=save.wq.list[i];if(!q||q.claimed||q.have<q.need)retu
 function renderWeekly(){const el=$('wList');if(!el)return;ensureWeekly();
   const d=new Date(Date.now()+9*3600e3),left=7-((d.getUTCDay()+6)%7);
   el.innerHTML=`<p class="mhelp">📅 매주 월요일에 바뀌어요 (${left}일 남음). 보상: 코인 + 🟤떡밥 2개</p>`+save.wq.list.map((q,i)=>{const p=Math.min(1,q.have/q.need),ok=q.have>=q.need;
-    return`<div class="qrow${q.claimed?' got':''}"><div class="qtxt"><b>${wqText(q)}</b><div class="qbar"><i style="width:${p*100}%"></i></div><small>${Math.min(q.have,q.need)}/${q.need} · 보상 ${(+q.reward).toLocaleString('ko-KR')}코인 + 떡밥 2</small></div>
+    return`<div class="qrow${q.claimed?' got':''}"><div class="qtxt"><b>${wqText(q)}</b><div class="qbar"><i style="width:${p*100}%"></i></div><small class="qMeta"><span>${Math.min(q.have,q.need)}/${q.need}</span><span>🪙 ${(+q.reward).toLocaleString('ko-KR')}코인 + 🟤 떡밥 2</span></small></div>
     <button type="button" class="tg${ok&&!q.claimed?' on':''}" data-wclaim="${i}" ${ok&&!q.claimed?'':'disabled'}>${q.claimed?'받음':ok?'받기':'진행 중'}</button></div>`}).join('')}
 function renderDiary(){const el=$('diaryBox');if(!el)return;
   el.innerHTML=`<p class="mhelp">📜 등대지기의 일기 ${save.diary}/${DIARY.length}장 · 출석 7일째, 보물 낚기, 등대 불 켜기로 모아요.</p>`+DIARY.map((d,i)=>i<save.diary?`<div class="drow"><b>${d[0]}</b><p>${d[1]}</p></div>`:`<div class="drow lock"><b>??? (아직 못 찾은 페이지)</b></div>`).join('')}
