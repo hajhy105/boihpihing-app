@@ -1239,6 +1239,22 @@ h2,h3,b{text-wrap:balance}
 /* 4칸 타일: 이름은 단어 중간에서 안 끊기게 조금 작게, 가격표는 잘리지 않게 */
 .gridv>* b{font-size:12px!important;letter-spacing:-.4px;overflow-wrap:normal!important;word-break:keep-all!important;text-wrap:balance;max-width:100%}
 .gridv>*::after{text-overflow:clip!important;padding:1px 4px!important;letter-spacing:-.3px;font-size:10px!important}
+
+/* 상점 분류 버튼 */
+.shSub{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shSub::-webkit-scrollbar{display:none}
+.shSub button{flex:none;display:flex;align-items:center;gap:4px;min-height:34px!important;padding:0 12px!important;border:2.5px solid #1b2230!important;border-radius:999px!important;background:#fff;font:14px Jua,sans-serif;color:#1b2230;box-shadow:0 2px 0 #1b2230!important;cursor:pointer;white-space:nowrap}
+.shSub button i{font-style:normal;font-size:15px}
+.shSub button.on{background:#ffd23f;transform:translateY(1px);box-shadow:0 1px 0 #1b2230!important}
+.shHide{display:none!important}
+
+.shSec .shHide,#wearShop .shHide,#wearShop .wrH.shHide{display:none!important}
+/* 복장 칸 3열로 작게 */
+#wearShop .wrG{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+#wearShop .wrC{padding:8px 4px 7px!important;min-height:0!important}
+#wearShop .wrC canvas{max-width:56px!important;height:auto!important}
+#wearShop .wrC b{font-size:12.5px!important;line-height:1.2;text-wrap:balance}
+#wearShop .wrC button{font-size:12px!important;min-height:28px!important;padding:2px 4px!important}
 </style>
 </head>
 <body class="fs">
@@ -1304,14 +1320,14 @@ h2,h3,b{text-wrap:balance}
     <section class="shSec" data-sh="bait"><p class="shLead">미끼와 떡밥을 사요 · 보유 코인 <b id="shopCoins">0</b></p>
     <div class="items" id="baitShop"></div></section>
     <section class="shSec" data-sh="rod" hidden><p class="shLead">한 번 사면 계속 내 것 · 언제든 바꿔 낄 수 있어요</p><div id="shRodHost"></div></section>
-    <section class="shSec" data-sh="tackle" hidden><p class="shLead">릴 · 봉돌 · 낚싯줄 · 바늘 · 찌 · 한 번 사면 계속 내 것</p>
+    <section class="shSec" data-sh="tackle" hidden><p class="shLead">한 번 사면 계속 내 것 · 아래 버튼으로 종류를 골라 보세요</p>
     <p class="tkNow" id="tkNow2"></p>
     <h3 class="tkH">🎣 릴 <small id="tkReelNote2"></small></h3><div class="shop" id="shReel"></div>
     <h3 class="tkH">⚫ 봉돌 <small id="tkSinkNote2"></small></h3><div class="shop" id="shSink"></div>
     <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="shLine"></div>
     <h3 class="tkH">🪝 바늘 <small id="tkHookNote2"></small></h3><div class="shop" id="shHook"></div>
     <h3 class="tkH">🎈 찌 <small id="tkFloatNote2"></small></h3><div class="shop" id="shFloat"></div></section>
-    <section class="shSec" data-sh="wear" hidden><p class="shLead">옷 · 신발 · 편광안경 · 랜턴 · 장갑 · 모자 · 구명조끼 · 의자 · 한 번 사면 계속 내 것</p><div id="wearShop"></div><h3 class="tkH" style="white-space:nowrap">🧢 모자 · 안경 · 소품 <small><button type="button" class="shInv" id="shopToInv">🎒 내 장비</button></small></h3><div class="items" id="s2Items"></div></section>
+    <section class="shSec" data-sh="wear" hidden><p class="shLead">한 번 사면 계속 내 것 · 아래 버튼으로 종류를 골라 보세요</p><div id="wearShop"></div><h3 class="tkH" style="white-space:nowrap">🧢 모자 · 안경 · 소품 <small><button type="button" class="shInv" id="shopToInv">🎒 내 장비</button></small></h3><div class="items" id="s2Items"></div></section>
     <section class="shSec" data-sh="food" hidden><p class="shLead" id="fdHint">그 지역에 가야 살 수 있어요</p>
     <div id="foodShop"></div></section>
     <section class="shSec" data-sh="market" hidden><p class="shLead" id="mkHint">어창에 모은 물고기를 팔아요</p>
@@ -5490,6 +5506,35 @@ function eqRows(s){let o;try{o=JSON.parse(s||'')}catch(e){return null}if(!o||typ
 
 /* 설정: 「게임 방법 보기」를 닫기 옆으로 */
 try{const sm=$('setModal'),hb=[...sm.querySelectorAll('.modal-card > button.okbtn')].find(b=>/게임 방법/.test(b.textContent)),mb=sm.querySelector('.modal-btns');if(hb&&mb){hb.classList.add('setHow');hb.textContent='📖 게임 방법';mb.insertBefore(hb,mb.firstChild)}}catch(e){}
+
+/* 상점 장비·복장: 분류 버튼으로 하나씩 보기 (12/14) */
+const SH_SUB={tackle:[['reel','🎣','릴'],['sink','⚫','봉돌'],['line','🧵','낚싯줄'],['hook','🪝','바늘'],['float','🎈','찌']],
+  wear:[['suit','🧥','낚시복'],['shoe','🥾','신발'],['polar','🕶️','편광안경'],['lamp','🔦','랜턴'],['glove','🧤','장갑'],['acc','🧢','모자·소품']]};
+let shSubSel={};try{shSubSel=JSON.parse(localStorage.getItem('bp_shSub')||'{}')||{}}catch(e){}
+function shSubTag(){const T=document.querySelector('.shSec[data-sh="tackle"]');if(T){const hs=[...T.querySelectorAll(':scope>h3.tkH')],gs=[...T.querySelectorAll(':scope>.gridv')];
+    SH_SUB.tackle.forEach((g,i)=>{if(hs[i])hs[i].dataset.g=g[0];if(gs[i])gs[i].dataset.g=g[0]})}
+  const W=$('wearShop');if(W){const hs=[...W.querySelectorAll(':scope>.wrH')],gs=[...W.querySelectorAll(':scope>.wrG')];
+    SH_SUB.wear.slice(0,5).forEach((g,i)=>{if(hs[i])hs[i].dataset.g=g[0];if(gs[i])gs[i].dataset.g=g[0]});
+    const S=W.parentElement;let n=W.nextElementSibling;while(n){n.dataset.g='acc';n=n.nextElementSibling}}}
+function shSubApply(){shSubTag();for(const k in SH_SUB){const sec=document.querySelector(`.shSec[data-sh="${k}"]`);if(!sec)continue;
+  let bar=sec.querySelector(':scope>.shSub');const sel=SH_SUB[k].some(g=>g[0]===shSubSel[k])?shSubSel[k]:SH_SUB[k][0][0];
+  if(!bar){bar=document.createElement('div');bar.className='shSub';bar.dataset.k=k;const lead=sec.querySelector(':scope>.shLead');(lead||sec.firstChild)?sec.insertBefore(bar,lead?lead.nextSibling:sec.firstChild):sec.appendChild(bar)}
+  bar.innerHTML=SH_SUB[k].map(g=>`<button type="button" data-sg="${g[0]}" class="${g[0]===sel?'on':''}"><i>${g[1]}</i>${g[2]}</button>`).join('');
+  sec.dataset.sub=sel;try{tagNumFix(sec)}catch(_){}
+  sec.querySelectorAll('[data-g]').forEach(e=>e.classList.toggle('shHide',e.dataset.g!==sel));
+  const on=bar.querySelector('.on');if(on)bar.scrollLeft=Math.max(0,on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.shSub [data-sg]');if(!b)return;const k=b.parentElement.dataset.k;shSubSel[k]=b.dataset.sg;
+  try{localStorage.setItem('bp_shSub',JSON.stringify(shSubSel))}catch(_){}try{sfx.click()}catch(_){}shSubApply();
+  const sc=b.closest('.sheet');if(sc){const bar=b.parentElement;const top=bar.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-70;if(sc.scrollTop>top)sc.scrollTop=Math.max(0,top)}});
+try{new MutationObserver(()=>{if(!shSubBusy){shSubBusy=1;requestAnimationFrame(()=>{shSubBusy=0;shSubApply()})}}).observe($('wearShop'),{childList:true})}catch(e){}
+var shSubBusy=0;
+{const os=window.openShop||openShop;openShop=function(){const r=os.apply(this,arguments);try{shSubApply()}catch(e){}return r}}
+
+/* 가격표 숫자에 쉼표 (12500 → 12,500) */
+function tagNumFix(root){(root||document).querySelectorAll('[data-tag]').forEach(d=>{const t=d.dataset.tag;if(!/\d{4}/.test(t))return;const n=t.replace(/(?<![\d,.])(\d{4,})(?![\d.]|kg)/g,m=>(+m).toLocaleString('ko-KR'));if(n!==t)d.dataset.tag=n})}
+try{const mo=new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(d.dataset&&/\d{4}/.test(d.dataset.tag||'')&&!/\d,\d/.test(d.dataset.tag)){tagNumFix(d.parentElement||d)}}});
+  ['shopScreen','invScreen'].forEach(id=>{const e=$(id);if(e)mo.observe(e,{subtree:true,attributes:true,attributeFilter:['data-tag'],childList:true})});
+  const mo2=new MutationObserver(()=>{requestAnimationFrame(()=>{tagNumFix($('shopScreen'));tagNumFix($('invScreen'))})});['shopScreen','invScreen'].forEach(id=>{const e=$(id);if(e)mo2.observe(e,{subtree:true,childList:true})})}catch(e){}
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
