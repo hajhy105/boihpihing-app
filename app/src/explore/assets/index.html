@@ -1286,6 +1286,12 @@ h2,h3,b{text-wrap:balance}
 .invEmpty button{flex:none;min-height:32px!important;padding:0 10px!important;border:2px solid #1b2230!important;border-radius:999px!important;background:#ffd23f;font:13px Jua,sans-serif;color:#1b2230;box-shadow:none!important}
 .invTkSub small{font:11px 'Gowun Dodum',sans-serif;opacity:.7;margin-left:2px}
 #shTabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+.invSlots{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px 6px!important}
+.invSlots .wrSl{font-size:30px;line-height:44px;height:44px}
+#invWear .iwIco{font-size:30px;line-height:1.2;margin:4px 0 2px}
+#invWear canvas{width:44px!important;height:44px!important;max-width:44px;image-rendering:pixelated}
+#invWear small.iwCat{display:block!important;font:10.5px 'Gowun Dodum',sans-serif;color:#6b7c90}
 </style>
 </head>
 <body class="fs">
@@ -1358,7 +1364,7 @@ h2,h3,b{text-wrap:balance}
     <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="shLine"></div>
     <h3 class="tkH">🪝 바늘 <small id="tkHookNote2"></small></h3><div class="shop" id="shHook"></div>
     <h3 class="tkH">🎈 찌 <small id="tkFloatNote2"></small></h3><div class="shop" id="shFloat"></div></section>
-    <section class="shSec" data-sh="wear" hidden><p class="shLead">한 번 사면 계속 내 것 · 아래 버튼으로 종류를 골라 보세요</p><div id="wearShop"></div><h3 class="tkH" style="white-space:nowrap">🧢 모자 · 안경 · 소품 <small><button type="button" class="shInv" id="shopToInv">🎒 내 장비</button></small></h3><div class="items" id="s2Items"></div></section>
+    <section class="shSec" data-sh="wear" hidden><p class="shLead">한 번 사면 계속 내 것 · 아래 버튼으로 종류를 골라 보세요</p><div id="wearShop"></div><h3 class="tkH" style="white-space:nowrap">🧢 모자 · 소품 <small><button type="button" class="shInv" id="shopToInv">🎒 내 장비</button></small></h3><div class="items" id="s2Items"></div></section>
     <section class="shSec" data-sh="food" hidden><p class="shLead" id="fdHint">그 지역에 가야 살 수 있어요</p>
     <div id="foodShop"></div></section>
     <section class="shSec" data-sh="market" hidden><p class="shLead" id="mkHint">어창에 모은 물고기를 팔아요</p>
@@ -1379,6 +1385,7 @@ h2,h3,b{text-wrap:balance}
       <button type="button" data-it="pet"><canvas width="42" height="36"></canvas><i>펫</i><b></b></button>
       <button type="button" data-it="skin"><canvas width="108" height="44"></canvas><i>스킨</i><b></b></button>
       <button type="button" data-it="tackle"><canvas width="48" height="48" style="width:44px;height:44px;image-rendering:pixelated"></canvas><i>채비</i><b></b></button>
+      <button type="button" data-it="wear"><span class="wrSl">🧥</span><i>복장</i><b></b></button>
     </div>
     <section class="invSec" data-is="rod"><h2>🎣 낚시대 <small class="dexcount" id="invRodN"></small></h2><p class="tip" style="margin-top:0">낚시대는 코인으로 사요. 한 번 사면 계속 내 것이라 언제든 바꿔 낄 수 있어요. 바꾼 낚시대는 다음 캐스팅부터 적용돼요. <span hidden><b id="shopPts">0</b></span></p>
       <div class="shop" id="shop"></div></section>
@@ -1390,6 +1397,7 @@ h2,h3,b{text-wrap:balance}
       <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="tkLine"></div>
       <h3 class="tkH">🪝 바늘 <small id="tkHookNote"></small></h3><div class="shop" id="tkHook"></div>
       <h3 class="tkH">🎈 찌 <small id="tkFloatNote"></small></h3><div class="shop" id="tkFloat"></div></section>
+    <section class="invSec" data-is="wear" hidden><h2>🧥 복장 <small class="dexcount" id="invWrN"></small></h2><p class="tip" style="margin-top:0">내가 산 옷·모자·안경·소품이에요. 눌러서 입고 벗어요. 새 복장은 상점 › 복장에서 사요.</p><div class="shop gridv" id="invWear"></div></section>
     <section class="invSec" data-is="skin" hidden><h2>🎨 커스텀 랩핑 <small class="dexcount">기록급 대물을 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
   </div>
 </div>
@@ -5541,7 +5549,7 @@ try{const sm=$('setModal'),hb=[...sm.querySelectorAll('.modal-card > button.okbt
 
 /* 상점 장비·복장: 분류 버튼으로 하나씩 보기 (12/14) */
 const SH_SUB={tackle:[['reel','🎣','릴'],['sink','⚫','봉돌'],['line','🧵','낚싯줄'],['hook','🪝','바늘'],['float','🎈','찌']],
-  wear:[['suit','🧥','낚시복'],['shoe','🥾','신발'],['polar','🕶️','편광안경'],['lamp','🔦','랜턴'],['glove','🧤','장갑'],['acc','🧢','모자·소품']]};
+  wear:[['suit','🧥','낚시복'],['shoe','🥾','신발'],['polar','🕶️','선글라스'],['lamp','🔦','랜턴'],['glove','🧤','장갑'],['acc','🧢','모자·소품']]};
 let shSubSel={};try{shSubSel=JSON.parse(localStorage.getItem('bp_shSub')||'{}')||{}}catch(e){}
 function shSubTag(){const T=document.querySelector('.shSec[data-sh="tackle"]');if(T){const hs=[...T.querySelectorAll(':scope>h3.tkH')],gs=[...T.querySelectorAll(':scope>.gridv')];
     SH_SUB.tackle.forEach((g,i)=>{if(hs[i])hs[i].dataset.g=g[0];if(gs[i])gs[i].dataset.g=g[0]})}
@@ -5554,6 +5562,11 @@ function shSubApply(){shSubTag();for(const k in SH_SUB){const sec=document.query
   bar.innerHTML=SH_SUB[k].map(g=>`<button type="button" data-sg="${g[0]}" class="${g[0]===sel?'on':''}"><i>${g[1]}</i>${g[2]}</button>`).join('');
   sec.dataset.sub=sel;try{tagNumFix(sec)}catch(_){}
   sec.querySelectorAll('[data-g]').forEach(e=>e.classList.toggle('shHide',e.dataset.g!==sel));
+  if(k==='wear'){const S=$('s2Items');if(S){const isG=t=>/data-[a-z0-9-]+="g_(black|blue|retro)"|g_(black|blue|retro)/.test(t.innerHTML)||/선글라스|안경/.test((t.querySelector('b,.bnm')||t).textContent);
+    if(sel==='polar'||sel==='acc'){S.classList.remove('shHide');[...S.children].forEach(t=>t.classList.toggle('shHide',sel==='polar'?!isG(t):isG(t)))}
+    const hd=[...S.parentElement.querySelectorAll(':scope>h3')].find(x=>/모자/.test(x.textContent));if(hd)hd.classList.toggle('shHide',sel!=='acc');
+    let gl=document.getElementById('glsH');if(!gl){gl=document.createElement('h3');gl.id='glsH';gl.className='tkH';gl.innerHTML='🕶️ 패션 선글라스 · 안경 <small>모양만 바뀌어요</small>';S.before(gl)}gl.classList.toggle('shHide',sel!=='polar');
+    const ph=[...$('wearShop').querySelectorAll('.wrH')].find(x=>x.dataset.g==='polar');if(ph){const sp=ph.querySelector('span');if(sp&&!/편광/.test(sp.textContent))0}}}
   const on=bar.querySelector('.on');if(on)bar.scrollLeft=Math.max(0,on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2)}}
 document.addEventListener('click',e=>{const b=e.target.closest('.shSub [data-sg]');if(!b)return;const k=b.parentElement.dataset.k;shSubSel[k]=b.dataset.sg;
   try{localStorage.setItem('bp_shSub',JSON.stringify(shSubSel))}catch(_){}try{sfx.click()}catch(_){}shSubApply();
@@ -5660,6 +5673,29 @@ try{const t=document.querySelector('#invScreen .invSec[data-is="pet"] .dexcount'
 function invGrpFix(){const g=$('shop');if(!g||!g.closest('#invScreen'))return;let cur=null,any=false;const fin=()=>{if(cur)cur.classList.toggle('shHide',!any)};
   for(const c of [...g.children]){if(c.classList.contains('rodGrpH')){fin();cur=c;any=false}else if(!c.classList.contains('shHide'))any=true}fin()}
 
+
+/* 내 장비 「복장」: 산 옷·모자·안경·구명조끼·의자 입기/벗기 (12/15) */
+function invWearList(){const L=[],ow=(save.wear&&save.wear.own)||{},on=(save.wear&&save.wear.on)||{};
+  for(const c of WEAR_CAT)for(const w of WEAR.filter(x=>x.cat===c[0]&&ow[x.id]))L.push({k:'w:'+w.id,ico:c[1],name:w.name,cat:c[2],on:on[w.cat]===w.id,wear:w});
+  for(const H of HATS)if(save.hats&&save.hats[H.id])L.push({k:'h:'+H.id,ico:'🧢',name:H.name,cat:'모자',on:save.hat===H.id});
+  for(const G of GLASSES)if(save.glasses&&save.glasses[G.id])L.push({k:'g:'+G.id,ico:'🕶️',name:G.name,cat:'선글라스',on:save.glass===G.id});
+  if(save.vest)L.push({k:'v',ico:'🦺',name:'구명조끼',cat:'안전',on:!!save.vestOn});
+  if(save.chair)L.push({k:'c',ico:'🪑',name:'낚시 의자',cat:'소품',on:!!save.chairOn});
+  return L}
+function invWearDraw(){const el=$('invWear');if(!el)return;const L=invWearList();
+  $('invWrN').textContent=`${L.length}개 보유 · ${L.filter(x=>x.on).length}개 착용`;
+  el.innerHTML=L.length?L.map(x=>`<div class="rod${x.on?' on':''}" data-iw="${x.k}" data-tag="${x.on?'입는 중':'보유'}">${x.wear?`<canvas data-iwc="${x.wear.id}" width="48" height="48"></canvas>`:`<span class="iwIco">${x.ico}</span>`}<b>${esc(x.name)}</b><small class="iwCat">${x.cat}</small></div>`).join(''):'';
+  el.querySelectorAll('canvas[data-iwc]').forEach(cv=>{try{wearIcon(cv,WEAR.find(w=>w.id===cv.dataset.iwc))}catch(e){}});
+  let n=el.nextElementSibling;if(!L.length){if(!n||!n.classList.contains('invEmpty')){n=document.createElement('div');n.className='invEmpty';el.after(n)}n.innerHTML='<span>아직 산 복장이 없어요</span><button type="button" data-invshop="wear">🛒 상점에서 보기</button>'}else if(n&&n.classList.contains('invEmpty'))n.remove()}
+$('invWear').addEventListener('click',e=>{const d=e.target.closest('[data-iw]');if(!d)return;const[t,id]=d.dataset.iw.split(':');let msg='';
+  if(t==='w'){const w=WEAR.find(x=>x.id===id);save.wear.on[w.cat]=save.wear.on[w.cat]===id?'':id;msg=save.wear.on[w.cat]?`${w.name} 입었어요`:`${w.name} 벗었어요`}
+  else if(t==='h'){save.hat=save.hat===id?'':id;const H=HATS.find(x=>x.id===id);msg=save.hat?`🧢 ${H.name} 썼어요`:`🧢 ${H.name} 벗었어요`}
+  else if(t==='g'){save.glass=save.glass===id?null:id;const G=GLASSES.find(x=>x.id===id);msg=save.glass?`🕶️ ${G.name} 꼈어요`:`🕶️ ${G.name} 벗었어요`}
+  else if(t==='v'){save.vestOn=!save.vestOn;msg=save.vestOn?'🦺 구명조끼를 입었어요':'🦺 구명조끼를 벗었어요'}
+  else if(t==='c'){save.chairOn=!save.chairOn;msg=save.chairOn?'🪑 낚시 의자를 폈어요':'🪑 낚시 의자를 접었어요'}
+  store();try{sfx.click()}catch(_){}toast(msg,1400);try{ANG_C&&Object.keys(ANG_C).forEach(k=>delete ANG_C[k])}catch(_){}
+  renderSide();try{renderWear()}catch(_){}try{renderS2Items()}catch(_){}try{roomPush&&roomPush(true)}catch(_){}try{chPush(true)}catch(_){}invDraw()});
+{const oid2=invDraw;invDraw=function(){const r=oid2.apply(this,arguments);try{invWearDraw();const b=document.querySelector('#invSlots [data-it="wear"]');if(b){const L=invWearList(),s=L.find(x=>x.k.startsWith('w:')&&x.on)||L.find(x=>x.on);b.querySelector('b').textContent=s?s.name:'기본 복장';b.dataset.n=L.length+'개';b.classList.toggle('on',INV_T==='wear')}}catch(e){}return r}}
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
@@ -5724,7 +5760,7 @@ if(!save.ramenGone){const n=save.ramen||0;if(n>0){save.coins+=n*10;setTimeout(()
 if(!save.glasses||typeof save.glasses!=='object')save.glasses={};if(save.glass&&!save.glasses[save.glass])save.glass='';
 const RAMEN={price:30,pack:3,n:10,cold:20,mul:1.15},CHAIR={price:250};
 const coldNow=()=>{try{return realFresh()&&WX_REAL&&typeof WX_REAL.temp==='number'&&WX_REAL.temp<=5}catch(e){return false}};
-function renderS2Items(){const el=$('s2Items');if(!el)return;const c=save.coins,buy=(id,pr)=>`<button class="buy" type="button" data-s2buy="${id}" ${c>=pr?'':'disabled'}>${c>=pr?`${pr}코인으로 사기`:`코인이 부족해요 (${pr-c}코인 더 필요)`}</button>`;
+function renderS2Items(){const el=$('s2Items');if(!el)return;const c=save.coins,buy=(id,pr)=>`<button class="buy" type="button" data-s2buy="${id}" ${c>=pr?'':'disabled'}>${c>=pr?`${pr.toLocaleString('ko-KR')}코인으로 사기`:`코인이 부족해요 (${(pr-c).toLocaleString('ko-KR')}코인 더 필요)`}</button>`;
   const rows=[];
   /* v11.7 컵라면 아이템 없앰 (사용자 요청) */
   rows.push({tag:save.chair?(save.chairOn?'앉는 중':'보유'):`🪙${CHAIR.price}`,h:`<div class="item bitem"><div class="bbig">🪑</div><b>낚시 의자</b><p>캠핑 의자에 앉아서 느긋하게 낚시해요. 입질을 기다리는 시간이 <b>10% 짧아져요</b>. 한 번 사면 계속 쓸 수 있고, 같은 방 사람들에게 앉은 모습이 보여요.</p>${save.chair?`<button class="buy" type="button" data-s2chair="1">${save.chairOn?'의자에서 일어나기':'의자에 앉기'}</button>`:buy('chair',CHAIR.price)}</div>`});
