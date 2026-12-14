@@ -6397,6 +6397,21 @@ function drawFerry(c,w,h,t){const u=w/180,K=v=>Math.max(1,Math.round(v*u)),R=(co
   try{LOOKS.forEach(l=>{const n=LK_PTS[l.id];if(!n)return;delete l.price;l.cond=`누적 점수 ${n.toLocaleString('ko-KR')}점`;
     l.ok=()=>!!(save.lkBuy&&save.lkBuy[l.id])||save.pts>=n;l.prog=()=>`${Math.min(save.pts,n).toLocaleString('ko-KR')} / ${n.toLocaleString('ko-KR')}점`})}catch(e){}
 })();
+
+/* 정면 캐릭터에도 복장 보이게 (12/15) */
+function wearFrontSig(){try{const o=(save.wear&&save.wear.on)||{};return ['suit','shoes','polar','lamp','glove'].map(c=>o[c]||'').join(',')+(vestOn()?',v':'')}catch(e){return ''}}
+function wearFront(x){const F=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)},O='#2a1e24';
+  const su=wearOn('suit');if(su){const[c1,c2,c3]=su.c;
+    F(c1,8,21,15,6);F(c1,8,27,2,1);F(c1,21,27,2,1);F(c1,10,27,11,2);
+    F(c2,15,21,1,8);F(c2,8,25,15,1);F(c2,13,21,1,1);F(c2,17,21,1,1);
+    F(O,7,29,3,1);F(O,21,29,3,1);F(c3||c1,11,29,3,3);F(c3||c1,16,29,4,3);F(O,14,29,2,3)}
+  const sh=wearOn('shoes');if(sh){if(sh.boot){F(sh.c[0],11,30,3,2);F(sh.c[0],16,30,4,2);F(sh.c[1],11,30,3,1);F(sh.c[1],16,30,4,1)}F(sh.c[0],10,32,5,2);F(sh.c[0],16,32,5,2);F(sh.c[1],10,33,5,1);F(sh.c[1],16,33,5,1)}
+  if(vestOn()){const V='#ff7a1a';F(V,8,21,4,6);F(V,19,21,4,6);F('#f4f4f0',8,24,4,1);F('#f4f4f0',19,24,4,1);F(O,12,21,1,6);F(O,18,21,1,6)}
+  const gl=wearOn('glove');if(gl){F(gl.c[0],8,27,2,2);F(gl.c[0],21,27,2,2);if(gl.id==='gl_neo'){F(gl.c[1],8,27,2,1);F(gl.c[1],21,27,2,1)}}
+  const pl=wearOn('polar');if(pl&&!save.glass){F(O,7,12,17,1);F(O,8,12,5,3);F(O,18,12,5,3);F(pl.c[1],9,13,3,1);F(pl.c[1],19,13,3,1);F('#ffffffaa',9,13,1,1);F('#ffffffaa',19,13,1,1)}
+  const lp=wearOn('lamp');if(lp){F('#3a3a3a',6,9,19,1);F(O,13,7,5,3);F(lp.c[0],14,8,3,1);F(lp.c[1],15,8,1,1)}}
+{const o=angSpr;angSpr=function(key){const b=o.apply(this,arguments);try{const lk=(typeof LOOKS!=='undefined'&&LOOKS.some(l=>l.id===save.look))?save.look:'basic';if(key!==lk+'f'||!b||b.width!==30)return b;const sg=wearFrontSig();if(!sg.replace(/,/g,''))return b;
+  const ck=key+'@w'+(save.hat||'')+'#'+(save.glass||'')+'|'+sg;if(ANG_C[ck])return ANG_C[ck];const cv=document.createElement('canvas');cv.width=b.width;cv.height=b.height;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(b,0,0);wearFront(x);return ANG_C[ck]=cv}catch(e){return b}}}
 }
 </script>
 </body>
