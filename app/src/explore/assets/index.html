@@ -1195,6 +1195,18 @@ h3.tkH:has(+#shHook),h3.tkH:has(+#tkHook){--cc:#c0504d}h3.tkH:has(+#shFloat),h3.
 #wearShop .wrH{display:block!important;margin:14px 2px 6px!important}
 #wearShop .wrH span{display:block;white-space:nowrap}
 #wearShop .wrH small{display:block!important;text-align:left!important;margin-top:3px;line-height:1.4}
+
+/* 설정 한 화면 (12/14) */
+#setModal .modal-card{padding:14px 16px 12px!important;overflow:hidden!important}
+#setModal h3{margin:0 0 2px!important;font-size:21px!important}
+#setModal .mhelp{margin:0 0 4px!important;font-size:12px!important;line-height:1.35!important}
+#setModal .setrow{padding:4px 0!important;min-height:0!important;margin:0!important}
+#setModal .setrow span{font-size:15px!important}
+#setModal .tg{min-height:34px!important;height:34px;padding:0 14px!important;font-size:14px!important}
+#setModal select{height:32px!important;font-size:14px!important}
+#setModal .modal-btns{display:flex;gap:8px;margin-top:8px!important}
+#setModal .modal-btns>button{flex:1;min-height:40px!important;margin:0!important}
+#setModal .setHow{font-size:14px!important}
 </style>
 </head>
 <body class="fs">
@@ -5443,6 +5455,9 @@ function eqRows(s){let o;try{o=JSON.parse(s||'')}catch(e){return null}if(!o||typ
   const rows=[['🎣 낚시대',R?((o.rl?'+'+o.rl+' ':'')+R.name):''],['🧑 캐릭터',nm(LOOKS,o.lk)],['🐾 펫',nm(PETS,o.pt)],['✨ 스킨',nm(SKINS,o.sk)],['🧵 채비',o.tk||''],
     ['🧢 모자',nm(typeof HATS!=='undefined'?HATS:[],o.ht)],['🕶️ 안경',nm(typeof GLASSES!=='undefined'?GLASSES:[],o.gl)],['🧥 복장',(o.wr||[]).map(id=>nm(W,id)).filter(Boolean).join(', ')],['🦺 구명조끼',o.vs?'입음':'']].filter(r=>r[1]);
   return {o,rows}}
+
+/* 설정: 「게임 방법 보기」를 닫기 옆으로 */
+try{const sm=$('setModal'),hb=[...sm.querySelectorAll('.modal-card > button.okbtn')].find(b=>/게임 방법/.test(b.textContent)),mb=sm.querySelector('.modal-btns');if(hb&&mb){hb.classList.add('setHow');hb.textContent='📖 게임 방법';mb.insertBefore(hb,mb.firstChild)}}catch(e){}
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
