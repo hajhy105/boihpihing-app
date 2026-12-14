@@ -1259,6 +1259,9 @@ h2,h3,b{text-wrap:balance}
 .rpEq .rpRod{grid-column:1/-1;background:#fff6d6;border-color:#e8c25a}
 .rpEq .rpRod b{font-size:15px}
 .rpEq .rpNa{color:#8a97a8!important;font-size:13px!important}
+
+.rodSub small{font:11px 'Gowun Dodum',sans-serif;opacity:.7;margin-left:2px}
+.rodSub{margin-bottom:8px}
 </style>
 </head>
 <body class="fs">
@@ -5540,6 +5543,21 @@ function tagNumFix(root){(root||document).querySelectorAll('[data-tag]').forEach
 try{const mo=new MutationObserver(ms=>{for(const m of ms){const d=m.target;if(d.dataset&&/\d{4}/.test(d.dataset.tag||'')&&!/\d,\d/.test(d.dataset.tag)){tagNumFix(d.parentElement||d)}}});
   ['shopScreen','invScreen'].forEach(id=>{const e=$(id);if(e)mo.observe(e,{subtree:true,attributes:true,attributeFilter:['data-tag'],childList:true})});
   const mo2=new MutationObserver(()=>{requestAnimationFrame(()=>{tagNumFix($('shopScreen'));tagNumFix($('invScreen'))})});['shopScreen','invScreen'].forEach(id=>{const e=$(id);if(e)mo2.observe(e,{subtree:true,childList:true})})}catch(e){}
+
+/* 낚시대: 바다용 / 민물용 나눠 보기 (12/14) */
+const isFreshRod=id=>/^f_/.test(id||'');
+let rodSubSel=null,rodSubBusy=0;
+function rodSubApply(){const g=$('shop');if(!g||!g.parentElement)return;
+  const sel=rodSubSel||(SPOT().fresh?'fresh':'sea');
+  document.querySelectorAll('.rodSub').forEach(b=>{if(b.nextElementSibling!==g)b.remove()});
+  let bar=g.previousElementSibling;if(!bar||!bar.classList.contains('rodSub')){bar=document.createElement('div');bar.className='shSub rodSub';g.parentElement.insertBefore(bar,g)}
+  const nS=RODS.filter(r=>!isFreshRod(r.id)).length,nF=RODS.filter(r=>isFreshRod(r.id)).length;
+  bar.innerHTML=`<button type="button" data-rs="sea" class="${sel==='sea'?'on':''}"><i>🌊</i>바다 낚시대 <small>${nS}</small></button><button type="button" data-rs="fresh" class="${sel==='fresh'?'on':''}"><i>🏞️</i>민물 낚시대 <small>${nF}</small></button>`;
+  g.querySelectorAll(':scope>.rod').forEach(d=>{const cv=d.querySelector('canvas[data-rod]');const id=cv?cv.dataset.rod:'';d.classList.toggle('shHide',(isFreshRod(id)?'fresh':'sea')!==sel)})}
+document.addEventListener('click',e=>{const b=e.target.closest('.rodSub [data-rs]');if(!b)return;rodSubSel=b.dataset.rs;try{sfx.click()}catch(_){}rodSubApply()});
+try{new MutationObserver(()=>{if(!rodSubBusy){rodSubBusy=1;requestAnimationFrame(()=>{rodSubBusy=0;rodSubApply()})}}).observe($('shop'),{childList:true})}catch(e){}
+{const os2=openShop;openShop=function(){rodSubSel=null;const r=os2.apply(this,arguments);try{rodSubApply()}catch(e){}return r}}
+{const oi=openInv;openInv=function(){rodSubSel=null;const r=oi.apply(this,arguments);try{rodSubApply()}catch(e){}return r}}
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
