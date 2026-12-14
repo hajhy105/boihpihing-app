@@ -1280,6 +1280,12 @@ h2,h3,b{text-wrap:balance}
 #attBox .atDay:not(.last){padding-top:22px!important}
 #attBox .atDay.last .atBest{top:auto!important;bottom:6px!important;right:6px!important;transform:rotate(-6deg) scale(.82)!important;transform-origin:right bottom}
 #attBox .atDay.last{padding-bottom:22px!important}
+
+/* 내 장비 정리 */
+.invEmpty{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 10px;padding:10px 12px;background:#f3f6fa;border:2px dashed #b8c3d1;border-radius:12px;font:13px 'Gowun Dodum',sans-serif;color:#5a6478}
+.invEmpty button{flex:none;min-height:32px!important;padding:0 10px!important;border:2px solid #1b2230!important;border-radius:999px!important;background:#ffd23f;font:13px Jua,sans-serif;color:#1b2230;box-shadow:none!important}
+.invTkSub small{font:11px 'Gowun Dodum',sans-serif;opacity:.7;margin-left:2px}
+#shTabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 </style>
 </head>
 <body class="fs">
@@ -5572,8 +5578,8 @@ function rodSubApply(){const g=$('shop');if(!g||!g.parentElement)return;
   let bar=g.previousElementSibling;if(bar&&bar.classList.contains('rodSort'))bar=bar.previousElementSibling;if(!bar||!bar.classList.contains('rodSub')){document.querySelectorAll('.rodSort').forEach(x=>x.remove());bar=document.createElement('div');bar.className='shSub rodSub';g.parentElement.insertBefore(bar,g)}
   const nS=RODS.filter(r=>!isFreshRod(r.id)).length,nF=RODS.filter(r=>isFreshRod(r.id)).length;
   bar.innerHTML=`<button type="button" data-rs="sea" class="${sel==='sea'?'on':''}"><i>🌊</i>바다 낚시대 <small>${nS}</small></button><button type="button" data-rs="fresh" class="${sel==='fresh'?'on':''}"><i>🏞️</i>민물 낚시대 <small>${nF}</small></button>`;
-  g.querySelectorAll(':scope>.rod').forEach(d=>{const cv=d.querySelector('canvas[data-rod]');const id=cv?cv.dataset.rod:'';d.classList.toggle('shHide',(isFreshRod(id)?'fresh':'sea')!==sel)})
-  rodSortApply(g,bar)}
+  g.querySelectorAll(':scope>.rod').forEach(d=>{const cv=d.querySelector('canvas[data-rod]');const id=cv?cv.dataset.rod:'';const inv=!!g.closest('#invScreen'),R0=RODS.find(x=>x.id===id);d.classList.toggle('shHide',(isFreshRod(id)?'fresh':'sea')!==sel||(inv&&R0&&!rodOwn(R0)))})
+  rodSortApply(g,bar);if(g.closest('#invScreen')){try{invOwnedApply();invGrpFix()}catch(e){}}}
 document.addEventListener('click',e=>{const b=e.target.closest('.rodSub [data-rs]');if(!b)return;rodSubSel=b.dataset.rs;try{sfx.click()}catch(_){}rodSubApply()});
 try{new MutationObserver(()=>{if(rodSortBusy)return;if(!rodSubBusy){rodSubBusy=1;requestAnimationFrame(()=>{rodSubBusy=0;rodSubApply()})}}).observe($('shop'),{childList:true})}catch(e){}
 /* 낚시대 목록(#shop)이 상점↔내 장비로 옮겨질 때마다 버튼도 따라가게 */
@@ -5599,6 +5605,61 @@ function rodSortApply(g,bar){
   requestAnimationFrame(()=>{rodSortBusy=0})}
 let rodSortBusy=0;
 document.addEventListener('click',e=>{const b=e.target.closest('.rodSort [data-rso]');if(!b)return;rodSort=b.dataset.rso;try{localStorage.setItem('bp_rodSort',rodSort)}catch(_){}try{sfx.click()}catch(_){}rodSubApply()});
+/* ===================== 내 장비 정리 (12/15) =====================
+   - 내 장비: 가진 것만 보여 줌 (낚시대·채비·펫·스킨). 캐릭터는 전체(점수로 해금)
+   - 채비: 릴·봉돌·줄·바늘·찌 분류 버튼
+   - 펫: 상점 「펫」 탭에서 사요 (목록 #pets 를 상점/내 장비 사이로 옮김) */
+const INV_TK=[['reel','🎣','릴'],['sink','⚫','봉돌'],['line','🧵','낚싯줄'],['hook','🪝','바늘'],['float','🎈','찌']];
+let invTkSel='reel';try{invTkSel=localStorage.getItem('bp_invTk')||'reel'}catch(e){}
+let invBusy=0;
+function invEmptyNote(grid,txt,tab){let n=grid.nextElementSibling;if(!n||!n.classList.contains('invEmpty')){n=document.createElement('div');n.className='invEmpty';grid.after(n)}
+  n.innerHTML=`<span>${txt}</span><button type="button" data-invshop="${tab}">🛒 상점에서 보기</button>`;return n}
+function invOwnedApply(){if(invBusy)return;invBusy=1;try{
+  const inv=$('invScreen');inv.querySelectorAll('.invEmpty').forEach(x=>x.remove());
+  /* 채비 */
+  const sec=inv.querySelector('.invSec[data-is="tackle"]');
+  if(sec){const ids=['tkReel','tkSink','tkLine','tkHook','tkFloat'];const hs=[...sec.querySelectorAll(':scope>h3.tkH')];
+    let bar=sec.querySelector(':scope>.invTkSub');if(!bar){bar=document.createElement('div');bar.className='shSub invTkSub';const now=$('tkNow');(now||sec.firstChild).after?now.after(bar):sec.prepend(bar)}
+    const cnt=ids.map(id=>{const g=$(id);return g?[...g.children].filter(t=>!(t.querySelector('[data-tk^="buy:"]'))).length:0});
+    bar.innerHTML=INV_TK.map((g,i)=>`<button type="button" data-itk="${g[0]}" class="${g[0]===invTkSel?'on':''}"><i>${g[1]}</i>${g[2]} <small>${cnt[i]}</small></button>`).join('');
+    INV_TK.forEach((g,i)=>{const on=g[0]===invTkSel,gr=$(ids[i]);if(hs[i])hs[i].classList.toggle('shHide',!on);if(!gr)return;gr.classList.toggle('shHide',!on);
+      [...gr.children].forEach(t=>t.classList.toggle('shHide',!!t.querySelector('[data-tk^="buy:"]')));
+      if(on&&!cnt[i])invEmptyNote(gr,`아직 가진 ${g[2]}이 없어요`,'tackle')})}
+  /* 낚시대 (목록이 내 장비에 있을 때만) */
+  const g=$('shop');if(g&&g.closest('#invScreen')){[...g.querySelectorAll(':scope>.rod')].forEach(d=>{const cv=d.querySelector('canvas[data-rod]');const R=cv&&RODS.find(x=>x.id===cv.dataset.rod);if(R&&!rodOwn(R))d.classList.add('shHide')});
+    const vis=[...g.querySelectorAll(':scope>.rod')].filter(d=>!d.classList.contains('shHide')).length;if(!vis)invEmptyNote(g,'이 종류의 낚시대가 아직 없어요','rod')}
+  /* 펫 */
+  const P=$('pets');if(P&&P.closest('#invScreen')){let vis=0;[...P.children].forEach(d=>{const id=d.dataset.pid||'cat';const own=id==='cat'?!!save.petOwn:petOwned(id);d.classList.toggle('shHide',!own);if(own)vis++});if(!vis)invEmptyNote(P,'아직 함께하는 펫이 없어요','pet')}
+  else if(P)[...P.children].forEach(d=>d.classList.remove('shHide'));
+  /* 스킨 */
+  const S=$('skins');if(S){let vis=0;[...S.children].forEach(d=>{const lock=d.classList.contains('lock');d.classList.toggle('shHide',lock);if(!lock)vis++});
+    if(!vis){let n=S.nextElementSibling;if(!n||!n.classList.contains('invEmpty')){n=document.createElement('div');n.className='invEmpty';S.after(n)}n.innerHTML='<span>기록급 대물을 잡으면 랩핑이 생겨요</span>'}}
+  /* 낚시대 분류 숫자는 가진 것 기준으로 */
+  try{const bar=g&&g.previousElementSibling&&g.previousElementSibling.classList.contains('rodSort')?g.previousElementSibling.previousElementSibling:g&&g.previousElementSibling;
+    if(bar&&bar.classList.contains('rodSub')&&g.closest('#invScreen')){const own=RODS.filter(r=>rodOwn(r));const s=own.filter(r=>!isFreshRod(r.id)).length,f=own.length-s;const sm=bar.querySelectorAll('small');if(sm[0])sm[0].textContent=s;if(sm[1])sm[1].textContent=f}}catch(e){}
+  }finally{invBusy=0}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-itk]');if(b){invTkSel=b.dataset.itk;try{localStorage.setItem('bp_invTk',invTkSel)}catch(_){}try{sfx.click()}catch(_){}invOwnedApply();return}
+  const s=e.target.closest('[data-invshop]');if(s){$('invScreen').hidden=true;try{openShop()}catch(_){}try{shTab(s.dataset.invshop)}catch(_){}}});
+try{const mine=n=>n&&n.nodeType===1&&(n.classList.contains('invEmpty')||n.classList.contains('invTkSub')||n.classList.contains('rodGrpH')||n.classList.contains('rodSort')||n.classList.contains('rodSub'));
+  new MutationObserver(ms=>{if($('invScreen').hidden)return;const real=ms.some(m=>!(m.target.closest&&m.target.closest('.invEmpty,.invTkSub,.rodSort,.rodSub'))&&[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&!mine(n)));if(!real)return;
+    clearTimeout(invOwnedApply.t);invOwnedApply.t=setTimeout(()=>{invBusy=0;invOwnedApply()},40)}).observe($('invScreen'),{childList:true,subtree:true})}catch(e){}
+/* 펫 목록을 상점 「펫」 탭으로 */
+(function(){const tabs=$('shTabs');if(tabs&&!tabs.querySelector('[data-sht="pet"]')){const b=document.createElement('button');b.type='button';b.dataset.sht='pet';b.innerHTML='<b>🐾</b>펫';const w=tabs.querySelector('[data-sht="wear"]');w?w.after(b):tabs.appendChild(b)}
+  const wearSec=document.querySelector('#shopScreen .shSec[data-sh="wear"]');if(wearSec&&!document.querySelector('#shopScreen .shSec[data-sh="pet"]')){const s=document.createElement('section');s.className='shSec';s.dataset.sh='pet';s.hidden=true;
+    s.innerHTML='<p class="shLead">한 번 데려오면 계속 함께해요 · 간식을 주면 레벨이 올라요</p><div id="shPetHost"></div>';wearSec.after(s)}})();
+function petToShop(){const P=$('pets'),h=$('shPetHost');if(P&&h&&P.parentElement!==h){h.appendChild(P);[...P.children].forEach(d=>d.classList.remove('shHide'))}}
+function petToInv(){const P=$('pets'),s=document.querySelector('#invScreen .invSec[data-is="pet"]');if(P&&s&&P.parentElement!==s)s.appendChild(P)}
+{const ost=shTab;shTab=function(t){const r=ost.apply(this,arguments);if(t==='pet'){try{petToShop();renderLooks()}catch(e){}}return r}}
+{const oid=invDraw;invDraw=function(){try{petToInv()}catch(e){}const r=oid.apply(this,arguments);try{invOwnedApply()}catch(e){}return r}}
+/* 내 장비 안내 문구 */
+try{const t=document.querySelector('#invScreen .invSec[data-is="rod"] .tip');if(t)t.innerHTML='내가 가진 낚시대예요. 눌러서 바꿔 끼고, 새 낚시대는 상점에서 사요. 바꾼 낚시대는 다음 캐스팅부터 적용돼요. <span hidden><b id="shopPts">0</b></span>'}catch(e){}
+try{const t=document.querySelector('#invScreen .invSec[data-is="tackle"] .tip');if(t)t.textContent='내가 가진 채비예요. 종류를 골라 포인트와 낚싯대에 맞게 갈아 끼우세요. 새 채비는 상점 › 장비에서 사요.'}catch(e){}
+try{const t=document.querySelector('#invScreen .invSec[data-is="look"] .dexcount');if(t)t.textContent='도전하거나 점수를 모으면 열려요'}catch(e){}
+try{const t=document.querySelector('#invScreen .invSec[data-is="pet"] .dexcount');if(t)t.textContent='함께하는 펫 · 새 펫은 상점에서 데려와요'}catch(e){}
+/* 종류별 정렬일 때, 내 장비에서 가진 게 없는 종류 제목은 숨김 */
+function invGrpFix(){const g=$('shop');if(!g||!g.closest('#invScreen'))return;let cur=null,any=false;const fin=()=>{if(cur)cur.classList.toggle('shHide',!any)};
+  for(const c of [...g.children]){if(c.classList.contains('rodGrpH')){fin();cur=c;any=false}else if(!c.classList.contains('shHide'))any=true}fin()}
+
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
@@ -6067,7 +6128,7 @@ function vestRisk(){try{return VEST_RISK.includes(SPOT().id)}catch(e){return fal
 function vestWait(){return vestOn()&&vestRisk()?.95:1}
 let VEST_WARN_AT=0;
 function vestWarn(){if(vestOn()||!vestRisk())return;const now=Date.now();if(now-VEST_WARN_AT<10*60e3)return;const boat=tkBoatSpot(),rough=flRough();if(!boat&&!rough)return;VEST_WARN_AT=now;
-  setTimeout(()=>{try{toast(boat?'🦺 낚시어선에서는 구명조끼를 꼭 입어야 해요! 상점 › 아이템에서 살 수 있어요':'🌊 오늘 바람·파도가 세요. 갯바위에선 구명조끼를 입으세요!',3200)}catch(e){}},400)}
+  setTimeout(()=>{try{toast(boat?'🦺 낚시어선에서는 구명조끼를 꼭 입어야 해요! 상점 › 복장에서 살 수 있어요':'🌊 오늘 바람·파도가 세요. 갯바위에선 구명조끼를 입으세요!',3200)}catch(e){}},400)}
 {const o=drawAnglerBody;drawAnglerBody=function(c,w,h,hand){const G=o.apply(this,arguments);try{if(G)wearDraw(c,G)}catch(e){}try{if(vestOn()&&G){const k=G.k,x=G.x0+G.dx,y=G.y0+G.dy,u=v=>Math.round(v*k);
   c.fillStyle='#1a1420';c.fillRect(x+u(9)-1,y+u(16)-1,u(12)+2,u(9)+2);c.fillStyle='#ff7a1a';c.fillRect(x+u(9),y+u(16),u(12),u(9));c.fillStyle='#ffd04a';c.fillRect(x+u(9),y+u(20),u(12),Math.max(1,u(1.2)));c.fillStyle='#c85a10';c.fillRect(x+u(14.5),y+u(16),Math.max(1,u(1)),u(9))}}catch(e){}return G}}
 function vestHtml(){const c=save.coins,own=!!save.vest,on=vestOn();
@@ -6285,6 +6346,17 @@ function drawFerry(c,w,h,t){const u=w/180,K=v=>Math.max(1,Math.round(v*u)),R=(co
     try{(save.wq&&save.wq.list||[]).forEach(q=>{if(!q.claimed&&!q.cm){q.reward*=CM;q.cm=1}})}catch(e){}
     store()}
   try{renderSide()}catch(e){}})();
+/* ===== 12/15 가격 조정: 낚싯대 빼고 25% 인하 · 캐릭터 옷은 코인 대신 점수로 해금 ===== */
+(function(){const cut=v=>{const n=v*.75;return n>=1000?Math.round(n/100)*100:n>=100?Math.round(n/10)*10:Math.max(1,Math.round(n))};
+  const x=o=>{if(o&&typeof o.price==='number'&&o.price>0)o.price=cut(o.price)};
+  try{for(const g in TK)TK[g].forEach(x)}catch(e){}
+  [GLASSES,HATS,PETS,BAITS,FOODS,WEAR].forEach(a=>{try{a.forEach(x)}catch(e){}});
+  [PET,CHUM,XRAY,CHAIR,VEST].forEach(o=>{try{x(o)}catch(e){}});
+  /* 코인으로 사던 캐릭터 → 누적 점수로 해금 (이미 산 사람은 그대로) */
+  const LK_PTS={camper:1000,vacation:1500,knit:2000,captain:4000,frog:6000,dino:12000};
+  try{LOOKS.forEach(l=>{const n=LK_PTS[l.id];if(!n)return;delete l.price;l.cond=`누적 점수 ${n.toLocaleString('ko-KR')}점`;
+    l.ok=()=>!!(save.lkBuy&&save.lkBuy[l.id])||save.pts>=n;l.prog=()=>`${Math.min(save.pts,n).toLocaleString('ko-KR')} / ${n.toLocaleString('ko-KR')}점`})}catch(e){}
+})();
 }
 </script>
 </body>
