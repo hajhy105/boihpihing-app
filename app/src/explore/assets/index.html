@@ -6346,8 +6346,8 @@ function drawFerry(c,w,h,t){const u=w/180,K=v=>Math.max(1,Math.round(v*u)),R=(co
     try{(save.wq&&save.wq.list||[]).forEach(q=>{if(!q.claimed&&!q.cm){q.reward*=CM;q.cm=1}})}catch(e){}
     store()}
   try{renderSide()}catch(e){}})();
-/* ===== 12/15 가격 조정: 낚싯대 빼고 25% 인하 · 캐릭터 옷은 코인 대신 점수로 해금 ===== */
-(function(){const cut=v=>{const n=v*.75;return n>=1000?Math.round(n/100)*100:n>=100?Math.round(n/10)*10:Math.max(1,Math.round(n))};
+/* ===== 12/15 가격 조정: 낚싯대 빼고 40% 인하 · 캐릭터 옷은 코인 대신 점수로 해금 ===== */
+(function(){const cut=v=>{const n=v*.6;return n>=1000?Math.round(n/100)*100:n>=100?Math.round(n/10)*10:Math.max(1,Math.round(n))};
   const x=o=>{if(o&&typeof o.price==='number'&&o.price>0)o.price=cut(o.price)};
   try{for(const g in TK)TK[g].forEach(x)}catch(e){}
   [GLASSES,HATS,PETS,BAITS,FOODS,WEAR].forEach(a=>{try{a.forEach(x)}catch(e){}});
