@@ -1271,6 +1271,15 @@ h2,h3,b{text-wrap:balance}
 
 #shopScreen .gridv>.rodGrpH,#invScreen .gridv>.rodGrpH,.gridv>.rodGrpH{display:block!important;min-height:0!important;padding:6px 4px 2px!important;margin:4px 0 -2px!important;background:none!important;border:0!important;border-bottom:2px dashed #c9b48a!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;font:15px Jua,sans-serif!important;color:#1b2230;cursor:default;transform:none!important}
 .gridv>.rodGrpH::after,.gridv>.rodGrpH::before{display:none!important}
+
+/* 출석 칸: 한 줄 보상도 가운데로 모아 빈 여백이 아래에만 몰리지 않게 */
+#attBox .atDay:not(.last){justify-content:center!important;gap:2px}
+#attBox .atDay:not(.last) .atIc{margin-top:0!important}
+#attBox .atTx{line-height:1.2}
+
+#attBox .atDay:not(.last){padding-top:22px!important}
+#attBox .atDay.last .atBest{top:auto!important;bottom:6px!important;right:6px!important;transform:rotate(-6deg) scale(.82)!important;transform-origin:right bottom}
+#attBox .atDay.last{padding-bottom:22px!important}
 </style>
 </head>
 <body class="fs">
@@ -5278,7 +5287,7 @@ function renderAtt(){const el=$('attBox');if(!el)return;const nx=attNext(),done=
       <div class="atIc">${last?chest:attIco(r)}</div><div class="atTx">${line(r)}</div>${last?'<span class="atBest">최고 보상</span>':''}
       ${got?'<div class="atStamp"><span>출석<br>완료</span></div>':''}</div>`}).join('')}</div>
   <button type="button" class="atBtn" id="attBtn" ${done?'disabled':''}>${done?`<small>다음 보상까지</small> <b id="atLeft">${attLeft()}</b>`:`<b>DAY ${nx} 보상 받기</b>`}</button>
-  <p class="atHelp">하루라도 빠지면 DAY 1부터 다시 시작해요. 4·6·7일째엔 🃏 비법 카드!</p>`;
+  <p class="atHelp">하루라도 빠지면 DAY 1부터 다시 시작해요. 4·6·7일째엔 🃏 비법 카드!</p>`;
   ATT_JUST=0;clearInterval(ATT_TM);if(done)ATT_TM=setInterval(()=>{const e=$('atLeft');if(!e||el.hidden){clearInterval(ATT_TM);return}e.textContent=attLeft()},1000)}
 /* ---------- 주간 퀘스트 (선장의 의뢰) ---------- */
 function makeWeekly(wk){const r=hashRng([...wk].reduce((s,ch)=>s*31+ch.charCodeAt(0),11)),pick=a=>a[Math.floor(r()*a.length)];
