@@ -1045,6 +1045,81 @@ body.fs #act{margin-right:14px!important}
 @keyframes ldSlide{from{opacity:1;transform:translateY(0) scaleY(1)}to{opacity:0;transform:translateY(var(--dy)) scaleY(1.25)}}
 #lensDrops .lm{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);animation:lmFlash .45s ease-out forwards}
 @keyframes lmFlash{from{opacity:1}to{opacity:0}}
+
+#foodShop .fdNow{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#fff7e8,#ffeccc)!important;border:1.5px solid #f0c98a!important;border-radius:22px!important;padding:12px;margin:6px 0 10px}
+.fdNow canvas,.fdOwn canvas,.fdDex canvas{image-rendering:pixelated}
+.fdNow .fdi{flex:1;min-width:0}.fdNow b{font-size:15px;color:#6b3d12}.fdNow small{display:block;color:#8a6a4a;font-size:12px;line-height:1.45;margin:2px 0 6px}
+.fdNow .fdTag{display:inline-block;font-size:11px;background:#e8873a;color:#fff;border-radius:999px;padding:1px 8px;margin-bottom:3px}
+.fdNow button,.fdOwn button{border:0;border-radius:999px;padding:7px 12px;font-weight:700;font-size:12.5px;background:#e8873a;color:#fff;white-space:nowrap}
+.fdNow button:disabled{background:#d9cbbb;color:#8a7a6a}
+#foodShop .fdOn{background:#eaf7ee;border:1.5px solid #7cc79a;border-radius:18px!important;padding:8px 12px;font-size:12.5px;color:#226b3c;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.fdOwnL{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+#foodShop .fdOwn{flex:0 0 auto;width:96px;background:#fff;border:1px solid #eadfce;border-radius:18px!important;padding:8px 4px;text-align:center;font-size:11.5px;color:#5a4632}
+.fdOwn i{font-style:normal;display:block;font-weight:700;margin:2px 0 4px}
+.fdOwn button{padding:5px 10px;font-size:11.5px;background:#3b8fd6}
+.fdDexH{font-size:12.5px;color:#6b5a48;margin:4px 0 6px;display:flex;justify-content:space-between}
+.fdDexG{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-bottom:12px}
+#foodShop .fdDex{background:#fff;border:1px solid #eadfce;border-radius:12px!important;padding:4px 0 2px;text-align:center;font-size:9.5px;color:#7a6a58;line-height:1.2}
+.fdDex.no canvas{filter:grayscale(1) brightness(1.6);opacity:.45}.fdDex.no{color:#b9ab9a}
+.fdDex.here{border-color:#e8873a;box-shadow:0 0 0 1.5px #e8873a inset}
+
+#mkShop .mkTop{background:linear-gradient(135deg,#e8f4ff,#d6ecff)!important;border:1.5px solid #9cc8ee!important;border-radius:22px!important;padding:12px 14px;margin:6px 0 10px;color:#24506f;font-size:12.5px;line-height:1.5}
+#mkShop .mkTop b{color:#123a58}.mkCap{display:flex;align-items:center;gap:8px;margin-top:6px}.mkBar{flex:1;height:8px;background:#fff;border-radius:99px;overflow:hidden}.mkBar i{display:block;height:100%;background:#3b8fd6;border-radius:99px}
+#mkShop .mkCap button,#mkShop .mkAll{border:0;border-radius:999px;padding:6px 11px;font-weight:700;font-size:12px;background:#3b8fd6;color:#fff;white-space:nowrap}
+#mkShop .mkCap button:disabled,#mkShop .mkRow button:disabled{background:#cfd8e0;color:#7a8794}
+#mkShop .mkRow{display:flex;align-items:center;gap:10px;background:#fff!important;border:1px solid #dde6ee!important;border-radius:18px!important;padding:8px 10px;margin:0 0 7px}
+.mkRow canvas{flex:0 0 auto}.mkRow .mi{flex:1;min-width:0;font-size:12px;color:#5a6a78;line-height:1.45}.mkRow .mi b{font-size:14px;color:#1d3446}
+.mkRow .mp{text-align:right;font-size:12px;white-space:nowrap}.mkRow .mp b{display:block;font-size:15px;color:#c98a00}
+.mkRow button{border:0;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12px;background:#e8873a;color:#fff;margin-top:3px}
+.mkUp{color:#d0453a;font-weight:700}.mkDn{color:#2f7fd0;font-weight:700}.mkSz{display:inline-block;font-size:10.5px;border-radius:99px;padding:0 6px;margin-left:3px;background:#ffe3c2;color:#a05a12}
+.mkTip{font-size:11.5px;color:#2b7a4b;background:#eaf7ee;border-radius:10px;padding:2px 8px;display:inline-block;margin-top:3px}
+.mkHoldB{display:block;margin:8px auto 2px;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;background:#3b8fd6;color:#fff}
+.mkHoldB.done{background:#cfe3f5;color:#2a5a82}.mkHoldS{display:block;font-size:11.5px;color:#6a7a88;margin-bottom:4px}
+
+.shTabs{position:sticky;top:-2px;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0 10px;margin:0 0 4px;background:#fdf1dc}
+.shTabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px!important;border-radius:14px!important;background:#fff;font:12.5px Jua,sans-serif;line-height:1.15;box-shadow:0 2px 0 #1b1f2b!important;border:2px solid #1b1f2b!important;position:relative;min-width:0}
+.shTabs button b{font-size:19px;font-weight:400;line-height:1.1}
+.shTabs button.on{background:#ffd23f}
+.shTabs i{font-style:normal;position:absolute;top:-7px;right:-3px;min-width:18px;height:18px;line-height:18px;border-radius:99px!important;background:#3b8fd6;color:#fff;font-size:11px;padding:0 5px;border:0!important;box-shadow:none!important}
+.shTabs i:empty{display:none}
+.shLead{margin:0 0 8px;font-size:12.5px;color:#7a6a58;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shInv{padding:3px 10px!important;border-radius:999px!important;background:#fff6dc;font-size:12px;box-shadow:0 2px 0 #1b1f2b!important;border:2px solid #1b1f2b!important}
+
+#shHook,#tkHook{--cc:#c0504d}#shFloat,#tkFloat{--cc:#e8892b}
+h3.tkH:has(+#shHook),h3.tkH:has(+#tkHook){--cc:#c0504d}h3.tkH:has(+#shFloat),h3.tkH:has(+#tkFloat){--cc:#e8892b}
+
+#wearShop .wrH span{white-space:nowrap}#wearShop .wrH{font:15px Jua,sans-serif;margin:12px 2px 4px;color:#3a2a1a;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+#wearShop .wrH small{font:12px 'Gowun Dodum',sans-serif;color:#7a6a58;text-align:right}
+#wearShop .wrG{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#wearShop .wrC{background:#fff!important;border:2px solid #1b1f2b!important;border-radius:18px!important;box-shadow:0 3px 0 #1b1f2b!important;padding:8px 6px 9px;text-align:center;position:relative}
+#wearShop .wrC.on{background:#fff6d6!important}
+#wearShop .wrC canvas{width:64px;height:64px;image-rendering:pixelated;display:block;margin:0 auto 2px}
+#wearShop .wrC b{display:block;font-size:13px;line-height:1.25;color:#1d2a3a;min-height:2.5em}
+#wearShop .wrC button{margin-top:5px;border:0!important;box-shadow:none!important;border-radius:999px!important;padding:6px 10px!important;font-size:12px;font-weight:700;background:#3b8fd6;color:#fff;width:100%}
+#wearShop .wrC button.buy{background:#e8873a}#wearShop .wrC button:disabled{background:#d9cbbb;color:#8a7a6a}
+#wearShop .wrC i{position:absolute;top:6px;right:6px;font-style:normal;font-size:10.5px;background:#2f9c62;color:#fff;border-radius:99px;padding:0 6px}
+#wearShop .wrFx{font-size:11.5px;color:#2b6a4b;background:#eaf7ee;border-radius:12px;padding:5px 9px;margin:0 0 6px}
+
+#inkFx{position:fixed;inset:0;z-index:261;pointer-events:none;overflow:hidden}
+#inkFx .ik{position:absolute;opacity:0;animation:ikPop .16s ease-out var(--d) forwards,ikDrip var(--t) ease-in calc(var(--d) + .9s) forwards}
+#inkFx .ik i{position:absolute;border-radius:50%!important;background:radial-gradient(circle at 40% 36%,rgba(48,40,64,.96),rgba(12,9,20,.97) 55%)}
+#inkFx .ik b{position:absolute;left:47%;top:62%;width:7%;border-radius:0 0 999px 999px!important;background:rgba(14,10,22,.92);animation:ikRun var(--t) ease-in calc(var(--d) + .3s) forwards;height:0}
+@keyframes ikPop{0%{opacity:0;transform:scale(.25) rotate(var(--r))}70%{opacity:1;transform:scale(1.12) rotate(var(--r))}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
+@keyframes ikDrip{from{opacity:1;transform:translateY(0) rotate(var(--r))}to{opacity:0;transform:translateY(var(--dy)) rotate(var(--r))}}
+@keyframes ikRun{from{height:0}to{height:70%}}
+
+#trPick{position:fixed;inset:0;z-index:300;background:rgba(10,16,30,.55);display:flex;align-items:flex-end;justify-content:center}
+#trPick[hidden]{display:none}
+#trPick .tpIn{width:min(480px,100%);max-height:88vh;overflow:auto;background:#fdf6e8;border:3px solid #1b1f2b;border-bottom:0;border-radius:26px 26px 0 0!important;padding:16px 14px calc(14px + env(safe-area-inset-bottom))}
+#trPick h3{margin:0 0 2px;font:20px Jua,sans-serif;color:#1d3446}
+#trPick .tpSub{margin:0 0 10px;font-size:12.5px;color:#7a6a58}
+#trPick .tpC{display:flex;align-items:center;gap:10px;background:#fff!important;border:2px solid #1b1f2b!important;border-radius:18px!important;box-shadow:0 3px 0 #1b1f2b!important;padding:10px 12px;margin:0 0 9px;width:100%;text-align:left;font:inherit;color:#1d2a3a}
+#trPick .tpC:disabled{opacity:.5}
+#trPick .tpC .ti{font-size:30px;line-height:1;flex:0 0 auto}
+#trPick .tpC .tt{flex:1;min-width:0}#trPick .tpC .tt b{display:block;font:16px Jua,sans-serif}#trPick .tpC .tt small{display:block;font-size:12px;color:#6a7a88;line-height:1.4}
+#trPick .tpC .tf{flex:0 0 auto;text-align:right;font:15px Jua,sans-serif;color:#c98a00}#trPick .tpC .tf small{display:block;font:11px 'Gowun Dodum',sans-serif;color:#8a7a6a}
+#trPick .tpX{display:block;margin:4px auto 0;border:0!important;box-shadow:none!important;background:transparent;color:#7a6a58;font-size:13px;text-decoration:underline}
+#trPick .tpNo{font-size:12px;color:#9a8a78;margin:2px 2px 10px}
 </style>
 </head>
 <body class="fs">
@@ -1105,19 +1180,27 @@ body.fs #act{margin-right:14px!important}
     <div class="sheet-head"><h2>🛒 상점</h2><button id="shopClose" class="ghost" type="button">닫기</button></div>
     <div class="shNpc" id="shNpc"></div>
     <div class="wallet"><span>⭐ 점수 <b id="shopPts2">0</b></span><span>🪙 코인 <b id="shopCoins2">0</b></span></div>
-    <button type="button" class="toInv" id="shopToInv"><span>🎒</span><b>낚시대 · 옷 · 펫은 <u>내 장비</u>에서</b><small>가진 것과 열 수 있는 것을 한눈에</small></button>
-    <h2>미끼·떡밥 <small class="dexcount">떡밥도 여기서 · 보유 코인 <b id="shopCoins">0</b></small></h2>
-    <div class="items" id="baitShop"></div>
-    <h2>아이템 · 꾸미기 <small class="dexcount">낚시 의자 · 선글라스 · 모자</small></h2>
-    <div class="items" id="s2Items"></div>
-    <h2>🧰 채비 <small class="dexcount">릴 · 봉돌 · 낚싯줄 · 한 번 사면 계속 내 것</small></h2>
+    <div class="shTabs" id="shTabs"><button type="button" data-sht="bait"><b>🪱</b>미끼</button><button type="button" data-sht="rod"><b>🎣</b>낚싯대</button><button type="button" data-sht="tackle"><b>🧰</b>채비</button><button type="button" data-sht="wear"><b>🧥</b>복장</button><button type="button" data-sht="item"><b>🎩</b>아이템</button><button type="button" data-sht="food"><b>🍱</b>먹거리</button><button type="button" data-sht="market"><b>🐟</b>어시장<i id="shMkN"></i></button><button type="button" data-sht="coin"><b>📺</b>코인 받기</button></div>
+    <section class="shSec" data-sh="bait"><p class="shLead">미끼와 떡밥을 사요 · 보유 코인 <b id="shopCoins">0</b></p>
+    <div class="items" id="baitShop"></div></section>
+    <section class="shSec" data-sh="rod" hidden><p class="shLead">한 번 사면 계속 내 것 · 언제든 바꿔 낄 수 있어요</p><div id="shRodHost"></div></section>
+    <section class="shSec" data-sh="tackle" hidden><p class="shLead">릴 · 봉돌 · 낚싯줄 · 한 번 사면 계속 내 것</p>
     <p class="tkNow" id="tkNow2"></p>
     <h3 class="tkH">🎣 릴 <small id="tkReelNote2"></small></h3><div class="shop" id="shReel"></div>
     <h3 class="tkH">⚫ 봉돌 <small id="tkSinkNote2"></small></h3><div class="shop" id="shSink"></div>
-    <h3 class="tkH">🧵 낚싯줄</h3><div class="shop" id="shLine"></div>
-    <h2 class="adhead">📺 코인 받기</h2>
+    <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="shLine"></div>
+    <h3 class="tkH">🪝 바늘 <small id="tkHookNote2"></small></h3><div class="shop" id="shHook"></div>
+    <h3 class="tkH">🎈 찌 <small id="tkFloatNote2"></small></h3><div class="shop" id="shFloat"></div></section>
+    <section class="shSec" data-sh="wear" hidden><p class="shLead">날씨·시간·포인트에 맞춰 입으면 도움이 돼요 · 칸마다 하나씩 입어요</p><div id="wearShop"></div></section>
+    <section class="shSec" data-sh="item" hidden><p class="shLead">낚시 의자 · 선글라스 · 모자 · 옷과 펫은 <button type="button" class="shInv" id="shopToInv">🎒 내 장비</button></p>
+    <div class="items" id="s2Items"></div></section>
+    <section class="shSec" data-sh="food" hidden><p class="shLead" id="fdHint">그 지역에 가야 살 수 있어요</p>
+    <div id="foodShop"></div></section>
+    <section class="shSec" data-sh="market" hidden><p class="shLead" id="mkHint">어창에 모은 물고기를 팔아요</p>
+    <div id="mkShop"></div></section>
+    <section class="shSec" data-sh="coin" hidden>
     <div class="items" id="items"></div>
-    <div class="items" id="adShop" hidden></div>
+    <div class="items" id="adShop" hidden></div></section>
   </div>
 </div>
 
@@ -1139,7 +1222,9 @@ body.fs #act{margin-right:14px!important}
     <section class="invSec" data-is="tackle" hidden><h2>🧰 채비 <small class="dexcount" id="tkN"></small></h2><p class="tip" style="margin-top:0">릴 · 봉돌 · 낚싯줄을 한 번 사면 계속 내 것이에요. 포인트와 낚싯대에 맞게 갈아 끼우세요.</p><p class="tkNow" id="tkNow"></p>
       <h3 class="tkH">🎣 릴 <small id="tkReelNote"></small></h3><div class="shop" id="tkReel"></div>
       <h3 class="tkH">⚫ 봉돌 <small id="tkSinkNote"></small></h3><div class="shop" id="tkSink"></div>
-      <h3 class="tkH">🧵 낚싯줄</h3><div class="shop" id="tkLine"></div></section>
+      <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="tkLine"></div>
+      <h3 class="tkH">🪝 바늘 <small id="tkHookNote"></small></h3><div class="shop" id="tkHook"></div>
+      <h3 class="tkH">🎈 찌 <small id="tkFloatNote"></small></h3><div class="shop" id="tkFloat"></div></section>
     <section class="invSec" data-is="skin" hidden><h2>🎨 커스텀 랩핑 <small class="dexcount">기록급 대물을 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
   </div>
 </div>
@@ -1424,6 +1509,7 @@ body.fs #act{margin-right:14px!important}
 
 <script>
 {
+const CM=50; /* 시즌2 경제 v2: 코인 단위 ×50 · 낚싯대는 실제 가격(1코인=10원) */
 const FISH=[
  {id:'jg',name:'전갱이',min:.1,max:.5,rar:18,h:.3,col:'#5f8197',belly:'#e8eff3',fin:'#8aa3b1',pat:'line2',c:42},
  {id:'gd',name:'고등어',min:.2,max:.9,rar:18,h:.27,col:'#2c6a68',belly:'#eef3f3',fin:'#4f8a86',pat:'mack',c:45},
@@ -1500,7 +1586,7 @@ const FISH=[
 /* 시즌2: 판타지·비현실 어종 정리 (실제 한국 바다에서 낚싯대로 잡기 어려운 것은 뺌) */
 {const DROP=new Set(['ymo','ksa','hdg','npf','crg','dwb','sgc2','dwo','gbc','hsc','csa','gsa']);
  for(let i=FISH.length-1;i>=0;i--)if(DROP.has(FISH[i].id))FISH.splice(i,1);
- const REG={drm:['gangneung','pohang'],ims:['gangneung','pohang'],mt:['gangneung'],yeo:['gangneung','pohang'],sbg:['jeju'],pbd:['jeju'],msg:['jeju'],gch:['jeju','tongyeong'],grd:['jeju','yeosu','tongyeong'],ndb:['jeju','yeosu','tongyeong','busan']};
+ const REG={drm:['gangneung','pohang'],ims:['gangneung','pohang'],mt:['gangneung'],yeo:['gangneung','pohang'],sbg:['jeju'],pbd:['jeju'],msg:['jeju','busan','tongyeong','yeosu','pohang'],gch:['jeju','tongyeong'],grd:['jeju','yeosu','tongyeong'],ndb:['jeju','yeosu','tongyeong','busan']};
  for(const f of FISH)if(REG[f.id]){delete f.isle;f.reg=REG[f.id]}}
 
 
@@ -1780,20 +1866,34 @@ const TK={
   {id:'sk_1',sh:'1호',name:'봉돌 1호',ico:'⚫',price:0,need:0,reach:1,bite:1,desc:'가장 흔히 쓰는 기본 봉돌',fx:'기준 봉돌'},
   {id:'sk_jo',sh:'좁쌀',name:'좁쌀봉돌',ico:'⚫',price:60,need:0,reach:.9,bite:1.25,light:true,desc:'아주 작은 봉돌. 미끼가 천천히 가라앉아 예민한 입질을 잡아요',fx:'챔질 시간 +25% · 비거리 −10% · 떠서 무는 고기 +15% · 물살 센 곳에선 입질 늦음'},
   {id:'sk_3',sh:'3호',name:'봉돌 3호',ico:'⚫',price:100,need:0,reach:1.08,bite:1,bot:1.12,desc:'조금 무거운 봉돌. 바닥을 더 잘 찍어요',fx:'비거리 +8% · 바닥 고기 +12%'},
-  {id:'sk_10',sh:'10호',name:'봉돌 10호',ico:'⚫',price:250,need:0,reach:1.22,bite:.92,bot:1.25,heavy:true,fit:['bottom','carp','king'],desc:'원투용 무거운 봉돌. 원투대·대물 릴대·돌돔대 전용',fx:'비거리 +22% · 바닥 고기 +25% · 물살 센 곳 입질 빨라짐'},
+  {id:'sk_10',sh:'10호',name:'봉돌 10호',ico:'⚫',price:250,need:0,reach:1.22,bite:.92,bot:1.25,heavy:true,fit:['bottom','carp','king','rock'],desc:'원투용 무거운 봉돌. 원투대·대물 릴대·돌돔대용 (갯바위대엔 너무 무거워요)',fx:'비거리 +22% · 바닥 고기 +25% · 물살 센 곳 입질 빨라짐'},
   {id:'sk_30',sh:'30호',name:'봉돌 30호',ico:'⚫',price:500,need:6000,reach:1,bite:.95,bot:1.4,heavy:true,boatOnly:true,fit:['boat'],desc:'깊은 바다 선상용 큰 봉돌. 선상대 전용',fx:'배낚시·먼바다에서 바닥 고기 +40% · 입질 빨라짐'}],
  line:[
   {id:'ln_ny2',sh:'나일론2',name:'나일론 2호',ico:'🧵',price:0,need:0,tr:1,wait:1,reach:1,desc:'처음 감겨 있는 무난한 줄',fx:'기준 줄'},
   {id:'ln_cb15',sh:'카본1.5',name:'카본 1.5호',ico:'🧵',price:100,need:0,tr:1.12,wait:.9,reach:1,desc:'가늘어서 고기가 덜 경계해요. 대신 잘 끊어져요',fx:'입질 10% 빨라짐 · 장력 +12%'},
   {id:'ln_cb3',sh:'카본3',name:'카본 3호',ico:'🧵',price:200,need:0,tr:.9,wait:1.03,reach:1,desc:'굵고 질긴 줄',fx:'장력 −10% · 입질 3% 느림'},
   {id:'ln_pe15',sh:'PE1.5',name:'PE 1.5호 + 카본 목줄',ico:'🧵',price:400,need:2000,tr:.86,wait:.97,reach:1.1,desc:'가늘고 질긴 합사에 카본 목줄을 묶었어요',fx:'비거리 +10% · 장력 −14% · 입질 3% 빨라짐'},
-  {id:'ln_pe4',sh:'PE4',name:'PE 4호 + 대물 목줄',ico:'🧵',price:900,need:8000,tr:.72,wait:1.15,reach:1.05,desc:'대물용 굵은 합사. 아주 질기지만 고기가 경계해요',fx:'장력 −28% · 비거리 +5% · 입질 15% 느림'}]};
-const TK_SLOT={reel:['🎛️','릴'],sink:['⚫','봉돌'],line:['🧵','낚싯줄']};
+  {id:'ln_pe4',sh:'PE4',name:'PE 4호 + 대물 목줄',ico:'🧵',price:900,need:8000,tr:.72,wait:1.15,reach:1.05,desc:'대물용 굵은 합사. 아주 질기지만 고기가 경계해요',fx:'장력 −28% · 비거리 +5% · 입질 15% 느림'}],
+ hook:[
+  {id:'hk_std',sh:'만능',name:'만능 바늘',ico:'🪝',price:0,need:0,desc:'어떤 고기에도 무난한 기본 바늘',fx:'기준 바늘'},
+  {id:'hk_small',sh:'소형',name:'소형 바늘 (볼락·망상어)',ico:'🪝',price:40,need:0,for:['bl','msy','jg','jc'],mul:1.3,bite:1.1,hold:.85,desc:'작고 가벼운 바늘. 입이 작은 고기가 잘 걸려요',fx:'볼락·망상어·전갱이 1.3배 · 챔질 시간 +10% · 큰 고기는 잘 빠져요'},
+  {id:'hk_gs',sh:'감성돔',name:'감성돔 바늘',ico:'🪝',price:80,need:0,for:['gs'],mul:1.35,hold:1.15,desc:'크릴을 잘 물고 있는 감성돔 전용 바늘',fx:'감성돔 1.35배 · 바늘 빠짐 시간 +15%'},
+  {id:'hk_bd',sh:'벵에돔',name:'벵에돔 바늘',ico:'🪝',price:80,need:0,for:['bd','gbd'],mul:1.35,hold:1.1,desc:'가볍고 품이 좁은 벵에돔 전용 바늘',fx:'벵에돔·긴꼬리벵에돔 1.35배 · 바늘 빠짐 시간 +10%'},
+  {id:'hk_dl',sh:'돌돔',name:'돌돔 바늘',ico:'🪝',price:150,need:0,for:['dl'],mul:1.4,hold:1.25,smallPen:.85,desc:'굵고 튼튼한 돌돔 전용 바늘. 성게·게 미끼와 짝꿍',fx:'돌돔 1.4배 · 바늘 빠짐 시간 +25% · 작은 고기 −15%'},
+  {id:'hk_big',sh:'대물',name:'대물 바늘 (다금바리)',ico:'🪝',price:250,need:0,for:['dgb'],mul:1.4,hold:1.3,bigHold:true,smallPen:.8,desc:'아주 크고 굵은 바늘. 대물이 걸리면 잘 안 빠져요',fx:'다금바리 1.4배 · 5kg 넘는 고기 바늘 빠짐 시간 +30% · 작은 고기 −20%'}],
+ float:[
+  {id:'fl_hole',sh:'구멍찌',name:'구멍찌',ico:'🎈',price:0,need:0,fit:['pole','rock'],desc:'둥근 기본 찌. 바람·파도·조류 어디서나 무난해요',fx:'기준 찌 · 날씨 영향 없음'},
+  {id:'fl_stick',sh:'막대찌',name:'막대찌',ico:'🎈',price:60,need:0,fit:['pole','rock'],desc:'길쭉해서 약한 입질도 잘 보여요. 바람·파도엔 약해요',fx:'챔질 시간 +20% · 바람 6m/s·파도 1.5m 넘으면 −15%'},
+  {id:'fl_beads',sh:'염주찌',name:'염주찌',ico:'🎈',price:50,need:0,fit:['pole','rock'],desc:'작은 구슬찌 여러 개. 떠서 무는 작은 고기에 좋아요',fx:'떠서 무는 고기(볼락·망상어 등) 1.15배'},
+  {id:'fl_led',sh:'전지찌',name:'전지찌 (LED)',ico:'🎈',price:120,need:0,fit:['pole','rock'],desc:'불이 들어와 밤에도 잘 보이는 찌',fx:'밤 챔질 시간 +25% · 낮에는 −5%'},
+  {id:'fl_toss',sh:'던질찌',name:'던질찌 + 어신찌',ico:'🎈',price:150,need:0,fit:['pole','rock'],desc:'무거운 던질찌로 멀리, 작은 어신찌로 입질 확인',fx:'비거리 +15% · 챔질 시간 −5%'},
+  {id:'fl_sub',sh:'수중찌',name:'수중찌',ico:'🎈',price:200,need:0,fit:['pole','rock'],desc:'물속에 가라앉아 채비가 조류를 잘 타게 해요',fx:'물살 센 곳·배낚시에서 입질 12% 빨라짐'}]};
+const TK_SLOT={reel:['🎛️','릴'],sink:['⚫','봉돌'],line:['🧵','낚싯줄'],hook:['🪝','바늘'],float:['🎈','찌']};
 const TK_BOT=new Set(['ygj','gjo','mjc','jkm','mrm','nr','ur','gw','cd','dd','sb','sd','bj','mn','dg','ns','hd','dgb','ddm','cgj','brm','agu','mun','dl','ndb','bbr','dwb','dja','mgi','bje','img','hye']);
 const TK_FLOAT=new Set(['bl','gs','bd','hk','jg','jc','yg','bng','ddb','msy','gbd','dgs','cbg','njr','gsb']);
 if(!save.tk||typeof save.tk!=='object')save.tk={};if(!save.tk.own)save.tk.own={};if(!save.tk.eq)save.tk.eq={};
 for(const g in TK){if(!TK[g].some(x=>x.id===save.tk.eq[g]))save.tk.eq[g]=TK[g][0].id}
-if(save.tk.own&&!save.tk.netRefund){let rf=0;if(save.tk.own.nt_s)rf+=150;if(save.tk.own.nt_l)rf+=500;delete save.tk.own.nt_s;delete save.tk.own.nt_l;delete save.tk.eq.net;if(rf){save.coins+=rf;setTimeout(()=>{try{toast(`🥅 뜰채가 없어져서 ${rf}코인을 돌려드렸어요`,3000)}catch(e){}},2500)}save.tk.netRefund=1}
+if(save.tk.own&&!save.tk.netRefund){let rf=0;if(save.tk.own.nt_s)rf+=150*CM;if(save.tk.own.nt_l)rf+=500*CM;delete save.tk.own.nt_s;delete save.tk.own.nt_l;delete save.tk.eq.net;if(rf){save.coins+=rf;setTimeout(()=>{try{toast(`🥅 뜰채가 없어져서 ${rf}코인을 돌려드렸어요`,3000)}catch(e){}},2500)}save.tk.netRefund=1}
 const tkItem=(g,id)=>TK[g].find(x=>x.id===id)||TK[g][0];
 function tkOwn(g,it){return !it.price||!!save.tk.own[it.id]}
 function tkNoReel(R){R=R||curRod();return R.fx==='pole'||R.fx==='fpole'}
@@ -1853,7 +1953,7 @@ function XP(n){if(!n)return;const L0=pLv().L;save.xp+=Math.round(n*(1+cdV('xp'))
 
 /* ===== 🃏 비법 카드 (코인으로만 · 확률 공개) ===== */
 const CD_GR=[{k:'일반',c:'#8a96a8',bg:'#eef1f5',p:60},{k:'희귀',c:'#2f86e0',bg:'#e6f1fd',p:28},{k:'레어',c:'#9b4fe0',bg:'#f2e8fd',p:10},{k:'에픽',c:'#e09a00',bg:'#fff4d6',p:2}];
-const CD_PRICE=300,CD_PRICE5=1400,CD_PITY=50,CD_NEED=[2,3,4,5],CD_SLOTS=3;
+const CD_PRICE=300*CM,CD_PRICE5=1400*CM,CD_PITY=50,CD_NEED=[2,3,4,5],CD_SLOTS=3;
 const CARDS=[
  {id:'c_cool',g:0,ico:'🧊',name:'아이스박스 관리',who:'선상 낚시 선장님',real:'잡자마자 얼음물에 넣어 선도를 지키면 횟감 값이 달라져요.',e:{coin:.04},fx:v=>`코인 +${pc(v.coin)}`},
  {id:'c_knot',g:0,ico:'🪢',name:'매듭 다시 묶기',who:'방파제 터줏대감',real:'출조 전 FG노트·유니노트를 다시 묶어 두면 터질 일이 줄어요.',e:{tens:.03},fx:v=>`장력 -${pc(v.tens)}`},
@@ -1880,11 +1980,11 @@ function cdV(k){try{const c=save&&save.cards;if(!c||!c.eq)return 0;let v=0;for(c
 function cdRoll(){const c=cdSave();let g;if(c.pity>=CD_PITY-1)g=3;else{const r=Math.random()*100;g=r<60?0:r<88?1:r<98?2:3}c.pity=g===3?0:c.pity+1;c.n++;const pool=CARDS.filter(x=>x.g===g),C=pool[Math.floor(Math.random()*pool.length)];const o=c.own[C.id];let dup=false;if(o){o.sh=(o.sh||0)+1;dup=true}else c.own[C.id]={lv:1,sh:0};return{C,dup,pityHit:g===3&&c.pity===0}}
 function cdBuy(n){const price=n===5?CD_PRICE5:CD_PRICE;if(save.coins<price){toast('코인이 부족해요');return}save.coins-=price;const res=[];for(let i=0;i<n;i++)res.push(cdRoll());store();try{renderSide()}catch(e){}cdShowOpen(res)}
 function skV(id){const T=TECH.find(x=>x.id===id),t=tSt(id);return T&&t.lv?T.v[t.lv-1]:0}
-const skUp=()=>1+skV('pump')+cdV('up'),skTens=()=>Math.max(.5,1-skV('drag')-cdV('tens')),skBite=()=>1+skV('bite')+cdV('bite'),skCast=()=>1+skV('thumb')+cdV('cast'),skCoin=()=>1+skV('clean')+cdV('coin'),skReach=()=>1+skV('over')+cdV('reach');
+const skUp=()=>1+skV('pump')+cdV('up'),skTens=()=>Math.max(.5,1-skV('drag')-cdV('tens')),skBite=()=>1+skV('bite')+cdV('bite'),skCast=()=>1+skV('thumb')+cdV('cast'),skCoin=()=>(1+skV('clean')+cdV('coin'))*foodCoin(),skReach=()=>1+skV('over')+cdV('reach');
 function skWait(){let m=(1-skV('tide'))*Math.max(.5,1-cdV('wait'));try{m*=bait().lure?1-skV('jerk'):1-skV('depth')}catch(e){}return m}
 function skFishMul(f){const v=skV('spot')+cdV('big');return v&&!f.kind&&tierIx(f)>=2?1+v:1}
 
-function tkLabel(){const r=tkEq('reel'),k=tkSink(),l=tkEq('line');return [r?r.sh:'릴 없음',k?k.sh:'루어',l.sh].filter(Boolean).join(' · ')}
+function tkLabel(){const r=tkEq('reel'),k=tkSink(),l=tkEq('line'),h=tkHookNow(),fl=tkFloatNow();return [r?r.sh:'릴 없음',k?k.sh:'루어',l.sh,h&&h.id!=='hk_std'?h.sh+'바늘':'',fl&&fl.id!=='fl_hole'?fl.sh:''].filter(Boolean).join(' · ')}
 
 /* ---------- 낚시대 강화 (+0 ~ +10) ---------- */
 const UPG={maxLv:10,cost:{basic:10,p_apis:43,p_silst:126,b_yj:18,beg:35,b_dsurf:117,mid:27,r_shrad:84,galaxy:159,e_mc:51,pro:76,e_yama:142,s_ugly:60,thunder:93,s_stc:167,t_aomx:68,gold:109,t_nsfr:175,j_tail:101,j_penn:150,sharkk:192,k_eun:134,k_dai:183,posei:200},rate:[100,100,100,90,80,70,60,50,40,30]};
@@ -1901,7 +2001,8 @@ const GRADE_F={perfect:1,great:.86,good:.68,miss:.42};
 function gradeW(k){return GRADES[k].w*(k==='perfect'?skCast():1)}
 function gradeOf(d){return d<=gradeW('perfect')?'perfect':d<=GRADES.great.w?'great':d<=GRADES.good.w?'good':'miss'}
 function liveDist(p){return Math.max(5,Math.round(castMax()*GRADE_F[gradeOf(Math.abs(p-aimZ))]))}
-const rodPrice=r=>r.need?Math.max(10,Math.round(r.need/100)*10):0;
+const ROD_KRW={p_apis:60000,p_silst:150000,b_yj:30000,beg:40000,b_dsurf:200000,mid:150000,r_shrad:300000,galaxy:1100000,e_mc:130000,pro:180000,e_yama:500000,s_ugly:50000,thunder:150000,s_stc:550000,t_aomx:100000,gold:200000,t_nsfr:350000,j_tail:150000,j_penn:250000,sharkk:600000,k_eun:250000,k_dai:800000,posei:2000000,f_bung1:30000,f_bung2:100000,f_bung3:500000,f_bass1:100000,f_bass2:150000,f_bass3:250000,f_carp1:40000,f_carp2:150000,f_carp3:300000};
+const rodPrice=r=>!r.need?0:ROD_KRW[r.id]?ROD_KRW[r.id]/10:Math.max(10,Math.round(r.need/100)*10)*CM;
 const rodOwn=r=>!r.need||!!(save.rodsOwn&&save.rodsOwn[r.id]);
 /* v11.6 낚시대는 점수 해금 → 코인 구매. 그동안 점수로 연 낚시대는 그대로 내 것 */
 if(!save.rodCoinV1){save.rodsOwn=save.rodsOwn||{};for(const r of RODS)if(r.need&&save.pts>=r.need)save.rodsOwn[r.id]=1;save.rodCoinV1=1}
@@ -2049,6 +2150,7 @@ let resT=0;
 const handW=[.7,1.5,2.7];
 const freshFloat=()=>{const S=SPOT();return !!S.fresh&&!bait().lure};const lureMode=()=>{const S=SPOT();return !!S.fresh&&!!bait().lure};
 function bobPos(){
+  if(st==='result'&&LASTBOB)return LASTBOB.slice();
   if(st==='cast'){const t=Math.min(1,castT/.9);return[lerp(.9,bx0,t),Math.sin(t*Math.PI)*2.2+(1-t)*2.6,lerp(2.2,bz0,t),0,0]}
   let x=bx0,z=bz0,y=wave(x,z,T);
   if(st==='wait'&&lureMode()){const p=Math.max(0,Math.min(1,1-waitT/Math.max(.1,waitT0)));z=bz0+(1.1-bz0)*.62*p;x=bx0+Math.sin(p*9)*.14;return[x,wave(x,z,T)-.03,z,0,0]}
@@ -2109,16 +2211,18 @@ function tkNetUsed(){return false}
 function castSpool(){try{const pat=[];for(let i=0;i<8;i++)pat.push(14,30+i*17);buzz(pat,165)}catch(e){}
   try{let tt=0,i=0;while(tt<.85&&i<40){const k=tt/.85;sfx.tick?sfx.tick(tt,1-k*.7):0;tt+=.022+k*k*.07;i++}}catch(e){}}
 /* v11.7 끝까지 낚아 올리기: ① 물 위로 끌려옴(물보라) → ② 물 밖으로 들어 올림 → 줄에 매달린 연출 */
-const LAND_DUR=1.5,LAND_A=.6;let RTIP=null,LANDING=null,LIFTE=0;
-function landPos(o,p){if(p<LAND_A){const a=p/LAND_A,e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;return{x:lerp(o.x,1.25,e),y:.04+Math.abs(Math.sin(a*Math.PI*5))*.12,z:lerp(o.z,.7,e)}}
-  const b=(p-LAND_A)/(1-LAND_A),e=1-Math.pow(1-b,3);return{x:lerp(1.25,1.45,e),y:lerp(.05,2.6,e),z:lerp(.7,1.7,e)}}
-function drawLandCatch(c,w,h,o){const p=Math.min(1,o.t/o.dur),P=landPos(o,p),q=proj(P.x,P.y,P.z);const up=p>=LAND_A,b=up?(p-LAND_A)/(1-LAND_A):0;
+const LAND_DUR=1.5,LAND_A=.6;let RTIP=null,LANDING=null,LIFTE=0,LASTBOB=null;
+/* 2026-12-13: 파이팅 끝에 찌가 이미 발 앞까지 왔으면 물가에서 다시 끌고 오지 않고 바로 들어 올림 (o.A = 끌어오는 구간 비율) */
+const landA=o=>o.A!=null?o.A:LAND_A;
+function landPos(o,p){const A=landA(o),zE=Math.max(.7,Math.min(1.5,o.z)),xE=o.A!=null?lerp(o.x,1.25,.5):1.25;if(p<A){const a=p/A,e=a<.5?2*a*a:1-Math.pow(-2*a+2,2)/2;return{x:lerp(o.x,xE,e),y:.04+Math.abs(Math.sin(a*Math.PI*(o.A!=null?2:5)))*.12,z:lerp(o.z,zE,e)}}
+  const b=(p-A)/(1-A),e=1-Math.pow(1-b,3);return{x:lerp(xE,1.45,e),y:lerp(.05,2.6,e),z:lerp(zE,1.7,e)}}
+function drawLandCatch(c,w,h,o){const p=Math.min(1,o.t/o.dur),P=landPos(o,p),q=proj(P.x,P.y,P.z),LA=landA(o);const up=p>=LA,b=up?(p-LA)/(1-LA):0;
   const sz=Math.min(w*.55,o.L*q[2]*(up?1+b*.35:1)),rot=up?lerp(.2,-Math.PI/2,Math.min(1,b*1.6))+Math.sin(o.t*30)*.12*(1-b*.5):Math.sin(o.t*22)*.28;
   const sp=fishSprite(o.f,sz),hx=q[0]+Math.cos(rot)*sp.width*.45,hy=q[1]+Math.sin(rot)*sp.width*.45;
   if(RTIP)pline(c,RTIP[0],RTIP[1],hx,hy,'rgba(255,255,255,.8)');
   if(!up){c.save();c.globalAlpha=.85;drawSprite(c,sp,q[0],q[1],false,rot);c.restore();c.fillStyle='rgba(255,255,255,.55)';c.fillRect(Math.round(q[0]-sp.width*.5),Math.round(q[1]+sp.height*.15),Math.round(sp.width),1)}
   else drawSprite(c,sp,q[0],q[1],false,rot)}
-function flyCatch(){const b=bobPos(),net=tkNetUsed();sea.push({k:'catch',f:fish,x:b[0],z:b[2],t:0,dur:net?1.6:LAND_DUR,L:Math.min(1.4,.3+fw*.06),net,big:net&&tkEq('net').id==='nt_l',land:!net});if(net){setTimeout(()=>{try{toast('🥅 뜰채로 안전하게 떠 올렸어요!',1800)}catch(e){}},250)}}
+function flyCatch(){const b=bobPos(),net=tkNetUsed(),near=!net&&b[2]>.9;sea.push({k:'catch',f:fish,x:b[0],z:b[2],t:0,dur:net?1.6:near?1.05:LAND_DUR,A:near?.18:undefined,L:Math.min(1.4,.3+fw*.06),net,big:net&&tkEq('net').id==='nt_l',land:!net});if(net){setTimeout(()=>{try{toast('🥅 뜰채로 안전하게 떠 올렸어요!',1800)}catch(e){}},250)}}
 /* v11.6 뜰채 연출: 그물이 물속으로 들어가 고기를 떠서 끌어올려요 */
 function drawNetCatch(c,w,h,o){const p=Math.min(1,o.t/o.dur),R=o.big?.62:.5;
   let x,y,z,dip;if(p<.35){const a=p/.35;x=o.x;z=o.z;y=-.05-Math.sin(a*Math.PI)*.18;dip=1}else{const a=(p-.35)/.65,e=a*a*(3-2*a);x=lerp(o.x,1.2,e);z=lerp(o.z,2.4,e);y=Math.sin(Math.PI*e)*1.4+e*.9;dip=0}
@@ -2137,7 +2241,7 @@ function drawNetCatch(c,w,h,o){const p=Math.min(1,o.t/o.dur),R=o.big?.62:.5;
   c.restore()}
 function updSea(dt){seaT-=dt;if(seaT<=0){spawnSea();seaT=rnd(3.5,8)}
   for(const o of sea){o.t+=dt;if(o.k==='swim'){o.x+=o.dir*o.v*dt;if(o.x<-5||o.x>7)o.done=1}
-    else if(o.k==='catch'&&o.land&&o.t<o.dur){const p=o.t/o.dur,P=landPos(o,p);if(p<LAND_A){if(o.t-(o.ls||0)>.11){o.ls=o.t;splash(P.x,0,P.z,3);if(Math.random()<.4)ripple(P.x,P.z,.8)}}else if(!o.up){o.up=1;splash(P.x,0,P.z,12);ripple(P.x,P.z,1.8);try{lensSplash(Math.round(6+Math.min(6,(o.L||.5)*6)),true)}catch(e){}try{sfx.plop&&sfx.plop()}catch(e){}try{buzz([30,30,60],220)}catch(e){}}}
+    else if(o.k==='catch'&&o.land&&o.t<o.dur){const p=o.t/o.dur,P=landPos(o,p);if(p<landA(o)){if(o.t-(o.ls||0)>.11){o.ls=o.t;splash(P.x,0,P.z,3);if(Math.random()<.4)ripple(P.x,P.z,.8)}}else if(!o.up){o.up=1;splash(P.x,0,P.z,12);ripple(P.x,P.z,1.8);try{lensSplash(Math.round(6+Math.min(6,(o.L||.5)*6)),true)}catch(e){}try{sfx.plop&&sfx.plop()}catch(e){}try{buzz([30,30,60],220)}catch(e){}}}
     else if(o.k==='release'&&o.t<o.dur){if(!o.dip&&o.t>=1.6){o.dip=1;try{sfx.plop&&sfx.plop()}catch(e){}}}
     else if(o.t>=o.dur){if(o.k==='jump'){const ex=o.x+o.dir*1.2;splash(ex,0,o.z,8);ripple(ex,o.z,1.6)}o.done=1}}
   sea=sea.filter(o=>!o.done)}
@@ -2266,7 +2370,7 @@ function drawAnglerBody(c,w,h,hand){const G=angGeo(w,h);G.base=ANG_BASE;const k=
   else if(P==='cast')dx=k;
   else if(P==='aim')dx=-Math.round(k*.5);
   else dy=Math.sin(T*2.2)>.55?-1:0;
-  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);const RC=relCrouch();if(RC)dy+=Math.round(RC*4*k);G.dx=dx;G.dy=dy;drawPet(c,G);c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT)drawChair(c,G.x0+dx,G.y0,k);if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
+  const SIT=save.chair&&save.chairOn;if(SIT)dy+=Math.round(4*k);const RC=relCrouch();if(RC)dy+=Math.round(RC*4*k);G.dx=dx;G.dy=dy;drawPet(c,G);c.drawImage(angSpr(LKID+key),G.x0+dx,G.y0+dy,30*k,36*k);if(SIT)drawChair(c,G.x0+dx,G.y0,k);if(save.ramenFx>0)drawRamen(c,G.x0+25*k,G.y0+36*k,k);else if(foodOn())drawFoodNear(c,G.x0+25*k,G.y0+36*k,k);ANG_G=G;return G}
 function drawChair(c,x,y,k){const O='#1a1420',u=v=>Math.round(v*k),F='#55585e';c.fillStyle=O;c.fillRect(x+u(5)-1,y+u(24)-1,u(20)+2,u(8)+2);c.fillStyle='#3f8a46';c.fillRect(x+u(5),y+u(24),u(20),u(8));c.fillStyle='#5aa860';c.fillRect(x+u(5),y+u(24),u(20),Math.max(1,u(1)));c.fillStyle='#2f6a36';c.fillRect(x+u(5),y+u(28),u(20),Math.max(1,u(.5)));
   c.fillStyle=O;c.fillRect(x+u(2)-1,y+u(26)-1,u(26)+2,u(1.5)+2);c.fillStyle='#c9ccd2';c.fillRect(x+u(2),y+u(26),u(26),Math.max(1,u(1.5)));c.fillStyle=F;c.fillRect(x+u(3),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(26),y+u(27),Math.max(1,u(1)),u(9));c.fillRect(x+u(6),y+u(32),Math.max(1,u(1)),u(4));c.fillRect(x+u(23),y+u(32),Math.max(1,u(1)),u(4))}
 function drawRamen(c,x,y,k){const O='#1a1420',cw=5*k,ch=5*k,yy=y-ch;c.fillStyle=O;c.fillRect(x-1,yy-1,cw+2,ch+1);c.fillStyle='#f4f0e6';c.fillRect(x,yy,cw,ch);c.fillStyle='#e04a3a';c.fillRect(x,yy+Math.round(ch*.35),cw,Math.max(1,Math.round(k*1.2)));c.fillStyle='#d8a04a';c.fillRect(x,yy,cw,Math.max(1,Math.round(k*.6)));
@@ -2291,7 +2395,7 @@ const LOOKS=[
   {id:'shark',name:'상어 후드',desc:'이빨 달린 상어 잠옷',cond:'상어 4종 모두 낚기',ok:()=>lkSharkN()>=4,prog:()=>`${lkSharkN()} / 4종`},
   {id:'king',name:'낚시왕',desc:'보석 왕관과 보라 망토',cond:'도감 50종 채우기',ok:()=>lkDexN()>=50,prog:()=>`${Math.min(lkDexN(),50)} / 50종`},
   {id:'winter',name:'얼음 빙어 방한복',desc:'귀달이 털모자와 주황 패딩 · 겨울 축제 한정',cond:'빙어 100마리 낚기 (겨울 「강원 얼음 빙어 마당」)',ok:()=>((save.smelt&&save.smelt.n)||0)>=100,prog:()=>`${Math.min((save.smelt&&save.smelt.n)||0,100)} / 100마리`},
-  {id:'dino',name:'공룡 후드',desc:'뿔 달린 초록 공룡 후드 · 꼬리까지!',cond:'1,000코인으로 구매',price:1000,ok:()=>!!(save.lkBuy&&save.lkBuy.dino)},
+  {id:'dino',name:'공룡 후드',desc:'뿔 달린 초록 공룡 후드 · 꼬리까지!',cond:'50,000코인으로 구매',price:1000,ok:()=>!!(save.lkBuy&&save.lkBuy.dino)},
   {id:'frog',name:'개구리 우비',desc:'눈 달린 초록 후드 우비',cond:'800코인으로 구매',price:800,ok:()=>!!(save.lkBuy&&save.lkBuy.frog)},
   // 시즌2 새 옷 (모자 달린 옷 한 벌)
   {id:'camper',name:'캠핑 낚시꾼',desc:'베이지 벙거지와 빨간 체크 셔츠',cond:'120코인으로 구매',price:120,ok:()=>!!(save.lkBuy&&save.lkBuy.camper)},
@@ -2329,19 +2433,28 @@ const petIco=k=>(PETS.find(p=>p.id===(k==='dog'?'dog':'cat'))||PETS[0]).ico;
 const petNm=k=>(PETS.find(p=>p.id===(k==='dog'?'dog':'cat'))||PETS[0]).name;
 /* 고양이 그리기 · 달리기 */
 let CAT=null; // {phase:'go'|'back', from, to, t, dur, carry, other, onDone}
+/* 수달·펭귄 다이빙: 물에 들어가는 높이 — 낚시터 앞쪽(방파제·갯바위·뱃전 등) 윗선(FORE_TOP)보다 위쪽 물속으로 (예전엔 방파제 바닥에 빠졌음) */
+function petWaterY(k,ch,homeY){const top=(typeof FORE_TOP==='number'&&FORE_TOP>0)?FORE_TOP:homeY+ch-14*k;return Math.min(homeY-16*k,top-6*k-ch*.55)}
 function catRun(toX,opt){if(CAT&&CAT.dive&&CAT.f&&!CAT.given){CAT.given=1;try{petCatchGive(CAT.f)}catch(e){}}CAT={t:0,dur:1.1,toX,phase:'go',carry:false,...opt}}
 function petFishAt(c,x,y,flip,k,cw,rot){if(!CAT||!CAT.f)return;const sp=fishSprite(CAT.f,Math.round(9*k));const mx=flip?x+k:x+cw-k,my=y+7*k;drawSprite(c,sp,mx+(flip?-1:1)*sp.width*.15,my+sp.height*.25,flip,rot||0)}
 function petSprAt(c,im,x,y,cw,ch,flip,rot,clipY){c.save();if(clipY!=null){c.beginPath();c.rect(-1e4,-1e4,2e4,clipY+1e4);c.clip()}c.translate(Math.round(x+cw/2),Math.round(y+ch/2));if(rot)c.rotate(rot);if(flip)c.scale(-1,1);c.drawImage(im,-cw/2,-ch/2,cw,ch);c.restore()}
 function petSplash(c,k){const S=CAT&&CAT.spl;if(!S)return;const a=T-S.t;if(a>.7)return;for(let i=0;i<12;i++){const ang=-Math.PI*(.15+.7*(i/11)),v=(5+(i*7%5))*k*7,dx=Math.cos(ang)*v*a,dy=Math.sin(ang)*v*a+60*k*a*a;px(c,Math.round(S.x+dx),Math.round(S.y+dy),k,k,'rgba(230,245,255,.95)')}
   const r=(3+a*14)*k;c.strokeStyle=`rgba(230,245,255,${(1-a/.7).toFixed(2)})`;c.lineWidth=Math.max(1,k*.7);c.beginPath();c.ellipse(S.x,S.y+k,r,r*.3,0,0,7);c.stroke()}
+/* 바다 찌(구멍찌): 둥근 달걀 모양 도트 (2026-12-13 — 예전엔 빨간 네모였음). y = 물 높이. fly=날아가는 중(전체 모양) */
+const FLT5=['..a..','..a..','.ror.','rhrrr','rrrrr','drrrd','.www.'],FLT7=['...a...','...a...','...a...','..ror..','.rhhrr.','rhhrrrr','rrrrrrr','drrrrrd','.wwwww.'];
+const FLT_FLY5=['..a..','.ror.','rhrrr','rrrrr','wwwww','wwwww','.kkk.'],FLT_FLY7=['...a...','..ror..','.rhhrr.','rhrrrrr','rrrrrrr','wwwwwww','wwwwwww','.wkkkw.','..kkk..'];
+const FLT_C={a:'#ffd23f',r:'#f0402e',o:'#ff7a5c',h:'#ffb3a3',d:'#b8281c',w:'#f4f6f8',k:'#2a3140'};
+function drawFloatPx(c,x,y,s,fly){const big=s>=3,T0=fly?(big?FLT_FLY7:FLT_FLY5):(big?FLT7:FLT5),p=Math.max(1,Math.min(2,Math.floor(s*(big?.34:.5)))),W=T0[0].length,x0=Math.round(x-W*p/2+p/2),y0=fly?Math.round(y-T0.length*p/2):Math.round(y-(T0.length-1)*p);
+  for(let r=0;r<T0.length;r++){const row=T0[r];for(let i=0;i<W;i++){const ch=row[i];if(ch==='.')continue;c.fillStyle=FLT_C[ch];c.fillRect(x0+i*p,y0+r*p,p,p)}}
+  if(!fly){c.fillStyle='rgba(255,255,255,.55)';c.fillRect(x0-p,y+p,W*p+2*p,1)}}
 function drawPet(c,G){const k=G.k,cw=14*k,ch=12*k,homeX=G.x0-Math.round(cw*.95),homeY=G.y0+36*k-ch;let x=homeX,y=homeY,flip=false,show=petActive();
-  if(CAT&&CAT.dive&&CAT.phase!=='go'&&CAT.phase!=='back'){const im=angSpr(CAT.who||petKey()),ex=CAT.toX,wx=ex+8*k,wy=homeY-16*k,wl=wy+ch*.55,ph=CAT.phase,t=CAT.t;
-    if(ph==='jump'){const a=Math.min(1,t/.55);x=lerp(ex,wx,a);y=lerp(homeY,wy,a)-Math.sin(Math.PI*a)*10*k;petSprAt(c,im,x,y,cw,ch,false,lerp(-.5,1.3,a),a>.85?wl:null)}
+  if(CAT&&CAT.dive&&CAT.phase!=='go'&&CAT.phase!=='back'){const im=angSpr(CAT.who||petKey()),ex=CAT.toX,wx=ex+8*k,wy=petWaterY(k,ch,homeY),wl=wy+ch*.55,ph=CAT.phase,t=CAT.t;
+    if(ph==='jump'){const a=Math.min(1,t/.55);x=lerp(ex,wx,a);y=lerp(homeY,wy,a)-Math.sin(Math.PI*a)*(10*k+(homeY-wy)*.35);petSprAt(c,im,x,y,cw,ch,false,lerp(-.5,1.3,a),a>.85?wl:null)}
     else if(ph==='under'){const a=t/.9;for(let i=0;i<7;i++){const b=(T*1.6+i/7)%1,bx=wx+cw/2+Math.sin(i*2.1+T*3)*3*k+a*2*k,by=wl-b*5*k;px(c,Math.round(bx),Math.round(by),k,k,'rgba(220,240,255,.85)')}
       c.fillStyle='rgba(10,40,70,.25)';c.beginPath();c.ellipse(wx+cw/2+a*3*k,wl+3*k,5*k,1.6*k,0,0,7);c.fill()}
     else if(ph==='up'){const a=Math.min(1,t/.45),e=1-Math.pow(1-a,2),bob=Math.sin(T*8)*k*.6;x=wx;y=wy+(1-e)*ch*.7+bob;petSprAt(c,im,x,y,cw,ch,true,0,wl);petFishAt(c,x,y,true,k,cw,Math.sin(T*14)*.35);
       c.fillStyle='rgba(230,245,255,.9)';for(let i=-1;i<=cw/k+1;i+=2)px(c,Math.round(x+i*k),Math.round(wl+(i%4===1?k:0)),k,k,'rgba(230,245,255,.9)')}
-    else if(ph==='climb'){const a=Math.min(1,t/.5);x=lerp(wx,ex,a);y=lerp(wy,homeY,a)-Math.sin(Math.PI*a)*8*k;petSprAt(c,im,x,y,cw,ch,true,lerp(.25,0,a),a<.2?wl:null);petFishAt(c,x,y,true,k,cw,Math.sin(T*14)*.3);
+    else if(ph==='climb'){const a=Math.min(1,t/.5);x=lerp(wx,ex,a);y=lerp(wy,homeY,a)-Math.sin(Math.PI*a)*(8*k+(homeY-wy)*.3);petSprAt(c,im,x,y,cw,ch,true,lerp(.25,0,a),a<.2?wl:null);petFishAt(c,x,y,true,k,cw,Math.sin(T*14)*.3);
       if(a<.7)for(let i=0;i<3;i++)px(c,Math.round(x+cw*(.3+i*.2)),Math.round(y+ch+((T*30+i*5)%8)*k*.6),k,k,'rgba(220,240,255,.8)')}
     petSplash(c,k);return}
   if(CAT&&CAT.phase==='under'){const k2=G.k,ux=CAT.toX,uy=homeY+12*k2;for(let i=0;i<7;i++){const a=i/7*6.28+T*3,r=(2+Math.sin(T*9+i)*1.5)*k2;px(c,Math.round(ux+7*k2+Math.cos(a)*r*1.6),Math.round(uy-2*k2+Math.sin(a)*r*.6),k2,k2,'rgba(220,240,255,.85)')}return}
@@ -2355,7 +2468,7 @@ function drawPet(c,G){const k=G.k,cw=14*k,ch=12*k,homeX=G.x0-Math.round(cw*.95),
 function catTick(dt){if(!CAT)return;CAT.t+=dt;
   if(CAT.dive){const D={go:CAT.dur,jump:.55,under:.9,up:.7,climb:.5,back:CAT.dur};if(CAT.t<D[CAT.phase])return;
     const nx={go:'jump',jump:'under',under:'up',up:'climb',climb:'back'}[CAT.phase];CAT.t=0;
-    if(nx){const G=ANG_G,k=G?G.k:2,cw=14*k,ch=12*k,homeY=G?G.y0+36*k-ch:0,wx=CAT.toX+8*k,wy=homeY-16*k;
+    if(nx){const G=ANG_G,k=G?G.k:2,cw=14*k,ch=12*k,homeY=G?G.y0+36*k-ch:0,wx=CAT.toX+8*k,wy=petWaterY(k,ch,homeY);
       if(nx==='under'){CAT.spl={x:wx+cw/2,y:wy+ch*.55,t:T};try{CAT.onMid&&CAT.onMid()}catch(e){}try{sfx.splash&&sfx.splash()}catch(e){}}
       if(nx==='up'){CAT.carry=true;CAT.spl={x:wx+cw/2,y:wy+ch*.55,t:T}}
       if(nx==='back')CAT.carry=true;CAT.phase=nx;return}
@@ -2366,7 +2479,7 @@ function seatX(uid){const fr=ROOM.fr&&ROOM.fr[uid];return fr&&fr.side>0?PW*1.05:
 function renderLooks(){const el=$('looks');if(!el)return;
   el.innerHTML=LOOKS.map(l=>{const own=l.ok(),on=save.look===l.id;return `<div class="rod${on?' on':''}${own?'':' lock'}"><canvas data-lk="${l.id}"></canvas><b>${l.name}</b><small>${l.desc}</small><p class="tip">${own?'입을 수 있어요':(l.price?'🪙 '+l.price+' 코인으로 살 수 있어요':'🔒 '+l.cond+(l.prog?` (${l.prog()})`:''))}</p>${!own&&l.price?`<button type="button" data-lkbuy="${l.id}" ${save.coins>=l.price?'':'disabled'}>🪙 ${l.price} 코인에 구매</button>`:`<button type="button" data-look="${l.id}" ${own&&!on?'':'disabled'}>${on?'입는 중':own?'입기':'잠김'}</button>`}</div>`}).join('');
   $('pets').innerHTML=`<div class="rod${petIs('cat')?' on':''}"><canvas data-lk="cat"></canvas><b>${PET.name}${save.petOwn?` <em class="lvb">Lv.${save.catLv}</em>`:''}</b><small>캐릭터 옆에 앉아 있어요${save.catSteal?` · 지금까지 ${save.catSteal}마리 훔침`:''}</small>${catInfo()}`
-   +(save.petOwn&&save.catLv<5?`<button type="button" class="buy" data-pet="lvup" ${save.coins>=catCost()?'':'disabled'}>🍖 간식 주고 Lv.${save.catLv+1} · ${catCost().toLocaleString('ko-KR')}코인${catFryUse()?` <small>(🍤${catFryUse()}개 사용)</small>`:''}</button>`:'')+((save.smelt&&save.smelt.fry)?`<p class="tip">🍤 빙어 튀김 ${save.smelt.fry}개 — 레벨업할 때 1개당 50코인씩 깎아 줘요</p>`:'')+(save.petOwn?`<button type="button" data-pet="toggle">${petIs('cat')?'데려가는 중 · 쉬게 하기':'데려가기'}</button>`:`<button type="button" data-pet="buy" ${save.coins>=PET.price?'':'disabled'}>🪙 ${PET.price} 코인에 입양</button>`)+`</div>`
+   +(save.petOwn&&save.catLv<5?`<button type="button" class="buy" data-pet="lvup" ${save.coins>=catCost()?'':'disabled'}>🍖 간식 주고 Lv.${save.catLv+1} · ${catCost().toLocaleString('ko-KR')}코인${catFryUse()?` <small>(🍤${catFryUse()}개 사용)</small>`:''}</button>`:'')+((save.smelt&&save.smelt.fry)?`<p class="tip">🍤 빙어 튀김 ${save.smelt.fry}개 — 레벨업할 때 1개당 ${(50*CM).toLocaleString('ko-KR')}코인씩 깎아 줘요</p>`:'')+(save.petOwn?`<button type="button" data-pet="toggle">${petIs('cat')?'데려가는 중 · 쉬게 하기':'데려가기'}</button>`:`<button type="button" data-pet="buy" ${save.coins>=PET.price?'':'disabled'}>🪙 ${PET.price} 코인에 입양</button>`)+`</div>`
    +PETS.filter(p=>p.id!=='cat').map(p=>{const own=petOwned(p.id),on=petIs(p.id);return `<div class="rod${on?' on':''}" data-pid="${p.id}"><canvas data-lk="${p.id}"></canvas><b>${p.ico} ${p.name}</b><small>캐릭터 옆에 앉아 있어요</small><p class="tip">✨ ${p.perk}</p>${own?`<button type="button" data-pet2="use:${p.id}">${on?'데려가는 중 · 쉬게 하기':'데려가기'}</button>`:p.coupon?`<button type="button" disabled>🎟 쿠폰으로만 얻을 수 있어요</button>`:`<button type="button" class="buy" data-pet2="buy:${p.id}" ${save.coins>=p.price?'':'disabled'}>🪙 ${p.price.toLocaleString('ko-KR')} 코인에 입양</button>`}</div>`}).join('');
   for(const cv of [...el.querySelectorAll('canvas[data-lk]'),...$('pets').querySelectorAll('canvas[data-lk]')]){const id=cv.dataset.lk,im=angSpr(PETS.some(p=>p.id===id)?id:id+'f');cv.width=im.width*3;cv.height=im.height*3;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,cv.width,cv.height);cv.style.imageRendering='pixelated'}
   {const pd=$('pets').firstElementChild;if(pd)pd.dataset.tag=save.petOwn?`Lv.${save.catLv} · `+(petIs('cat')?'함께하는 중':'쉬는 중'):`🪙${PET.price}`;$('pets').querySelectorAll('[data-pid]').forEach(d=>{const p=PETS.find(x=>x.id===d.dataset.pid);d.dataset.tag=petIs(p.id)?'함께하는 중':petOwned(p.id)?'보유':p.coupon?'🎟 쿠폰':`🪙${p.price}`})}
@@ -2389,7 +2502,7 @@ function lookCount(f){try{setTimeout(checkLights,0)}catch(e){}const before=LOOKS
 function pickThief(f){if(!ROOM.code||!RK.auth)return null;if(f.boss||f.isle==='lake'||(f.kind&&f.kind!=='squid'))return null;const me=RK.auth.uid,ti=tierIx(f);
   const c=roomMembers().filter(m=>{if(m.uid===me||!m.pet||!m.uid)return false;const L=CAT_LV[catLvOf(m)];return (m.ps||0)<L.max&&ti<=L.t});if(!c.length)return null;const th=c[Math.floor(Math.random()*c.length)];return Math.random()<CAT_LV[catLvOf(th)].p?th:null}
 function stealPts(f,kg){return Math.round(Math.min(kg,30)*10*Math.sqrt(20/f.rar))}
-function stealCoin(kg){return kg<2?1+Math.floor(Math.random()*4):kg<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(kg,40)*2)+1))}
+function stealCoin(kg){return CM*kg<2?1+Math.floor(Math.random()*4):kg<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(kg,40)*2)+1))}
 /* 내 고양이가 훔쳐 옴 */
 function gotStolen(e){const f=FISH.find(x=>x.id===e.fid);if(!f)return;const kg=+e.kg||0,pts=stealPts(f,kg),coin=stealCoin(kg);ROOM.ps=(ROOM.ps||0)+1;
   catRun(seatX(e.uid),{grab:true,who:petKey(),onDone:()=>{save.pts+=pts;save.coins+=coin;save.catSteal=(save.catSteal||0)+1;const d=save.dex[f.id]||{n:0,best:0};d.n++;if(kg>d.best)d.best=kg;save.dex[f.id]=d;
@@ -2404,7 +2517,8 @@ const RODG={fpole:['bng','ddb','img','hye','cbg','njr','gsb','prm','ggn'],bass:[
 const RODM={1:1.3,2:1.6,3:2};
 Object.assign(UPG.cost,{f_bung1:15,f_bung2:80,f_bung3:150,f_bass1:30,f_bass2:95,f_bass3:165,f_carp1:45,f_carp2:120,f_carp3:180});Object.assign(ROD_REACH,{f_bung1:22,f_bung2:28,f_bung3:34,f_bass1:40,f_bass2:52,f_bass3:66,f_carp1:45,f_carp2:58,f_carp3:72});
 ROD_SKIN.f_bung1={...ROD_SKIN.basic,name:'카본 붕어대',blank:['#6a4a22','#b08a54','#3a2610'],node:'#d8b04a',tip:'#ff5a3a'};ROD_SKIN.f_bung2={...ROD_SKIN.f_bung1,name:'대물 붕어대',blank:['#3a2a14','#8a6a3a','#1a1208'],tip:'#ffd23f'};ROD_SKIN.f_bung3={...ROD_SKIN.f_bung1,name:'명품 수향',blank:['#2a1208','#7a3a1a','#100604'],node:'#ffd23f',tip:'#ffd23f'};ROD_SKIN.f_bass1={...ROD_SKIN.pro,name:'그린 배스',blank:['#1e3a24','#5a9a64','#0a1a0e'],stripe:'#e8e0a0',wrap:'#e8e0a0',tip:'#e8e0a0'};ROD_SKIN.f_bass2={...ROD_SKIN.f_bass1,name:'블루 베이트',blank:['#1a2a4a','#5a7ab0','#0a1228']};ROD_SKIN.f_bass3={...ROD_SKIN.f_bass1,name:'카본 블랙',blank:['#101014','#4a4a52','#000'],stripe:'#c03a2a',wrap:'#c03a2a',tip:'#c03a2a'};ROD_SKIN.f_carp1={...ROD_SKIN.beg,name:'잉어 원투',blank:['#c8c0a8','#f0ead8','#8a8270'],stripe:'#6a3a1a',wrap:'#6a3a1a'};ROD_SKIN.f_carp2={...ROD_SKIN.f_carp1,name:'대물 원투',blank:['#3a3a3a','#8a8a8a','#141414'],stripe:'#d8b04a',wrap:'#d8b04a'};ROD_SKIN.f_carp3={...ROD_SKIN.f_carp1,name:'대물 장군',blank:['#2a0e0e','#7a2a2a','#100404'],stripe:'#d8b04a',wrap:'#d8b04a',tip:'#ffd23f'};const curRod=()=>RODS.find(r=>r.id===save.rod)||RODS[0];const rodHas=k=>!!curRod()[k];
-function rodFishMul(f){let m=1;const R=curRod(),ti=tierIx(f),sp=SPOT().id,G=RODG[R.fx];if(!G)return 1;const mm=RODM[R.tier]||1;
+function rodFishMul(f){let m=1;const R=curRod(),ti=tierIx(f),sp=SPOT().id,G=R.tg||RODG[R.fx];if(!G)return 1;const mm=RODM[R.tier]||1;
+  if(R.tg2&&R.tg2.includes(f.id)&&sp==='rock')m*=1+(mm-1)/2;
   if(G.includes(f.id)){const ok=R.fx==='pole'||R.fx==='bottom'?sp==='pier':R.fx==='rock'||R.fx==='king'?sp==='rock':R.fx==='boat'?(sp==='boat'||sp==='sea'):true;if(ok)m*=mm}
   if((R.hook||R.legend)&&ti===3)m*=1.3;return m}
 function sharkTick(dt){
@@ -2570,8 +2684,13 @@ function drawFrame(c,w,h,t,menu){
     if(st==='wait'||st==='bite'){const s=PXS,tt=tier(fish);xtag.innerHTML=`<b style="color:${tt[1]}">●</b> ${esc(fish.name)} <b style="color:#9fe7f2">${tt[0]}</b>`;xtag.style.transform=`translate(${q[0]*s}px,${(q[1]-L*q[2]*.45)*s}px) translate(-50%,-115%)`;xtag.hidden=false}else xtag.hidden=true}
   else if(xtag&&!xtag.hidden)xtag.hidden=true;
   if(!XR&&!menu&&!SPv.lake&&fish&&(st==='bite'||st==='fight'||(st==='wait'&&nib>0))){const L=Math.min(1.6,.35+fw*.07)*sc,wq=proj(b[0]+.35,-.3,b[2]-.25);
-    c.globalAlpha=st==='wait'?.3:.6;drawSprite(c,fishShadow(fish,L),wq[0]+(st==='fight'?Math.sin(T*(run>0?16:7))*sc*.05:0),wq[1],st==='fight'&&FM.face<0,st==='fight'?Math.max(-.5,Math.min(.5,FM.vx*.12))+Math.sin(T*(run>0?18:8))*.12:0);c.globalAlpha=1;
-    if(st==='fight'&&run>0&&Math.sin(T*5)>.6){const sp=fishSprite(fish,L);drawSprite(c,sp,wq[0],bq[1]-sp.height*.4,FM.face<0,Math.sin(T*9)*.4)}}
+    c.globalAlpha=st==='wait'?.3:(SURF&&st==='fight')?0:.6;drawSprite(c,fishShadow(fish,L),wq[0]+(st==='fight'?Math.sin(T*(run>0?16:7))*sc*.05:0),wq[1],st==='fight'&&FM.face<0,st==='fight'?Math.max(-.5,Math.min(.5,FM.vx*.12))+Math.sin(T*(run>0?18:8))*.12:0);c.globalAlpha=1;
+    if(st==='fight'&&surfKind(fish)){surfTick(b);if(SURF){const p=(T-SURF.t0)/SURF.dur,sp=fishSprite(fish,L*1.05),wy=bq[1]+2,fl=SURF.dir<0,fx=bq[0]+SURF.dir*(sp.width*.55+(p-.5)*sp.width*.35),hx=fx-(fl?1:-1)*sp.width*.42;
+      if(SURF.jump){const hgt=Math.sin(p*Math.PI)*sp.height*2.4,rot=(p-.5)*2.2*(fl?1:-1);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1;c.beginPath();c.moveTo(bq[0],bq[1]);c.lineTo(hx,wy-hgt);c.stroke();drawSprite(c,sp,fx,wy-hgt,fl,rot);
+        if(p<.18||p>.82){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<6;i++){const a=i*1.05+T*7;c.fillRect(Math.round(fx+Math.cos(a)*sp.width*.35),Math.round(wy-2-Math.abs(Math.sin(a*1.7))*sp.height*.5),2,2)}}}
+      else{const e=Math.min(1,Math.sin(p*Math.PI)*1.6);c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1;c.beginPath();c.moveTo(bq[0],bq[1]);c.lineTo(hx,wy-2);c.stroke();c.save();c.beginPath();c.rect(0,0,c.canvas.width,Math.round(wy+1));c.clip();drawSprite(c,sp,fx,wy+sp.height*(.5-.62*e),fl,Math.sin(T*14)*.08);c.restore();
+        c.fillStyle='rgba(255,255,255,.8)';const tail=fx-SURF.dir*sp.width*.55;for(let i=0;i<4;i++){const ww=Math.round(sp.width*(.18+i*.1));c.fillRect(Math.round(tail-SURF.dir*i*sp.width*.16-(SURF.dir<0?0:ww)),Math.round(wy+1+i*1.5),ww,1)}
+        if(Math.sin(T*22)>.3){c.fillRect(Math.round(tail+rnd(-3,3)),Math.round(wy-rnd(1,6)),2,2)}}}}}
   if(!menu&&fish&&fish.kind==='squid'&&st==='fight'&&run>0){const iq=proj(b[0]+.3,-.35,b[2]-.2),r=iq[2]*.35;for(let i=0;i<26;i++){const a=i*2.39+T*.6,rr=r*((i%7)/7);px(c,iq[0]+Math.cos(a)*rr*1.3,iq[1]+Math.sin(a)*rr*.5,2,2,'rgba(16,14,22,.55)')}}
   // jumping fish
   for(const o of sea)if(o.k==='jump'){const p=Math.min(1,o.t/o.dur),q=proj(o.x+o.dir*1.2*p,Math.sin(Math.PI*p)*o.h,o.z);drawSprite(c,fishSprite(o.f,o.L*q[2]),q[0],q[1],o.dir<0,-Math.cos(Math.PI*p)*o.dir*.9)}
@@ -2593,8 +2712,8 @@ function drawFrame(c,w,h,t,menu){
   if(bend){tip=[lerp(tip[0],bq[0],bend*(st==='fight'?.5:.35)),tip[1]+bend*h*.16]}
   /* v11.7 끌어올릴 때 팔·낚시대: ① 끌어오는 동안 낚시대가 고기 쪽으로 휘며 감고 ② 들어 올릴 때 두 팔을 번쩍 들어 낚시대를 세움 */
   LIFTE=0;if(!menu&&st==='result'){const o=sea.find(x=>x.k==='catch'&&x.land);if(o){const p=Math.min(1,o.t/o.dur),gk=angGeo(w,h).k,P=landPos(o,p),q=proj(P.x,P.y,P.z);
-    if(p<LAND_A){hand=[hand[0]+Math.sin(T*15)*gk*.7,hand[1]+gk*1.5+Math.abs(Math.sin(T*15))*gk*.5];tip=[lerp(tip[0],q[0],.3),tip[1]+h*.07]}
-    else{const b=(p-LAND_A)/(1-LAND_A),e=1-Math.pow(1-b,3);LIFTE=e;hand=[hand[0]+gk*1.5*e,hand[1]-gk*15*e];tip=[lerp(tip[0],q[0],.35+.25*e),lerp(tip[1]+h*.07,Math.min(tip[1],q[1]-h*.05),e)]}}}
+    if(p<landA(o)){hand=[hand[0]+Math.sin(T*15)*gk*.7,hand[1]+gk*1.5+Math.abs(Math.sin(T*15))*gk*.5];tip=[lerp(tip[0],q[0],.3),tip[1]+h*.07]}
+    else{const LA=landA(o),b=(p-LA)/(1-LA),e=1-Math.pow(1-b,3);LIFTE=e;hand=[hand[0]+gk*1.5*e,hand[1]-gk*15*e];tip=[lerp(tip[0],q[0],.35+.25*e),lerp(tip[1]+h*.07,Math.min(tip[1],q[1]-h*.05),e)]}}}
   if(!menu){tip=[hand[0]+(tip[0]-hand[0])*S2_ROD,hand[1]+(tip[1]-hand[1])*S2_ROD]} // 시즌2: 낚시대 60%
   // 팔: 고기가 끄는 쪽으로 같이 끌려가고, 차고 나가면 앞으로 당겨지며 떨리고, 감을 때는 몸 쪽으로 버틴다
   if(!menu&&st==='fight'){const side=Math.max(-1,Math.min(1,(bq[0]-w*.5)/(w*.35))),R=run>0,tn=tens/100,sh=(R?2.2:.8)+tn*1.6;
@@ -2615,14 +2734,14 @@ function drawFrame(c,w,h,t,menu){
   else{drawSharkFin(c);try{drawChannelPeople(c,w,h)}catch(e){}drawAnglerBody(c,w,h,hand);drawRodPx(c,hand,ctrl,tip,R,T,st==='fight'&&holding,false,true);drawAnglerArms(c,hand,qb(hand,ctrl,tip,.07))}
   // bobber
   if(showB&&!SPv.lake){const s=Math.max(1,Math.min(Math.round(sc*.09),Math.round(proj(1.2,0,.9)[2]*.09))),x=Math.round(bq[0]),y=Math.round(bq[1]);
-    if(st==='cast'&&!menu){px(c,x-s,y-s*2,s*2,s*2,PAL.red);px(c,x-s,y,s*2,s,PAL.white)}
+    if(st==='cast'&&!menu){drawFloatPx(c,x,y,s,true)}
     else if(!menu&&SPv.fresh&&bait().lure){bobGlow=null;if(st==='wait'){const k=Math.max(1,s);px(c,x-k*3,y+k,k*2,1,'rgba(235,248,250,.8)');px(c,x+k,y+k,k*2,1,'rgba(235,248,250,.8)');px(c,x-k*4,y+k*2,k*2,1,'rgba(235,248,250,.5)');px(c,x+k*2,y+k*2,k*2,1,'rgba(235,248,250,.5)');px(c,x-1,y,2,2,'#c0c8cc')}else if(st==='bite')px(c,x-s*2,y+1,s*4+1,1,PAL.white)}
     else if(!menu&&SPv.fresh){/* 민물 붕어찌: 가늘고 긴 찌톱 마디, 밤엔 케미 불빛 */const wy=Math.round(proj(b[0],wave(b[0],b[2],T),b[2])[1]),tp=y-s*6,nt=isNight();bobGlow=nt?[x,tp,s]:null;const sg=['#ff3a2a','#ffd23f','#2fbf6a','#ff3a2a','#ffd23f','#2fbf6a','#ff7a2a','#ff7a2a'];
       for(let yy=tp;yy<wy;yy++){const i=Math.floor((yy-tp)/Math.max(1,s)),col=sg[Math.min(sg.length-1,i)];px(c,x,yy,Math.max(1,Math.round(s*.6)),1,col)}
       if(wy-tp>s*7)px(c,x-1,wy-Math.round(s*1.5),Math.max(1,Math.round(s*.6))+2,Math.round(s*1.5),'#e8762a');
       if(nt){px(c,x-1,tp-1,Math.max(1,Math.round(s*.6))+2,s+1,'#c8ff6a');px(c,x-2,tp-2,Math.max(1,Math.round(s*.6))+4,1,'rgba(200,255,106,.45)')}
       px(c,x-s,wy,s*2+1,1,'rgba(255,255,255,.75)');if(st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,wy+1,s*2+5,1,PAL.white)}
-    else{bobGlow=[x,y,s];px(c,x,y-s*4,1,s*2,PAL.yel);px(c,x-s,y-s*2,s*2+1,s*2,PAL.red);px(c,x-s,y,s*2+1,1,'rgba(255,255,255,.8)');if(!menu&&st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,y+1,s*2+5,1,PAL.white)}}
+    else{bobGlow=[x,y,s];FL_SELF=true;try{drawFloatPx(c,x,y,s,false)}finally{FL_SELF=false};if(!menu&&st==='bite'&&Math.sin(T*25)>0)px(c,x-s-2,y+1,s*2+5,1,PAL.white)}}
   // caught fish flying toward the viewer
   for(const o of sea)if(o.k==='release')drawRelease(c,w,h,o);
   for(const o of sea)if(o.k==='catch'&&o.net)drawNetCatch(c,w,h,o);
@@ -2910,7 +3029,7 @@ const BAITS=[
   {id:'frog',name:'프로그',ico:'🐸',price:45,pack:1,lure:true,w:'fresh',desc:'수초 위를 기어가는 개구리 루어. 가물치 3배, 배스 1.5배, 작은 고기는 거의 안 물어요. 줄이 끊어지면 잃어버려요.',mul:{gmc:3,bas:1.5},small:.2},
   {id:'minnow',name:'미노우',ico:'🎏',price:40,pack:1,lure:true,desc:'작은 물고기 모양 루어. 농어가 3배, 삼치 1.8배, 부시리·방어도 잘 물고 작은 고기는 덜 물어요. 줄이 끊어지면 잃어버려요.',mul:{ny:3,ss:1.8,bs:1.3,by:1.2},small:.5}];
 if(!save.baits||typeof save.baits!=='object')save.baits={};for(const b of BAITS)if(b.price>0&&typeof save.baits[b.id]!=='number')save.baits[b.id]=0;
-if(!save.itemsMigrated){const it=save.items||{};save.baits.chum=(save.baits.chum||0)+(it.chum||0)*5+(save.chumLeft||0);const xr=(it.xray||0);if(xr>0)save.coins+=xr*40;save.items={chum:0,xray:0};save.chumLeft=0;save.itemsMigrated=1;try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+if(!save.itemsMigrated){const it=save.items||{};save.baits.chum=(save.baits.chum||0)+(it.chum||0)*5+(save.chumLeft||0);const xr=(it.xray||0);if(xr>0)save.coins+=xr*40*CM;save.items={chum:0,xray:0};save.chumLeft=0;save.itemsMigrated=1;try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
 if(!BAITS.some(b=>b.id===save.bait))save.bait='krill';
 const curWater=()=>{try{const P=POINT();if(P)return waterOf(P.r)}catch(e){}return waterOf(save.region)};
 const baitOk=(b,w)=>!!b.chum||(b.w||'sea')===(w||curWater());
@@ -2930,7 +3049,7 @@ function makeQuests(day){const r=hashRng([...day].reduce((s,ch)=>s*31+ch.charCod
     if(t==='total'){const need=pick([5,8]);return{t,need,reward:need===5?15:22}}
     if(t==='rare')return{t,need:1,reward:40};
     if(t==='perfect')return{t,need:3,reward:20};
-    return{t:'squid',need:2,reward:30}}).map(q=>({...q,have:0,claimed:false}))}
+    return{t:'squid',need:2,reward:30}}).map(q=>({...q,reward:q.reward*CM,cm:1,have:0,claimed:false}))}
 function questText(q){const f=q.id&&FISH.find(x=>x.id===q.id);return{species:`${f?f.name:''} ${q.need}마리 낚기`,weight:`${q.w}kg 이상 고기 ${q.need}마리 낚기`,total:`아무 고기나 ${q.need}마리 낚기`,rare:'귀한 어종 이상 1마리 낚기',perfect:`퍼펙트 캐스팅 ${q.need}번`,squid:`오징어류 ${q.need}마리 낚기`}[q.t]}
 function ensureQuests(){const d=kstDay();if(!save.quest||save.quest.day!==d){save.quest={day:d,list:makeQuests(d)};store();if(typeof renderQuest==='function')renderQuest()}}
 ensureQuests();
@@ -3077,22 +3196,22 @@ const regionName=id=>(WX_REGIONS.find(r=>r.id===id)||{}).name||id;
 /* ---------- 시즌2: 해역·제철·수온 (실제 바다처럼) ----------
    ECO[id] = [사는 바다, 제철 달, 좋아하는 수온 최저, 최고]
    바다: W 서해, S 남해, E 동해, J 제주 (대문자 = 많이, 소문자 = 조금, 없음 = 거의 안 나옴) */
-const ECO={jg:['SEJ',[6,7,8,9,10],15,28],gd:['wSEJ',[9,10,11,12],12,26],bl:['wSEJ',[12,1,2,3,4],8,20],nr:['WSEj',[11,12,1,2,3],6,20],
- ur:['WSEj',[4,5,6,9,10,11,12],8,22],gs:['WSeJ',[10,11,12,1,3,4],10,24],gw:['WSEJ',[4,5,9,10,11,12],10,24],cd:['wSeJ',[4,5,6,9,10,11],12,25],
- ny:['WSEJ',[6,7,8,9,10],10,25],by:['wSEJ',[11,12,1,2],10,22],bs:['SeJ',[6,7,8,9,10,11,12],16,28],hk:['wSEJ',[11,12,1,2,3],8,20],
- jc:['wSEJ',[7,8,9,10],15,27],yg:['SEj',[11,12,1,2,3],6,16],dd:['WSe',[2,3,4,5],8,20],gc:['wSJ',[7,8,9,10,11,12],15,27],
- bd:['SeJ',[6,7,8,11,12,1],14,26],ss:['WSeJ',[9,10,11,12],12,25],dl:['SeJ',[6,7,8,9,10],16,27],cs:['sJe',[7,8,9,10],18,29],
- md:['WSe',[9,10,11],10,26],jeo:['WSe',[8,9,10,11],12,26],sb:['wSEJ',[11,12,1,2,3],8,22],sn:['WSEJ',[11,12,1,2,3],6,24],
- sd:['WS',[12,1,2,3],8,20],bj:['WSe',[6,7,8,9],12,26],mn:['Ws',[6,7,8,9],15,27],dg:['wsE',[12,1,2],2,12],
- ns:['SJ',[6,7,8,9],17,29],hd:['SeJ',[5,6,7,8,9,10],14,26],dgb:['sJ',[6,7,8,9,10,11],16,28],ddm:['SJ',[5,6,7],14,24],
+const ECO={jg:['SEJ',[6,7,8,9,10,11],15,28,{J:[4,5,6,7,8,9,10,11,12]}],gd:['wSEJ',[8,9,10,11,12],12,26,{J:[9,10,11,12,1,2],W:[9,10]}],bl:['wSEJ',[11,12,1,2,3,4],8,20],nr:['WSEj',[11,12,1,2,3,4],6,20,{W:[3,4,5,10,11,12]}],
+ ur:['WSEj',[4,5,6,9,10,11,12],8,22],gs:['WSeJ',[10,11,12,1,2,3],10,24,{W:[9,10,11],J:[11,12,1,2,3]}],gw:['WSEJ',[4,5,6,9,10,11],10,24],cd:['wSeJ',[4,5,6,9,10,11],12,25,{W:[5,6,9,10]}],
+ ny:['WSEJ',[6,7,8,9,10,11],10,25],by:['SEJ',[11,12,1,2],10,22,{E:[10,11,12]}],bs:['SeJ',[5,6,7,8,9,10,11],16,28,{J:[4,5,6,7,8,9,10,11,12]}],hk:['wSEJ',[11,12,1,2,3],8,20],
+ jc:['wSEJ',[7,8,9,10],15,27],yg:['SEj',[11,12,1,2,3],6,16],dd:['WSE',[2,3,4,5],8,20],gc:['wSJ',[7,8,9,10,11,12],15,27,{J:[5,6,7,8,9,10,11,12]}],
+ bd:['SeJ',[5,6,7,8,11,12,1],14,26],ss:['wSeJ',[9,10,11,12,1],12,25,{W:[9,10,11],E:[9,10,11]}],dl:['SeJ',[6,7,8,9,10],16,27],cs:['sJe',[7,8,9,10],18,29],
+ md:['WSe',[8,9,10,11],10,26],jeo:['WSe',[8,9,10,11],12,26],sb:['wSEJ',[11,12,1,2,3],8,22],sn:['WSEJ',[11,12,1,2,3],6,24],
+ sd:['WS',[12,1,2,3],8,20],bj:['WSe',[6,7,8,9,10],12,26],mn:['Ws',[6,7,8,9],15,27],dg:['wSE',[12,1,2],2,12],
+ ns:['SJ',[6,7,8,9],17,29],hd:['SeJ',[5,6,7,8,9,10],14,26],dgb:['sJ',[6,7,8,9,10,11],16,28],ddm:['sJ',[5,6,7],14,24],
  ojg:['sEJ',[7,8,9,10,11],12,24],gbo:['WS',[3,4,5,9,10],12,24],mno:['SeJ',[4,5,9,10,11],15,28],ycn:['SEJ',[6,7,8,9],15,27],
  brm:['wSEJ',[6,7,8,9],16,27],cgj:['sE',[12,1,2,3,4],3,15],bjr:['sJ',[6,7,8],17,28],mun:['wSEJ',[],8,24],
- agu:['WSe',[11,12,1,2,3],5,18],jbe:['sJ',[7,8,9,10],18,29],bbr:['sJ',[6,7,8,9],18,29],bsa:['WS',[5,6,7,8,9],10,24],kcs:['WS',[5,6,7,8,9],10,24],
- drm:['WSEJ',[11,12,1],2,12],ims:['WSEJ',[11,12,1,2],3,14],mt:['WSEJ',[12,1,2],1,10],yeo:['WSEJ',[10,11],4,15],
- sbg:['WSEJ',[6,7,8,9,10],18,29],pbd:['WSEJ',[6,7,8,9,10],18,29],msg:['WSEJ',[6,7,8,9,10],19,29],gch:['WSEJ',[11,12,1,2],12,24],
- grd:['WSEJ',[12,1,2,3],12,22],ndb:['WSEJ',[9,10,11,12,1],12,22],
- msy:['WSEJ',[2,3,4,5,10,11],8,24],cheo:['wsE',[12,1,2,3],4,16],ygj:['E',[11,12,1,2,3,4],2,14],gjo:['WS',[6,7,8,9],16,28],dgs:['sJ',[9,10,11,12],15,28],gbd:['J',[11,12,1,2,3,4],16,26],
- mjc:['WSEj',[5,6,7,8,9],12,26],hnr:['SEJ',[6,7,8,9,10],14,27],jkm:['WS',[3,4,9,10,11],10,24],hch:['J',[6,7,8,9],18,28],hrg:['Se',[11,12,1,2],10,20],
+ agu:['WSE',[11,12,1,2,3],5,18],jbe:['sJ',[7,8,9,10],18,29],bbr:['sJ',[6,7,8,9],18,29],bsa:['WS',[5,6,7,8,9],10,24],kcs:['WS',[5,6,7,8,9],10,24],
+ drm:['E',[11,12,1],2,12],ims:['E',[11,12,1,2,3],3,14],mt:['E',[12,1,2],1,10],yeo:['E',[10,11],4,15],
+ sbg:['sJ',[6,7,8,9,10],18,29],pbd:['J',[6,7,8,9,10],18,29],msg:['SeJ',[7,8,9,10],19,29],gch:['sJ',[5,6,7,8,9,10],12,26],
+ grd:['sJ',[11,12,1,2,3],12,22],ndb:['SeJ',[9,10,11,12,1],12,22],
+ msy:['wSEj',[2,3,4,5,10,11],8,24],cheo:['sE',[12,1,2,3],4,16],ygj:['E',[11,12,1,2,3,4],2,14],gjo:['wS',[6,7,8,9],16,28],dgs:['sJ',[9,10,11,12],15,28],gbd:['J',[11,12,1,2,3,4],16,26],
+ mjc:['wSEj',[5,6,7,8,9],12,26],hnr:['SEJ',[6,7,8,9,10],14,27],jkm:['WS',[3,4,9,10,11],10,24],hch:['J',[6,7,8,9],18,28],hrg:['Se',[11,12,1,2],10,20],
  /* v11.0 민물 (바다 구분 없음 'F') */
  bng:['F',[3,4,5,10,11],6,28],ddb:['F',[4,5,6,9,10],10,28],img:['F',[4,5,6,9,10],10,30],hye:['F',[5,6,7,8,9],14,30],bas:['F',[3,4,5,9,10,11],8,28],blg:['F',[5,6,7,8],15,30],
  sgr:['F',[6,7,8,9,10],12,26],kkj:['F',[6,7,8,9],12,26],kkr:['F',[5,6,7,8],12,28],nuc:['F',[4,5,6,9,10],10,26],mgi:['F',[5,6,7,8,9],16,30],dja:['F',[6,7,8,9],16,30],gmc:['F',[6,7,8],18,32],bje:['F',[6,7,8,9],16,30],
@@ -3126,12 +3245,14 @@ async function fetchSst(reg){reg=reg||save.region;if(!(save.wxSet&&save.wxSet.re
   try{const r=await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${R.slat}&longitude=${R.slon}&hourly=sea_surface_temperature&forecast_days=1&timezone=Asia%2FSeoul`);
     if(r.ok){const j=await r.json(),h=new Date(Date.now()+9*3600e3).getUTCHours(),arr=(j.hourly&&j.hourly.sea_surface_temperature)||[];let v=arr[h];if(typeof v!=='number')v=arr.find(x=>typeof x==='number');
       if(typeof v==='number'){save.sst[reg]={t:Math.round(v*10)/10,at:Date.now()};store();try{renderSpotList()}catch(e){}}}}catch(e){}finally{sstBusy[reg]=0}}
+/* ECO[id][4] = 바다별 제철(있으면 그 바다는 이 달로) — 2026-12-13 삼치: 서해는 가을 잠깐(9~11월, 적게), 남해·제주는 겨울까지 */
+function ecoMonths(e,reg){const x=e&&e[4],k=(REG_SEA[reg]||'')[0];if(x&&k&&x[k])return x[k];return e?e[1]:[]}
 function ecoMul(f){const e=ECO[f.id];if(!e||f.boss||f.kind==='junk'||f.kind==='treasure'||f.kind==='earth')return 1;const P=POINT();const reg=P?P.r:save.region;
   let sea=1;if(!f.reg&&f.water!=='fresh'){const seas=REG_SEA[reg]||'S';sea=.04;for(const ch of seas){if(e[0].includes(ch))sea=1;else if(e[0].includes(ch.toLowerCase()))sea=Math.max(sea,.4)}}
-  const m=kstMon();let sn=1;if(e[1].length){if(e[1].includes(m))sn=1.6;else if(e[1].includes(m%12+1)||e[1].includes((m+10)%12+1))sn=1;else sn=.4}
+  const m=kstMon(),EM=ecoMonths(e,reg);let sn=1;if(EM.length){if(EM.includes(m))sn=1.6;else if(EM.includes(m%12+1)||EM.includes((m+10)%12+1))sn=1;else sn=.4}
   const T=seaTemp(reg).t;let tm=1;if(T<e[2])tm=Math.max(.2,1-.12*(e[2]-T));else if(T>e[3])tm=Math.max(.2,1-.12*(T-e[3]));
   return sea*sn*tm*evtFishMul(f)}
-function seasonPicks(reg){const m=kstMon(),seas=REG_SEA[reg]||'S',fr=isFreshReg(reg);let cl=[];try{cl=closedNow(reg)}catch(e){}return FISH.filter(f=>{if(cl.includes(f.name))return false;if((f.water==='fresh')!==fr||f.isle==='lake')return false;const e=ECO[f.id];if(!e||!e[1].includes(m))return false;if(fr)return true;if(f.reg)return f.reg.includes(reg);return [...seas].some(ch=>e[0].includes(ch))}).sort((a,b)=>b.rar-a.rar).map(f=>f.name)}
+function seasonPicks(reg){const m=kstMon(),seas=REG_SEA[reg]||'S',fr=isFreshReg(reg);let cl=[];try{cl=closedNow(reg)}catch(e){}return FISH.filter(f=>{if(cl.includes(f.name))return false;if((f.water==='fresh')!==fr||f.isle==='lake')return false;const e=ECO[f.id];if(!e||!ecoMonths(e,reg).includes(m))return false;if(fr)return true;if(f.reg)return f.reg.includes(reg);return [...seas].some(ch=>e[0].includes(ch))}).sort((a,b)=>b.rar-a.rar).map(f=>f.name)}
 function pointMul(f){if(f.reg){const P0=POINT();if(!P0||!f.reg.includes(P0.r))return 0}const p=POINT();return p&&p.mul&&p.mul[f.id]||1}
 function goPoint(id){const p=POINTS.find(x=>x.id===id);if(!p)return false;
   const sameRegion=p.r===save.region;
@@ -3153,7 +3274,7 @@ const EVENTS=[
  {id:'bangeo',name:'모슬포 방어철',ico:'🐟',reg:'jeju',from:[11,15],to:[1,31],mul:{by:3,bs:1.4,jbe:1.3},coin:1.3,rk:{f:'by',by:'kg',lbl:'가장 큰 방어'},
   goal:{f:'by',steps:[[3,{chum:3}],[10,{coins:1000}]]},desc:'살 오른 겨울 방어가 제주 앞바다로 몰려와요'},
  {id:'ice',name:'강원 얼음 빙어 마당',ico:'❄️',reg:'paro',from:[1,5],to:[2,28],bday:true,point:'gn_ice',rk:{f:'smelt',by:'n',lbl:'빙어 마릿수'},
-  desc:'🎂 운영자 생일 기념 오픈! 꽁꽁 언 호수에서 빙어를 줄줄이 낚아요 · 100마리 방한복, 300마리 1,000코인'},
+  desc:'🎂 운영자 생일 기념 오픈! 꽁꽁 언 호수에서 빙어를 줄줄이 낚아요 · 100마리 방한복, 300마리 50,000코인'},
  /* v11.7 가을 주꾸미 — 금어기(5/11~8/31)가 풀리는 9/1에 맞춰 서해 선상 주꾸미 시즌 개막 */
  {id:'jukkumi',name:'가을 주꾸미 선상 개막',ico:'🐙',reg:'taean',from:[9,1],to:[9,30],mul:{jkm:3,hrg:1.3},coin:1.2,rk:{f:'jkm',by:'n',lbl:'주꾸미 마릿수'},
   goal:{f:'jkm',steps:[[10,{egi:1}],[30,{coins:500}],[100,{coins:2000}]]},desc:'금어기가 풀린 9월! 안면도 앞바다에서 에기로 주꾸미를 줄줄이 · 영목항 선상 추천'}
@@ -3265,10 +3386,10 @@ function specialResult(ok,kind){const f=fish;let html='';
     return html}
   if(!ok){const what=f.kind==='treasure'?'건질 물건':'무언가';sfx.fail();return`<h3>놓쳤어요</h3><canvas id="rc"></canvas><p class="stat">${what}가 걸려 있었는데…</p><p>${esc(f.name)}이(가) 바닷속으로 다시 가라앉았어요.</p>`}
   save.junk[f.id]=(save.junk[f.id]||0)+1;
-  if(f.kind==='junk'){const coin=(1+Math.floor(Math.random()*3))*(1+Math.round(cdV('junk')));save.coins+=coin;talk(f.say,1800);sfx.coin();
+  if(f.kind==='junk'){const coin=CM*(1+Math.floor(Math.random()*3))*(1+Math.round(cdV('junk')));save.coins+=coin;talk(f.say,1800);sfx.coin();
     return`<h3>${esc(f.name)}</h3><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${SPOT().fresh?'물가':'바다'} 청소</p><p>${SPOT().fresh?f.msg.replace(/바다거북이/g,'물고기들이').replace(/바다/g,'물'):f.msg} <b style="color:#c98a00">+${coin}코인</b> (청소 보너스)</p>`}
-  const coin=f.coin[0]+Math.floor(Math.random()*(f.coin[1]-f.coin[0]+1));save.coins+=coin;talk(f.say,1800);sfx.catch(true);setTimeout(()=>sfx.coin(),650);
-  let extra='';if(f.item){const r=Math.random();if(r<.4){save.coins+=40;extra=' · 보너스 40코인'}else if(r<.8){save.baits.chum+=5;extra=' · 떡밥 미끼 5개'}}
+  const coin=CM*(f.coin[0]+Math.floor(Math.random()*(f.coin[1]-f.coin[0]+1)));save.coins+=coin;talk(f.say,1800);sfx.catch(true);setTimeout(()=>sfx.coin(),650);
+  let extra='';if(f.item){const r=Math.random();if(r<.4){save.coins+=40*CM;extra=' · 보너스 '+(40*CM).toLocaleString('ko-KR')+'코인'}else if(r<.8){save.baits.chum+=5;extra=' · 떡밥 미끼 5개'}}
   const msg=f.art==='letter'?`편지에는 이렇게 적혀 있어요: ${LETTERS[Math.floor(Math.random()*LETTERS.length)]}`:f.msg;
   return`<h3>${esc(f.name)} 발견!</h3><canvas id="rc"></canvas><p class="stat">🎒 건진 물건</p><p>${msg}</p><p><b style="color:#c98a00">+${coin}코인</b>${extra}</p>`}
 FISH.push(...BOSSES);
@@ -3476,7 +3597,7 @@ async function chJoin(){const P=POINT();if(!P||ROOM.code||CH.busy)return;const k
     await rt(`ch/${chPath()}/m/${a.uid}`,'PUT',chBody());
     chOpen();renderSpot();toast(`👥 ${regionName(P.r)} · ${P.name} ${pick.n}채널에 들어왔어요`,2200)}
   catch(e){CH.key=null;CH.seat=-1}finally{CH.busy=false}}
-function chBody(){const R=rod();return{nick:save.nick||'낚시꾼',look:save.look||'basic',pk:petActive()?save.pet:'',rod:R.base?R.base.id:R.id,lv:R.lv||0,seat:CH.seat,st,chair:save.chair&&save.chairOn?1:0,eat:save.ramenFx>0?1:0,glass:save.glass||'',hat:save.hat||'',t:TS}}
+function chBody(){const R=rod();return{nick:save.nick||'낚시꾼',look:save.look||'basic',pk:petActive()?save.pet:'',rod:R.base?R.base.id:R.id,lv:R.lv||0,seat:CH.seat,st,chair:save.chair&&save.chairOn?1:0,eat:save.ramenFx>0||foodOn()?1:0,glass:save.glass||'',hat:save.hat||'',t:TS}}
 async function chLeave(silent){if(!CH.key)return;const path=chPath(),seat=CH.seat,a=RK.auth;chClose();CH.key=null;CH.seat=-1;CH.tree={};
   if(a){rt(`ch/${path}/m/${a.uid}`,'DELETE').catch(()=>{});rt(`cs/${path}/${seat}`,'DELETE').catch(()=>{})}
   try{renderSpot()}catch(e){}}
@@ -3540,7 +3661,7 @@ function drawChannelPeople(c,w,h){if(!chOn())return;const ms=chMembers();if(!ms.
     const lineOn=m.st==='wait'||m.st==='bite'||fight||(m.st==='cast'&&age>=.35);
     if(lineOn){let fx=bx,fy=by;if(m.st==='cast'&&age<1){const f=Math.min(1,(age-.35)/.6);fx=Math.round(lerp(tx,bx,f));fy=Math.round(lerp(ty,by,f)-Math.sin(f*Math.PI)*h*.08)}
       if(fight)pline(c,tx,ty,fx,fy,'rgba(255,240,230,.8)');else pcurve(c,[tx,ty],[(tx+fx)/2,Math.max(ty,fy)+4],[fx,fy],'rgba(255,255,255,.55)',12);
-      px(c,fx-1,fy-2,3,2,PAL.red);px(c,fx-1,fy,3,1,'#fff');
+      drawFloatPx(c,fx,fy+1,1,false);
       if(fight){for(let i=0;i<6;i++){const a=T*9+i*2.1+sd;px(c,Math.round(fx+Math.cos(a)*4),Math.round(fy-1-Math.abs(Math.sin(a*1.7))*4),1,1,'rgba(255,255,255,.9)')}}}
     // 들어 올리기: 작은 물고기가 줄에 매달려 올라옴
     if(landing){const fish=chEvFish(m.uid),f=Math.min(1,age/1.1),lx=Math.round(lerp(bx0,tx+2,f)),ly=Math.round(lerp(by0,ty+Math.round(14*ksh),f));pline(c,tx,ty,lx,ly,'rgba(255,255,255,.8)');
@@ -3599,7 +3720,7 @@ function drawFriends(c,w,h,t){if(!ROOM.code)return;const me=RK.auth&&RK.auth.uid
     // 팔
     const col=FR_COL[i%4];for(let k=0;k<14;k++){const yy=hand[1]+k*u(1.2);px(c,hand[0]+side*(k*u(1)+u(2))-u(3),yy,u(6),u(1.4)+1,col)}px(c,hand[0]-u(2),hand[1]-u(2),u(4),u(4),'#f2c9a0');
     if(out){pcurve(c,tip,[(tip[0]+bq[0])/2,Math.max(tip[1],bq[1])+(S==='fight'?0:6)],[bq[0],bq[1]-Math.max(2,sc*.3)],S==='fight'?'rgba(255,200,190,.85)':'rgba(255,255,255,.7)',18);
-      const s=Math.max(1,Math.round(sc*.09)),x=Math.round(bq[0]),yy=Math.round(bq[1]);px(c,x,yy-s*4,1,s*2,PAL.yel);px(c,x-s,yy-s*2,s*2+1,s*2,PAL.red);px(c,x-s,yy,s*2+1,1,'rgba(255,255,255,.8)');
+      const s=Math.max(1,Math.round(sc*.09)),x=Math.round(bq[0]),yy=Math.round(bq[1]);drawFloatPx(c,x,yy,s,false);
       if(S==='fight'&&Math.random()<.06){splash(fr.x,0,fr.z,2)}}
     const Rf=RODS.find(r=>r.id===m.rod)||RODS[0];drawRodPx(c,hand,ctrl,tip,{...Rf,lv:m.lv||0,skin:m.skin||''},t,S==='fight',!row,side<0);
     fr.tagX=bq[0];fr.tagY=bq[1]-sc*.9-6;fr.out=out});
@@ -3672,7 +3793,7 @@ const AIM_SWEEP=1.15;const aimPos=()=>{const u=(aimT/AIM_SWEEP)%2;return u<1?u:2
 const CHUM={price:30,casts:5,legend:4};
 const XRAY={price:20,bite:1.5};let xray=false,xrayCast=false,waitT0=1;
 const nightMul=f=>{const n=(typeof tod==='function'?tod().night:0);return lerp(f.day||1,f.night||1,n)};
-function pickFish(g,chum){const m=GRADES[g].m,wt=f=>f.boss?0:f.rar*m[tierIx(f)]*(chum&&tierIx(f)===3?CHUM.legend:1)*nightMul(f)*weatherMul(f)*baitMul(f)*spotMul(f)*rodFishMul(f)*gearFishMul(f)*skFishMul(f);
+function pickFish(g,chum){const m=GRADES[g].m,wt=f=>f.boss?0:f.rar*m[tierIx(f)]*(chum&&tierIx(f)===3?CHUM.legend:1)*nightMul(f)*weatherMul(f)*baitMul(f)*spotMul(f)*rodFishMul(f)*gearFishMul(f)*skFishMul(f)*foodFishMul(f);
   const tot=FISH.reduce((s,f)=>s+wt(f),0);let r=Math.random()*tot;
   for(const f of FISH){if((r-=wt(f))<=0)return f}return FISH[0];
 }
@@ -3684,16 +3805,16 @@ function cast(){
   const G0=GRADES[grade],gEl=$('grade');gEl.textContent=G0.lab;gEl.style.color=G0.col;gEl.classList.remove('show');void gEl.offsetWidth;gEl.classList.add('show');
   sfx.cast();if(grade==='perfect'){buzz([20,30,20]);sfx.perfect()}
   chumUsed=!!save.chumArmed;if(chumUsed){save.chumArmed=false;store();renderSide()}
-  fish=pickFish(grade,chumUsed);{const sp=rollSpecial(grade,chumUsed);if(sp)fish=sp}fw=+(fish.min+(fish.max-fish.min)*Math.pow(Math.random(),fish.boss?1.4:spotSkew())).toFixed(2);
+  fish=pickFish(grade,chumUsed);{const sp=rollSpecial(grade,chumUsed);if(sp)fish=sp}fw=+(fish.min+(fish.max-fish.min)*Math.pow(Math.random(),fish.boss?1.4:spotSkew()*foodSkew())).toFixed(2);
   if(xray){bx0=EYE.x+rnd(-.12,.12);bz0=lerp(XZ0,XZ1,aimPos());xrayCast=true;const o=xrayCatch();if(o){fish=o.f;fw=o.w}xHideTags()}
   const far=grade==='perfect'?1:grade==='great'?.7:grade==='good'?.4:.1;
   castM=xray?0:Math.max(5,Math.round(castMax()*GRADE_F[grade]*rnd(.97,1.01)));if(castM>(save.castBest||0)){save.castBest=castM}if(!xray){TP('over',1);if(grade==='perfect'){TP('thumb',1);XP(1)}}
-  if(!xray){bx0=rnd(-.2,2.8);bz0=lerp(-1.4,castZFar(),far)+rnd(-.3,.3)}castT=0;st='cast';castSpool();waitT=rnd(2.2,6.5)*(WX.wait||1)*(save.chair&&save.chairOn?.9:1)*tkWait()*skWait();waitT0=waitT;tripCast();
+  if(!xray){bx0=rnd(-.2,2.8);bz0=lerp(-1.4,castZFar(),far)+rnd(-.3,.3)}castT=0;st='cast';castSpool();waitT=rnd(2.2,6.5)*(WX.wait||1)*(save.chair&&save.chairOn?.9:1)*tkWait()*skWait()*foodWait();waitT0=waitT;tripCast();
   {const B=bait();if(B.use){save.baits[B.id]=Math.max(0,(save.baits[B.id]||0)-1);if(save.baits[B.id]<=0){save.bait=baseBait();toast(`${B.ico} ${eulN(B.name)} 다 썼어요. ${bait().name}(으)로 바꿨어요`)}store();renderWX()}}
   if(grade==='perfect')questEvent('perfect');nibT=rnd(.6,1.4);nib=0;
 }
 function startFight(){fmReset();tapT=0;fMaxT=0;try{TP('bite',1)}catch(e){}
-  st='fight';if(save.ramenFx>0){save.ramenFx--;if(!save.ramenFx)setTimeout(()=>toast('🍜 라면 효과가 끝났어요',1600),800);store()}SHARK=null;sharkDone=false;sharkAcc=0;const jk=fish.kind==='junk'||fish.kind==='treasure';heavy=!jk;BIGF=fw>=2;gauge=0;zeroT=0;tens=0;clock=0;run=0;nextRun=rnd(1.2,2.6)*(fish.hard?.7:1);
+  st='fight';foodTick();if(save.ramenFx>0){save.ramenFx--;if(!save.ramenFx)setTimeout(()=>toast('🍜 라면 효과가 끝났어요',1600),800);store()}SHARK=null;sharkDone=false;sharkAcc=0;const jk=fish.kind==='junk'||fish.kind==='treasure';heavy=!jk;BIGF=fw>=2;gauge=0;zeroT=0;tens=0;clock=0;run=0;nextRun=rnd(1.2,2.6)*(fish.hard?.7:1);
   const fwE=fish.boss?Math.min(effW(fw),32):fish.kind==='junk'||fish.kind==='treasure'?Math.min(fw,6):effW(fw),R=rod();if(fish.kind==='junk'||fish.kind==='treasure')nextRun=1e9;if(fish.boss){setTimeout(()=>toast(`⚠ 엄청난 입질! ${fish.title} — ${fish.name}`,3200),50);sfx.run()}P=BIGF?{drain:5+fwE*1.4,up:34*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:1,rel:0,rm:2.4,k:1}:{drain:5+fw*1.6,up:27.5*R.up*((rodFx('storm')||rodFx('runner'))&&WX&&(WX.id==='rain'||WX.id==='storm')?1.3:1),tr:heavy?1:0,rel:0,rm:2.4,k:1};
   if(heavy&&P.tr){const B=Math.max(8,P.up-P.drain),r=Math.min(1.6,(BIGF?fwE:fw)/R.max);P.tr=B*(TENS_A+TENS_B*r)*(BIGF?1:Math.min(1,.72+fw*.18))*(TENS_R+(1-TENS_R)*R.tr)*(fwE>R.max?1.2:1)*(WX.tr||1)*(SPOT().tr||1)}
   P.up*=tkUp()*skUp();if(heavy&&P.tr)P.tr*=tkTens()*skTens();
@@ -3730,6 +3851,7 @@ function feel(w){return w<1?'가벼운 손맛':w<2?'제법 묵직함':w<5?'무�
 
 function finish(ok,kind){try{SND.reelHum(0)}catch(e){}
   if(SHARK&&!SHARK.away)SHARK=null;renderSharkUI();
+  try{LASTBOB=(st==='fight'||st==='bite')?bobPos():null}catch(e){LASTBOB=null}
   st='result';holding=false;mood=ok?'happy':'sad';resT=T;
   const f=fish,len=Math.round(f.c*Math.cbrt(fw)),t=tier(f);
   let html='';
@@ -3743,15 +3865,15 @@ function finish(ok,kind){try{SND.reelHum(0)}catch(e){}
   else if(ok){retryInfo=null;
     const pts=f.boss?3000+Math.round(fw*5):Math.round(Math.min(fw,30)*10*Math.sqrt(20/f.rar));
     const lenL=Math.round(f.c*Math.cbrt(fw)),LAWX=lawCheck(f,lenL);
-    let coin=f.boss?300+Math.floor(Math.random()*201):fw<2?1+Math.floor(Math.random()*4):fw<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(fw,40)*2)+1));if(rodFx('coin'))coin=Math.round(coin*1.5);if(window.__fwOn&&__fwOn())coin=Math.round(coin*1.5);if(f.invasive)coin+=Math.max(2,Math.round(fw*8));try{const em=evtCoinMul();if(em!==1)coin=Math.round(coin*em)}catch(e){};const GR=sizeGrade(f,fw);if(!LAWX)coin=Math.max(1,Math.round(coin*GRADE_COIN[GR]*skCoin()));if(LAWX){coin=2;save.released=(save.released||0)+1}save.coins+=coin;
+    let coin=f.boss?300+Math.floor(Math.random()*201):fw<2?1+Math.floor(Math.random()*4):fw<5?5+Math.floor(Math.random()*10):15+Math.floor(Math.random()*(Math.round(Math.min(fw,40)*2)+1));if(rodFx('coin'))coin=Math.round(coin*1.5);if(window.__fwOn&&__fwOn())coin=Math.round(coin*1.5);if(f.invasive)coin+=Math.max(2,Math.round(fw*8));try{const em=evtCoinMul();if(em!==1)coin=Math.round(coin*em)}catch(e){};const GR=sizeGrade(f,fw);if(!LAWX)coin=Math.max(1,Math.round(coin*GRADE_COIN[GR]*skCoin()));if(LAWX){coin=2;save.released=(save.released||0)+1}coin*=CM;let HOLD='';if(!LAWX&&(!f.kind||f.kind==='squid')){const base=coin/foodCoin();coin=Math.max(1,Math.round(coin*MK.quick));try{HOLD=mkOffer(f,fw,GR,base,coin,lenL)}catch(e){}}save.coins+=coin;
     const d=save.dex[f.id]||{n:0,best:0};const rec=fw>d.best;
     d.n++;if(rec)d.best=fw;if(!LAWX&&(d.bg==null||GR>d.bg))d.bg=GR;save.dex[f.id]=d;
     try{if(!f.kind||f.kind==='squid'){TP('pump',1);TP('clean',1);TP('tide',.5);if(fMaxT>70)TP('drag',1);let lu=false;try{lu=!!bait().lure}catch(e){}if(lu)TP('jerk',1);else if(!SPOT().lake)TP('depth',1);
-      if(!save.ptSeen)save.ptSeen={};if(!save.ptSeen[save.point]){save.ptSeen[save.point]=1;TP('spot',1)}if(LAWX){TP('release',1);coin+=skV('release');save.coins+=skV('release')}
+      if(!save.ptSeen)save.ptSeen={};if(!save.ptSeen[save.point]){save.ptSeen[save.point]=1;TP('spot',1)}if(LAWX){TP('release',1);coin+=skV('release')*CM;save.coins+=skV('release')*CM}
       XP(5+tierIx(f)*4+GR*2+Math.min(20,Math.round(fw*2))+(LAWX?skV('release')*2:0))}else XP(2)}catch(e){}const prev=save.pts;save.pts+=pts;try{rkAdd(pts,f,fw)}catch(e){}try{roomCatch(f,fw)}catch(e){}try{lookCount(f)}catch(e){}
     const unl=[];
     save.log.unshift({id:f.id,w:fw,l:len,ok:1,t:Date.now()});
-    html=`<h3>${esc(f.name)}${LAWX?' 놓아줬어요':''}</h3><span class="gstamp g${GR}">${SIZEG[GR][0]}</span><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm${sizeTag(f,fw,len)}</p>${LAWX?`<p class="law">🐟 방생 · <b>${LAWX.why}</b><br><small>${LAWX.tip} 판매 대신 방생 칭찬 +2코인</small></p>`:''}${f.invasive?`<p class="law inv">🚫 생태계교란 어종 · <b>다시 놓아주면 안 돼요</b><br><small>살려서 풀어 주면 법으로 금지된 「방사」예요. 수거함에 넣고 퇴치 보상을 받았어요.</small></p>`:''}<p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b></p><p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
+    html=`<h3>${esc(f.name)}${LAWX?' 놓아줬어요':''}</h3><span class="gstamp g${GR}">${SIZEG[GR][0]}</span><canvas id="rc"></canvas><p class="stat">${fw.toFixed(2)}kg · ${len}cm${sizeTag(f,fw,len)}</p>${LAWX?`<p class="law">🐟 방생 · <b>${LAWX.why}</b><br><small>${LAWX.tip} 판매 대신 방생 칭찬 +${2*CM}코인</small></p>`:''}${f.invasive?`<p class="law inv">🚫 생태계교란 어종 · <b>다시 놓아주면 안 돼요</b><br><small>살려서 풀어 주면 법으로 금지된 「방사」예요. 수거함에 넣고 퇴치 보상을 받았어요.</small></p>`:''}<p><span style="color:${t[1]}">●</span> ${t[0]} · +${pts}점 · <b style="color:#c98a00">+${coin}코인</b>${HOLD?' <small style="color:#8a7a6a">바로 팔기</small>':''}</p>${HOLD}<p>캐스팅 <b style="color:${GRADES[grade].col}">${GRADES[grade].ko}</b>${chumUsed?' · 떡밥 효과':''}</p>${rec&&d.n>1?'<span class="badge">개인 최고 기록!</span>':d.n===1?'<span class="badge">도감 신규 등록!</span>':''}${unl.map(r=>`<p class="unl">${r.name} 해금! 🎒 내 장비에서 장착하세요</p>`).join('')}`;
     const b=bobPos();splash(b[0],b[1],b[2],18);ripple(b[0],b[2],2.2);flyCatch();RELX=!!LAWX;if(LAWX){const ff=f,LL=Math.min(1.4,.3+fw*.06);const bx=b[0],bz=b[2];setTimeout(()=>relFish(ff,LL,bx,bz),950)}buzz(GR>=6?[60,40,60,40,160]:GR>=5?[40,40,90]:[30,40,30]);if(GR>=5&&!LAWX)setTimeout(()=>{try{toast(GR>=6?`🌈 SSS 등급! 기록급 ${f.name}!`:`🔥 SS 등급 ${f.name}!`,2200)}catch(e){}},700);setTimeout(()=>questEvent('catch',f,fw),900);sfx.catch(tierIx(f)>=2);setTimeout(()=>sfx.coin(),650);
   }else{
     const msg={shark:['🦈 상어가 고기를 채 갔어요!','큰 고기와 싸울 때 상어가 나타나면 정해진 시간 안에 빨리 감아서 따돌리세요.'],miss:['미끼만 털렸어요','느낌표가 뜨면 바로 챔질하세요.'],early:['너무 일찍 챔질했어요','찌가 흔들리는 건 탐색 입질. 느낌표를 기다리세요.'],escape:['바늘이 빠졌어요',`게이지가 0%인 채로 ${rodHas('hook')?3:1.5}초가 지났어요. 저항이 끝나면 바로 다시 감으세요.`],break:['줄이 끊어졌어요!','장력이 한계를 넘었어요. 저항할 땐 잠시 멈추세요.'],snag:['바위에 줄이 쓸려 끊어졌어요','갯바위에서는 장력이 높을 때 줄이 쓸릴 수 있어요. 장력을 낮게 유지하세요.'],tired:['시간 초과','고기를 끌어내지 못했어요.'],drop:['발 앞에서 털렸어요!','다 끌어올린 큰 고기가 마지막에 바늘이 빠졌어요.']}[kind];
@@ -3763,7 +3885,7 @@ function finish(ok,kind){try{SND.reelHum(0)}catch(e){}
     if(!seen)fish=null;
   }
   save.log=save.log.slice(0,20);store();tripCheck();
-  const r=$('res');r.innerHTML=html+'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>';if(RELX&&ok){RELX=false;setTimeout(()=>{if(st==='result')r.classList.add('on')},4300)}else if(ok&&f.kind!=='earth'){RELX=false;const net=(()=>{try{return tkNetUsed()}catch(e){return false}})(),show=()=>{if(st==='result')r.classList.add('on')};let fired=false;const go=()=>{if(fired)return;fired=true;clearTimeout(LANDING&&LANDING.tm);LANDING=null;if(st==='result')catchShow(f,len,show)};LANDING={tm:setTimeout(go,net?1650:Math.round(LAND_DUR*1000)),go}}else{RELX=false;r.classList.add('on')}
+  const r=$('res');r.innerHTML=html+(html.includes('data-mkhold="1" >')?'<p class="close">화면을 누르면 <b>바로 팔고</b> 다음 낚시를 해요</p>':'<p class="close">화면을 눌러 닫고 다음 낚시를 해요</p>');if(RELX&&ok){RELX=false;setTimeout(()=>{if(st==='result')r.classList.add('on')},4300)}else if(ok&&f.kind!=='earth'){RELX=false;const net=(()=>{try{return tkNetUsed()}catch(e){return false}})(),show=()=>{if(st==='result')r.classList.add('on')};let fired=false;const go=()=>{if(fired)return;fired=true;clearTimeout(LANDING&&LANDING.tm);LANDING=null;if(st==='result')catchShow(f,len,show)};LANDING={tm:setTimeout(go,net?1650:Math.round(((sea.find(x=>x.k==='catch'&&x.land)||{}).dur||LAND_DUR)*1000)),go}}else{RELX=false;r.classList.add('on')}
   const rc=$('rc');if(rc&&f.kind!=='earth')fishCanvas(rc,f,!ok&&!f.kind,220,100);
   renderSide();
 }
@@ -3795,7 +3917,7 @@ function update(dt){
       if(run>0){run-=dt;if(run<=0)nextRun=rnd(1.2,2.8)*(fish.hard?.7:1)}
       else{nextRun-=dt;if(nextRun<=0){run=rnd(.6,1.2)+effW(fw)*.03;if(REELW()){run+=.5+skV('turn')/50;CK.runDir=Math.random()<.5?-1:1;CK.pushed=false;FM.tx=CK.runDir*1.7;FM.t=run}talk(fish.boss?'엄청난 대물이다..!!':!BIGF?(Math.random()<.5?'앗, 당긴다!':'버틴다..!'):Math.random()<.5?'대물인가..!!':'헉...!!',1300);const b=bobPos();ripple(b[0],b[2],1.8);splash(b[0],0,b[2],5);buzz([320,60,320],255);hapT=.75;sfx.run()}}
     }
-    if(holding){const sp=CRANK()?crankSp():1;gauge+=P.up*(run>0?.5:1)*dt*(save.ramenFx>0?1.15:1)*sp;if(heavy&&P.tr)tens+=(P.tr*(run>0?P.rm:1)*Math.pow(sp,1.35)-P.rel)*P.k*dt;if(CRANK()&&sp<.5)tens-=30*(.5-sp)*dt}else tens-=45*dt;
+    if(holding){const sp=CRANK()?crankSp():1;gauge+=P.up*(run>0?.5:1)*dt*(save.ramenFx>0?1.15:1)*foodGauge()*sp;if(heavy&&P.tr)tens+=(P.tr*(run>0?P.rm:1)*Math.pow(sp,1.35)-P.rel)*P.k*dt;if(CRANK()&&sp<.5)tens-=30*(.5-sp)*dt}else tens-=45*dt;
     if(tens>fMaxT)fMaxT=tens;
     if(REELW()&&heavy&&run>0&&CK.push&&!CK.pushed){CK.pushed=true;
       if(CK.push===-CK.runDir){TP('turn',1);XP(2);run=Math.min(run,.12);tens=Math.max(0,tens-28-skV('turn'));gauge=Math.min(99,gauge+3);CK.fx=.6;try{buzz([50,30,50],220)}catch(e){}talk(Math.random()<.5?'좋아, 돌렸다!':'방향 잡았다!',1000);try{sfx.coin()}catch(e){}}
@@ -3806,7 +3928,7 @@ function update(dt){
     if(sharkTick(dt))return;
     tens=Math.max(0,tens);gauge=Math.max(0,gauge-P.drain*(run>0?1.8:1)*dt);zeroT=gauge<=0?zeroT+dt:0;
     if(gauge>=100){if(tkNetDrop())finish(false,'drop');else finish(true)}
-    else if(zeroT>=(rodHas('hook')?3:1.5)&&!SPOT().lake)finish(false,'escape');
+    else if(zeroT>=(rodHas('hook')?3:1.5)*foodHold()*hkHold()&&!SPOT().lake)finish(false,'escape');
     else if(tens>=100)finish(false,'break');
     else if(clock>=LIMIT)finish(false,'tired');
   }
@@ -4160,7 +4282,7 @@ function drawCarView(c,w,h,t,k,night,face){const hz=Math.round(h*.4),db=Math.rou
   for(let i=0;i<6;i++){const s0=((i/6)+sp*.9+.08)%1;if(s0<.08)continue;const side=i%2?1:-1,xx=X(s0,side*1.12),yy=Y(s0),hh=k(40)*s0*s0*1.6;
     if(i%3===0){px(c,Math.round(xx),Math.round(yy-hh),Math.max(1,Math.round(k(2)*s0)),Math.round(hh),'#6c7178');px(c,Math.round(xx-k(5)*s0*side),Math.round(yy-hh),Math.round(k(6)*s0)+1,Math.max(1,Math.round(k(2)*s0)),night?'#ffe08a':'#9aa0a8')}
     else{c.fillStyle=night?'#12301c':'#3f7a42';c.beginPath();c.moveTo(xx,yy-hh*1.2);c.lineTo(xx+hh*.35,yy-hh*.2);c.lineTo(xx-hh*.35,yy-hh*.2);c.closePath();c.fill();px(c,Math.round(xx-1),Math.round(yy-hh*.2),Math.max(1,Math.round(hh*.06)),Math.round(hh*.2),'#5a3e26')}}
-  {const s0=Math.min(1,Math.max(0,(t-.4)/2.6));if(s0>.08&&s0<1){const xx=X(s0,.34),yy=Y(s0),sw=Math.round(w*.36*s0*s0),sh2=Math.round(sw*.45);if(sw>6){px(c,Math.round(xx-k(1)),Math.round(yy-sh2*2.2),Math.max(1,Math.round(k(2)*s0)),Math.round(sh2*2.2),'#6c7178');
+  {const s0=Math.min(1,Math.max(0,(t-.4)/2.6));if(s0>.08&&s0<1){const px0=X(s0,1.2),yy=Y(s0),sw=Math.round(w*.36*s0*s0),sh2=Math.round(sw*.45),xx=px0-sw*.32;if(sw>6){px(c,Math.round(px0-k(1)),Math.round(yy-sh2*2.2),Math.max(1,Math.round(k(2.4)*s0)),Math.round(sh2*2.2),'#6c7178');
     px(c,Math.round(xx-sw*.5)-1,Math.round(yy-sh2*2.6)-1,sw+2,sh2+2,'#f4f6f8');px(c,Math.round(xx-sw*.5),Math.round(yy-sh2*2.6),sw,sh2,'#1f7a4a');
     if(sw>40){c.save();c.fillStyle='#fff';c.font=`${Math.max(8,Math.round(sh2*.36))}px Jua,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(`${regNm(trReg.to)} ${Math.max(1,Math.round((trReg.km||60)*(1-t/trDur)))}km`,xx,Math.round(yy-sh2*2.6+sh2*.5));c.restore()}}}}
   if(night){c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(vx,db,k(10),vx,db,w*.7);g.addColorStop(0,'rgba(255,240,190,.28)');g.addColorStop(1,'rgba(255,240,190,0)');c.fillStyle=g;c.beginPath();c.moveTo(vx-w*.55,db);c.lineTo(vx-k(6),hz+k(6));c.lineTo(vx+k(6),hz+k(6));c.lineTo(vx+w*.55,db);c.closePath();c.fill();c.restore()}
@@ -4352,8 +4474,8 @@ requestAnimationFrame(loop);
 /* ================= 겨울 빙어 축제 ================= */
 if(!save.smelt||typeof save.smelt!=='object')save.smelt={n:0,fry:0,frame:false,c300:false,combo:0,drops:0,ice:0};
 for(const k of ['n','fry','combo','drops','ice'])save.smelt[k]=Math.max(0,Math.floor(+save.smelt[k]||0));
-function catCost(){const L=CAT_LV[save.catLv+1];return L?Math.max(0,L.cost-catFryUse()*50):0}
-function catFryUse(){const L=CAT_LV[save.catLv+1];return L?Math.min((save.smelt&&save.smelt.fry)||0,Math.floor(L.cost/50)):0}
+function catCost(){const L=CAT_LV[save.catLv+1];return L?Math.max(0,L.cost-catFryUse()*50*CM):0}
+function catFryUse(){const L=CAT_LV[save.catLv+1];return L?Math.min((save.smelt&&save.smelt.fry)||0,Math.floor(L.cost/(50*CM))):0}
 let smeltN=0,smeltQuick=false;const LAKE_HOLE=[1.42,1.95];
 const SMELT_P=[[1,.3],[2,.3],[3,.2],[4,.13],[5,.07]];
 function smeltRoll(){let r=Math.random();for(const[n,p]of SMELT_P){if((r-=p)<=0)return n}return 1}
@@ -4381,14 +4503,14 @@ const LAKE_P=[['scs',.05],['sng',.06],['bng',.09]];
   save.smelt.combo=Math.min(2,save.smelt.combo+1);const mul=1+.1*save.smelt.combo;
   const ws=[];for(let i=0;i<n;i++)ws.push(i?+(f.min+Math.random()*(f.max-f.min)).toFixed(3):fw);
   const best=Math.max(...ws),len=Math.round(f.c*Math.cbrt(best));
-  const LV={smelt:[1,4],bng:[4,30],sng:[8,60],scs:[12,80],ymo:[50,400]}[f.id]||[4,20];const base=LV[0]*n,pts=LV[1]*n;let coin=Math.round(base*mul)+(full?5:0);if(rodFx('coin'))coin=Math.round(coin*1.5);
+  const LV={smelt:[1,4],bng:[4,30],sng:[8,60],scs:[12,80],ymo:[50,400]}[f.id]||[4,20];const base=LV[0]*n,pts=LV[1]*n;let coin=CM*(Math.round(base*mul)+(full?5:0));if(rodFx('coin'))coin=Math.round(coin*1.5);
   save.coins+=coin;const d=save.dex[f.id]||{n:0,best:0};const rec=best>d.best;d.n+=n;if(rec)d.best=best;save.dex[f.id]=d;
   const prevPts=save.pts;save.pts+=pts;try{rkAdd(pts,f,best)}catch(e){}try{lookCount(f)}catch(e){}
   save.log.unshift({id:f.id,w:best,l:len,ok:1,t:Date.now()});
   let extra='';
   if(f.id==='smelt'){try{evtRkAdd(f,n,best)}catch(e){}const before=save.smelt.n;save.smelt.n+=n;const fry=Math.floor(save.smelt.n/20)-Math.floor(before/20);if(fry>0){save.smelt.fry+=fry;extra+=`<p class="unl">🍤 빙어 튀김 +${fry} (고양이 간식)</p>`}
     if(before<100&&save.smelt.n>=100){extra+='<p class="unl">🧥 「얼음 빙어 방한복」을 얻었어요! 🎒 내 장비 › 캐릭터</p>'}
-    if(before<300&&save.smelt.n>=300&&!save.smelt.c300){save.smelt.c300=true;save.smelt.frame=true;save.coins+=1000;extra+='<p class="unl">🏆 빙어 300마리! +1,000코인</p>'}}
+    if(before<300&&save.smelt.n>=300&&!save.smelt.c300){save.smelt.c300=true;save.smelt.frame=true;save.coins+=1000*CM;extra+='<p class="unl">🏆 빙어 300마리! +'+(1000*CM).toLocaleString('ko-KR')+'코인</p>'}}
   const hooks=Array.from({length:5},(_,i)=>i<n?'🐟':'▫').join('');
   const unl=RODS.filter(r=>prevPts<r.need&&save.pts>=r.need);
   const html=`<h3>${full?'🎉 만선! ':''}${esc(f.name)}${n>1?' '+n+'마리 줄줄이!':''}</h3><canvas id="rc"></canvas><p class="stat">${f.id==='smelt'?`<span style="letter-spacing:2px">${hooks}</span><br>`:''}가장 큰 ${best.toFixed(best<.1?3:2)}kg · ${len}cm</p>
@@ -4467,7 +4589,7 @@ function evShow(E){EVCUR=E;const open=E.ph==='open',fmt=t=>{const d=new Date(t+9
   $('evTitle').textContent=open?'❄ 겨울 빙어 축제 오픈!':'❄ 겨울 빙어 축제 예고';
   $('evDate').textContent=`${fmt(E.start)} ~ ${endD} · 겨울 한정`;
   $('evBody').innerHTML=(open?'<p>꽁꽁 언 <b>얼음 호수</b>가 열렸어요! 의자에 앉아 얼음 구멍에 낚싯대를 드리워 보세요.</p>':'<p>곧 겨울 한정 낚시터 <b>얼음 호수</b>가 열려요.</p>')
-    +'<p>🐟 빙어는 한 번에 최대 <b>5마리 줄줄이</b>! 붕어·송어·산천어까지</p><p>🧥 빙어 100마리 → 한정 옷 <b>빙어 축제 방한복</b></p><p>🏆 300마리 → 1,000코인 + 어항 액자 · 🍤 20마리마다 고양이 간식</p>'
+    +'<p>🐟 빙어는 한 번에 최대 <b>5마리 줄줄이</b>! 붕어·송어·산천어까지</p><p>🧥 빙어 100마리 → 한정 옷 <b>빙어 축제 방한복</b></p><p>🏆 300마리 → 50,000코인 + 어항 액자 · 🍤 20마리마다 고양이 간식</p>'
     +(open?'':'<p style="color:#5a6b7d">출조비 없이 누구나 참여할 수 있어요.</p>');
   $('evSkipL').hidden=open;$('evSkip').checked=false;$('evGo').textContent=open?'얼음 호수로 가기':'기대할게요!';
   open?evDrawOpen():evDraw();$('evModal').hidden=false;try{syncBanner&&syncBanner()}catch(e){}}
@@ -4487,11 +4609,11 @@ function evWanted(){return null;const E=evPhase();if(!E)return null;save.evSeen=
 /* ================= 공지사항 ================= */
 const NOTICES=[
 {id:110,date:'2026-12-12',tag:'업데이트',title:'🐟 새 어종 19종!',body:'바다와 민물에 실제로 사는 물고기 19종이 새로 왔어요!\n• 바다: 망상어 · 청어 · 용가자미(동해) · 갯장어 · 독가시치 · 긴꼬리벵에돔(제주) · 말쥐치 · 황놀래기\n• 두족류: 주꾸미 · 한치(제주) · 호래기\n• 민물: 피라미 · 갈겨니 · 납자루 · 각시붕어 · 참붕어 · 모래무지 · 강준치 · 살치\n• 금어기·금지체장도 법령대로 넣었어요: 주꾸미 5/11~8/31, 말쥐치 5/1~7/31·18cm, 청어 20cm, 용가자미 20cm, 갯장어 40cm, 오징어(살오징어) 4/1~5/31·외투장 15cm, 문어(참문어) 5/16~6/30.\n• 멸종위기종(묵납자루·임실납자루·한강납줄개 등)은 넣지 않았어요.'},
-{id:109,date:'2026-12-12',tag:'새 기능',title:'🃏 비법 카드 오픈!',body:'이름난 낚시꾼들의 노하우를 카드로 모아요!\n• 🎓 스킬 › 🃏 비법 카드 탭에서 카드팩을 열 수 있어요 (1장 300코인 · 5장 1,400코인).\n• 등급: 일반 60% · 희귀 28% · 레어 10% · 에픽 2% (확률 공개). 50장 안에 에픽이 없으면 다음 장은 에픽 확정!\n• 겹친 카드는 카드 조각이 되어 강화에 쓰여요. 최대 3장까지 장착해요.\n• 카드팩은 게임 코인으로만 살 수 있어요.'},
+{id:109,date:'2026-12-12',tag:'새 기능',title:'🃏 비법 카드 오픈!',body:'이름난 낚시꾼들의 노하우를 카드로 모아요!\n• 🎓 스킬 › 🃏 비법 카드 탭에서 카드팩을 열 수 있어요 (1장 15,000코인 · 5장 70,000코인).\n• 등급: 일반 60% · 희귀 28% · 레어 10% · 에픽 2% (확률 공개). 50장 안에 에픽이 없으면 다음 장은 에픽 확정!\n• 겹친 카드는 카드 조각이 되어 강화에 쓰여요. 최대 3장까지 장착해요.\n• 카드팩은 게임 코인으로만 살 수 있어요.'},
 {id:108,date:'2026-12-12',tag:'새 기능',title:'🎓 스킬 오픈!',body:'실제 낚시꾼의 기술 12가지를 익힐 수 있어요!\n• 고기를 낚을수록 경험치가 쌓여 낚시꾼 레벨이 올라요. 레벨이 오르면 새 기술이 열려요.\n• 기술은 연습할수록 강해져요. 예: PERFECT 캐스팅을 할수록 서밍, 좌우 밀기에 성공할수록 방향 틀기가 늘어요. 연습이 차면 「강화하기」를 눌러 다음 단계로!\n• 던지기 · 입질 읽기 · 고기와 싸우기 · 루어 다루기 · 환경 읽기 · 마무리, 6가지 분야예요.\n• 홈 아래쪽 🎓 스킬, 또는 낚시 중 🎒 › 🎓 스킬에서 볼 수 있어요.'},
 {id:106,date:'2026-12-11',tag:'새 기능',title:'🧰 채비 커스텀 오픈!',body:'🎒 내 장비 › 🧰 채비에서 릴 · 봉돌 · 낚싯줄을 사서 갈아 끼울 수 있어요. 한 번 사면 계속 내 것이에요.\n• 릴: 감기 속도와 버티는 힘(장력)이 달라져요. 민장대·붕어대는 릴 없이 써요.\n• 봉돌: 가벼우면 챔질 시간이 길고, 무거우면 멀리 가서 바닥 고기가 잘 물어요. 물살 센 곳에선 가벼운 봉돌이 흘러요.\n• 낚싯줄: 가늘면 입질이 빠르지만 잘 끊어지고, 굵으면 질기지만 고기가 경계해요.\n낚시 화면 위 🧰 칩을 누르면 바로 채비를 바꿀 수 있어요.'},
 {id:105,date:'2026-12-11',tag:'새 기능',title:'🏞️ 민물낚시 오픈!',body:'포인트 고르는 화면 맨 위에서 🌊 바다낚시 / 🏞️ 민물낚시를 바꿀 수 있어요.\n\n• 민물 지역 6곳: 예당저수지 · 파로호 · 충주호 · 안동호 · 장성호 · 섬진강\n• 붕어·잉어·향어·배스·쏘가리·꺽지·메기·빠가사리·가물치·장어 등 14종 + 기록급 잉어·메기\n• 붕어는 찌가 쑥 올라오면 챔질! 루어를 쓰면 찌 없이 끌어오다 입질이 와요\n• 민물 미끼(글루텐·옥수수·지렁이·민물새우·배스 웜·스피너베이트·프로그)와 민물 낚시대 9종\n• 쏘가리 금어기·금지체장(18cm)을 지켜요. 배스·블루길은 생태계교란 어종이라 다시 놓아주지 않아요\n• 겨울 얼음낚시는 화천(파로호)으로 옮겼어요 (1월 5일 오픈)'},
-{id:104,date:'2026-12-11',tag:'이벤트',title:'❄️ 겨울 지역 이벤트 2가지',body:'🐟 모슬포 방어철 (제주 · ~1/31)\n• 제주에서 방어가 훨씬 잘 나오고 판매 코인 ×1.3\n• 방어 3마리 떡밥 3개, 10마리 1,000코인\n• 🏆 이벤트 랭킹: 가장 큰 방어 순위\n\n❄️ 강원 얼음 빙어 마당 (민물 · 화천 · 1/5~2/28)\n• 🎂 1월 5일 운영자 생일을 기념해 문을 열어요!\n• 🏞️ 민물낚시 → 파로호 「화천 얼음낚시터」에서 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이!\n• 빙어 100마리 「얼음 빙어 방한복」, 300마리 1,000코인\n• 붕어·송어·산천어도 나와요\n• 🏆 이벤트 랭킹: 빙어 마릿수 순위'},
+{id:104,date:'2026-12-11',tag:'이벤트',title:'❄️ 겨울 지역 이벤트 2가지',body:'🐟 모슬포 방어철 (제주 · ~1/31)\n• 제주에서 방어가 훨씬 잘 나오고 판매 코인 ×1.3\n• 방어 3마리 떡밥 3개, 10마리 50,000코인\n• 🏆 이벤트 랭킹: 가장 큰 방어 순위\n\n❄️ 강원 얼음 빙어 마당 (민물 · 화천 · 1/5~2/28)\n• 🎂 1월 5일 운영자 생일을 기념해 문을 열어요!\n• 🏞️ 민물낚시 → 파로호 「화천 얼음낚시터」에서 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이!\n• 빙어 100마리 「얼음 빙어 방한복」, 300마리 50,000코인\n• 붕어·송어·산천어도 나와요\n• 🏆 이벤트 랭킹: 빙어 마릿수 순위'},
   {id:103,date:'2026-12-10',tag:'이벤트',title:'🎆 광안 불꽃 밤 (매주 토요일 21:00)',body:'매주 토요일 밤 9시부터 15분 동안 부산 광안대교 위로 불꽃이 올라가요!\n• 부산 포인트 어디서나 같은 불꽃을 함께 봐요\n• 축제 동안 부산에서 낚으면 판매 코인 ×1.5\n• 부산에 비나 눈이 오면 그 주는 쉬어요'},
   {id:102,date:'2026-12-10',tag:'업데이트',title:'실제 낚시대 9종',body:'민장대부터 원투대, 갯바위 찌낚시대, 에깅대, 시배스대, 타이라바, 지깅대, 명인 돌돔대까지!\n• 낚시대마다 잘 맞는 포인트와 물고기가 달라요\n• 🎒 내 장비에서 강화(+10)도 그대로'},
   {id:101,date:'2026-12-10',tag:'안내',title:'보이흐피힝: 전국 낚시 탐험에 오신 걸 환영해요!',body:'전국 9개 지역, 55곳의 실제 낚시 포인트에서 다른 낚시꾼들과 함께 낚시해요.\n• 포인트 방마다 최대 8명\n• 지역마다 실제 날씨와 명소, 배경음악이 달라요\n• 컵라면·낚시 의자·선글라스는 상점의 아이템에서'}];
@@ -4526,7 +4648,7 @@ function mailSync(){const now=Date.now(),have=new Set(save.mail.map(m=>m.id));le
   if(!have.has(wk)&&!save.mailSeen[wk]&&now>=KST0('2026-12-14')){save.mailSeen[wk]=1;save.mail.unshift({id:wk,ico:'💌',from:'보이흐피힝 팀',title:'이번 주 감사 선물',body:'이번 주도 함께 낚시해 줘서 고마워요!',gift:{coins:200,chum:1},t:now,got:false});added++}
   save.mail.sort((a,b)=>b.t-a.t);if(save.mail.length>40){const live=m=>(m.gift&&!m.got)||(m.code&&!save.cpnUsed[cpnNorm(m.code)]);const keep=save.mail.filter(live).slice(0,100),rest=save.mail.filter(m=>!live(m));save.mail=keep.concat(rest.slice(0,Math.max(0,40-keep.length))).sort((a,b)=>b.t-a.t)}if(added)store();return added}
 function giftText(g){if(!g)return'';const a=[];if(g.coins)a.push(`🪙 ${g.coins.toLocaleString('ko-KR')}코인`);if(g.chum)a.push(`떡밥 ${g.chum}개`);if(g.rod){const r=RODS.find(x=>x.id===g.rod);a.push(`🎣 ${r?r.name:g.rod}`)}if(g.pet){const p=PETS.find(x=>x.id===g.pet);a.push(`${p?p.ico+' '+p.name:g.pet}`)}if(g.look){const l=LOOKS.find(x=>x.id===g.look);a.push(`👕 ${l?l.name:g.look}`)}return a.join(' · ')}
-function giftApply(g){if(!g)return;if(g.rod&&RODS.some(r=>r.id===g.rod&&rodOwn(r))){save.coins+=500;toast('이미 가진 낚시대라 500코인으로 바꿔 드렸어요',2400);g={...g,rod:null}}if(g.pet&&petOwned(g.pet)){save.coins+=500;toast('이미 있는 펫이라 500코인으로 바꿔 드렸어요',2400);g={...g,pet:null}}if(g.look&&LOOKS.some(l=>l.id===g.look&&l.ok())){save.coins+=300;toast('이미 가진 옷이라 300코인으로 바꿔 드렸어요',2400);g={...g,look:null}}if(g.coins)save.coins+=g.coins;if(g.chum)save.items.chum=(save.items.chum||0)+g.chum;if(g.rod)save.rodsOwn[g.rod]=1;if(g.pet){if(g.pet==='cat')save.petOwn=true;else save.petsOwn[g.pet]=1;if(!petActive()){save.pet=g.pet;save.petOn=true}}if(g.look)save.lkBuy[g.look]=1}
+function giftApply(g){if(!g)return;if(g.rod&&RODS.some(r=>r.id===g.rod&&rodOwn(r))){save.coins+=500*CM;toast(`이미 가진 낚시대라 ${(500*CM).toLocaleString('ko-KR')}코인으로 바꿔 드렸어요`,2400);g={...g,rod:null}}if(g.pet&&petOwned(g.pet)){save.coins+=500*CM;toast(`이미 있는 펫이라 ${(500*CM).toLocaleString('ko-KR')}코인으로 바꿔 드렸어요`,2400);g={...g,pet:null}}if(g.look&&LOOKS.some(l=>l.id===g.look&&l.ok())){save.coins+=300*CM;toast(`이미 가진 옷이라 ${(300*CM).toLocaleString('ko-KR')}코인으로 바꿔 드렸어요`,2400);g={...g,look:null}}if(g.coins)save.coins+=g.coins;if(g.chum)save.items.chum=(save.items.chum||0)+g.chum;if(g.rod)save.rodsOwn[g.rod]=1;if(g.pet){if(g.pet==='cat')save.petOwn=true;else save.petsOwn[g.pet]=1;if(!petActive()){save.pet=g.pet;save.petOn=true}}if(g.look)save.lkBuy[g.look]=1}
 function mailUnread(){return save.mail.filter(m=>m.gift&&!m.got).length+save.mail.filter(m=>m.code&&!m.seen).length}
 function renderMail(){mailSync();const L=$('mailList'),n=save.mail.filter(m=>m.gift&&!m.got).length;$('mailCount').textContent=`받을 선물 ${n}개`;$('mailAll').disabled=!n;
   L.innerHTML=save.mail.map(m=>{const dd=new Date(m.t+9*3600e3);return `<div class="mitem${m.gift&&m.got||(!m.gift&&m.code&&save.cpnUsed[cpnNorm(m.code)])?' done':''}"><span class="mic">${esc(m.ico||'✉️')}</span><div><b>${esc(m.title)}</b><small>${esc(m.body||'')}</small>${m.code?`<span class="code">${esc(m.code)}</span>`:''}${m.gift?`<div class="mg">${giftText(m.gift)}</div>`:''}<small>${esc(m.from||'')} · ${dd.getUTCMonth()+1}/${dd.getUTCDate()}</small></div>${m.gift?`<button type="button" class="buy" data-mget="${esc(m.id)}" ${m.got?'disabled':''}>${m.got?'받음':'받기'}</button>`:m.code?`<button type="button" class="buy" data-mcode="${esc(m.code)}" ${save.cpnUsed[cpnNorm(m.code)]?'disabled':''}>${save.cpnUsed[cpnNorm(m.code)]?'사용함':'등록'}</button>`:'<span></span>'}</div>`}).join('')||'<p class="tip">우편이 없어요.</p>';
@@ -4695,7 +4817,7 @@ function dvShot(){const p=DV.p;const fl=$('dvFlash');fl.style.transition='none';
   let best=null,bd=1e9;for(const o of DV.fish){const dx=o.x-p.x,dy=o.y-p.y,dist=Math.hypot(dx,dy)-o.L*.4;if(dist>60)continue;if(Math.sign(dx)!==p.dir&&Math.abs(dx)>10)continue;if(dist<bd){bd=dist;best=o}}
   if(!best){toast('📷 물고기에 더 가까이 다가가서 찍어 보세요',1500);return}
   DV.shots++;const f=best.f,first=!save.photos[f.id];save.photos[f.id]=(save.photos[f.id]||0)+1;
-  if(first){const ti=tierIx(f),coin=[10,20,40,80][Math.min(3,ti)]*(f.shark?2:1);save.coins+=coin;store();toast(`📷 ${f.name} 첫 사진! +${coin}코인 (수중 사진 ${Object.keys(save.photos).length}종)`,2400);sfx.coin&&sfx.coin()}
+  if(first){const ti=tierIx(f),coin=CM*[10,20,40,80][Math.min(3,ti)]*(f.shark?2:1);save.coins+=coin;store();toast(`📷 ${f.name} 첫 사진! +${coin}코인 (수중 사진 ${Object.keys(save.photos).length}종)`,2400);sfx.coin&&sfx.coin()}
   else toast(`📷 ${f.name} 찰칵! (${save.photos[f.id]}장째)`,1400);
   best.flee=1.5;best.vx=Math.sign(best.x-p.x||1)*40;renderDvHud()}
 $('dvShot').addEventListener('click',e=>{e.stopPropagation();dvShot()});
@@ -4713,7 +4835,7 @@ save.aq=save.aq||{slots:Array(AQ_SLOTS).fill(null),fed:''};while(save.aq.slots.l
 const AQ={view:null,fish:[],food:[],bub:[],raf:0,last:0,t:0,slot:-1,ro:false,list:[]};
 const aqFish=id=>FISH.find(f=>f.id===id);
 const aqKg=id=>(save.dex[id]&&save.dex[id].best)||0;
-const aqCoin=f=>f.boss?10:[5,6,8,10][Math.min(3,tierIx(f))];
+const aqCoin=f=>CM*(f.boss?10:[5,6,8,10][Math.min(3,tierIx(f))]);
 function aqPx(kg){return Math.round(Math.max(16,Math.min(64,16+Math.log(1+kg)*9)))}
 function aqBuild(list){AQ.fish=list.filter(x=>x&&aqFish(x.id)).map((x,i)=>{const f=aqFish(x.id),L=aqPx(x.kg);return{f,kg:x.kg,L,x:20+((i*53)%160),y:30+((i*29)%70),vx:(i%2?1:-1)*(8+Math.random()*8),ph:Math.random()*6,spr:fishSprite(f,L)}})}
 function aqMine(){return save.aq.slots.map(id=>id?{id,kg:aqKg(id)}:null)}
@@ -4855,7 +4977,7 @@ function fpDraw(){const cv=$('dvCv'),c=cv.getContext('2d'),w=cv.width,h=cv.heigh
 {const osh=dvShot;dvShot=function(){if(!DV.fp)return osh.apply(this,arguments);const fl=$('dvFlash');fl.style.transition='none';fl.style.opacity=.85;requestAnimationFrame(()=>{fl.style.transition='opacity .35s';fl.style.opacity=0});sfx.click&&sfx.click();buzz(15);
   const o=FP.lock;if(!o){toast('📷 가운데 네모 안에 물고기가 들어오게 가까이 가서 찍어요',1700);return}
   DV.shots++;const f=o.f,first=!save.photos[f.id];save.photos[f.id]=(save.photos[f.id]||0)+1;
-  if(first){const ti=tierIx(f),coin=[10,20,40,80][Math.min(3,ti)]*(f.shark?2:1);save.coins+=coin;store();toast(`📷 ${f.name} 첫 사진! +${coin}코인 (수중 사진 ${Object.keys(save.photos).length}종)`,2400);sfx.coin&&sfx.coin()}
+  if(first){const ti=tierIx(f),coin=CM*[10,20,40,80][Math.min(3,ti)]*(f.shark?2:1);save.coins+=coin;store();toast(`📷 ${f.name} 첫 사진! +${coin}코인 (수중 사진 ${Object.keys(save.photos).length}종)`,2400);sfx.coin&&sfx.coin()}
   else toast(`📷 ${f.name} 찰칵! (${save.photos[f.id]}장째)`,1400);o.flee=2;o.h=Math.atan2(o.x-FP.cam.x,o.z-FP.cam.z)}}
 {const ds=dvSize;dvSize=function(){if(!DV.fp)return ds.apply(this,arguments);const cv=$('dvCv'),w=160,h=Math.round(w*innerHeight/Math.max(1,innerWidth));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}}}
 {const g=$('dvGo');const on=e=>{e.preventDefault();e.stopPropagation();FP.go=true;FP.btn=true;g.classList.add('on')},off=e=>{FP.go=false;FP.btn=false;g.classList.remove('on')};
@@ -4940,7 +5062,7 @@ function renderAtt(){const el=$('attBox');if(!el)return;const nx=attNext(),done=
 /* ---------- 주간 퀘스트 (선장의 의뢰) ---------- */
 function makeWeekly(wk){const r=hashRng([...wk].reduce((s,ch)=>s*31+ch.charCodeAt(0),11)),pick=a=>a[Math.floor(r()*a.length)];
   const open=SPOTS.filter(sp=>spotOpen(sp));const types=['total','spot','rare','perfect','big','shark'].filter(t=>t!=='shark'||open.some(sp=>sp.id==='sea'||sp.id==='boat'));const ch=[];while(ch.length<3){const t=pick(types);if(!ch.includes(t))ch.push(t)}
-  return ch.map(t=>{if(t==='total')return{t,need:40,reward:150};if(t==='spot'){const sp=pick(open);return{t,spot:sp.id,need:15,reward:170}}if(t==='rare')return{t,need:5,reward:200};if(t==='perfect')return{t,need:15,reward:150};if(t==='big')return{t,need:5,reward:180};return{t:'shark',need:2,reward:240}}).map(q=>({...q,have:0,claimed:false}))}
+  return ch.map(t=>{if(t==='total')return{t,need:40,reward:150};if(t==='spot'){const sp=pick(open);return{t,spot:sp.id,need:15,reward:170}}if(t==='rare')return{t,need:5,reward:200};if(t==='perfect')return{t,need:15,reward:150};if(t==='big')return{t,need:5,reward:180};return{t:'shark',need:2,reward:240}}).map(q=>({...q,reward:q.reward*CM,cm:1,have:0,claimed:false}))}
 function ensureWeekly(){const wk=weekId();if(!save.wq||save.wq.wk!==wk){save.wq={wk,list:makeWeekly(wk)};store()}}
 ensureWeekly();
 function wqText(q){const sp=q.spot&&SPOTS.find(x=>x.id===q.spot);return{total:`이번 주 아무 고기나 ${q.need}마리`,spot:`${sp?sp.name:''}에서 ${q.need}마리`,rare:`귀한 어종 이상 ${q.need}마리`,perfect:`PERFECT 캐스팅 ${q.need}번`,big:`5kg 넘는 대물 ${q.need}마리`,shark:`상어 ${q.need}마리`}[q.t]}
@@ -4983,7 +5105,7 @@ function menuHello(){if(storyIntro())return;if(!attShown&&attNext()>0){attShown=
 setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
 
 /* ---------- 상점·낚시터 아이콘 그리드 + 자세히 보기 ---------- */
-(function(){const GRIDS=['shop','skins','looks','pets','baitShop','s2Items','dex','tkReel','tkSink','tkLine','shReel','shSink','shLine']; /* 시즌2: 포인트 목록은 격자 대신 목록 */let cur=null,FWD=false;
+(function(){const GRIDS=['shop','skins','looks','pets','baitShop','s2Items','dex','tkReel','tkSink','tkLine','shReel','shSink','shLine','tkHook','tkFloat','shHook','shFloat']; /* 시즌2: 포인트 목록은 격자 대신 목록 */let cur=null,FWD=false;
   for(const id of GRIDS){const el=$(id);if(el)el.classList.add('gridv')}
   const fmt=n=>n.toLocaleString('ko-KR');
   function tags(){
@@ -5043,7 +5165,7 @@ function openInv(t){if(t)INV_T=t;try{__tileClose()}catch(e){}renderSide();$('inv
 hudMeDraw();
 
 /* ---------- v11.5 채비 화면 ---------- */
-const TK_EL={reel:'tkReel',sink:'tkSink',line:'tkLine'},TK_EL2={reel:'shReel',sink:'shSink',line:'shLine'};
+const TK_EL={reel:'tkReel',sink:'tkSink',line:'tkLine',hook:'tkHook',float:'tkFloat'},TK_EL2={reel:'shReel',sink:'shSink',line:'shLine',hook:'shHook',float:'shFloat'};
 
 /* 채비 도트 그림 (24×24 → 캔버스 48) */
 function tkPix(cv,g,it){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const u=cv.width/24;
@@ -5235,6 +5357,122 @@ $('ramenBtn').addEventListener('click',()=>{
   const cold=coldNow();save.ramen--;save.ramenFx=cold?RAMEN.cold:RAMEN.n;store();renderRamenBtn();buzz&&buzz([20,40,20]);sfx.coin&&sfx.coin();
   toast(cold?`🍜 추운 날 라면은 최고! 다음 ${RAMEN.cold}번 챔질 게이지 +15%`:`🍜 후루룩! 다음 ${RAMEN.n}번 챔질 게이지 +15%`,2400)});
 
+
+
+/* ===== 어창 · 어시장 (시즌2) — 바로 팔면 80%, 어창에 넣어 제철 산지·오늘 시세로 팔면 더 받아요 ===== */
+const MK={quick:.8,caps:[10,15,20,30],upCost:[300,800,1500],fresh:3,pending:null,seaRegs:['incheon','taean','mokpo','gangneung','pohang','busan','tongyeong','yeosu','jeju']};
+if(!Array.isArray(save.hold))save.hold=[];if(typeof save.holdLv!=='number')save.holdLv=0;
+const mkCap=()=>MK.caps[Math.min(save.holdLv,MK.caps.length-1)];
+function mkDay(){const k=new Date(Date.now()+9*3600e3);return k.getUTCFullYear()+'-'+(k.getUTCMonth()+1)+'-'+k.getUTCDate()}
+function mkHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967295}
+function mkReg(){let reg=save.region;try{const P=POINT();if(P)reg=P.r}catch(e){}return reg}
+function mkSeason(id,reg){const e=ECO[id],sea=(REG_SEA[reg]||'')[0];if(!e||!sea)return false;if(!e[0].includes(sea))return false;return ecoMonths(e,reg).includes(kstMon())}
+function mkDaily(id,reg){return .8+mkHash(mkDay()+'|'+reg+'|'+id)*.4}
+function mkAge(it){return (Date.now()-it.t)/864e5}
+function mkFresh(it){const d=mkAge(it);return d<=MK.fresh?1:Math.max(.5,1-.1*Math.ceil(d-MK.fresh))}
+function mkMul(it,reg){return (mkSeason(it.id,reg)?1.3:1)*mkDaily(it.id,reg)}
+function mkPrice(it,reg){return Math.max(1,Math.round(it.base*mkMul(it,reg)*mkFresh(it)*foodCoin()))}
+function mkBest(it){let best=null;for(const r of MK.seaRegs){const v=mkMul(it,r);if(!best||v>best.v)best={r,v}}return best}
+function mkOffer(f,fw,GR,base,coin,len){if(f.boss)return'';MK.pending={id:f.id,name:f.name,fw,GR,len,base:Math.round(base),coin,t:Date.now()};const full=save.hold.length>=mkCap();
+  const est=Math.round(base*1.0);return `<button type="button" class="mkHoldB" data-mkhold="1" ${full?'disabled':''}>🧊 ${full?'어창이 꽉 찼어요':'어창에 넣기'}</button><span class="mkHoldS">${full?'상점 → 🐟 어시장에서 먼저 팔거나 어창을 늘려요':`어시장에서 제철 산지·오늘 시세로 팔면 보통 ${est}코인 이상 받아요`}</span>`}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-mkhold]'))e.stopPropagation()},true);
+{const R=$('res');let was=false;new MutationObserver(()=>{const on=R.classList.contains('on');if(was&&!on&&MK.pending){const P=MK.pending;MK.pending=null;try{toast(`🪙 ${P.name} 바로 팔기 · +${P.coin}코인 수익`,1700)}catch(e){}try{sfx.coin&&sfx.coin()}catch(e){}}was=on}).observe(R,{attributes:true,attributeFilter:['class']})}
+function mkFishCv(cv,id){try{const f=FISH.find(x=>x.id===id);const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);if(f)drawFish(x,cv.width/2,cv.height/2,cv.width*.78,f)}catch(e){}}
+function renderMarket(){const el=$('mkShop');if(!el)return;const reg=mkReg(),rn=foodRegName(reg),cap=mkCap(),n=save.hold.length,lv=save.holdLv;
+  const canUp=lv<MK.upCost.length,upC=canUp?MK.upCost[lv]:0;
+  let h=`<div class="mkTop">📍 <b>${rn} 어시장</b> · 오늘 시세는 매일 자정에 바뀌어요<br>잡은 물고기를 결과 화면에서 <b>🧊 어창에 넣기</b>로 모아 두었다가, 제철 산지에서 팔면 더 받아요. 3일이 지나면 신선도가 떨어져요.
+  <div class="mkCap">🧊 어창 <b>${n}/${cap}</b><span class="mkBar"><i style="width:${Math.min(100,n/cap*100)}%"></i></span>${canUp?`<button type="button" data-mkup="1" ${save.coins>=upC?'':'disabled'}>+${MK.caps[lv+1]-cap}칸 🪙${upC}</button>`:'<small>최대</small>'}</div></div>`;
+  if(!n)h+=`<p class="tip">🧊 어창이 비어 있어요. 물고기를 낚은 뒤 결과 화면에서 「어창에 넣기」를 눌러 보세요.</p>`;
+  else{let tot=0;const rows=save.hold.map((it,i)=>{const p=mkPrice(it,reg);tot+=p;const pct=Math.round((p/it.coin-1)*100),se=mkSeason(it.id,reg),age=mkAge(it),fr=mkFresh(it),bs=mkBest(it),here=bs.r===reg;
+      return `<div class="mkRow"><canvas data-mkf="${it.id}" width="64" height="40" style="width:56px;height:35px"></canvas><div class="mi"><b>${esc(it.name)}</b><span class="mkSz">${SIZEG[it.GR]?SIZEG[it.GR][0]:''}</span><br>${it.fw.toFixed(2)}kg · ${se?'🌸 제철 산지 ':''}${fr<1?`⏳ ${Math.floor(age)}일째 −${Math.round((1-fr)*100)}%`:'🧊 신선'}<br>${here?'<span class="mkTip">👍 오늘은 여기가 제일 비싸요</span>':`<span class="mkTip">📈 ${foodRegName(bs.r)}에서 팔면 더 받아요</span>`}</div><div class="mp"><b>🪙${p}</b><span class="${pct>=0?'mkUp':'mkDn'}">${pct>=0?'▲':'▼'}${Math.abs(pct)}%</span> <small>바로 팔기 대비</small><br><button type="button" data-mksell="${i}">팔기</button></div></div>`}).join('');
+    h+=rows+`<div style="text-align:right;margin:4px 0 12px"><button type="button" class="mkAll" data-mksell="all">모두 팔기 · 🪙${tot}</button></div>`}
+  el.innerHTML=h;const hint=$('mkHint');if(hint)hint.textContent=`📍 ${rn} 오늘 시세 · 🧊 어창 ${n}/${cap}`;
+  for(const cv of el.querySelectorAll('canvas[data-mkf]'))mkFishCv(cv,cv.dataset.mkf)}
+{const rb=renderBaitShop;renderBaitShop=function(){rb.apply(this,arguments);try{renderMarket()}catch(e){}}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-mkhold],[data-mksell],[data-mkup]');if(!t||t.disabled)return;
+  if(t.dataset.mkhold){const P=MK.pending;if(!P){return}if(save.hold.length>=mkCap()){toast('🧊 어창이 꽉 찼어요',1600);return}
+    save.coins=Math.max(0,save.coins-P.coin);save.hold.push({id:P.id,name:P.name,fw:P.fw,GR:P.GR,len:P.len,base:P.base,coin:P.coin,t:P.t});MK.pending=null;
+    t.disabled=true;t.classList.add('done');try{const cp=t.closest('#res')&&t.closest('#res').querySelector('.close');if(cp)cp.textContent='화면을 눌러 닫고 다음 낚시를 해요'}catch(_){}t.textContent=`🧊 어창에 넣었어요 (${save.hold.length}/${mkCap()})`;const sm=t.nextElementSibling;if(sm)sm.textContent=`바로 팔기 ${P.coin}코인 대신 보관했어요 · 상점 → 🐟 어시장에서 팔아요`;try{const cl=t.closest('#res')&&[...t.closest('#res').querySelectorAll('b')].find(b=>b.textContent==='+'+P.coin+'코인');if(cl){cl.textContent='🧊 보관';if(cl.nextElementSibling&&cl.nextElementSibling.tagName==='SMALL')cl.nextElementSibling.remove()}}catch(_){}
+    buzz&&buzz(20)}
+  else if(t.dataset.mkup){const lv=save.holdLv,c=MK.upCost[lv];if(c==null||save.coins<c)return;save.coins-=c;save.holdLv++;sfx.coin&&sfx.coin();toast(`🧊 어창이 ${mkCap()}칸으로 늘었어요!`,1800)}
+  else{const reg=mkReg();let got=0,cnt=0;if(t.dataset.mksell==='all'){for(const it of save.hold){got+=mkPrice(it,reg);cnt++}save.hold=[]}else{const i=+t.dataset.mksell,it=save.hold[i];if(!it)return;got=mkPrice(it,reg);cnt=1;save.hold.splice(i,1)}
+    save.coins+=got;sfx.coin&&sfx.coin();buzz&&buzz([20,30,20]);toast(`🐟 ${foodRegName(reg)} 어시장에서 ${cnt>1?cnt+'마리를 ':''}${got.toLocaleString('ko-KR')}코인에 팔았어요!`,2200)}
+  store();try{renderMarket()}catch(_){}try{renderSide()}catch(_){}});
+
+/* ===== 상점 메뉴 탭 (시즌2) — 낚싯대도 상점에서 ===== */
+let SH_T=(()=>{try{return localStorage.getItem('bp_shTab')||'bait'}catch(e){return 'bait'}})();
+function shTab(t){SH_T=t;try{localStorage.setItem('bp_shTab',t)}catch(e){}
+  document.querySelectorAll('#shTabs [data-sht]').forEach(b=>b.classList.toggle('on',b.dataset.sht===t));
+  document.querySelectorAll('#shopScreen .shSec').forEach(x=>x.hidden=x.dataset.sh!==t);
+  if(t==='rod'){const g=$('shop'),h=$('shRodHost');if(g&&h&&g.parentElement!==h)h.appendChild(g)}
+  const sc=$('shopScreen');if(sc)sc.scrollTop=0;
+  const tb=document.querySelector(`#shTabs [data-sht="${t}"]`);if(tb&&tb.scrollIntoView)try{tb.scrollIntoView({inline:'nearest',block:'nearest'})}catch(e){}}
+function shMkBadge(){const b=$('shMkN');if(b)b.textContent=save.hold&&save.hold.length?save.hold.length:''}
+$('shTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sht]');if(!b)return;sfx.click&&sfx.click();shTab(b.dataset.sht)});
+{const o=openShop;openShop=function(){o.apply(this,arguments);shTab(SH_T);shMkBadge()}}
+{const o=openInv;openInv=function(){const g=$('shop'),sec=document.querySelector('.invSec[data-is="rod"]');if(g&&sec&&g.parentElement!==sec)sec.appendChild(g);return o.apply(this,arguments)}}
+{const o=renderMarket;renderMarket=function(){o.apply(this,arguments);shMkBadge()}}
+/* ===== 지역 특산 먹거리 (시즌2) — 그 지역 상점에서만 사고, 먹으면 다음 입질 15번 동안 효과 ===== */
+const FOOD_N=15;
+const FOOD_PAL={k:'#3a2a1e',K:'#22302a',w:'#f4efe4',y:'#f2c84b',o:'#e8873a',r:'#c9402e',R:'#8e2a20',b:'#b06a32',B:'#5e3518',g:'#6fae42',G:'#3b6b25',p:'#f3ecdc',s:'#c3cbd1',S:'#7d878e',n:'#ecc976',c:'#f6dfa8',q:'#d9b26a',l:'#7fb3d5',L:'#4b7ea3',m:'#d9a07a',v:'#7a3a6a',f:'#eab0a8'};
+const FE='................';
+const FOODS=[
+ {id:'bdy',reg:'incheon',name:'밴댕이회무침',price:80,fx:'입질이 빨리 와요 (5~6월 제철엔 두 배)',desc:'연안부두 밴댕이 골목의 새콤달콤한 맛',spr:[FE,FE,FE,FE,'......g...g.....','.....gGg.gGg....','....rfrwrGrfr...','...rffrrwrffrr..','..rrfrgrrffrwrr.','..rwrrffrrgrfrr.','.rryrrrrryrrrrr.','.ssssssssssssss.','..ssssssssssss..',FE,FE,FE]},
+ {id:'ggj',reg:'taean',name:'게국지',price:80,fx:'우럭·광어가 더 잘 물어요',desc:'꽃게와 묵은지로 끓인 태안 바닷가 찌개',spr:[FE,FE,FE,'......o..o......','.....oo..oo.....','......oooo......','....goooooog....','..rrggrrrrggrr..','.rrrrgrrrrgrrrr.','.RRrrrrrrrrrrRR.','kkkkkkkkkkkkkkkk','kSssssssssssssSk','.kSssssssssssSk.','.kSSssssssssSSk.','..kSSSSSSSSSSk..','...kkkkkkkkkk...']},
+ {id:'hrg',reg:'mokpo',name:'세발낙지 호롱구이',price:90,fx:'주꾸미·문어·오징어가 더 잘 물어요',desc:'나무젓가락에 감아 구운 목포 세발낙지',spr:['.......b........','.......b........','......RRR.......','.....RrrrR......','.....rRRRr......','.....RrrrR......','.....rRRRr......','.....RrrrR......','.....rRRRr......','.....RrrrR......','....RrRbRrR.....','...Rr..b..rR....','..R....b....R...','.......b........','.......B........','.......B........']},
+ {id:'sdb',reg:'gangneung',name:'초당순두부',price:80,fx:'바늘이 잘 안 빠져요 (놓칠 확률 감소)',desc:'바닷물 간수로 굳힌 강릉 초당마을 순두부',spr:[FE,'.....s...s......','......s...s.....','.....s...s......',FE,FE,'....pwppppwp....','..ppppwpppppwpp.','.ppwpppppwppppp.','.pppppppppppppp.','.pppppppppppppp.','.kkkkkkkkkkkkkk.','.kBBBBBBBBBBBBk.','..kBBBBBBBBBBk..','...kBBBBBBBBk...','.....kkkkkk.....']},
+ {id:'gmg',reg:'pohang',name:'과메기',price:90,fx:'겨울 제철 어종이 더 잘 물어요',desc:'구룡포 바닷바람에 말린 꽁치를 김·쪽파와 함께',spr:[FE,FE,FE,FE,FE,'..BBBBBBBBBB....','.BmmBBmmBBmmB...','.BBBBBBBBBBBBB..','..BmmBBmmBBmmBB.','...BBBBBBBBBBBB.','....g.g..g.g....','.GGGGGGGGGGGGGG.','.GgGGGGgGGGGgGG.','.GGGGGGGGGGGGGG.','.SSSSSSSSSSSSSS.','..SSSSSSSSSSSS..']},
+ {id:'mlm',reg:'busan',name:'밀면',price:80,fx:'판매 코인 +15%',desc:'시원한 육수에 쫄깃한 면, 부산 여름의 맛',spr:[FE,FE,FE,'......rrr.......','.....rrrrr.ww...','....gnrrrnwywn..','...nnngnnnnwwnn.','..qnnnnnnngnnnq.','.qqnnnqqnnnnqqq.','.qqqqqqqqqqqqqq.','.kkkkkkkkkkkkkk.','.kssssssssssssk.','..kssssssssssk..','...kSSSSSSSSk...','.....kkkkkk.....',FE]},
+ {id:'cmk',reg:'tongyeong',name:'충무김밥',price:80,fx:'챔질 게이지가 더 빨리 차요',desc:'뱃사람 도시락에서 시작된 통영 꼬마 김밥',spr:[FE,FE,FE,FE,FE,FE,'.KKKK.KKKK......','.KwwK.KwwK.rwr..','.KKKK.KKKK.rrwr.','..KKKK.KKKK.rr..','..KwwK.KwwKrRr..','..KKKK.KKKK.rr..','.ssssssssssssss.','..ssssssssssss..',FE,FE]},
+ {id:'gkc',reg:'yeosu',name:'갓김치',price:90,fx:'대물이 조금 더 잘 걸려요',desc:'톡 쏘는 돌산갓으로 담근 여수 김치',spr:[FE,FE,FE,FE,'.....GvG........','....GvvvG.gG....','...GvrvvGGgvG...','..GvvrvGrGvvrG..','..rvvvrGGvrvvr..','.rrvvrrrGvvrrr..','.rrrrrrrrrrrrr..','.ssssssssssssss.','..ssssssssssss..',FE,FE,FE]},
+ {id:'omg',reg:'jeju',name:'오메기떡',price:100,fx:'귀한 어종이 조금 더 잘 물어요',desc:'차조 반죽에 팥고물을 묻힌 제주 떡',spr:[FE,FE,FE,FE,FE,FE,'...RRR..yyy.....','..RRBRR.yycyy...','..RBRRR.ycyyy...','..RRRBR.yyycy...','...RRR..yyy.....','.ssssssssssssss.','..ssssssssssss..',FE,FE,FE]}
+];
+const FOOD_DEX_REWARD=1000*CM;
+if(!save.foods||typeof save.foods!=='object')save.foods={};
+if(!save.foodAte||typeof save.foodAte!=='object')save.foodAte={};
+if(!save.food||typeof save.food!=='object')save.food=null;
+const FOOD_IMG={};
+function foodImg(id){if(FOOD_IMG[id])return FOOD_IMG[id];const F=FOODS.find(x=>x.id===id);const cv=document.createElement('canvas');cv.width=16;cv.height=16;if(F){const x=cv.getContext('2d');F.spr.forEach((row,j)=>{for(let i=0;i<16;i++){const ch=row[i];if(ch&&ch!=='.'&&FOOD_PAL[ch]){x.fillStyle=FOOD_PAL[ch];x.fillRect(i,j,1,1)}}})}return FOOD_IMG[id]=cv}
+function foodOn(){return !!(save.food&&save.food.n>0&&FOODS.some(f=>f.id===save.food.id))}
+const foodIs=id=>foodOn()&&save.food.id===id;
+function foodWait(){if(!foodIs('bdy'))return 1;const m=kstMon();return m===5||m===6?.7:.85}
+function foodFishMul(f){if(!foodOn()||!f||f.boss||f.kind==='junk'||f.kind==='treasure'||f.kind==='earth')return 1;const id=save.food.id;
+  if(id==='ggj')return f.id==='ur'||f.id==='gw'?1.6:1;
+  if(id==='hrg')return f.kind==='squid'||f.id==='mun'||f.id==='jkm'?1.6:1;
+  if(id==='gmg'){const e=ECO[f.id];if(!e)return 1;let reg=save.region;try{const P=POINT();if(P)reg=P.r}catch(_){}const ms=ecoMonths(e,reg);return [12,1,2].some(x=>ms.includes(x))?1.4:1}
+  if(id==='omg')return !f.kind&&tierIx(f)>=2?1.25:1;
+  return 1}
+function foodSkew(){return foodIs('gkc')?.85:1}
+function foodCoin(){return foodIs('mlm')?1.15:1}
+function foodGauge(){return foodIs('cmk')?1.15:1}
+function foodHold(){return foodIs('sdb')?1.5:1}
+function foodTick(){if(!foodOn())return;save.food.n--;if(save.food.n<=0){const F=FOODS.find(x=>x.id===save.food.id);save.food=null;setTimeout(()=>{try{toast(`🍱 ${F?F.name:'먹거리'} 효과가 끝났어요`,1800)}catch(e){}},800)}store();try{renderFoodShop()}catch(e){}}
+function drawFoodNear(c,x,y,k){const im=foodImg(save.food.id),w=Math.round(6*k);c.save();c.imageSmoothingEnabled=false;c.drawImage(im,x,y-w,w,w);c.restore()}
+function foodHere(){let reg=save.region;try{const P=POINT();if(P)reg=P.r}catch(e){}return FOODS.find(f=>f.reg===reg)||null}
+function foodRegName(r){try{const R=REGIONS.find(x=>x.id===r);if(R)return R.name}catch(e){}return({incheon:'인천',taean:'태안',mokpo:'목포',gangneung:'강릉',pohang:'포항',busan:'부산',tongyeong:'통영',yeosu:'여수',jeju:'제주'})[r]||r}
+function renderFoodShop(){const el=$('foodShop');if(!el)return;const H=foodHere(),c=save.coins;let h='';
+  if(foodOn()){const F=FOODS.find(x=>x.id===save.food.id);h+=`<div class="fdOn"><canvas data-fd="${F.id}" width="16" height="16" style="width:28px;height:28px;image-rendering:pixelated"></canvas><span><b>${F.name}</b> 효과 중 · 입질 <b>${save.food.n}번</b> 남음<br><small>${F.fx}</small></span></div>`}
+  if(H){const own=save.foods[H.id]||0;h+=`<div class="fdNow"><canvas data-fd="${H.id}" width="16" height="16" style="width:64px;height:64px"></canvas><div class="fdi"><span class="fdTag">📍 ${foodRegName(H.reg)} 특산</span><br><b>${H.name}</b><small>${H.desc}<br>✨ ${H.fx}<br>먹으면 다음 입질 ${FOOD_N}번 동안 효과가 있어요${own?` · 가진 것 ${own}개`:''}</small><button type="button" data-fdbuy="${H.id}" ${c>=H.price?'':'disabled'}>${c>=H.price?`🪙 ${H.price}코인에 사기`:`코인이 부족해요 (${H.price-c} 더 필요)`}</button></div></div>`}
+  else h+=`<p class="tip">🧭 이곳에는 특산 먹거리 가게가 없어요. 바다 9개 지역에 가면 그 지역 먹거리를 살 수 있어요.</p>`;
+  const owned=FOODS.filter(f=>(save.foods[f.id]||0)>0);
+  if(owned.length)h+=`<div class="fdDexH"><span>🎒 가방 속 먹거리 · 어디서든 먹을 수 있어요</span></div><div class="fdOwnL">${owned.map(f=>`<div class="fdOwn"><canvas data-fd="${f.id}" width="16" height="16" style="width:40px;height:40px"></canvas><i>${f.name}</i>×${save.foods[f.id]}<br><button type="button" data-fdeat="${f.id}">먹기</button></div>`).join('')}</div>`;
+  const ate=FOODS.filter(f=>save.foodAte[f.id]).length;
+  h+=`<div class="fdDexH"><span>📖 먹거리 도감</span><span>${ate}/${FOODS.length}${save.foodDexDone?' · 🏅 전국 미식 낚시꾼':` · 다 먹으면 🪙${FOOD_DEX_REWARD.toLocaleString('ko-KR')}`}</span></div><div class="fdDexG">${FOODS.map(f=>`<div class="fdDex${save.foodAte[f.id]?'':' no'}${H&&H.id===f.id?' here':''}"><canvas data-fd="${f.id}" width="16" height="16" style="width:100%;max-width:30px;aspect-ratio:1"></canvas><br>${foodRegName(f.reg)}</div>`).join('')}</div>`;
+  el.innerHTML=h;const hint=$('fdHint');if(hint)hint.textContent=H?`📍 ${foodRegName(H.reg)} 특산 먹거리 · 먹으면 입질 ${FOOD_N}번 동안 효과`:'그 지역에 가야 살 수 있어요';
+  for(const cv of el.querySelectorAll('canvas[data-fd]')){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,16,16);x.drawImage(foodImg(cv.dataset.fd),0,0)}}
+{const rb=renderBaitShop;renderBaitShop=function(){rb.apply(this,arguments);try{renderFoodShop()}catch(e){}}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-fdbuy],[data-fdeat]');if(!t||t.disabled)return;
+  if(t.dataset.fdbuy){const F=FOODS.find(x=>x.id===t.dataset.fdbuy),H=foodHere();if(!F||!H||H.id!==F.id||save.coins<F.price)return;save.coins-=F.price;save.foods[F.id]=(save.foods[F.id]||0)+1;sfx.coin&&sfx.coin();toast(`🍱 ${F.name}을(를) 샀어요! 가방에서 「먹기」를 눌러요`,2200)}
+  else{const F=FOODS.find(x=>x.id===t.dataset.fdeat);if(!F||!(save.foods[F.id]>0))return;
+    if(st==='fight'||st==='bite'){toast('지금은 낚시 중이에요! 기다리는 동안 먹어요',1600);return}
+    if(foodOn()&&save.food.id!==F.id){const O=FOODS.find(x=>x.id===save.food.id);if(!confirmFood(O,F))return}
+    save.foods[F.id]--;if(!save.foods[F.id])delete save.foods[F.id];
+    save.food={id:F.id,n:foodIs(F.id)?save.food.n+FOOD_N:FOOD_N};
+    const first=!save.foodAte[F.id];save.foodAte[F.id]=1;buzz&&buzz([20,40,20]);
+    toast(`😋 ${F.name} 냠냠! 다음 입질 ${save.food.n}번 동안 ${F.fx}${first?' · 📖 도감에 등록!':''}`,2600);
+    if(!save.foodDexDone&&FOODS.every(f=>save.foodAte[f.id])){save.foodDexDone=1;save.coins+=FOOD_DEX_REWARD;setTimeout(()=>{try{toast(`🏅 전국 9곳 먹거리를 다 맛봤어요! 「전국 미식 낚시꾼」 · 🪙 ${FOOD_DEX_REWARD.toLocaleString('ko-KR')}코인`,3600)}catch(e){}},2800)}}
+  store();renderFoodShop();renderSide();try{chPush(true)}catch(e){}});
+function confirmFood(O,F){if(!confirmFood.at||Date.now()-confirmFood.at>4000||confirmFood.id!==F.id){confirmFood.at=Date.now();confirmFood.id=F.id;toast(`${O.name} 효과가 사라지고 ${F.name} 효과로 바뀌어요. 한 번 더 누르면 먹어요`,2600);return false}confirmFood.at=0;return true}
 /* ===== 광안 불꽃 밤 — 부산 전용, 매주 토요일 21:00~21:15 (한국 시간). 부산에 비·눈이면 그 주는 쉼 ===== */
 const FW={dow:6,h:21,len:15,skip:{},forceT:0,said:{}};
 const fwKst=()=>new Date(Date.now()+9*3600e3);
@@ -5469,6 +5707,246 @@ function lensSplash(n,big){let el=$('lensDrops');if(!el){el=document.createEleme
     d=(Math.random()*(big?.35:.6)).toFixed(2),t=(1.4+Math.random()*1.6).toFixed(2),dy=Math.round(30+Math.random()*120+sz);
     h+=`<i class="ld${sz>26&&Math.random()<.6?' s':''}" style="left:${x}px;top:${y}px;width:${sz}px;height:${Math.round(sz*(1+Math.random()*.25))}px;--d:${d}s;--t:${t}s;--dy:${dy}px"></i>`}
   const box=document.createElement('div');box.style.cssText='position:absolute;inset:0';box.innerHTML=h;el.appendChild(box);setTimeout(()=>box.remove(),4200)}
+
+
+/* ===== 바늘 · 찌 · 구명조끼 (시즌2, 낚시누리 「기본 장비 및 소품」 참고) ===== */
+function tkHookNow(){return tkLureNow()?null:tkEq('hook')}
+function tkFloatNow(){if(tkLureNow())return null;const R=curRod(),it=tkEq('float');return tkFits('float',it,R)?it:null}
+function hkSmall(f){return f&&!f.boss&&(f.max||0)<1.2}
+function hkFishMul(f){const h=tkHookNow();if(!h||!f||f.kind)return 1;let m=1;if(h.for&&h.for.includes(f.id))m*=h.mul;else if(h.smallPen&&hkSmall(f))m*=h.smallPen;return m}
+function hkHold(){const h=tkHookNow();if(!h||!fish)return 1;if(h.for&&h.for.includes(fish.id))return h.hold||1;if(h.bigHold&&fw>=5)return h.hold;if(h.id==='hk_small'&&fw>=2)return h.hold;return 1}
+function flRough(){const w=+((typeof WX==='object'&&WX&&WX.wind)||0),v=+((typeof WX==='object'&&WX&&WX.wave)||0);return w>=6||v>=1.5}
+function flBite(){const f=tkFloatNow();let m=1;if(f){if(f.id==='fl_stick')m*=flRough()?.85:1.2;else if(f.id==='fl_led')m*=isNight()?1.25:.95;else if(f.id==='fl_toss')m*=.95}const h=tkHookNow();if(h&&h.bite)m*=h.bite;return m}
+{const o=tkBite;tkBite=function(){return o.apply(this,arguments)*flBite()}}
+{const o=tkReach;tkReach=function(){const f=tkFloatNow();return Math.min(1.4,o.apply(this,arguments)*(f&&f.id==='fl_toss'?1.15:1))}}
+{const o=tkWait;tkWait=function(){const f=tkFloatNow();let m=o.apply(this,arguments);if(f&&f.id==='fl_sub'&&tkFlowSpot())m*=.88;m*=vestWait();try{vestWarn()}catch(e){}return m}}
+{const o=gearFishMul;gearFishMul=function(f){let m=o.apply(this,arguments)*hkFishMul(f);const fl=tkFloatNow();if(fl&&fl.id==='fl_beads'&&TK_FLOAT.has(f.id))m*=1.15;return m}}
+/* 구명조끼 */
+const VEST={price:30};
+const VEST_RISK=['rock','boat','sea','ika'];
+function vestOn(){return !!(save.vest&&save.vestOn)}
+function vestRisk(){try{return VEST_RISK.includes(SPOT().id)}catch(e){return false}}
+function vestWait(){return vestOn()&&vestRisk()?.95:1}
+let VEST_WARN_AT=0;
+function vestWarn(){if(vestOn()||!vestRisk())return;const now=Date.now();if(now-VEST_WARN_AT<10*60e3)return;const boat=tkBoatSpot(),rough=flRough();if(!boat&&!rough)return;VEST_WARN_AT=now;
+  setTimeout(()=>{try{toast(boat?'🦺 낚시어선에서는 구명조끼를 꼭 입어야 해요! 상점 › 아이템에서 살 수 있어요':'🌊 오늘 바람·파도가 세요. 갯바위에선 구명조끼를 입으세요!',3200)}catch(e){}},400)}
+{const o=drawAnglerBody;drawAnglerBody=function(c,w,h,hand){const G=o.apply(this,arguments);try{if(G)wearDraw(c,G)}catch(e){}try{if(vestOn()&&G){const k=G.k,x=G.x0+G.dx,y=G.y0+G.dy,u=v=>Math.round(v*k);
+  c.fillStyle='#1a1420';c.fillRect(x+u(9)-1,y+u(16)-1,u(12)+2,u(9)+2);c.fillStyle='#ff7a1a';c.fillRect(x+u(9),y+u(16),u(12),u(9));c.fillStyle='#ffd04a';c.fillRect(x+u(9),y+u(20),u(12),Math.max(1,u(1.2)));c.fillStyle='#c85a10';c.fillRect(x+u(14.5),y+u(16),Math.max(1,u(1)),u(9))}}catch(e){}return G}}
+function vestHtml(){const c=save.coins,own=!!save.vest,on=vestOn();
+  return `<div class="item bitem" data-tag="${on?'입는 중':own?'보유':'🪙'+VEST.price.toLocaleString('ko-KR')}"><div class="bbig">🦺</div><b>구명조끼</b><p>바다낚시 필수 안전 장비예요. 낚시어선에서는 꼭 입어야 하고, 갯바위·방파제에서도 입는 게 좋아요. 갯바위·배낚시에서 입으면 안심하고 집중해서 <b>입질 대기 5% 짧아져요</b>. 낚시할 때 등에 주황 조끼가 보여요.</p>${own?`<button class="buy" type="button" data-vest="toggle">${on?'벗기':'입기'}</button>`:`<button class="buy" type="button" data-vest="buy" ${c>=VEST.price?'':'disabled'}>${c>=VEST.price?`${VEST.price.toLocaleString('ko-KR')}코인으로 사기`:`코인이 부족해요 (${(VEST.price-c).toLocaleString('ko-KR')}코인 더 필요)`}</button>`}</div>`}
+{const o=renderS2Items;renderS2Items=function(){o.apply(this,arguments);const el=$('s2Items');if(el)el.insertAdjacentHTML('afterbegin',vestHtml())}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-vest]');if(!t||t.disabled)return;
+  if(t.dataset.vest==='buy'){if(save.vest||save.coins<VEST.price)return;save.coins-=VEST.price;save.vest=true;save.vestOn=true;sfx.coin&&sfx.coin();toast('🦺 구명조끼를 입었어요! 안전한 낚시 👍',2200)}
+  else{save.vestOn=!save.vestOn;toast(save.vestOn?'🦺 구명조끼를 입었어요':'구명조끼를 벗었어요',1400)}
+  store();try{renderS2Items()}catch(_){}renderSide()});
+/* 바늘·찌 그림 */
+{const o=tkPix;tkPix=function(cv,g,it){if(g!=='hook'&&g!=='float')return o.apply(this,arguments);const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const u=cv.width/24;
+  const R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a*u),Math.round(b*u),Math.ceil(w*u),Math.ceil(h*u))};const O='#1b2230';
+  if(g==='hook'){const sz={hk_small:.7,hk_std:1,hk_gs:1,hk_bd:.9,hk_dl:1.2,hk_big:1.4}[it.id]||1,col={hk_gs:'#c0a040',hk_bd:'#3a3a48',hk_dl:'#8a8a98',hk_big:'#5a5a68'}[it.id]||'#b8bcc8',th=it.id==='hk_dl'||it.id==='hk_big'?2:1;
+    const cx=12,top=Math.round(12-8*sz),bot=Math.round(12+6*sz),w=Math.round(5*sz);
+    R(O,cx-1,top-2,3,3);R('#fff',cx,top-1,1,1);R(O,cx-th,top,th+2,bot-top+1);R(col,cx-th+1,top,th,bot-top);
+    R(O,cx-w,bot,w+th+1,th+2);R(col,cx-w+1,bot+1,w+th-1,th);R(O,cx-w-1,bot-Math.round(4*sz),th+2,Math.round(4*sz)+1);R(col,cx-w,bot-Math.round(4*sz),th,Math.round(4*sz));R(O,cx-w+th,bot-Math.round(3*sz),2,1);return}
+  const id=it.id;
+  if(id==='fl_stick'){R(O,10,2,4,18);R('#f04030',11,3,2,6);R('#ffd23f',11,9,2,4);R('#2a2a2a',11,13,2,6);R(O,11,20,2,3);return}
+  if(id==='fl_beads'){for(const[a,b,r]of[[6,6,2],[9,10,3],[13,14,3],[17,18,2]]){R(O,a-r,b-r,r*2+1,r*2+1);R('#f04030',a-r+1,b-r+1,r*2-1,r*2-1);R('#fff',a-r+1,b-r+1,1,1)}return}
+  if(id==='fl_led'){R('rgba(120,255,140,.35)',6,1,12,10);R(O,10,3,4,17);R('#7af08a',11,4,2,5);R('#f4f6f8',11,9,2,5);R('#2a3a6a',11,14,2,5);R(O,11,20,2,3);return}
+  if(id==='fl_toss'){R(O,4,9,10,11);R('#f08020',5,10,8,5);R('#fff',5,15,8,4);R(O,8,5,2,4);R(O,14,14,7,1);R(O,18,11,5,5);R('#ffd23f',19,12,3,3);return}
+  if(id==='fl_sub'){R('#7ab8e0',2,4,20,2);R(O,8,9,8,11);R('#3a6a8a',9,10,6,9);R('#7ab0d0',10,11,1,6);R(O,11,6,2,3);R(O,11,20,2,3);return}
+  R(O,7,6,10,12);R(O,6,8,12,8);R('#f04030',8,7,8,6);R('#f04030',7,9,10,3);R('#f4f6f8',7,12,10,3);R('#f4f6f8',8,15,8,2);R(O,11,3,2,3);R('#ffd23f',11,1,2,2);R(O,11,18,2,4)}}
+for(const id of['tkHook','tkFloat','shHook','shFloat']){const el=$(id);if(el)el.addEventListener('click',tkClick)}
+{const o=renderTackle;renderTackle=function(){o.apply(this,arguments);const lure=tkLureNow(),R=curRod(),fl=TK.float[0],nf=!tkFits('float',fl,R);
+  const hn=lure?'(루어를 쓰는 중이라 바늘·찌는 안 써요)':'',fn=lure?'(루어를 쓰는 중이라 찌는 안 써요)':nf?`(지금 낚싯대(${R.type})는 찌 없이 낚아요 · 민장대·갯바위대 전용)`:'';
+  for(const[a,b]of[['tkHookNote',hn],['tkHookNote2',hn],['tkFloatNote',fn],['tkFloatNote2',fn]]){const e=$(a);if(e)e.textContent=b}}}
+/* 내 낚시 화면의 찌 모양도 바꿔요 (내 찌만) */
+let FL_SELF=false;
+{const o=drawFloatPx;drawFloatPx=function(c,x,y,s,fly){const f=FL_SELF?tkFloatNow():null;if(!f||f.id==='fl_hole'||fly)return o.apply(this,arguments);const p=Math.max(1,Math.min(2,Math.floor(s*.5))),O='#1b2230';
+  const R=(col,a,b,w,h)=>{c.fillStyle=col;c.fillRect(Math.round(x+a*p),Math.round(y+b*p),Math.ceil(w*p),Math.ceil(h*p))};
+  if(f.id==='fl_stick'){R(O,-1,-9,3,11);R('#f04030',0,-8,1,3);R('#ffd23f',0,-5,1,2);R('#2a2a2a',0,-3,1,4);return}
+  if(f.id==='fl_led'){c.fillStyle='rgba(120,255,140,.35)';c.fillRect(Math.round(x-3*p),Math.round(y-11*p),6*p,6*p);R(O,-1,-9,3,11);R('#7af08a',0,-8,1,3);R('#f4f6f8',0,-5,1,6);return}
+  if(f.id==='fl_beads'){for(let i=0;i<4;i++){R(O,-4+i*3,-2,3,3);R('#f04030',-3+i*3,-1,1,1)}return}
+  if(f.id==='fl_toss'){R(O,-3,-4,6,5);R('#f08020',-2,-3,4,2);R('#fff',-2,-1,4,1);R(O,4,-2,3,3);R('#ffd23f',5,-1,1,1);return}
+  return o.apply(this,arguments)}}
+
+/* ===== 👕 복장 (시즌2) — 방수 낚시복 · 갯바위 신발 · 편광 선글라스 · 헤드랜턴 · 장갑, 디자인 여러 개 ===== */
+const WEAR_CAT=[
+ ['suit','🧥','방수 낚시복','비 오는 날 감기 속도가 떨어지지 않아요 (안 입으면 비 올 때 감기 −10%)'],
+ ['shoes','🥾','갯바위 신발','갯바위에서 미끄러지지 않아 고기와 싸울 때 장력 −10%'],
+ ['polar','🕶️','편광 선글라스','맑은 낮에 물속이 잘 보여 챔질 시간 +10%'],
+ ['lamp','🔦','헤드랜턴','밤에 채비 정리가 빨라 입질 대기 −8%'],
+ ['glove','🧤','장갑','추운 날(5℃ 이하·눈·한겨울)에도 손이 안 굳어요 (안 끼면 감기 −8%)']];
+const WEAR=[
+ {id:'su_white',cat:'suit',name:'화이트 골드 낚시복',price:35000,c:['#eef1f4','#d4a017','#2a3140']},
+ {id:'su_khaki',cat:'suit',name:'카키 낚시복',price:28000,c:['#7a7650','#3a3a2a','#2a2a20']},
+ {id:'su_navy',cat:'suit',name:'네이비 낚시복',price:30000,c:['#24365a','#ffd23f','#162238']},
+ {id:'su_red',cat:'suit',name:'레드 블랙 낚시복',price:32000,c:['#c8302a','#1a1a1a','#1a1a1a']},
+ {id:'su_gray',cat:'suit',name:'그레이 우비형 낚시복',price:25000,c:['#8a929c','#3a8fd6','#4a525c']},
+ {id:'sh_felt',cat:'shoes',name:'펠트 갯바위화',price:10000,c:['#2a2a2a','#9a9aa0'],boot:0},
+ {id:'sh_spike',cat:'shoes',name:'스파이크 갯바위화',price:13000,c:['#2a3a6a','#c9ced8'],boot:0},
+ {id:'sh_boot',cat:'shoes',name:'레드 라인 갯바위 장화',price:15000,c:['#5a5e66','#d8302a'],boot:1},
+ {id:'pl_gray',cat:'polar',name:'그레이 편광 선글라스',price:8000,c:['#2a2a32','#4a5868']},
+ {id:'pl_yellow',cat:'polar',name:'옐로 편광 선글라스',price:12000,c:['#3a3a42','#e8c030']},
+ {id:'pl_clip',cat:'polar',name:'클립형 편광 렌즈',price:5000,c:['#8a6a30','#c89a30'],clip:1},
+ {id:'lp_basic',cat:'lamp',name:'기본 헤드랜턴',price:3000,c:['#2a2a2a','#fff6c0']},
+ {id:'lp_led',cat:'lamp',name:'고휘도 LED 랜턴',price:6000,c:['#e8c030','#e8f4ff']},
+ {id:'lp_red',cat:'lamp',name:'적색광 겸용 랜턴',price:5000,c:['#3a3a3a','#ff6a5a']},
+ {id:'gl_cut',cat:'glove',name:'3손가락 컷 장갑',price:1500,c:['#2a2a2a','#ffd6b2']},
+ {id:'gl_full',cat:'glove',name:'방한 풀장갑',price:3500,c:['#1e2a40','#1e2a40']},
+ {id:'gl_neo',cat:'glove',name:'네오프렌 장갑',price:2500,c:['#3a3a3a','#e8473a']}];
+if(!save.wear||typeof save.wear!=='object')save.wear={own:{},on:{}};if(!save.wear.own)save.wear.own={};if(!save.wear.on)save.wear.on={};
+const wearOn=cat=>{const id=save.wear.on[cat];return id&&save.wear.own[id]?WEAR.find(w=>w.id===id)||null:null};
+function wxRain(){try{return WX&&(WX.id==='rain'||WX.id==='storm')}catch(e){return false}}
+function wxClearDay(){try{return WX&&WX.id==='clear'&&!isNight()}catch(e){return false}}
+function wxCold(){try{if(WX&&WX.id==='snow')return true;if(WX&&typeof WX.temp==='number')return WX.temp<=5;return [12,1,2].includes(kstMon())}catch(e){return false}}
+let WEAR_TIP_AT={};function wearTip(k,msg){const n=Date.now();if(n-(WEAR_TIP_AT[k]||0)<15*60e3)return;WEAR_TIP_AT[k]=n;setTimeout(()=>{try{toast(msg,3000)}catch(e){}},600)}
+{const o=tkUp;tkUp=function(){let m=o.apply(this,arguments);if(wxRain()&&!wearOn('suit')){m*=.9;wearTip('rain','☔ 비가 와요! 방수 낚시복이 없어서 감기가 10% 느려요 · 상점 › 🧥 복장')}if(wxCold()&&!wearOn('glove')){m*=.92;wearTip('cold','🥶 손이 시려요! 장갑을 끼면 감기가 다시 빨라져요 · 상점 › 🧥 복장')}return m}}
+{const o=tkTens;tkTens=function(){let m=o.apply(this,arguments);try{if(SPOT().id==='rock'&&wearOn('shoes'))m*=.9}catch(e){}return m}}
+{const o=tkBite;tkBite=function(){let m=o.apply(this,arguments);if(wxClearDay()&&wearOn('polar'))m*=1.1;return m}}
+{const o=tkWait;tkWait=function(){let m=o.apply(this,arguments);try{if(isNight()&&wearOn('lamp'))m*=.92}catch(e){}return m}}
+/* 그림 */
+function wearIcon(cv,w){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const u=cv.width/24,O='#1b2230';
+  const R=(c,a,b,ww,h)=>{x.fillStyle=c;x.fillRect(Math.round(a*u),Math.round(b*u),Math.ceil(ww*u),Math.ceil(h*u))};const[c1,c2,c3]=w.c;
+  if(w.cat==='suit'){R(O,5,4,14,15);R(O,2,6,4,11);R(O,18,6,4,11);R(c1,6,5,12,13);R(c1,3,7,2,9);R(c1,19,7,2,9);R(c2,11,5,2,13);R(c2,6,11,12,1);R(c3||O,9,3,6,3);R(c1,10,4,4,1);R(O,6,19,5,3);R(O,13,19,5,3);R(c3||'#333',7,19,3,2);R(c3||'#333',14,19,3,2);return}
+  if(w.cat==='shoes'){if(w.boot){R(O,5,3,8,18);R(O,5,16,15,6);R(c1,6,4,6,16);R(c1,6,17,13,4);R(c2,6,9,6,2);R('#2a2a2a',5,21,15,1)}else{R(O,4,7,9,8);R(O,4,13,17,7);R(c1,5,8,7,7);R(c1,5,14,15,4);R('#fff',7,10,4,1);R('#fff',7,12,4,1);R(c2,4,18,17,2);for(let i=0;i<6;i++)R(O,5+i*3,20,1,1)}return}
+  if(w.cat==='polar'){if(w.clip){R(O,3,9,8,6);R(O,13,9,8,6);R(c2,4,10,6,4);R(c2,14,10,6,4);R(O,10,9,4,2);R(c1,11,7,2,2)}else{R(O,2,8,20,2);R(O,3,10,8,6);R(O,13,10,8,6);R(c2,4,11,6,4);R(c2,14,11,6,4);R('#ffffff88',4,11,2,1);R('#ffffff88',14,11,2,1)}return}
+  if(w.cat==='lamp'){R(O,2,10,20,4);R('#4a4a4a',3,11,18,2);R(O,8,6,8,9);R(c1,9,7,6,7);R(O,10,8,4,5);R(c2,11,9,2,3);x.globalAlpha=.4;R(c2,15,6,8,9);x.globalAlpha=1;return}
+  if(w.cat==='glove'){R(O,6,8,13,14);R(O,5,3,3,7);R(O,8,2,3,7);R(O,11,2,3,7);R(O,14,3,3,7);R(O,17,9,4,6);R(c1,7,9,11,12);R(w.id==='gl_cut'?c2:c1,6,4,1,5);R(w.id==='gl_cut'?c2:c1,9,3,1,6);R(w.id==='gl_cut'?c2:c1,12,3,1,6);R(c1,15,4,1,6);R(c1,18,10,2,4);if(w.id==='gl_neo')R(c2,7,18,11,2);return}}
+function wearDraw(c,G){const k=G.k,x=G.x0+G.dx,y=G.y0+G.dy,u=v=>Math.round(v*k),F=(col,a,b,w,h)=>{c.fillStyle=col;c.fillRect(x+u(a),y+u(b),Math.max(1,u(w)),Math.max(1,u(h)))};
+  const su=wearOn('suit');if(su){F('#1a1420',8.5,15.5,13,10.5);F(su.c[0],9,16,12,9.5);F(su.c[1],14.5,16,1,9.5);F(su.c[1],9,23.5,12,.8);F('#1a1420',10,26,10,6.5);F(su.c[2]||su.c[0],10.5,26,9,6)}
+  const sh=wearOn('shoes');if(sh){if(sh.boot){F('#1a1420',10,30.5,4.5,5.5);F('#1a1420',15.5,30.5,4.5,5.5);F(sh.c[0],10.5,31,3.5,4.5);F(sh.c[0],16,31,3.5,4.5);F(sh.c[1],10.5,32,3.5,.8);F(sh.c[1],16,32,3.5,.8)}else{F('#1a1420',10,33.5,4.5,2.5);F('#1a1420',15.5,33.5,4.5,2.5);F(sh.c[0],10.5,34,3.5,1.6);F(sh.c[0],16,34,3.5,1.6)}}
+  const lp=wearOn('lamp');if(lp){F('#1a1420',9,6.5,12,1.6);F('#4a4a4a',9.5,6.8,11,1);F('#1a1420',13.5,5.5,3,2.5);F(lp.c[0],14,6,2,1.5);try{if(isNight()){c.fillStyle=lp.id==='lp_red'?'rgba(255,110,90,.28)':'rgba(255,246,200,.28)';c.beginPath();c.moveTo(x+u(15),y+u(6));c.lineTo(x+u(4),y-u(26));c.lineTo(x+u(26),y-u(26));c.closePath();c.fill()}}catch(e){}}}
+function renderWear(){const el=$('wearShop');if(!el)return;const c=save.coins,fmt=n=>n.toLocaleString('ko-KR');let h='';
+  const now=[];if(wxRain())now.push(wearOn('suit')?'☔ 비 · 낚시복 입음 ✔':'☔ 비가 와요 · 방수 낚시복이 있으면 좋아요');if(wxCold())now.push(wearOn('glove')?'🥶 추움 · 장갑 낌 ✔':'🥶 추운 날이에요 · 장갑을 끼세요');if(wxClearDay())now.push(wearOn('polar')?'☀️ 맑음 · 편광 선글라스 ✔':'☀️ 맑은 낮 · 편광 선글라스가 좋아요');try{if(isNight())now.push(wearOn('lamp')?'🌙 밤 · 헤드랜턴 ✔':'🌙 밤이에요 · 헤드랜턴이 좋아요');if(SPOT().id==='rock')now.push(wearOn('shoes')?'🪨 갯바위 · 갯바위 신발 ✔':'🪨 갯바위 · 갯바위 신발이 좋아요')}catch(e){}
+  if(now.length)h+=`<p class="wrFx">📍 지금 상황: ${now.join(' · ')}</p>`;
+  for(const[cat,ico,nm,fx]of WEAR_CAT){const cur=wearOn(cat);h+=`<div class="wrH"><span>${ico} ${nm}</span><small>${fx}</small></div><div class="wrG">`+WEAR.filter(w=>w.cat===cat).map(w=>{const own=!!save.wear.own[w.id],on=cur&&cur.id===w.id;
+      return `<div class="wrC${on?' on':''}">${on?'<i>입는 중</i>':own?'<i style="background:#7a8494">보유</i>':''}<canvas data-wr="${w.id}" width="24" height="24"></canvas><b>${w.name}</b>${own?`<button type="button" data-wear="on:${w.id}">${on?'벗기':'입기'}</button>`:`<button type="button" class="buy" data-wear="buy:${w.id}" ${c>=w.price?'':'disabled'}>🪙 ${fmt(w.price)}</button>`}</div>`}).join('')+'</div>'}
+  el.innerHTML=h;for(const cv of el.querySelectorAll('canvas[data-wr]'))wearIcon(cv,WEAR.find(w=>w.id===cv.dataset.wr))}
+{const rb=renderBaitShop;renderBaitShop=function(){rb.apply(this,arguments);try{renderWear()}catch(e){}}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-wear]');if(!t||t.disabled)return;const[a,id]=t.dataset.wear.split(':'),w=WEAR.find(x=>x.id===id);if(!w)return;
+  if(a==='buy'){if(save.wear.own[id]||save.coins<w.price)return;save.coins-=w.price;save.wear.own[id]=1;save.wear.on[w.cat]=id;sfx.coin&&sfx.coin();toast(`${WEAR_CAT.find(x=>x[0]===w.cat)[1]} ${w.name}을(를) 샀어요! 바로 입었어요`,2200)}
+  else{save.wear.on[w.cat]=save.wear.on[w.cat]===id?'':id;toast(save.wear.on[w.cat]?`${w.name} 입었어요`:`${w.name} 벗었어요`,1400)}
+  store();try{renderWear()}catch(_){}renderSide();try{chPush(true)}catch(_){}});
+
+/* ===== 갯바위 찌낚시대 호수 기준 (낚시누리 「호수별 대상어 비교」 표 참고) ===== */
+const ROCK_SPEC={mid:{ho:1,load:[1,3],ld:[1,3],tg:['gs'],tg2:['msy','bl'],fxd:'갯바위 감성돔 1.3배 · 망상어·볼락 1.15배 · 1호대(봉돌 1~3호 · 목줄 1~3호)'},
+  r_shrad:{ho:1.2,load:[1,4],ld:[1.2,3],tg:['gs','bd'],fxd:'갯바위 감성돔·벵에돔 1.6배 · 1.2호대(봉돌 1~4호 · 목줄 1.2~3호)'},
+  galaxy:{ho:1.5,load:[1,5],ld:[1.5,4],tg:['bd','gbd'],tg2:['gs'],fxd:'갯바위 벵에돔·긴꼬리벵에돔 2.0배 · 감성돔 1.5배 · 바늘 빠짐 유예 1.5초→3초 · 1.5호대(봉돌 1~5호 · 목줄 1.5~4호)'}};
+for(const id in ROCK_SPEC){const R=RODS.find(r=>r.id===id),S=ROCK_SPEC[id];if(R){R.tg=S.tg;if(S.tg2)R.tg2=S.tg2;R.fxd=S.fxd}}
+const LINE_HO={ln_ny2:2,ln_cb15:1.5,ln_cb3:3,ln_pe15:2,ln_pe4:8},SINK_HO={sk_1:1,sk_jo:.3,sk_3:3,sk_10:10,sk_30:30};
+function rockSpec(){const R=curRod();return R.fx==='rock'?ROCK_SPEC[R.id]||null:null}
+function rockLine(){const S=rockSpec(),l=tkEq('line');if(!S||!l)return null;const h=LINE_HO[l.id];if(h==null)return null;return h<S.ld[0]?'thin':h>S.ld[1]?'thick':'ok'}
+function rockLoad(){const S=rockSpec(),k=tkSink();if(!S||!k)return null;const h=SINK_HO[k.id];if(h==null)return null;return h>S.load[1]?'over':'ok'}
+{const o=tkTens;tkTens=function(){let m=o.apply(this,arguments);const L=rockLine(),W=rockLoad();if(L==='ok')m*=.95;else if(L==='thick')m*=1.12;else if(L==='thin')m*=1.08;if(W==='over')m*=1.1;return m}}
+{const o=tkReach;tkReach=function(){let m=o.apply(this,arguments);if(rockLoad()==='over')m*=.85;return m}}
+{const o=renderTackle;renderTackle=function(){o.apply(this,arguments);const S=rockSpec();let ln='',sk='';
+  if(S){const l=tkEq('line'),L=rockLine(),k=tkSink(),W=rockLoad();
+    ln=`(${S.ho}호대 적정 목줄 ${S.ld[0]}~${S.ld[1]}호 · 지금 ${LINE_HO[l.id]}호 ${L==='ok'?'✅ 궁합 좋아요 (장력 −5%)':L==='thick'?'⚠ 너무 굵어 대가 못 버텨요 (장력 +12%)':'⚠ 너무 가늘어요 (장력 +8%)'})`;
+    if(k)sk=`(${S.ho}호대 추부하량 ${S.load[0]}~${S.load[1]}호 · 지금 ${k.sh} ${W==='over'?'⚠ 너무 무거워요 (비거리 −15% · 장력 +10%)':'✅ 알맞아요'})`}
+  for(const e of document.querySelectorAll('.tkLn'))e.textContent=ln;
+  if(sk){for(const id of['tkSinkNote','tkSinkNote2']){const e=$(id);if(e)e.textContent=sk}}}}
+
+/* ===== 파이팅 중 수면 위로 헤엄치기 · 바늘털이 점프 (시즌2) ===== */
+let SURF=null,SURF_NEXT=0,SURF_ST='';
+const SURF_JUMP=new Set(['ny','by','bs','jbe','cs','b_cs','ss','hsc','msg','sn','hk','bas','kkr','scs','sng','yeo','ksa','gmc']);
+const SURF_NONE=new Set(['mun','jkm','hch','hrg','ojg','gbo','mno','dwo','agu','crg','bj','gjo','bje','gch','gw','b_ur','cgj','ygj','dd','mgi','b_mgi','dja','mrm','md','ndb','dg','mt','grd','sgc2','smelt']);
+function surfKind(f){if(!f||f.kind)return 0;const id=f.id;if(SURF_NONE.has(id))return 0;return SURF_JUMP.has(id)?2:1}
+function surfTick(b){if(SURF_ST!=='fight'){SURF_ST='fight';SURF=null;SURF_NEXT=T+rnd(1.6,3.2)}
+  if(SURF&&T>SURF.t0+SURF.dur){try{ripple(b[0],b[2],1.4);splash(b[0],0,b[2],SURF.jump?14:5)}catch(e){}if(SURF.jump){try{sfx.splash&&sfx.splash()}catch(e){}}SURF=null}
+  if(!SURF&&T>=SURF_NEXT){const k=typeof gauge==='number'?gauge/100:0,jump=surfKind(fish)===2&&Math.random()<.45;
+    SURF={t0:T,dur:jump?rnd(.75,.95):rnd(1,1.6),dir:(typeof FM==='object'&&FM.face<0)?-1:1,jump};
+    SURF_NEXT=T+SURF.dur+rnd(2.8,6)*(run>0?.7:1)*(k>.6?.7:1);
+    try{ripple(b[0],b[2],1.2);splash(b[0],0,b[2],jump?12:4)}catch(e){}try{(jump?sfx.splash:sfx.plop)&&(jump?sfx.splash():sfx.plop())}catch(e){}if(jump){try{buzz&&buzz([30,40,60])}catch(e){}}}}
+{const _st=()=>{if(st!=='fight'&&SURF_ST==='fight'){SURF_ST='';SURF=null}};setInterval(_st,300)}
+
+/* ===== 오징어류 먹물이 화면에 튀는 연출 (시즌2) ===== */
+const INK_FISH=new Set(['ojg','gbo','mno','dwo','hch','hrg']);
+function inkSplat(n){let L=document.getElementById('inkFx');if(!L){L=document.createElement('div');L.id='inkFx';document.body.appendChild(L)}
+  const W=innerWidth,H=innerHeight;n=n||(3+Math.floor(Math.random()*3));
+  for(let k=0;k<n;k++){const sz=Math.round(rnd(.16,.34)*Math.min(W,H)),e=document.createElement('div');e.className='ik';
+    e.style.cssText=`left:${Math.round(rnd(-.05,.8)*W)}px;top:${Math.round(rnd(.05,.6)*H)}px;width:${sz}px;height:${sz}px;--d:${(k*.07).toFixed(2)}s;--t:${rnd(1.6,2.4).toFixed(2)}s;--dy:${Math.round(rnd(.12,.25)*H)}px;--r:0deg`;
+    let h='';for(let j=0;j<7;j++){const r=j===0?.62:rnd(.18,.36),a=rnd(0,6.28),d=j===0?0:rnd(.22,.42);h+=`<i style="width:${(r*100).toFixed(0)}%;height:${(r*100).toFixed(0)}%;left:${(50+Math.cos(a)*d*100-r*50).toFixed(0)}%;top:${(50+Math.sin(a)*d*100-r*50).toFixed(0)}%"></i>`}
+    for(let j=0;j<5;j++){const r=rnd(.04,.09),a=rnd(0,6.28),d=rnd(.55,.85);h+=`<i style="width:${(r*100).toFixed(0)}%;height:${(r*100).toFixed(0)}%;left:${(50+Math.cos(a)*d*100).toFixed(0)}%;top:${(50+Math.sin(a)*d*100).toFixed(0)}%"></i>`}
+    if(Math.random()<.7)h+='<b></b>';if(Math.random()<.4)h+='<b style="left:30%;top:55%;width:5%"></b>';e.innerHTML=h;L.appendChild(e);setTimeout(()=>e.remove(),4200)}
+  try{sfx.plop&&sfx.plop()}catch(e){}try{buzz&&buzz([15,25,15])}catch(e){}}
+let INK={st:'',next:0,n:0};
+setInterval(()=>{try{const now=performance.now()/1000,isInk=fish&&INK_FISH.has(fish.id);
+  if(st==='fight'&&isInk){if(INK.st!=='fight'){INK.st='fight';INK.n=0;INK.next=now+rnd(2.5,5)}
+    if(now>=INK.next&&INK.n<2){INK.next=now+rnd(6,11);if(Math.random()<.6){INK.n++;inkSplat()}}}
+  else if(INK.st==='fight'){INK.st=st;if(st==='result'&&isInk&&typeof mood!=='undefined'&&mood==='happy'&&Math.random()<.35)setTimeout(()=>inkSplat(2+Math.floor(Math.random()*2)),350)}
+  else INK.st=st}catch(e){}},250);
+
+/* ===== 지역 이동 교통수단 고르기 (시즌2) — 실제 노선 기준 · 요금은 실제 요금의 1/50 ===== */
+const KTX_ST={gangneung:'강릉역',pohang:'포항역',busan:'부산역',yeosu:'여수엑스포역',mokpo:'목포역',andong:'안동역',chungju:'충주역',jangseong:'장성역'};
+const KTX_LINE={busan:'gb',pohang:'dh',gangneung:'gr',yeosu:'jr',mokpo:'hn',jangseong:'hn',andong:'jh',chungju:'jb'};
+const FERRY={incheon:['인천항',70000,13.5],mokpo:['목포항',36000,4.5],yeosu:['여수항',40000,5],busan:['부산항',50000,12]};
+const BUS_T={incheon:'인천종합터미널',taean:'태안터미널',gangneung:'강릉고속터미널',pohang:'포항터미널',busan:'부산종합터미널',tongyeong:'통영종합터미널',yeosu:'여수종합터미널',mokpo:'목포종합터미널',yedang:'예산터미널',paro:'화천터미널',chungju:'충주터미널',andong:'안동터미널',jangseong:'장성터미널',gurye:'구례터미널'};
+const TR_WON=50; /* 1코인 ≈ 50원 (이동 요금) */
+let TR_PICK=null,TR_PREV=null;
+function hm(h){const m=Math.max(10,Math.round(h*60/10)*10);return m>=60?`${Math.floor(m/60)}시간${m%60?' '+m%60+'분':''}`:`${m}분`}
+function trOptions(a,b){const km=Math.round(regKm(a,b)*1.25),o=[];
+  if(a==='jeju'||b==='jeju'){const other=a==='jeju'?b:a;
+    o.push({m:'plane',ico:'✈️',nm:'비행기',sub:`공항 → 제주국제공항 · 비행 약 1시간`,h:2,won:75000});
+    if(FERRY[other]){const F=FERRY[other];o.push({m:'ferry',ico:'🛳️',nm:'여객선',sub:`${a==='jeju'?'제주항 → '+F[0]:F[0]+' → 제주항'} · 갑판에서 바다 구경`,h:F[2],won:F[1]})}
+    return o}
+  if(KTX_ST[a]&&KTX_ST[b]){const dir=KTX_LINE[a]===KTX_LINE[b];o.push({m:'train',ico:'🚄',nm:'KTX 고속열차',sub:`${KTX_ST[a]} → ${KTX_ST[b]}${dir?' · 직통':' · 환승 1번'}`,h:km/150+.3+(dir?0:1),won:Math.round(km*(dir?145:170)/100)*100})}
+  o.push({m:'bus',ico:'🚌',nm:'고속버스',sub:`${BUS_T[a]||regNm(a)} → ${BUS_T[b]||regNm(b)}`,h:km/95+.3,won:Math.round(km*90/100)*100});
+  o.push({m:'car',ico:'🚗',nm:'자가용',sub:`기름값 + 통행료 · 원하는 때 출발`,h:km/90,won:Math.round(km*180/100)*100});
+  return o}
+const trFare=o=>Math.max(10,Math.round(o.won/TR_WON/10)*10);
+function trPickShow(from,to,go){let M=$('trPick');if(!M){M=document.createElement('div');M.id='trPick';M.hidden=true;document.body.appendChild(M)}
+  const opts=trOptions(from,to),c=save.coins,cheap=Math.min(...opts.map(trFare)),broke=c<cheap;
+  M.innerHTML=`<div class="tpIn"><h3>🧭 ${regNm(from)} → ${regNm(to)}</h3><p class="tpSub">어떻게 갈까요? · 보유 🪙 ${c.toLocaleString('ko-KR')}</p>${opts.map((o,i)=>{const f=trFare(o),free=broke&&o.m==='bus';return `<button type="button" class="tpC" data-tp="${i}" ${c>=f||free?'':'disabled'}><span class="ti">${o.ico}</span><span class="tt"><b>${o.nm}</b><small>${o.sub}</small><small>⏱ 약 ${hm(o.h)}</small></span><span class="tf">${free?'무료':'🪙 '+f.toLocaleString('ko-KR')}<small>${free?'출조 지원 버스':'약 '+o.won.toLocaleString('ko-KR')+'원'}</small></span></button>`}).join('')}${opts.length===1?'<p class="tpNo">이 구간은 비행기로만 갈 수 있어요</p>':''}<button type="button" class="tpX" data-tp="x">안 갈래요</button></div>`;
+  M.hidden=false;
+  M.onclick=e=>{const t=e.target.closest('[data-tp]');if(!t||t.disabled)return;M.hidden=true;
+    if(t.dataset.tp==='x'){go(null);return}
+    const o=opts[+t.dataset.tp],f=broke&&o.m==='bus'?0:trFare(o);save.coins=Math.max(0,save.coins-f);store();try{renderSide()}catch(_){}go(o,f)}}
+{const o=goPoint;goPoint=function(id){TR_PREV={p:save.point,s:save.spot,r:save.region};return o.apply(this,arguments)}}
+{const o=regTravelMode;regTravelMode=function(a,b){if(TR_PICK)return TR_PICK.m;return o.apply(this,arguments)}}
+{const o=playRegionTravel;playRegionTravel=function(from,to,done){if(TR_PICK||from===to)return o.apply(this,arguments);const prev=TR_PREV;
+  trPickShow(from,to,(opt,fare)=>{if(!opt){try{if(prev&&prev.p){goPoint(prev.p)}}catch(e){}try{renderSpotList()}catch(e){}$('spotScreen').hidden=false;return}
+    TR_PICK=opt;try{o.call(this,from,to,done);trReg.opt=opt;const lbl={plane:'✈️ 비행기',ferry:'🛳️ 여객선',train:'🚄 KTX',bus:'🚌 고속버스',car:'🚗 자가용'}[opt.m];$('trTxt').textContent=`${opt.ico} ${regNm(to)}행 ${lbl.replace(/^\S+ /,'')} · 약 ${hm(opt.h)}`;if(opt.m==='ferry')trDur=5}finally{TR_PICK=null}
+    if(fare)setTimeout(()=>{try{toast(`${opt.ico} ${opt.nm} 요금 🪙 ${fare.toLocaleString('ko-KR')}`,1600)}catch(e){}},300)})}}
+{const o=regTravelTick;regTravelTick=function(dt){const R=trReg,m=R.mode;if(m==='bus'||m==='ferry'){R.mode=m==='bus'?'car':'car';try{return o.apply(this,arguments)}finally{R.mode=m}}return o.apply(this,arguments)}}
+{const o=drawRegionTravel;drawRegionTravel=function(c,w,h,t,mode){const m=trReg.mode,arr=trDur-1.5;
+  if(m==='bus'){trReg.mode='car';try{o.call(this,c,w,h,t,'car')}finally{trReg.mode=m}if(t<arr)drawBusOverlay(c,w,h,t);return}
+  if(m==='ferry'){if(t<arr){drawFerry(c,w,h,t);return}trReg.mode='train';try{return o.call(this,c,w,h,t,'train')}finally{trReg.mode=m}}
+  return o.apply(this,arguments)}}
+function drawBusOverlay(c,w,h,t){const u=w/180,K=v=>Math.max(1,Math.round(v*u)),R=(col,x,y,ww,hh)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.ceil(ww),Math.ceil(hh))};
+  R('#14161b',0,0,w,K(16));R('#0a0a0e',w*.22,K(3),w*.56,K(10));c.save();c.fillStyle='#ffb02e';c.font=`${K(7)}px Jua,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(`고속버스 ${regNm(trReg.to)}행`,w/2,K(8.5));c.restore();
+  const fy=h*.66;R('#2b2f38',0,fy,w,h-fy);R('#3a3f4a',w*.4,fy,w*.2,h-fy);for(let y=fy+K(6);y<h;y+=K(10))R('#454b58',w*.4,y,w*.2,K(1));
+  R('#1b1f2b',w*.02,fy-K(30),w*.3,K(30));R('#4a4f5a',w*.04,fy-K(28),w*.26,K(26));
+  const sy=h*.74;for(const sx of[w*.01,w*.61]){R('#1b2a52',sx,sy-K(2),w*.38,h-sy+K(2));R('#2a4a8a',sx+K(2),sy,w*.38-K(4),h-sy);R('#3a5fa8',sx+K(5),sy+K(4),w*.38-K(10),K(12));R('#e8eef6',sx+w*.1,sy+K(6),w*.18,K(5));R('#24407a',sx+K(2),sy+K(22),w*.38-K(4),K(2))}}
+function drawFerry(c,w,h,t){const u=w/180,K=v=>Math.max(1,Math.round(v*u)),R=(col,x,y,ww,hh)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.ceil(ww),Math.ceil(hh))},night=TD.night>.5;
+  const hz=Math.round(h*.45),sk=night?['#0b1030','#111a42','#18245a','#203170']:['#7ec3ee','#95cff1','#acdaf4','#c4e5f7'];for(let i=0;i<4;i++)R(sk[i],0,i*hz/4,w,hz/4+1);
+  if(!night){c.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<4;i++){const x=((i*83+t*6*u)%(w+60))-30,y=h*(.08+i*.06);c.fillRect(x,y,K(26),K(5));c.fillRect(x+K(5),y-K(3),K(14),K(4))}}
+  const isl=((t*10*u)%(w*1.6));c.fillStyle=night?'#1c2a3a':'#6f8f86';c.beginPath();c.moveTo(w-isl,hz);c.quadraticCurveTo(w-isl+K(30),hz-K(22),w-isl+K(70),hz);c.fill();c.beginPath();c.moveTo(w*.6-isl*.4,hz);c.quadraticCurveTo(w*.6-isl*.4+K(18),hz-K(12),w*.6-isl*.4+K(40),hz);c.fill();
+  const sea=night?['#13244a','#10203f','#0d1b36']:['#2f86c8','#2876b5','#22659e'];for(let i=0;i<3;i++)R(sea[i],0,hz+i*(h-hz)/3,w,(h-hz)/3+1);
+  c.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<40;i++){const y=hz+K(3)+((i*29)%Math.round(h*.4)),x=((i*71-t*(25+y*.08)*u)%w+w)%w;c.fillRect(x,y,K(4+(i%3)*2),1)}
+  if(Math.floor(t*1.3)%3===1){const gx=w*.3+Math.sin(t*2)*w*.2,gy=h*.18;c.strokeStyle=night?'#cfd6e0':'#ffffff';c.lineWidth=K(1);c.beginPath();c.moveTo(gx-K(6),gy);c.lineTo(gx,gy-K(3)*Math.abs(Math.sin(t*9)));c.lineTo(gx+K(6),gy);c.stroke()}
+  const dy=h*.72;R('#c9ced6',0,dy,w,h-dy);R('#a9b0ba',0,dy,w,K(3));for(let x=0;x<w;x+=K(14))R('#b8bec8',x,dy+K(5),1,h-dy);
+  R('#f4f6f8',0,dy-K(30),w,K(3));R('#f4f6f8',0,dy-K(16),w,K(2));for(let x=K(4);x<w;x+=K(22))R('#f4f6f8',x,dy-K(30),K(2),K(30));
+  R('#e85a3a',w*.06,dy-K(14),K(10),K(14));c.fillStyle='#fff';c.fillRect(w*.06+K(2),dy-K(10),K(6),K(2));
+  const fx=w*.5,fy=dy-K(2);try{const lk=LOOKS.some(l=>l.id===save.look)?save.look:'basic',im=angSpr(lk);const sz=K(34);c.imageSmoothingEnabled=false;c.drawImage(im,fx-sz/2,fy-sz*1.2+Math.sin(t*2.4)*K(1),sz,sz*1.2)}catch(e){}
+  c.save();c.fillStyle=night?'#fff':'#1b2230';c.font=`${K(8)}px Jua,sans-serif`;c.textAlign='left';c.textBaseline='top';const left=Math.max(1,Math.round((trReg.opt?trReg.opt.h:4)*(1-t/(trDur-1.5))*60));c.fillText(`🛳️ ${regNm(trReg.to)}까지 ${left>=60?Math.floor(left/60)+'시간 '+(left%60)+'분':left+'분'}`,K(6),K(6));c.restore()}
+/* ===== 시즌2 경제 v2 — 코인 ×50 (낚싯대는 ROD_KRW 실제가) ===== */
+(function(){const x=o=>{if(o&&typeof o.price==='number')o.price*=CM};
+  try{for(const g in TK)TK[g].forEach(x)}catch(e){}
+  [GLASSES,HATS,PETS,BAITS,SPOTS,FOODS].forEach(a=>{try{a.forEach(x)}catch(e){}});
+  try{LOOKS.forEach(l=>{if(typeof l.price==='number'){l.price*=CM;if(/코인으로 구매/.test(l.cond||''))l.cond=`${l.price.toLocaleString('ko-KR')}코인으로 구매`}})}catch(e){}
+  [PET,CHUM,XRAY,CHAIR,RAMEN,VEST].forEach(o=>{try{x(o)}catch(e){}});
+  try{CAT_LV.forEach(l=>{if(l&&l.cost)l.cost*=CM})}catch(e){}
+  try{for(const k in UPG.cost)UPG.cost[k]*=CM}catch(e){}
+  try{MK.upCost=MK.upCost.map(v=>v*CM)}catch(e){}
+  try{AD_COIN.reward*=CM}catch(e){}
+  try{ATT.forEach(r=>{if(r&&r.c)r.c*=10})}catch(e){} /* 출석은 ×10만 (7일째 20,000) */
+  try{EVENTS.forEach(e=>e.goal&&e.goal.steps.forEach(([n,g])=>{if(g&&g.coins)g.coins*=CM}))}catch(e){}
+  try{MAIL_SEED.forEach(m=>{if(m.gift&&m.gift.coins)m.gift.coins*=CM})}catch(e){}
+  try{for(const k in COUPONS){const g=COUPONS[k].gift;if(g&&g.coins)g.coins*=CM}}catch(e){}
+  if(!save.econV2){save.econV2=1;save.coins=Math.round((save.coins||0)*CM);
+    try{(save.hold||[]).forEach(it=>{it.base*=CM;it.coin*=CM})}catch(e){}
+    try{(save.quest&&save.quest.list||[]).forEach(q=>{if(!q.claimed&&!q.cm){q.reward*=CM;q.cm=1}})}catch(e){}
+    try{(save.wq&&save.wq.list||[]).forEach(q=>{if(!q.claimed&&!q.cm){q.reward*=CM;q.cm=1}})}catch(e){}
+    store()}
+  try{renderSide()}catch(e){}})();
 }
 </script>
 </body>
