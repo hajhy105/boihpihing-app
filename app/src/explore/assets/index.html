@@ -1207,6 +1207,25 @@ h3.tkH:has(+#shHook),h3.tkH:has(+#tkHook){--cc:#c0504d}h3.tkH:has(+#shFloat),h3.
 #setModal .modal-btns{display:flex;gap:8px;margin-top:8px!important}
 #setModal .modal-btns>button{flex:1;min-height:40px!important;margin:0!important}
 #setModal .setHow{font-size:14px!important}
+
+/* 퀘스트 창 한 화면 (12/14) */
+#wList,#attBox,#diaryBox{max-height:none!important;overflow:visible!important}
+#questModal .modal-card{padding:12px 14px 10px!important}
+#questModal h3{margin:4px 0 4px!important;font-size:21px!important}
+#questModal .qrow{padding:7px 0!important}
+#questModal .qrow .tg{min-height:34px!important;height:34px;padding:0 12px!important;font-size:14px!important}
+#wList .mhelp{margin:0 0 4px!important;font-size:12px!important}
+#attBox .atBan{display:none!important}
+#attBox .atProg{margin:2px 0 6px!important}
+#attBox .atDay{min-height:72px!important;padding:16px 2px 3px!important}
+#attBox .atIc{transform:scale(.85)}
+#attBox .atDay.last{min-height:62px!important;padding:17px 8px 4px!important}
+#attBox .atDay.last .atIc{height:40px!important}
+#attBox .atChest{width:40px!important;height:40px!important}
+#attBox .atBtn{margin-top:8px!important;padding:7px!important;font-size:18px!important}
+#attBox .atHelp{margin-top:4px!important;font-size:11px!important}
+#questModal .modal-btns{margin-top:6px!important}
+#questModal .modal-btns .okbtn{min-height:38px!important}
 </style>
 </head>
 <body class="fs">
@@ -5232,20 +5251,20 @@ function wqClaim(i){const q=save.wq.list[i];if(!q||q.claimed||q.have<q.need)retu
 function renderWeekly(){const el=$('wList');if(!el)return;ensureWeekly();
   const d=new Date(Date.now()+9*3600e3),left=7-((d.getUTCDay()+6)%7);
   el.innerHTML=`<p class="mhelp">📅 매주 월요일에 바뀌어요 (${left}일 남음). 보상: 코인 + 🟤떡밥 2개</p>`+save.wq.list.map((q,i)=>{const p=Math.min(1,q.have/q.need),ok=q.have>=q.need;
-    return`<div class="qrow${q.claimed?' got':''}"><div class="qtxt"><b>${wqText(q)}</b><div class="qbar"><i style="width:${p*100}%"></i></div><small>${Math.min(q.have,q.need)}/${q.need} · 보상 ${q.reward}코인 + 떡밥 2</small></div>
+    return`<div class="qrow${q.claimed?' got':''}"><div class="qtxt"><b>${wqText(q)}</b><div class="qbar"><i style="width:${p*100}%"></i></div><small>${Math.min(q.have,q.need)}/${q.need} · 보상 ${(+q.reward).toLocaleString('ko-KR')}코인 + 떡밥 2</small></div>
     <button type="button" class="tg${ok&&!q.claimed?' on':''}" data-wclaim="${i}" ${ok&&!q.claimed?'':'disabled'}>${q.claimed?'받음':ok?'받기':'진행 중'}</button></div>`}).join('')}
 function renderDiary(){const el=$('diaryBox');if(!el)return;
   el.innerHTML=`<p class="mhelp">📜 등대지기의 일기 ${save.diary}/${DIARY.length}장 · 출석 7일째, 보물 낚기, 등대 불 켜기로 모아요.</p>`+DIARY.map((d,i)=>i<save.diary?`<div class="drow"><b>${d[0]}</b><p>${d[1]}</p></div>`:`<div class="drow lock"><b>??? (아직 못 찾은 페이지)</b></div>`).join('')}
 let QTAB='today';
 function renderQuestTabs(){renderWeekly();renderAtt();renderDiary();for(const b of document.querySelectorAll('#qTabs button'))b.classList.toggle('on',b.dataset.qt===QTAB);
   $('qList').hidden=QTAB!=='today';$('wList').hidden=QTAB!=='week';$('attBox').hidden=QTAB!=='att';$('diaryBox').hidden=QTAB!=='diary';{const db=document.querySelector('#qTabs button[data-qt="diary"]');if(db)db.hidden=!WORLD}
-  $('qTitle').textContent={today:'오늘의 퀘스트',week:'이번 주 퀘스트',att:'출석 보상',diary:'등대지기의 일기'}[QTAB];
+  $('qTitle').textContent={today:'오늘의 퀘스트',week:'이번 주 퀘스트',att:`📅 7일 출석 보상 · ${save.att.day===kstDay()?save.att.n:Math.max(0,attNext()-1)}/7일`,diary:'등대지기의 일기'}[QTAB];
   const h=$('questModal').querySelector('.mhelp:not(#wList .mhelp):not(#attBox .mhelp):not(#diaryBox .mhelp)');if(h)h.hidden=QTAB!=='today';
   const dot=(k,v)=>{const b=document.querySelector(`#qTabs button[data-qt="${k}"]`);if(b)b.classList.toggle('dot',v)};
   dot('today',save.quest.list.some(q=>q.have>=q.need&&!q.claimed));dot('week',save.wq.list.some(q=>q.have>=q.need&&!q.claimed));dot('att',attNext()>0)}
 function renderQBadge(){const c=(save.quest&&save.quest.list.some(q=>q.have>=q.need&&!q.claimed))||save.wq.list.some(q=>q.have>=q.need&&!q.claimed)||attNext()>0;const mq=$('mQuest');if(mq)mq.classList.toggle('claim',c)}
 $('qTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;QTAB=b.dataset.qt;renderQuestTabs();sfx.click&&sfx.click()});
-$('questModal').addEventListener('click',e=>{const w=e.target.closest('[data-wclaim]');if(w&&!w.disabled){wqClaim(+w.dataset.wclaim);return}if(e.target.id==='attBtn')attClaim()});
+$('questModal').addEventListener('click',e=>{const w=e.target.closest('[data-wclaim]');if(w&&!w.disabled){wqClaim(+w.dataset.wclaim);return}{const ab=e.target.closest&&e.target.closest('#attBtn');if(ab&&!ab.disabled)attClaim()}});
 $('npcSay').addEventListener('click',sayNext);
 {const qe=questEvent;questEvent=function(kind,f,w){try{weeklyEvent(kind,f,w)}catch(e){}const r=qe.apply(this,arguments);try{renderQBadge()}catch(e){}return r}}
 {const rq=renderQuest;renderQuest=function(){rq.apply(this,arguments);try{renderQBadge();renderQuestTabs()}catch(e){}}}
