@@ -5558,8 +5558,9 @@ const isFreshRod=id=>/^f_/.test(id||'');
 let rodSubSel=null,rodSubBusy=0;
 function rodSubApply(){const g=$('shop');if(!g||!g.parentElement)return;
   const sel=rodSubSel||(SPOT().fresh?'fresh':'sea');
-  document.querySelectorAll('.rodSub').forEach(b=>{if(b.nextElementSibling!==g)b.remove()});
-  let bar=g.previousElementSibling;if(!bar||!bar.classList.contains('rodSub')){bar=document.createElement('div');bar.className='shSub rodSub';g.parentElement.insertBefore(bar,g)}
+  const okPos=b=>{const n=b.nextElementSibling;return n===g||(n&&n.classList.contains('rodSort')&&n.nextElementSibling===g)};
+  document.querySelectorAll('.rodSub').forEach(b=>{if(!okPos(b))b.remove()});
+  let bar=g.previousElementSibling;if(bar&&bar.classList.contains('rodSort'))bar=bar.previousElementSibling;if(!bar||!bar.classList.contains('rodSub')){document.querySelectorAll('.rodSort').forEach(x=>x.remove());bar=document.createElement('div');bar.className='shSub rodSub';g.parentElement.insertBefore(bar,g)}
   const nS=RODS.filter(r=>!isFreshRod(r.id)).length,nF=RODS.filter(r=>isFreshRod(r.id)).length;
   bar.innerHTML=`<button type="button" data-rs="sea" class="${sel==='sea'?'on':''}"><i>🌊</i>바다 낚시대 <small>${nS}</small></button><button type="button" data-rs="fresh" class="${sel==='fresh'?'on':''}"><i>🏞️</i>민물 낚시대 <small>${nF}</small></button>`;
   g.querySelectorAll(':scope>.rod').forEach(d=>{const cv=d.querySelector('canvas[data-rod]');const id=cv?cv.dataset.rod:'';d.classList.toggle('shHide',(isFreshRod(id)?'fresh':'sea')!==sel)})
