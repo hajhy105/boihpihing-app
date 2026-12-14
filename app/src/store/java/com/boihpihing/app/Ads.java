@@ -112,6 +112,17 @@ final class Ads {
     static void onResume() { if (banner != null) banner.resume(); }
     static void onPause() { if (banner != null) banner.pause(); }
     static void destroy() { if (banner != null) { banner.destroy(); banner = null; } }
+    /** 접기·펴기로 화면 폭이 바뀌면 배너를 새 폭에 맞게 다시 만든다 */
+    static void onConfig() {
+        if (act == null || banner == null) return;
+        try {
+            root.removeView(banner);
+            banner.destroy();
+        } catch (Exception ignored) {}
+        banner = null;
+        lastAdH = -1;
+        makeBanner();
+    }
 
     /** 게임(JS)에서 부르는 함수들: window.AndroidAds.xxx() */
     static final class Bridge {

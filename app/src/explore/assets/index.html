@@ -490,6 +490,7 @@ body.fs #talk{bottom:calc(258px + var(--sab,0px))!important}
 /* 하단 배너 자리 비우기: 앱이 알려 준 배너 높이(--adb)만큼 화면·창들을 위로 올림 */
 body.has-banner .menu,body.has-banner .sheet,body.has-banner .modal,body.has-banner #tileDlg,body.has-banner #npcSay{bottom:var(--adb,0px)!important}
 body.has-banner #npcSay{bottom:calc(16px + var(--adb,0px))!important}
+body.has-banner #techPage,body.has-banner #myCard,body.has-banner .cdDet,body.has-banner #cdOpen,body.has-banner #bdImgView,body.has-banner #trPick{bottom:var(--adb,0px)!important}
 body.has-banner .toast:not(.x){bottom:calc(14px + var(--adb,0px))}
 body.fs.has-banner .toast{bottom:auto}
 body.has-banner::after{content:'';position:fixed;left:0;right:0;bottom:0;height:var(--adb,0px);background:#0b1a2c;z-index:59;pointer-events:none}
@@ -1180,20 +1181,18 @@ h3.tkH:has(+#shHook),h3.tkH:has(+#tkHook){--cc:#c0504d}h3.tkH:has(+#shFloat),h3.
     <div class="sheet-head"><h2>🛒 상점</h2><button id="shopClose" class="ghost" type="button">닫기</button></div>
     <div class="shNpc" id="shNpc"></div>
     <div class="wallet"><span>⭐ 점수 <b id="shopPts2">0</b></span><span>🪙 코인 <b id="shopCoins2">0</b></span></div>
-    <div class="shTabs" id="shTabs"><button type="button" data-sht="bait"><b>🪱</b>미끼</button><button type="button" data-sht="rod"><b>🎣</b>낚싯대</button><button type="button" data-sht="tackle"><b>🧰</b>채비</button><button type="button" data-sht="wear"><b>🧥</b>복장</button><button type="button" data-sht="item"><b>🎩</b>아이템</button><button type="button" data-sht="food"><b>🍱</b>먹거리</button><button type="button" data-sht="market"><b>🐟</b>어시장<i id="shMkN"></i></button><button type="button" data-sht="coin"><b>📺</b>코인 받기</button></div>
+    <div class="shTabs" id="shTabs"><button type="button" data-sht="bait"><b>🪱</b>미끼</button><button type="button" data-sht="rod"><b>🎣</b>낚싯대</button><button type="button" data-sht="tackle"><b>🧰</b>장비</button><button type="button" data-sht="wear"><b>🧥</b>복장</button><button type="button" data-sht="food"><b>🍱</b>먹거리</button><button type="button" data-sht="market"><b>🐟</b>어시장<i id="shMkN"></i></button><button type="button" data-sht="coin"><b>📺</b>코인 받기</button></div>
     <section class="shSec" data-sh="bait"><p class="shLead">미끼와 떡밥을 사요 · 보유 코인 <b id="shopCoins">0</b></p>
     <div class="items" id="baitShop"></div></section>
     <section class="shSec" data-sh="rod" hidden><p class="shLead">한 번 사면 계속 내 것 · 언제든 바꿔 낄 수 있어요</p><div id="shRodHost"></div></section>
-    <section class="shSec" data-sh="tackle" hidden><p class="shLead">릴 · 봉돌 · 낚싯줄 · 한 번 사면 계속 내 것</p>
+    <section class="shSec" data-sh="tackle" hidden><p class="shLead">릴 · 봉돌 · 낚싯줄 · 바늘 · 찌 · 한 번 사면 계속 내 것</p>
     <p class="tkNow" id="tkNow2"></p>
     <h3 class="tkH">🎣 릴 <small id="tkReelNote2"></small></h3><div class="shop" id="shReel"></div>
     <h3 class="tkH">⚫ 봉돌 <small id="tkSinkNote2"></small></h3><div class="shop" id="shSink"></div>
     <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="shLine"></div>
     <h3 class="tkH">🪝 바늘 <small id="tkHookNote2"></small></h3><div class="shop" id="shHook"></div>
     <h3 class="tkH">🎈 찌 <small id="tkFloatNote2"></small></h3><div class="shop" id="shFloat"></div></section>
-    <section class="shSec" data-sh="wear" hidden><p class="shLead">날씨·시간·포인트에 맞춰 입으면 도움이 돼요 · 칸마다 하나씩 입어요</p><div id="wearShop"></div></section>
-    <section class="shSec" data-sh="item" hidden><p class="shLead">낚시 의자 · 선글라스 · 모자 · 옷과 펫은 <button type="button" class="shInv" id="shopToInv">🎒 내 장비</button></p>
-    <div class="items" id="s2Items"></div></section>
+    <section class="shSec" data-sh="wear" hidden><p class="shLead">옷 · 신발 · 편광안경 · 랜턴 · 장갑 · 모자 · 구명조끼 · 의자 · 한 번 사면 계속 내 것</p><div id="wearShop"></div><h3 class="tkH" style="white-space:nowrap">🧢 모자 · 안경 · 소품 <small><button type="button" class="shInv" id="shopToInv">🎒 내 장비</button></small></h3><div class="items" id="s2Items"></div></section>
     <section class="shSec" data-sh="food" hidden><p class="shLead" id="fdHint">그 지역에 가야 살 수 있어요</p>
     <div id="foodShop"></div></section>
     <section class="shSec" data-sh="market" hidden><p class="shLead" id="mkHint">어창에 모은 물고기를 팔아요</p>
@@ -4401,7 +4400,7 @@ const ADS=()=>window.AndroidAds&&typeof window.AndroidAds.isAvailable==='functio
 const AD_COIN={reward:25,perDay:5};
 if(!save.adDay||save.adDay.day!==kstDay())save.adDay={day:kstDay(),n:0};
 let bannerOn=null,retryInfo=null;
-window.__adH=function(h){h=Math.max(0,Math.min(200,+h||0));document.documentElement.style.setProperty('--adb',h+'px')};
+window.__adH=function(h){h=Math.max(0,Math.min(200,+h||0));if(h>0)h+=4;/* 배너 여유 4px */document.documentElement.style.setProperty('--adb',h+'px')};
 function syncBanner(){if(!ADS())return;try{if(typeof window.AndroidAds.bannerH==='function')window.__adH(bannerOn?window.AndroidAds.bannerH():0)}catch(e){}const want=!$('menu').hidden||!$('aqScreen').hidden||!$('shopScreen').hidden||!$('noticeScreen').hidden||!$('mailScreen').hidden||!$('invScreen').hidden||!$('dexScreen').hidden||!$('spotScreen').hidden;const v=want&&$('travel').hidden&&$('dive').hidden;
   if(v!==bannerOn){bannerOn=v;try{window.AndroidAds.setBanner(v)}catch(e){}document.body.classList.toggle('has-banner',v)}}
 setInterval(syncBanner,400);
@@ -5400,8 +5399,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   store();try{renderMarket()}catch(_){}try{renderSide()}catch(_){}});
 
 /* ===== 상점 메뉴 탭 (시즌2) — 낚싯대도 상점에서 ===== */
-let SH_T=(()=>{try{return localStorage.getItem('bp_shTab')||'bait'}catch(e){return 'bait'}})();
-function shTab(t){SH_T=t;try{localStorage.setItem('bp_shTab',t)}catch(e){}
+let SH_T=(()=>{try{const v=localStorage.getItem('bp_shTab')||'bait';return v==='item'?'tackle':v}catch(e){return 'bait'}})();
+function shTab(t){if(t==='item')t='tackle';SH_T=t;try{localStorage.setItem('bp_shTab',t)}catch(e){}
   document.querySelectorAll('#shTabs [data-sht]').forEach(b=>b.classList.toggle('on',b.dataset.sht===t));
   document.querySelectorAll('#shopScreen .shSec').forEach(x=>x.hidden=x.dataset.sh!==t);
   if(t==='rod'){const g=$('shop'),h=$('shRodHost');if(g&&h&&g.parentElement!==h)h.appendChild(g)}

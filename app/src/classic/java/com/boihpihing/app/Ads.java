@@ -11,4 +11,5 @@ final class Ads {
     static void onResume() {}
     static void onPause() {}
     static void destroy() {}
+    static void onConfig() {}
 }

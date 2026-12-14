@@ -130,6 +130,15 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
     }
 
+    /** 폴더블 접기·펴기, 화면 크기 변경: 앱을 다시 띄우지 않고 그대로 이어서 (광고 배너 폭만 다시 맞춤) */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        Ads.onConfig();
+        hideSystemBars();
+        webView.evaluateJavascript("window.dispatchEvent(new Event('resize'))", null);
+    }
+
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
