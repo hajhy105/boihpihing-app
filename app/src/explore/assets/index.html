@@ -6408,7 +6408,9 @@ function wearFront(x){const F=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)},O
   const sh=wearOn('shoes');if(sh){if(sh.boot){F(sh.c[0],11,30,3,2);F(sh.c[0],16,30,4,2);F(sh.c[1],11,30,3,1);F(sh.c[1],16,30,4,1)}F(sh.c[0],10,32,5,2);F(sh.c[0],16,32,5,2);F(sh.c[1],10,33,5,1);F(sh.c[1],16,33,5,1)}
   if(vestOn()){const V='#ff7a1a';F(V,8,21,4,6);F(V,19,21,4,6);F('#f4f4f0',8,24,4,1);F('#f4f4f0',19,24,4,1);F(O,12,21,1,6);F(O,18,21,1,6)}
   const gl=wearOn('glove');if(gl){F(gl.c[0],8,27,2,2);F(gl.c[0],21,27,2,2);if(gl.id==='gl_neo'){F(gl.c[1],8,27,2,1);F(gl.c[1],21,27,2,1)}}
-  const pl=wearOn('polar');if(pl&&!save.glass){F(O,7,12,17,1);F(O,8,12,5,3);F(O,18,12,5,3);F(pl.c[1],9,13,3,1);F(pl.c[1],19,13,3,1);F('#ffffffaa',9,13,1,1);F('#ffffffaa',19,13,1,1)}
+  const pl=wearOn('polar');if(pl&&!save.glass){const fr=pl.clip?pl.c[0]:'#1b1b22',ln=pl.c[1];
+    F(fr,6,12,2,1);F(fr,23,12,2,1);F(fr,13,12,5,1);
+    for(const x0 of[8,18]){F(fr,x0,11,5,1);F(fr,x0,15,5,1);F(fr,x0,11,1,5);F(fr,x0+4,11,1,5);F(ln,x0+1,12,3,3);F('#ffffffcc',x0+1,12,1,1);F(pl.id==='pl_yellow'?'#fff3b0':'#ffffff66',x0+2,12,1,1)}}
   const lp=wearOn('lamp');if(lp){F('#3a3a3a',6,9,19,1);F(O,13,7,5,3);F(lp.c[0],14,8,3,1);F(lp.c[1],15,8,1,1)}}
 {const o=angSpr;angSpr=function(key){const b=o.apply(this,arguments);try{const lk=(typeof LOOKS!=='undefined'&&LOOKS.some(l=>l.id===save.look))?save.look:'basic';if(key!==lk+'f'||!b||b.width!==30)return b;const sg=wearFrontSig();if(!sg.replace(/,/g,''))return b;
   const ck=key+'@w'+(save.hat||'')+'#'+(save.glass||'')+'|'+sg;if(ANG_C[ck])return ANG_C[ck];const cv=document.createElement('canvas');cv.width=b.width;cv.height=b.height;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(b,0,0);wearFront(x);return ANG_C[ck]=cv}catch(e){return b}}}
