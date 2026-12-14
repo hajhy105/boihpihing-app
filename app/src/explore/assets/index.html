@@ -1255,6 +1255,10 @@ h2,h3,b{text-wrap:balance}
 #wearShop .wrC canvas{max-width:56px!important;height:auto!important}
 #wearShop .wrC b{font-size:12.5px!important;line-height:1.2;text-wrap:balance}
 #wearShop .wrC button{font-size:12px!important;min-height:28px!important;padding:2px 4px!important}
+
+.rpEq .rpRod{grid-column:1/-1;background:#fff6d6;border-color:#e8c25a}
+.rpEq .rpRod b{font-size:15px}
+.rpEq .rpNa{color:#8a97a8!important;font-size:13px!important}
 </style>
 </head>
 <body class="fs">
@@ -5496,7 +5500,8 @@ try{renderMenu()}catch(e){}
 function profEq(){try{const R=rod(),pk=petKey(),sk=SKINS.find(k=>k.id===save.skin&&skinOwned(k.id));
   return JSON.stringify({r:(R.base&&R.base.id)||save.rod||'basic',rl:R.lv||0,lk:save.look||'',pt:pk&&petOwned(pk)?pk:'',sk:sk?sk.id:'',tk:String(tkLabel()).slice(0,60),ht:save.hat||'',gl:save.glass||'',
     wr:Object.values((save.wear&&save.wear.on)||{}).filter(Boolean).slice(0,6),vs:save.vestOn?1:0}).slice(0,400)}catch(e){return''}}
-setInterval(()=>{try{if(socReady()&&!document.hidden&&profEq()!==SOC.lastEq&&Date.now()-(SOC.profT||0)>45e3)pushProfile().catch(()=>{})}catch(e){}},60e3);
+const eqTick=()=>{try{if(socReady()&&!document.hidden&&profEq()!==SOC.lastEq&&Date.now()-(SOC.eqT||0)>20e3){SOC.eqT=Date.now();pushProfile().catch(()=>{})}}catch(e){}};
+setTimeout(eqTick,5e3);setInterval(eqTick,25e3);
 function eqRows(s){let o;try{o=JSON.parse(s||'')}catch(e){return null}if(!o||typeof o!=='object')return null;
   const nm=(L,id)=>{const x=(L||[]).find(v=>v.id===id);return x?x.name:''};const R=RODS.find(r=>r.id===o.r);
   const W=(typeof WEAR!=='undefined'?WEAR:[]);
@@ -5546,7 +5551,7 @@ async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
     <div class="rpTop"><div class="rpAv">${p&&p.eq&&eqRows(p.eq)&&eqRows(p.eq).o.lk?'<canvas id="rpFace" width="64" height="64"></canvas>':'🎣'}</div><div><b>${esc((p&&p.nick)||nick||'낚시꾼')}</b><small>${tabName} 랭킹 ${esc(rk)}${/^\d+$/.test(rk.trim())?'위':''}</small></div></div>
     <div class="mcRows"><div>${rkTab==='fish'?'무게':'기록'}<b>${sc.replace(/<small>/,' · ').replace(/<\/small>/,'')}</b></div>
     <div>최대어<b>${p&&p.top?esc(p.top):'—'}</b></div><div>도감<b>${p&&p.dex!=null?(+p.dex||0)+'종':'—'}</b></div></div>
-    ${(()=>{const E=p&&eqRows(p.eq);return E&&E.rows.length?`<h4 class="rpEqH">착용 장비</h4><div class="rpEq">${E.rows.map(r=>`<div><i>${r[0]}</i><b>${esc(r[1])}</b></div>`).join('')}</div>`:(p?'<p class="rpNoEq">장비 정보는 상대가 새 버전을 켜면 보여요.</p>':'')})()}
+    ${(()=>{const E=p&&eqRows(p.eq);return E&&E.rows.length?`<h4 class="rpEqH">착용 장비</h4><div class="rpEq">${E.rows.map(r=>`<div${r[0].includes('낚시대')?' class="rpRod"':''}><i>${r[0]}</i><b>${esc(r[1])}</b></div>`).join('')}</div>`:(p?'<h4 class="rpEqH">착용 장비</h4><div class="rpEq"><div class="rpRod"><i>🎣 낚시대</i><b class="rpNa">아직 정보가 없어요</b></div></div><p class="rpNoEq">이 낚시꾼이 최신 버전을 켜면 낚시대와 장비가 보여요.</p>':'')})()}
     ${msg?`<p style="margin:10px 0 0;font:13px 'Gowun Dodum',sans-serif;color:#7a8aa0">${msg}</p>`:''}
     <div class="rpBtns">${p&&p.code?`<button type="button" id="rpAdd" data-code="${esc(p.code)}">👋 친구 신청</button>`:''}<button type="button" class="gh" data-close="rkProf">닫기</button></div>`};
   const face=p=>{try{const E=p&&eqRows(p.eq),cv=$('rpFace');if(!E||!cv)return;const im=angSpr(E.o.lk+'f'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,64,64);const k=Math.min(64/im.width,64/im.height),w=im.width*k,hh=im.height*k;x.drawImage(im,(64-w)/2,(64-hh)/2,w,hh)}catch(e){}};
