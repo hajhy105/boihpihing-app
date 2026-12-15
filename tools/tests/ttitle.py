@@ -1,0 +1,25 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        pg = await b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=2)
+        errs=[]; pg.on('pageerror', lambda e: errs.append('PAGE '+str(e)))
+        pg.on('console', lambda m: errs.append('CON '+m.text) if m.type=='error' and 'net::' not in m.text and 'CORS' not in m.text else None)
+        await pg.goto('file:///home/claude/s2/s2.html'); await pg.wait_for_timeout(6000)
+        await pg.evaluate("document.querySelectorAll('.modal,.sheet').forEach(e=>e.hidden=true)")
+        await pg.wait_for_timeout(1500);await pg.evaluate("document.getElementById('evClose').click();document.querySelectorAll('.modal,.sheet').forEach(e=>e.hidden=true)");await pg.wait_for_timeout(400)
+        await pg.screenshot(path='n1_title.png')
+        await pg.wait_for_timeout(3600)
+        await pg.screenshot(path='n2_title.png')
+        await pg.evaluate("document.getElementById('s2Menu').click()"); await pg.wait_for_timeout(300)
+        await pg.screenshot(path='n3_menu.png')
+        await pg.evaluate("document.querySelector('#mBox [data-go=mShop]').click()"); await pg.wait_for_timeout(400)
+        print('shop open:', await pg.evaluate("!document.getElementById('shopScreen').hidden"))
+        await pg.evaluate("document.querySelectorAll('.modal,.sheet').forEach(e=>e.hidden=true)")
+        await pg.evaluate("document.getElementById('mtNick').click()"); await pg.wait_for_timeout(300)
+        await pg.screenshot(path='n4_card.png')
+        print('back:', await pg.evaluate("appBack()"), await pg.evaluate("document.getElementById('myCard').hidden"))
+        print('\n'.join(errs[:10]) or 'no errors')
+        await b.close()
+asyncio.run(main())

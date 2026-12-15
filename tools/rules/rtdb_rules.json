@@ -1,0 +1,80 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        "meta": {
+          ".write": "auth != null && (!data.exists() || data.child('host').val() === auth.uid)"
+        },
+        "m": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "!newData.exists() || (newData.child('nick').isString() && newData.child('nick').val().length <= 12)"
+          }
+        },
+        "ev": {
+          "$id": {
+            ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid"
+          }
+        }
+      }
+    },
+    "status": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "inv": {
+      "$to": {
+        ".read": "auth != null && auth.uid === $to",
+        "$from": {
+          ".write": "auth != null && (auth.uid === $from || auth.uid === $to)"
+        }
+      }
+    },
+    "cs": {
+      "$r": {
+        "$p": {
+          ".read": "auth != null",
+          "$n": {
+            "$i": {
+              ".write": "auth != null && $i.matches(/^[0-7]$/) && (newData.exists() ? ((!data.exists() || data.child('uid').val() === auth.uid || data.child('t').val() < now - 60000) && newData.child('uid').val() === auth.uid) : data.child('uid').val() === auth.uid)",
+              ".validate": "!newData.exists() || (newData.child('uid').isString() && newData.child('t').isNumber() && newData.child('t').val() <= now)"
+            }
+          }
+        }
+      }
+    },
+    "ch": {
+      "$r": {
+        "$p": {
+          "$n": {
+            ".read": "auth != null",
+            "m": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid",
+                ".validate": "!newData.exists() || (newData.child('nick').isString() && newData.child('nick').val().length <= 12)"
+              }
+            },
+            "ev": {
+              "$id": {
+                ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sst": {
+      "$reg": {
+        ".read": "auth != null",
+        ".write": "auth != null && $reg.matches(/^(incheon|taean|gangneung|pohang|busan|tongyeong|yeosu|mokpo|jeju)$/) && newData.exists() && (!data.exists() || data.child('at').val() < now - 1800000)",
+        ".validate": "newData.hasChildren(['t','st','at']) && newData.child('t').isNumber() && newData.child('t').val() >= -2 && newData.child('t').val() <= 35 && newData.child('st').isString() && newData.child('st').val().matches(/^DT_[0-9]{4}$/) && newData.child('at').val() === now",
+        "$other": {
+          ".validate": "$other === 't' || $other === 'st' || $other === 'at'"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':360,'height':740},has_touch=True)
+  errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto('file:///tmp/dbg_pt.html');pg.wait_for_timeout(2500);pg.evaluate("document.querySelectorAll('.modal').forEach(m=>{m.style.display='none'})")
+  pg.evaluate("openBoard()");pg.wait_for_timeout(800);pg.evaluate("(()=>{try{save.nick=save.nick||'테스트'}catch(e){}document.getElementById('brdWrite').click()})()");pg.wait_for_timeout(800);print(pg.evaluate("document.getElementById('brdForm').offsetParent!==null"))
+  pg.select_option('#brdForm [name=reg]','tongyeong');pg.wait_for_timeout(200)
+  pg.locator('#brdForm [name=pt]').click();pg.wait_for_timeout(300)
+  print(pg.evaluate("[!document.getElementById('bfPts').hidden,[...document.querySelectorAll('#bfPts button')].map(b=>b.textContent).join('|')]"))
+  pg.screenshot(path='/tmp/pt1.png')
+  pg.locator('#brdForm [name=pt]').type('비진');pg.wait_for_timeout(200)
+  print(pg.evaluate("[...document.querySelectorAll('#bfPts button')].map(b=>b.textContent).join('|')"))
+  pg.locator('#bfPts button').first.tap();pg.wait_for_timeout(300)
+  print(pg.evaluate("[document.querySelector('#brdForm [name=pt]').value,document.getElementById('bfPts').hidden]"))
+  print(errs)

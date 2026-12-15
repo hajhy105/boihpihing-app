@@ -1,0 +1,231 @@
+rules_version = '2';
+// 보이흐피힝: 전국 낚시 탐험 (Firebase 프로젝트 boihpihing-explore) — Firestore 보안 규칙
+// 게임은 SDK 없이 REST로 씀. 서버 시각 필드 upd = REQUEST_TIME.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    // 운영자가 콘솔에서 bans/{uid} 문서를 만들면 그 사람은 글·댓글을 못 씀 (2026-12-13)
+    function notBanned() { return !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
+    function d() { return request.resource.data; }
+    function nickOk(n) { return n is string && n.size() >= 1 && n.size() <= 12; }
+    function serverTime() { return d().upd == request.time; }
+
+    // ---------- 랭킹: 주간 lb/{YYYY-MM-DD}, 누적 lb/all ----------
+    // 점수·마릿수는 줄지 않음, 한 번에 +20,000점·+20마리까지, 15초 간격
+    match /lb/{wk}/u/{uid} {
+      allow read: if true;
+      allow create: if me(uid)
+        && d().keys().hasOnly(['nick', 'pts', 'fish', 'upd'])
+        && nickOk(d().nick)
+        && d().pts is int && d().pts >= 0 && d().pts <= 20000
+        && d().fish is int && d().fish >= 0 && d().fish <= 20
+        && serverTime();
+      allow update: if me(uid)
+        && d().keys().hasOnly(['nick', 'pts', 'fish', 'upd'])
+        && nickOk(d().nick)
+        && d().pts is int && d().pts >= resource.data.pts && d().pts <= resource.data.pts + 20000
+        && d().fish is int && d().fish >= resource.data.fish && d().fish <= resource.data.fish + 20
+        && serverTime()
+        && request.time > resource.data.upd + duration.value(15, 's');
+      allow delete: if false;
+    }
+
+    // ---------- 어종별 최대어: best/{어종}/u/{uid} ----------
+    match /best/{fid}/u/{uid} {
+      allow read: if true;
+      allow create: if me(uid)
+        && d().keys().hasOnly(['nick', 'kg', 'upd'])
+        && nickOk(d().nick)
+        && d().kg is number && d().kg > 0 && d().kg <= 700
+        && serverTime();
+      allow update: if me(uid)
+        && d().keys().hasOnly(['nick', 'kg', 'upd'])
+        && nickOk(d().nick)
+        && d().kg is number && d().kg > resource.data.kg && d().kg <= 700
+        && serverTime();
+      allow delete: if false;
+    }
+
+    // ---------- 지역 축제 이벤트 랭킹: evt/{이벤트-해}/u/{uid} ----------
+    // n = 그 이벤트에서 낚은 마릿수(줄지 않음, 한 번에 +20까지), kg = 가장 큰 무게(줄지 않음), 15초 간격
+    match /evt/{eid}/u/{uid} {
+      allow read: if true;
+      allow create: if me(uid)
+        && eid.matches('^[a-z]{2,12}-20[0-9]{2}$')
+        && d().keys().hasOnly(['nick', 'n', 'kg', 'upd'])
+        && nickOk(d().nick)
+        && d().n is int && d().n >= 0 && d().n <= 20
+        && d().kg is number && d().kg >= 0 && d().kg <= 100
+        && serverTime();
+      allow update: if me(uid)
+        && d().keys().hasOnly(['nick', 'n', 'kg', 'upd'])
+        && nickOk(d().nick)
+        && d().n is int && d().n >= resource.data.n && d().n <= resource.data.n + 20
+        && d().kg is number && d().kg >= resource.data.kg && d().kg <= 100
+        && serverTime()
+        && request.time > resource.data.upd + duration.value(15, 's');
+      allow delete: if false;
+    }
+
+    // ---------- 친구: 프로필 · 친구 코드 · 요청 · 목록 ----------
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if me(uid)
+        && d().keys().hasOnly(['nick', 'code', 'dex', 'top', 'upd'])
+        && nickOk(d().nick)
+        && d().code is string && d().code.size() <= 8
+        && d().dex is int && d().dex >= 0 && d().dex <= 500
+        && d().top is string && d().top.size() <= 40
+        && serverTime();
+    }
+
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && code.size() >= 4 && code.size() <= 8
+        && d().keys().hasOnly(['uid'])
+        && d().uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // 친구 요청: freq/{받는 사람}/from/{보낸 사람}
+    match /freq/{to}/from/{from} {
+      allow read: if me(to) || me(from);
+      allow create, update: if me(from) && from != to
+        && d().keys().hasOnly(['nick', 'upd'])
+        && nickOk(d().nick)
+        && serverTime();
+      allow delete: if me(to) || me(from);
+    }
+
+    // 친구 목록: friends/{uid}/list/{친구 uid}
+    // 수락할 때 한 번에 양쪽을 만듦. 상대가 보낸 요청(freq)이 있어야만 만들 수 있음(가짜 친구 추가 막기).
+    match /friends/{uid}/list/{fid} {
+      allow read: if me(uid);
+      allow create: if d().keys().hasOnly(['nick', 'upd'])
+        && nickOk(d().nick)
+        && serverTime()
+        && (
+          (me(uid) && exists(/databases/$(database)/documents/freq/$(uid)/from/$(fid)))
+          || (me(fid) && exists(/databases/$(database)/documents/freq/$(fid)/from/$(uid)))
+        );
+      allow update: if false;
+      allow delete: if me(uid) || me(fid);
+    }
+
+    // ---------- 어항 (시즌2 화면에선 빠졌지만 코드가 남아 있어 그대로 허용) ----------
+    match /aq/{uid} {
+      allow read: if signedIn();
+      allow write: if me(uid)
+        && d().keys().hasOnly(['list', 'upd'])
+        && d().list is string && d().list.size() <= 400
+        && serverTime();
+    }
+
+    // ---------- 우편 · 쿠폰 (운영자가 콘솔에서만 씀) ----------
+    match /post/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /pm/{uid}/m/{id} {
+      allow read: if me(uid);
+      allow write: if false;
+    }
+    match /cpn/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // ---------- 조황·비법 게시판 ----------
+    function kstDay() { return int((request.time.toMillis() + 32400000) / 86400000); }
+    function s(v, mx) { return v is string && v.size() <= mx; }
+    // 하루 한도: pq = 글(하루 5개, 30초 간격), cq = 댓글(하루 30개, 10초 간격)
+    function quotaOk(uid, mx, gap) {
+      return me(uid)
+        && d().keys().hasOnly(['dn', 'n', 'upd'])
+        && d().dn == kstDay() && d().n is int && d().n >= 1 && d().n <= mx
+        && serverTime()
+        && (resource == null
+            ? d().n == 1
+            : ((resource.data.dn == d().dn ? d().n == resource.data.n + 1 : d().n == 1)
+               && request.time > resource.data.upd + duration.value(gap, 's')));
+    }
+    match /pq/{uid} {
+      allow read: if me(uid);
+      allow create, update: if quotaOk(uid, 5, 30);
+    }
+    match /cq/{uid} {
+      allow read: if me(uid);
+      allow create, update: if quotaOk(uid, 30, 10);
+    }
+    function quotaNow(col) {
+      return getAfter(/databases/$(database)/documents/$(col)/$(request.auth.uid)).data.upd == request.time;
+    }
+    match /posts/{pid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && d().uid == request.auth.uid
+        && d().keys().hasOnly(['uid', 'nick', 'kind', 'reg', 'pt', 'fish', 'cnt', 'cm', 'bait', 'tm', 'title', 'body', 'rep', 'upd', 'img'])
+        && nickOk(d().nick)
+        && (d().kind == 'b' ? ('img' in d()) : true)
+        && (!('img' in d()) || (d().kind in ['c', 'b'] && d().img is string && d().img.matches('bd/' + request.auth.uid + '/[a-z0-9]{6,20}[.]jpg')))
+        && d().kind in ['c', 'b', 't', 'q']
+        && s(d().reg, 12) && s(d().pt, 20) && s(d().fish, 12) && s(d().bait, 20) && s(d().tm, 12)
+        && d().cnt is int && d().cnt >= 0 && d().cnt <= 300
+        && d().cm is int && d().cm >= 0 && d().cm <= 400
+        && s(d().title, 40) && d().title.size() >= 1 && s(d().body, 500)
+        && d().rep == 0
+        && serverTime()
+        && notBanned()
+        && quotaNow('pq');
+      // 신고: rep만 +1, 같은 사람은 한 번만 (reports 문서를 같이 만듦)
+      allow update: if signedIn()
+        && d().diff(resource.data).affectedKeys().hasOnly(['rep'])
+        && d().rep == resource.data.rep + 1
+        && !exists(/databases/$(database)/documents/reports/$(pid)/u/$(request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/reports/$(pid)/u/$(request.auth.uid));
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+
+      match /c/{cid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && d().uid == request.auth.uid
+          && d().keys().hasOnly(['uid', 'nick', 'body', 'upd'])
+          && nickOk(d().nick)
+          && s(d().body, 100) && d().body.size() >= 1
+          && serverTime()
+          && exists(/databases/$(database)/documents/posts/$(pid))
+          && notBanned()
+          && quotaNow('cq');
+        allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      }
+      match /lk/{uid} {
+        allow read: if signedIn();
+        allow create: if me(uid) && d().keys().hasOnly(['upd']) && serverTime()
+          && exists(/databases/$(database)/documents/posts/$(pid));
+        allow delete: if me(uid);
+      }
+    }
+    match /reports/{pid}/u/{uid} {
+      allow read: if false;
+      allow create: if me(uid)
+        && d().keys().hasOnly(['why', 'upd'])
+        && d().why in ['욕설·비방', '광고·연락처·링크', '위험·낚시 금지 구역', '거짓 조황', '음란·폭력·불법 사진', '그 밖']
+        && serverTime();
+    }
+    // 댓글 신고 (2026-12-13): 한 사람이 한 댓글에 한 번. 운영자가 콘솔에서 보고 댓글을 지움
+    match /creps/{cid}/u/{uid} {
+      allow read: if false;
+      allow create: if me(uid)
+        && d().keys().hasOnly(['why', 'pid', 'upd'])
+        && d().why in ['욕설·비방', '광고·연락처·링크', '위험·낚시 금지 구역', '거짓 조황', '음란·폭력·불법 사진', '그 밖']
+        && d().pid is string && d().pid.size() <= 40
+        && cid.size() <= 40
+        && serverTime();
+    }
+
+    // 나머지는 모두 막음
+  }
+}

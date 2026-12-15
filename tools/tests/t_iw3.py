@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':360,'height':740},has_touch=True)
+  errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto('file:///tmp/dbg_iw.html');pg.wait_for_timeout(2500);pg.evaluate("document.querySelectorAll('.modal').forEach(m=>{m.classList.remove('show');m.hidden=true;m.style.display='none'})")
+  pg.evaluate("""()=>{const T=window.__t,save=T.save;save.wear.own['su_white']=1;save.hats=save.hats||{};save.hats.h_cap=1;save.vest=1;T.store();T.openInv()}""")
+  pg.wait_for_timeout(500);pg.evaluate("document.querySelector('.invSec[data-is=wear]').hidden") and pg.locator('#invSlots [data-it="wear"]').click();pg.wait_for_timeout(500);print('dbg',pg.evaluate("(()=>{const b=document.querySelectorAll('#invWear .iwBtn')[1];const r=b.getBoundingClientRect();let e=b,c=[];while(e){const cs=getComputedStyle(e);if(cs.display==='none'||e.hidden)c.push(e.id||e.className);e=e.parentElement}return [r.width,r.height,c]})()"));print('sec hidden',pg.evaluate("document.querySelector('.invSec[data-is=wear]').hidden"))
+  pg.locator('#invWear [data-iw="w:su_white"] b').click();pg.wait_for_timeout(500)
+  print('dlg open', not pg.evaluate("document.getElementById('tileDlg').hidden"), pg.evaluate("document.querySelector('#tdBody .iwBtn')?.textContent"))
+  pg.screenshot(path='/tmp/iw_dlg.png')
+  pg.locator('#tdBody .iwBtn').click();pg.wait_for_timeout(500)
+  print('after', pg.evaluate("[JSON.stringify(window.__t.save.wear.on),document.querySelector('#tdBody .iwBtn')?.textContent]"))
+  pg.screenshot(path='/tmp/iw_dlg2.png')
+  pg.locator('#tdClose').click();pg.wait_for_timeout(300);pg.screenshot(path='/tmp/iw.png')
+  print(errs)

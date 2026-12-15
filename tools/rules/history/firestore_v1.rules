@@ -1,0 +1,122 @@
+rules_version = '2';
+// 보이흐피힝: 전국 낚시 탐험 (Firebase 프로젝트 boihpihing-explore) — Firestore 보안 규칙
+// 게임은 SDK 없이 REST로 씀. 서버 시각 필드 upd = REQUEST_TIME.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    function d() { return request.resource.data; }
+    function nickOk(n) { return n is string && n.size() >= 1 && n.size() <= 12; }
+    function serverTime() { return d().upd == request.time; }
+
+    // ---------- 랭킹: 주간 lb/{YYYY-MM-DD}, 누적 lb/all ----------
+    // 점수·마릿수는 줄지 않음, 한 번에 +20,000점·+20마리까지, 15초 간격
+    match /lb/{wk}/u/{uid} {
+      allow read: if true;
+      allow create: if me(uid)
+        && d().keys().hasOnly(['nick', 'pts', 'fish', 'upd'])
+        && nickOk(d().nick)
+        && d().pts is int && d().pts >= 0 && d().pts <= 20000
+        && d().fish is int && d().fish >= 0 && d().fish <= 20
+        && serverTime();
+      allow update: if me(uid)
+        && d().keys().hasOnly(['nick', 'pts', 'fish', 'upd'])
+        && nickOk(d().nick)
+        && d().pts is int && d().pts >= resource.data.pts && d().pts <= resource.data.pts + 20000
+        && d().fish is int && d().fish >= resource.data.fish && d().fish <= resource.data.fish + 20
+        && serverTime()
+        && request.time > resource.data.upd + duration.value(15, 's');
+      allow delete: if false;
+    }
+
+    // ---------- 어종별 최대어: best/{어종}/u/{uid} ----------
+    match /best/{fid}/u/{uid} {
+      allow read: if true;
+      allow create: if me(uid)
+        && d().keys().hasOnly(['nick', 'kg', 'upd'])
+        && nickOk(d().nick)
+        && d().kg is number && d().kg > 0 && d().kg <= 700
+        && serverTime();
+      allow update: if me(uid)
+        && d().keys().hasOnly(['nick', 'kg', 'upd'])
+        && nickOk(d().nick)
+        && d().kg is number && d().kg > resource.data.kg && d().kg <= 700
+        && serverTime();
+      allow delete: if false;
+    }
+
+    // ---------- 친구: 프로필 · 친구 코드 · 요청 · 목록 ----------
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if me(uid)
+        && d().keys().hasOnly(['nick', 'code', 'dex', 'top', 'upd'])
+        && nickOk(d().nick)
+        && d().code is string && d().code.size() <= 8
+        && d().dex is int && d().dex >= 0 && d().dex <= 500
+        && d().top is string && d().top.size() <= 40
+        && serverTime();
+    }
+
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && code.size() >= 4 && code.size() <= 8
+        && d().keys().hasOnly(['uid'])
+        && d().uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // 친구 요청: freq/{받는 사람}/from/{보낸 사람}
+    match /freq/{to}/from/{from} {
+      allow read: if me(to) || me(from);
+      allow create, update: if me(from) && from != to
+        && d().keys().hasOnly(['nick', 'upd'])
+        && nickOk(d().nick)
+        && serverTime();
+      allow delete: if me(to) || me(from);
+    }
+
+    // 친구 목록: friends/{uid}/list/{친구 uid}
+    // 수락할 때 한 번에 양쪽을 만듦. 상대가 보낸 요청(freq)이 있어야만 만들 수 있음(가짜 친구 추가 막기).
+    match /friends/{uid}/list/{fid} {
+      allow read: if me(uid);
+      allow create: if d().keys().hasOnly(['nick', 'upd'])
+        && nickOk(d().nick)
+        && serverTime()
+        && (
+          (me(uid) && exists(/databases/$(database)/documents/freq/$(uid)/from/$(fid)))
+          || (me(fid) && exists(/databases/$(database)/documents/freq/$(fid)/from/$(uid)))
+        );
+      allow update: if false;
+      allow delete: if me(uid) || me(fid);
+    }
+
+    // ---------- 어항 (시즌2 화면에선 빠졌지만 코드가 남아 있어 그대로 허용) ----------
+    match /aq/{uid} {
+      allow read: if signedIn();
+      allow write: if me(uid)
+        && d().keys().hasOnly(['list', 'upd'])
+        && d().list is string && d().list.size() <= 400
+        && serverTime();
+    }
+
+    // ---------- 우편 · 쿠폰 (운영자가 콘솔에서만 씀) ----------
+    match /post/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /pm/{uid}/m/{id} {
+      allow read: if me(uid);
+      allow write: if false;
+    }
+    match /cpn/{code} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // 나머지는 모두 막음 (게시판 posts·reports 규칙은 게시판 만들 때 추가)
+  }
+}

@@ -1,0 +1,25 @@
+rules_version = '2';
+// 시즌2 게시판 조과 사진 (버킷 boihpihing-explore.firebasestorage.app · US-WEST1)
+// 2026-12-13 v2: 글 종류별 폴더 bd/{c|b}/{uid}/{글id}.jpg · _t.jpg — 수명 규칙으로 c(조황) 91일, b(자랑) 366일 뒤 자동 삭제
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /bd/{k}/{uid}/{name} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && k in ['c', 'b']
+        && name.matches('[a-z0-9]{6,20}(_t)?[.]jpg')
+        && request.resource.contentType == 'image/jpeg'
+        && request.resource.size < 400 * 1024;
+      allow update: if false;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    // v1(12/13 오전)의 옛 경로 bd/{uid}/{글id}.jpg — 새로 올리기는 막고 보기·지우기만
+    match /bd/{uid}/{name} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{all=**} {
+      allow read, write: if false;
+    }
+  }
+}
