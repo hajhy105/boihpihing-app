@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫 화면 배경음악 후보</title><style>
+body{margin:0;background:#0b1a2c;color:#f4f1e8;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}h1{font-size:22px;margin:4px 0 4px}p.lead{color:#a9b8c8;margin:0 0 18px;font-size:14px;line-height:1.5}
+.s{display:flex;align-items:center;gap:12px;background:#14283f;border:2px solid #2a4566;border-radius:10px;padding:12px;margin:0 0 10px}
+.s.on{border-color:#ffd23f;background:#1c3350}.s b{display:block;font-size:17px}.s small{color:#a9b8c8;font-size:13px}
+.s button{flex:none;width:54px;height:54px;border-radius:50%;border:2px solid #f4f1e8;background:#ffd23f;color:#0b1a2c;font-size:22px;cursor:pointer}
+.s.cur button{background:#8fa3b8}.row{display:flex;gap:8px;align-items:center;margin:16px 0 0;color:#a9b8c8;font-size:14px}
+.row label{display:flex;gap:6px;align-items:center}
+</style></head><body><main><h1>🎵 첫 화면 배경음악 후보</h1>
+<p class="lead">▶ 를 누르면 게임과 똑같은 방식(직접 합성한 8비트 소리 + 파도 소리)으로 재생돼요. 마음에 드는 곡의 글자(A·B·C·D)를 알려 주세요.</p>
+<div id="list"></div>
+<div class="row"><label><input type="checkbox" id="night"> 밤 버전(느리고 부드럽게)으로 듣기</label></div>
+</main><script>
+const R=-9,P5=[0,2,4,7,9],MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10];
+const CANDS={
+ cur:{name:'지금 곡',sub:'지금 첫 화면에서 나오는 곡',
+  bpm:108,root:72,sc:P5,lead:'square',lv:.045,ch:[[48,'M'],[45,'m'],[41,'M'],[43,'M']],bp:'1000000010001000',kick:'1000000010000000',sn:'0000100000001000',hat:'0010001000100010',
+  mel:[[0,R,2,R,4,R,5,R,4,R,2,R,4,R,R,R],[3,R,4,R,3,2,R,1,2,R,R,R,R,R,R,R],[0,R,2,R,4,R,5,R,6,R,5,R,4,R,R,R],[5,R,4,R,3,R,2,R,1,R,2,R,0,R,R,R]]},
+ A:{name:'A · 출항',sub:'신나고 밝은 모험 느낌 · 빠름',
+  bpm:128,root:72,sc:MAJ,lead:'square',lv:.04,arp:1,ch:[[48,'M'],[43,'M'],[45,'m'],[41,'M'],[48,'M'],[43,'M'],[41,'M'],[43,'M']],bp:'1000101010001010',kick:'1000100010001000',sn:'0000100000001000',hat:'1010101010101010',
+  mel:[[4,R,4,5,4,R,2,R,0,R,2,R,4,R,R,R],[1,R,2,R,4,R,6,R,8,R,R,7,6,R,R,R],[5,R,5,6,7,R,5,R,4,R,2,R,4,R,R,R],[3,R,5,R,7,R,R,6,5,R,4,R,3,R,R,R],
+       [7,R,7,R,9,R,7,R,4,R,R,R,7,R,R,R],[8,R,R,7,6,R,R,5,4,R,R,R,R,R,R,R],[5,R,6,R,7,R,5,R,3,R,4,R,5,R,R,R],[4,R,R,R,6,R,R,R,7,R,R,R,R,R,R,R]]},
+ B:{name:'B · 밤바다 산책',sub:'잔잔한 로파이 · 광안대교 야경과 어울림',
+  bpm:78,root:72,sc:MAJ,lead:'triangle',lv:.065,sw:.18,pad:1,ch:[[50,'m7'],[43,'7'],[48,'M7'],[45,'m7']],bp:'1000000010010000',kick:'1000000000100000',sn:'0000100000001000',hat:'0010001000100010',
+  mel:[[R,R,5,R,3,R,1,R,3,R,R,R,R,R,R,R],[R,R,4,R,6,R,8,R,7,R,R,R,6,R,R,R],[R,R,6,R,4,R,2,R,4,R,R,R,R,R,R,R],[R,R,7,R,5,R,4,R,2,R,R,R,0,R,R,R]]},
+ C:{name:'C · 항구의 아침',sub:'통통 튀는 기타 소리 · 포근하고 밝음',
+  bpm:104,root:67,sc:P5,lead:'triangle',lv:.07,pl:1,sw:.15,strum:'1000101010001010',ch:[[43,'M'],[48,'M'],[40,'m'],[50,'M']],bp:'1000000010000000',kick:'1000000010000000',hat:'0010001000100010',
+  mel:[[2,R,3,R,4,R,3,R,2,R,1,R,0,R,R,R],[1,R,2,R,3,R,5,R,4,R,R,R,R,R,R,R],[4,R,3,R,2,R,3,R,4,R,5,R,4,R,R,R],[3,R,2,R,1,R,2,R,3,R,R,R,R,R,R,R]]},
+ D:{name:'D · 오락실 낚시왕',sub:'옛날 게임기 느낌 · 제일 빠르고 경쾌함',
+  bpm:140,root:64,sc:MAJ,lead:'square',lv:.035,arp:1,ch:[[40,'M'],[47,'M'],[49,'m'],[45,'M']],bp:'1010101010101010',kick:'1000100010001000',sn:'0000100000001000',hat:'0010001000100010',
+  mel:[[7,R,6,R,7,R,4,R,R,R,4,5,7,R,4,R],[6,R,5,R,6,R,4,R,R,R,1,2,4,R,R,R],[5,R,4,R,5,R,7,R,9,R,8,R,7,R,5,R],[3,R,4,R,5,R,4,R,3,R,2,R,1,R,R,R]]}};
+
+let ac,musicG,delay,noiseBuf,timer=null,nextT=0,step=0,cur=null,waveSrc=null;
+const midi=n=>440*Math.pow(2,(n-69)/12);
+function init(){if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();const master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+ musicG=ac.createGain();musicG.gain.value=1;musicG.connect(master);delay=ac.createDelay(1);delay.delayTime.value=.33;const fb=ac.createGain();fb.gain.value=.28;const dl=ac.createGain();dl.gain.value=.35;
+ delay.connect(fb);fb.connect(delay);delay.connect(dl);dl.connect(musicG);noiseBuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+function tone(dest,{f=440,f2=null,type='square',t=0,dur=.1,vol=.2,a=.005,r=null}){const t0=ac.currentTime+t,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t0+dur);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+a);g.gain.exponentialRampToValueAtTime(.0001,t0+(r??dur));o.connect(g);g.connect(dest);o.start(t0);o.stop(t0+(r??dur)+.05);return g}
+function noise(dest,{t=0,dur=.2,vol=.2,type='lowpass',f=1200,q=1,a=.005}){const t0=ac.currentTime+t,s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+a);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(fl);fl.connect(g);g.connect(dest);s.start(t0,Math.random());s.stop(t0+dur+.05)}
+function waves(){if(waveSrc)return;waveSrc=ac.createBufferSource();waveSrc.buffer=noiseBuf;waveSrc.loop=true;const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=420;const g=ac.createGain();g.gain.value=.05;
+ const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.11;lg.gain.value=.04;lfo.connect(lg);lg.connect(g.gain);waveSrc.connect(fl);fl.connect(g);g.connect(musicG);waveSrc.start();lfo.start()}
+const CQ={M:[0,4,7],m:[0,3,7],M7:[0,4,7,11],m7:[0,3,7,10],'7':[0,4,7,10]};
+const deg=(sg,d)=>{const n=sg.sc.length,o=Math.floor(d/n),i=((d%n)+n)%n;return sg.root+o*12+sg.sc[i]};
+function sched(){const sg=CANDS[cur];if(!sg)return;const N=document.getElementById('night').checked,bpm=sg.bpm*(N?.86:1),sp=60/bpm/4;
+ while(nextT<ac.currentTime+.25){const nb=sg.mel.length,bar=Math.floor(step/16)%nb,s=step%16,d=sg.mel[bar][s],sw=(s%2)?(sg.sw||0)*sp:0,t=Math.max(0,nextT-ac.currentTime+sw);
+  const C=sg.ch[bar%sg.ch.length],cr=C[0],cq=CQ[C[1]]||CQ.M;
+  if(d>-9){const m=deg(sg,d),pl=sg.pl&&!N,g=tone(musicG,{f:midi(m),type:N&&sg.lead==='square'?'triangle':sg.lead,t,dur:pl?sp*.9:sp*1.8,vol:sg.lv*(N?1.15:1),a:.01,r:pl?sp*1.6:sp*(N?3.4:2.4)});if(g)g.connect(delay)}
+  const bc=sg.bp[s];if(bc&&bc!=='0'){const b=cr+(bc==='2'?12:bc==='3'?7:0);tone(musicG,{f:midi(b),type:'triangle',t,dur:sp*2.5,vol:N?.06:.075,a:.01,r:sp*3})}
+  if(sg.pad&&s===0)for(const iv of cq)tone(musicG,{f:midi(cr+12+iv),type:'triangle',t,dur:sp*16,vol:.014,a:sp*2,r:sp*15});
+  if(sg.strum&&sg.strum[s]==='1'&&!N)cq.forEach((iv,k)=>tone(musicG,{f:midi(cr+24+iv),type:'triangle',t:t+k*.018,dur:sp*1.2,vol:.018,a:.004,r:sp*1.8}));
+  if(sg.arp&&!N){const iv=cq[s%cq.length]+(Math.floor(s/cq.length)%2?12:0);tone(musicG,{f:midi(cr+24+iv),type:'square',t,dur:sp*.7,vol:.012,a:.003,r:sp*.9})}
+  if(!N){if(sg.kick&&sg.kick[s]==='1')tone(musicG,{f:120,f2:45,type:'sine',t,dur:.12,vol:.11});if(sg.sn&&sg.sn[s]==='1')noise(musicG,{t,dur:.09,vol:.045,type:'bandpass',f:1900,q:.8});if(sg.hat&&sg.hat[s]==='1')noise(musicG,{t,dur:.03,vol:.02,type:'highpass',f:7000})}
+  else if(s===0&&bar%2===0)noise(musicG,{t,dur:.05,vol:.012,type:'highpass',f:6000});
+  nextT+=sp;step++}}
+function play(k){init();if(ac.state==='suspended')ac.resume();waves();if(cur===k){stop();return}cur=k;step=0;nextT=ac.currentTime+.1;if(!timer)timer=setInterval(sched,60);draw()}
+function stop(){cur=null;if(timer){clearInterval(timer);timer=null}draw()}
+function draw(){document.getElementById('list').innerHTML=Object.entries(CANDS).map(([k,s])=>`<div class="s ${k==='cur'?'cur':''} ${cur===k?'on':''}"><button type="button" onclick="play('${k}')" aria-label="${s.name} 재생">${cur===k?'■':'▶'}</button><div><b>${s.name}</b><small>${s.sub} · ${s.bpm} BPM</small></div></div>`).join('')}
+draw();
+</script></body></html>
