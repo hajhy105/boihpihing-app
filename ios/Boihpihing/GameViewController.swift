@@ -1,0 +1,131 @@
+import UIKit
+import WebKit
+
+/// 게임 화면. 앱 안에 넣은 www/index.html 을 app://localhost/index.html 주소로 띄운다.
+/// file:// 로 열면 기록(localStorage)이 지워질 수 있어서, 안드로이드(appassets 주소)처럼 앱 전용 주소를 쓴다.
+final class GameViewController: UIViewController, WKNavigationDelegate, WKScriptMessageHandler, WKUIDelegate {
+
+    private var webView: WKWebView!
+    private var shown = false
+    private let haptic = UIImpactFeedbackGenerator(style: .medium)
+
+    override var prefersStatusBarHidden: Bool { true }
+    override var prefersHomeIndicatorAutoHidden: Bool { true }
+    override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .bottom }
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
+
+    override func loadView() {
+        let cfg = WKWebViewConfiguration()
+        cfg.setURLSchemeHandler(LocalSchemeHandler(), forURLScheme: LocalSchemeHandler.scheme)
+        cfg.allowsInlineMediaPlayback = true
+        cfg.mediaTypesRequiringUserActionForPlayback = []          // 배경음악·효과음
+        cfg.websiteDataStore = .default()                           // 기록을 기기에 계속 남김
+
+        let ucc = WKUserContentController()
+        ucc.add(WeakHandler(self), name: "haptic")
+        ucc.add(WeakHandler(self), name: "ready")
+        // 안드로이드 전용 다리(NativeHaptic·AppSafe)를 아이폰용으로 바꿔 끼운다. 게임 코드는 그대로 둔다.
+        let shim = """
+        window.__IOS=true;
+        window.NativeHaptic={vibrate:function(p,a){try{webkit.messageHandlers.haptic.postMessage({p:String(p),a:a||160})}catch(e){}}};
+        window.AppSafe={safe:function(){return (window.__iosSafe||'0,0')}};
+        """
+        ucc.addUserScript(WKUserScript(source: shim, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        cfg.userContentController = ucc
+
+        webView = WKWebView(frame: .zero, configuration: cfg)
+        webView.navigationDelegate = self
+        webView.uiDelegate = self
+        webView.isOpaque = false
+        webView.backgroundColor = UIColor(named: "LaunchBg")
+        webView.scrollView.backgroundColor = UIColor(named: "LaunchBg")
+        webView.scrollView.contentInsetAdjustmentBehavior = .never   // 노치·홈 바 여백은 게임이 직접 계산
+        webView.scrollView.bounces = false
+        webView.scrollView.isScrollEnabled = false
+        webView.allowsBackForwardNavigationGestures = false
+        webView.allowsLinkPreview = false
+        webView.alpha = 0                                           // 첫 그림이 끝나면 보여 줌 (흰 화면 번쩍임 방지)
+        if #available(iOS 16.4, *) { webView.isInspectable = true }  // 맥 사파리로 디버깅 가능
+        view = webView
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        webView.load(URLRequest(url: URL(string: "\(LocalSchemeHandler.scheme)://localhost/index.html")!))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.reveal() }   // 안전장치
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        pushSafeArea()
+    }
+
+    /// 노치(다이내믹 아일랜드)·홈 바 높이를 게임의 --sat/--sab 로 알려 준다
+    private func pushSafeArea() {
+        let t = Int(view.safeAreaInsets.top.rounded()), b = Int(view.safeAreaInsets.bottom.rounded())
+        webView?.evaluateJavaScript("window.__iosSafe='\(t),\(b)';window.__setSafe&&__setSafe(\(t),\(b))", completionHandler: nil)
+    }
+
+    private func reveal() {
+        guard !shown else { return }
+        shown = true
+        UIView.animate(withDuration: 0.18) { self.webView.alpha = 1 }
+    }
+
+    // MARK: WKNavigationDelegate
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        pushSafeArea()
+        webView.evaluateJavaScript("requestAnimationFrame(function(){requestAnimationFrame(function(){try{webkit.messageHandlers.ready.postMessage(1)}catch(e){}})})", completionHandler: nil)
+    }
+
+    /// 앱 주소 밖(개인정보처리방침, Open-Meteo 출처 등)은 사파리로 연다
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = action.request.url else { return decisionHandler(.cancel) }
+        if url.scheme == LocalSchemeHandler.scheme || url.scheme == "about" || url.scheme == "blob" || url.scheme == "data" {
+            return decisionHandler(.allow)
+        }
+        if action.navigationType == .linkActivated || action.targetFrame == nil {
+            UIApplication.shared.open(url)
+            return decisionHandler(.cancel)
+        }
+        decisionHandler(.allow)   // fetch·이미지 등 일반 요청
+    }
+
+    /// 웹 콘텐츠가 메모리 부족으로 종료되면 다시 불러온다
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        webView.reload()
+    }
+
+    // MARK: WKUIDelegate — target=_blank 링크
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = navigationAction.request.url { UIApplication.shared.open(url) }
+        return nil
+    }
+
+    // MARK: JS → 앱
+    func userContentController(_ ucc: WKUserContentController, didReceive message: WKScriptMessage) {
+        switch message.name {
+        case "ready":
+            reveal()
+        case "haptic":
+            // 안드로이드는 진동 길이·세기를 받는다. 아이폰은 세기만 써서 가볍게/세게 톡 친다.
+            let d = message.body as? [String: Any]
+            let amp = (d?["a"] as? NSNumber)?.doubleValue ?? 160
+            let intensity = CGFloat(max(0.25, min(1.0, amp / 255.0)))
+            haptic.impactOccurred(intensity: intensity)
+        default:
+            break
+        }
+    }
+}
+
+/// WKUserContentController 가 컨트롤러를 붙잡아 메모리가 새지 않게 하는 얇은 래퍼
+private final class WeakHandler: NSObject, WKScriptMessageHandler {
+    weak var target: WKScriptMessageHandler?
+    init(_ t: WKScriptMessageHandler) { target = t }
+    func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
+        target?.userContentController(c, didReceive: m)
+    }
+}

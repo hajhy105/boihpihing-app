@@ -1,0 +1,26 @@
+# iOS 앱이 컴파일되는지 확인 (서명 없이 시뮬레이터용으로 빌드). 실제 App Store 업로드는 맥의 Xcode 에서.
+name: ios-build
+on:
+  workflow_dispatch:
+  push:
+    branches: [season2-explore]
+    paths: ['ios/**', '.github/workflows/ios-build.yml']
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: XcodeGen 설치
+        run: brew install xcodegen
+      - name: Xcode 프로젝트 만들기
+        working-directory: ios
+        run: xcodegen generate
+      - name: 시뮬레이터용 빌드 (서명 없음)
+        working-directory: ios
+        run: |
+          xcodebuild -project Boihpihing.xcodeproj -scheme Boihpihing \
+            -sdk iphonesimulator -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -name "Boihpihing.app" -path "*iphonesimulator*" | head -1)
+          echo "앱: $APP"; ls -la "$APP/www"
