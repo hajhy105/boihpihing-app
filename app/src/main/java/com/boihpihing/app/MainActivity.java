@@ -46,6 +46,10 @@ public class MainActivity extends Activity {
                 .build();
 
         webView = new WebView(this);
+        // 켤 때 흰 화면·덜 그려진 화면이 보이지 않게: 바탕을 아이콘 색으로 두고, 첫 그림이 끝나면 보여 준다
+        webView.setBackgroundColor(getResources().getColor(R.color.ic_bg, getTheme()));
+        webView.setAlpha(0f);
+        webView.postDelayed(this::revealWeb, 4000);   // 혹시 신호가 안 와도 4초 뒤엔 보이게
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -80,6 +84,8 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 view.evaluateJavascript("window.__setSafe&&__setSafe(" + safeTop + "," + safeBottom + ")", null);
+                // 두 프레임 그린 뒤(첫 화면이 다 그려진 뒤) 보여 준다
+                view.evaluateJavascript("requestAnimationFrame(function(){requestAnimationFrame(function(){try{AppShow.show()}catch(e){}})})", null);
             }
 
             @Override
@@ -95,6 +101,9 @@ public class MainActivity extends Activity {
         setContentView(root);
         webView.addJavascriptInterface(new NativeNet(webView), "NativeNet");   // 기상청 날씨 요청
         webView.addJavascriptInterface(new NativeHaptic(this), "NativeHaptic");   // 세기 조절 진동
+        webView.addJavascriptInterface(new Object() {
+            @JavascriptInterface public void show() { webView.post(MainActivity.this::revealWeb); }
+        }, "AppShow");
         // 카메라 구멍(컷아웃) 높이를 게임에 알려서 상단 버튼이 가려지지 않게 한다
         webView.addJavascriptInterface(new Object() {
             @JavascriptInterface public String safe() { return safeTop + "," + safeBottom; }
@@ -113,8 +122,15 @@ public class MainActivity extends Activity {
         });
         Ads.attach(this, root, webView);
         hideSystemBars();
-        if (savedInstanceState != null) webView.restoreState(savedInstanceState);
+        if (savedInstanceState != null) { webView.restoreState(savedInstanceState); revealWeb(); }
         else webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+    }
+
+    private boolean webShown = false;
+    private void revealWeb() {
+        if (webShown || webView == null) return;
+        webShown = true;
+        webView.animate().alpha(1f).setDuration(180).start();
     }
 
     @Override

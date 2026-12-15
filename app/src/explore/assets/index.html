@@ -1306,6 +1306,9 @@ h2,h3,b{text-wrap:balance}
 .hotC.none b{color:#5a6478}.hotC .hotWait{color:#8a96a8}
 .hotGo{margin-top:6px;min-height:34px;border:2px solid #1a1420!important;border-radius:999px!important;background:#ffd23f;font:14px Jua,sans-serif;color:#1a1420}
 .hotC.fresh .hotGo{background:#9be07a}
+.bfSug{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 8px;padding:8px;border:2px solid #1b2230;border-radius:12px;background:#fff}
+.bfSug[hidden]{display:none}
+.bfSug button{padding:6px 10px;border:2px solid #1b2230;border-radius:999px;background:#eef6ff;font:13px 'Gowun Dodum',sans-serif;color:#1b2230}
 </style>
 </head>
 <body class="fs">
@@ -1438,7 +1441,7 @@ h2,h3,b{text-wrap:balance}
     <div class="bfKinds"><label><input type="radio" name="kind" value="c" checked> 🎣 조황</label><label id="bfKB"><input type="radio" name="kind" value="b"> 🏆 자랑</label><label><input type="radio" name="kind" value="t"> 💡 비법</label><label><input type="radio" name="kind" value="q"> ❓ 질문</label></div>
     <label class="bfL">지역<select name="reg"></select></label>
     <div class="bfC">
-      <label class="bfL">실제 포인트<input name="pt" maxlength="20" list="bfPts" placeholder="예: 이기대 갯바위"></label><datalist id="bfPts"></datalist>
+      <label class="bfL">실제 포인트<input name="pt" maxlength="20" autocomplete="off" placeholder="예: 이기대 갯바위"></label><div id="bfPts" class="bfSug" hidden></div>
       <label class="bfL">어종<select name="fish"></select></label>
       <div class="bfRow"><label class="bfL">마릿수<input name="cnt" type="number" min="0" max="300" inputmode="numeric" placeholder="0"></label><label class="bfL">최대 크기(cm)<input name="cm" type="number" min="0" max="400" inputmode="numeric" placeholder="0"></label></div>
       <label class="bfL">미끼·채비<input name="bait" maxlength="20" placeholder="예: 크릴 · 반유동 1호"></label>
@@ -6070,7 +6073,16 @@ function bdForm(){if(bdNeedNick())return;const F=$('brdForm'),P=POINT(),reg=P?P.
   F.querySelector('[name=reg]').innerHTML=WX_REGIONS.map(r=>`<option value="${r.id}" ${r.id===reg?'selected':''}>${esc(r.name)}</option>`).join('');bdPtList();
   F.querySelector('[name=bfish]').innerHTML=F.querySelector('[name=fish]').innerHTML='<option value="">어종 고르기</option>'+[...new Set(FISH.filter(f=>!f.boss&&!['junk','treasure','earth'].includes(f.kind)).map(f=>f.name))].map(n=>`<option>${esc(n)}</option>`).join('')+'<option>그 밖</option>';
   for(const n of['pt','cnt','cm','bait','memo','title','body','bcm','btitle','bbody'])F.querySelector(`[name=${n}]`).value='';$('bfErr').textContent='';bdImgClear();$('bfKB').hidden=!bdImgOn();if(!bdImgOn()&&F.querySelector('[name=kind]:checked').value==='b')F.querySelector('[name=kind][value=c]').checked=true;bdKind();F.hidden=false;F.scrollTop=0}
-function bdPtList(){const F=$('brdForm'),r=F.querySelector('[name=reg]').value;$('bfPts').innerHTML=POINTS.filter(p=>p.r===r).map(p=>`<option value="${esc(p.name)}">`).join('')}
+let BD_PTS=[];
+function bdPtList(){const F=$('brdForm'),r=F.querySelector('[name=reg]').value;BD_PTS=POINTS.filter(p=>p.r===r).map(p=>p.name);bdPtSug()}
+/* 실제 포인트 추천: 기기 기본 목록(datalist)은 폴더블에서 잔상이 남아 직접 그린 칩으로 (12/15) */
+function bdPtSug(){const el=$('bfPts'),F=$('brdForm');if(!el||!F)return;const inp=F.querySelector('[name=pt]');if(document.activeElement!==inp){el.hidden=true;return}
+  const q=inp.value.replace(/\s/g,'');const L=BD_PTS.filter(n=>!q||n.replace(/\s/g,'').includes(q)&&n!==inp.value).slice(0,12);
+  el.innerHTML=L.map(n=>`<button type="button" data-bfpt="${esc(n)}">${esc(n)}</button>`).join('');el.hidden=!L.length}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#brdForm [name=pt]'))bdPtSug()});
+document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('#brdForm [name=pt]'))bdPtSug()});
+document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#brdForm [name=pt]'))setTimeout(()=>{const el=$('bfPts');if(el&&document.activeElement!==e.target)el.hidden=true},150)});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-bfpt]');if(!b)return;e.preventDefault();const inp=$('brdForm').querySelector('[name=pt]');inp.value=b.dataset.bfpt;$('bfPts').hidden=true;inp.blur()});
 function bdKind(){const F=$('brdForm'),k=F.querySelector('[name=kind]:checked').value;F.querySelector('.bfC').hidden=k!=='c';F.querySelector('.bfB').hidden=k!=='b';F.querySelector('.bfT').hidden=k==='c'||k==='b';
   $('bfPh').hidden=!bdImgOn()||!(k==='c'||k==='b');$('bfPhBtn').textContent=k==='b'?'📷 자랑할 사진 붙이기 (꼭 1장)':'📷 조과 사진 붙이기 (1장)'}
 /* 자랑글: 금어기·금지체장에 걸리면 못 올림 (오늘 날짜·고른 지역 기준) */
