@@ -16,6 +16,10 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: 가장 최신 Xcode 고르기
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); echo "use $X"; sudo xcode-select -s "$X"; xcodebuild -version
+          xcrun simctl list runtimes | grep iOS
       - name: XcodeGen 설치
         run: brew install xcodegen
       - name: Xcode 프로젝트 만들기
