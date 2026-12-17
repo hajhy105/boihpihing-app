@@ -1360,6 +1360,17 @@ h2,h3,b{text-wrap:balance}
 .fdItem .fdTag{display:inline-block;font:11px 'Gowun Dodum',sans-serif;color:#fff;background:#e8873a;padding:1px 6px;border-radius:6px}
 .fdItem button{flex:none;min-height:38px;padding:4px 12px;border:2px solid #1b2230;border-radius:999px;background:#e8873a;color:#fff;font:14px Jua,sans-serif;white-space:nowrap}
 .fdItem button:disabled{background:#d8d2c8;color:#7a7a7a;border-color:#9a9a9a}
+#foodPop{z-index:72}
+#foodPop .modal-card{padding:16px}
+#foodPop h3{margin:0 0 8px}
+.fpTip{font:13px 'Gowun Dodum',sans-serif;color:#5a6478;margin:4px 0 8px;line-height:1.45}
+.fpList{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
+.fpRow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid #e6c995;border-radius:12px;background:#fffaf0}
+.fpRow canvas,#foodPop .fdOn canvas{width:40px;height:40px;flex:none;image-rendering:pixelated}
+.fpRow .fpT{flex:1;min-width:0}.fpRow .fpT b{display:block;font:16px Jua,sans-serif;color:#5e3518}.fpRow .fpT b small{font:12px 'Gowun Dodum',sans-serif;color:#7a6550}
+.fpRow .fpT>small{display:block;font:12px 'Gowun Dodum',sans-serif;color:#7a6550;line-height:1.35}
+.fpRow button{flex:none;min-height:38px;padding:4px 14px;border:2px solid #1b2230;border-radius:999px;background:#3d8fe0;color:#fff;font:15px Jua,sans-serif}
+#foodPop .fdOn{display:flex;align-items:center;gap:8px;margin-bottom:6px;font:13px 'Gowun Dodum',sans-serif}
 </style>
 </head>
 <body class="fs">
@@ -1695,7 +1706,8 @@ h2,h3,b{text-wrap:balance}
   </div>
 </div>
 
-<div id="gearPop" hidden><button type="button" id="gpBait">🦐 미끼 바꾸기<small id="gpBaitNow"></small></button><button type="button" id="gpTk">🧰 채비 바꾸기<small id="gpTkNow"></small></button><button type="button" id="gpSk">🎓 스킬<small id="gpSkNow"></small></button></div>
+<div id="gearPop" hidden><button type="button" id="gpBait">🦐 미끼 바꾸기<small id="gpBaitNow"></small></button><button type="button" id="gpTk">🧰 채비 바꾸기<small id="gpTkNow"></small></button><button type="button" id="gpFood">🍱 먹거리 먹기<small id="gpFoodNow"></small></button><button type="button" id="gpSk">🎓 스킬<small id="gpSkNow"></small></button></div>
+<div id="foodPop" class="modal" hidden><div class="modal-card"><h3>🍱 먹거리 먹기</h3><div id="fpBody"></div><div class="modal-btns"><button type="button" class="ghost" id="fpShop">🛒 먹거리 사러 가기</button><button type="button" class="okbtn" id="fpClose">닫기</button></div></div></div>
 <div class="wrap">
   <header>
     <div class="hrow"><h1 id="gTitle">보이흐피힝</h1><button id="toMenu" class="hbtn" type="button" aria-label="메뉴로"><svg class="bkChev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="hudMe" class="hbtn hudme" type="button" aria-label="내 장비"><canvas id="hudFace" width="60" height="44"></canvas><span class="pt"><b id="hudName">유저</b><em id="hudLv" class="hudlv">Lv.1</em><small><span id="hudCoin">🪙 0</span><span id="hudPts">⭐ 0</span></small></span></button><span class="hsp"></span><button id="toDex" class="hbtn hico" type="button" aria-label="도감">🐟</button><button id="toShop" class="hbtn hico" type="button" aria-label="상점">🛒</button><button id="setBtn" class="hbtn hico" type="button" aria-label="설정">⚙️</button></div>
@@ -5853,6 +5865,21 @@ addEventListener('resize',()=>requestAnimationFrame(brdRuleFit));
 /* 12/17 내 정보: 친구 코드 옆 랭킹 버튼 */
 document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mcRank')))return;sfx.click&&sfx.click();$('myCard').hidden=true;const r=$('mRank');if(r)r.click()});
 
+
+/* 12/17 낚시 화면 🎒 → 먹거리 먹기 */
+function foodPopDraw(){const el=$('fpBody');if(!el)return;let h='';
+  if(foodOn()){const F=FOODS.find(x=>x.id===save.food.id);h+=`<div class="fdOn"><canvas data-fd="${F.id}" width="16" height="16"></canvas><span><b>${F.name}</b> 효과 중 · 입질 <b>${save.food.n}번</b> 남음<br><small>${F.fx}</small></span></div>`}
+  const owned=FOODS.filter(f=>(save.foods[f.id]||0)>0);
+  h+=owned.length?`<p class="fpTip">먹으면 다음 입질 ${FOOD_N}번 동안 효과가 있어요. 한 번에 하나만 효과가 있어요.</p><div class="fpList">${owned.map(f=>`<div class="fpRow"><canvas data-fd="${f.id}" width="16" height="16"></canvas><div class="fpT"><b>${f.name} <small>×${save.foods[f.id]}</small></b><small>✨ ${f.fx}</small></div><button type="button" data-fdeat="${f.id}">먹기</button></div>`).join('')}</div>`
+    :`<p class="fpTip">가방에 먹거리가 없어요.<br>상점 › 먹거리에서 전국 특산 먹거리를 사 오세요.</p>`;
+  el.innerHTML=h;for(const cv of el.querySelectorAll('canvas[data-fd]')){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,16,16);x.drawImage(foodImg(cv.dataset.fd),0,0)}}
+function foodPopOpen(){foodPopDraw();$('foodPop').hidden=false}
+$('gpFood').addEventListener('click',()=>{$('gearPop').hidden=true;sfx.click&&sfx.click();foodPopOpen()});
+$('fpClose').addEventListener('click',()=>{$('foodPop').hidden=true});
+$('fpShop').addEventListener('click',()=>{$('foodPop').hidden=true;try{openShop();shTab('food')}catch(e){}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#foodPop [data-fdeat]'))setTimeout(()=>{if(!(st==='fight'||st==='bite'))$('foodPop').hidden=true;try{foodPopDraw()}catch(_){}},60)});
+{const gc=$('gearChip');if(gc)gc.addEventListener('click',()=>{try{const n=FOODS.reduce((a,f)=>a+(save.foods[f.id]||0),0);$('gpFoodNow').textContent=foodOn()?` 효과 중: ${FOODS.find(x=>x.id===save.food.id).name} · ${save.food.n}번 남음`:n?` 가방에 ${n}개`:' 가방이 비었어요 · 상점에서 사요'}catch(er){}})}
+
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
@@ -6050,11 +6077,11 @@ function renderFoodShop(){const el=$('foodShop');if(!el)return;const H=foodHere(
   h+=`<div class="fdDexH"><span>🍱 전국 특산 먹거리 · 어디서든 살 수 있어요</span></div><div class="fdAll">${L.map(f=>{const own=save.foods[f.id]||0,ok=c>=f.price;return `<div class="fdItem${H&&H.id===f.id?' here':''}"><canvas data-fd="${f.id}" width="16" height="16"></canvas><div class="fdi"><span class="fdTag">📍 ${foodRegName(f.reg)}${H&&H.id===f.id?' · 지금 여기':''}</span><b>${f.name}</b><small>✨ ${f.fx}${own?` · 가진 것 ${own}개`:''}</small></div><button type="button" data-fdbuy="${f.id}" ${ok?'':'disabled'}>🪙 ${f.price.toLocaleString('ko-KR')}</button></div>`}).join('')}</div>`;
   const ate=FOODS.filter(f=>save.foodAte[f.id]).length;
   h+=`<div class="fdDexH"><span>📖 먹거리 도감</span><span>${ate}/${FOODS.length}${save.foodDexDone?' · 🏅 전국 미식 낚시꾼':` · 다 먹으면 🪙${FOOD_DEX_REWARD.toLocaleString('ko-KR')}`}</span></div><div class="fdDexG">${FOODS.map(f=>`<div class="fdDex${save.foodAte[f.id]?'':' no'}${H&&H.id===f.id?' here':''}"><canvas data-fd="${f.id}" width="16" height="16" style="width:100%;max-width:30px;aspect-ratio:1"></canvas><br>${foodRegName(f.reg)}</div>`).join('')}</div>`;
-  el.innerHTML=h;const hint=$('fdHint');if(hint)hint.textContent=`전국 특산 먹거리 · 먹으면 입질 ${FOOD_N}번 동안 효과`;
+  el.innerHTML=h;const hint=$('fdHint');if(hint)hint.textContent=`사면 가방에 쏙 · 낚시 화면 🎒에서도 먹을 수 있어요`;
   for(const cv of el.querySelectorAll('canvas[data-fd]')){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,16,16);x.drawImage(foodImg(cv.dataset.fd),0,0)}}
 {const rb=renderBaitShop;renderBaitShop=function(){rb.apply(this,arguments);try{renderFoodShop()}catch(e){}}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-fdbuy],[data-fdeat]');if(!t||t.disabled)return;
-  if(t.dataset.fdbuy){const F=FOODS.find(x=>x.id===t.dataset.fdbuy);if(!F||save.coins<F.price)return;save.coins-=F.price;save.foods[F.id]=(save.foods[F.id]||0)+1;sfx.coin&&sfx.coin();toast(`🍱 ${eulN(F.name)} 샀어요! 가방에서 「먹기」를 눌러요`,2200)}
+  if(t.dataset.fdbuy){const F=FOODS.find(x=>x.id===t.dataset.fdbuy);if(!F||save.coins<F.price)return;save.coins-=F.price;save.foods[F.id]=(save.foods[F.id]||0)+1;sfx.coin&&sfx.coin();toast(`🍱 ${eulN(F.name)} 샀어요! 아래 「먹기」나 낚시 화면 🎒 › 먹거리 먹기에서 먹어요`,2600)}
   else{const F=FOODS.find(x=>x.id===t.dataset.fdeat);if(!F||!(save.foods[F.id]>0))return;
     if(st==='fight'||st==='bite'){toast('지금은 낚시 중이에요! 기다리는 동안 먹어요',1600);return}
     if(foodOn()&&save.food.id!==F.id){const O=FOODS.find(x=>x.id===save.food.id);if(!confirmFood(O,F))return}
@@ -6270,6 +6297,7 @@ function pxURL(id,tile){const key=id+(tile?'t':'');if(PXC[key])return PXC[key];c
  M.forEach((r,j)=>{for(let i=0;i<12;i++){const col=PXPAL[r[i]];if(col){x.fillStyle=col;x.fillRect(i+o,j+o,1,1)}}});return PXC[key]=c.toDataURL()}
 function pxImg(id,tile,cls){const u=pxURL(id,tile);return u?`<img class="pxi${cls?' '+cls:''}" src="${u}" alt="" draggable="false">`:''}
 function pxSwap(el,tile,cls){if(!el||el.dataset.px)return;for(const n of [...el.childNodes]){if(n.nodeType!==3)continue;const t=n.nodeValue.replace(/\uFE0F/g,'');const m=t.match(/^\s*(\S{1,2}?)(\s|$)/u)||t.match(/^\s*(\S)/u);if(!m)continue;const e=[...t.trimStart()][0],id=PXE[e];if(!id)return;const rest=t.trimStart().slice(e.length).replace(/^\s+/,'');const sp=document.createElement('span');sp.innerHTML=pxImg(id,tile,cls);el.insertBefore(sp.firstChild,n);n.nodeValue=rest?(cls==='pxb'?rest:' '+rest):'';el.dataset.px=1;return}}
+PXI.food=["............",".kkkkkkkkkk.",".kwwwkgggok.",".kwkwkgogok.",".kwwwkgggok.",".kkkkkkkkkk.",".kyyyyyrrrk.",".kyyyyyrwrk.",".kyyyyyrrrk.",".kkkkkkkkkk.",".kttttttttk.","..kkkkkkkk.."];PXE["🍱"]="food";
 function pxApply(){
  document.querySelectorAll('#s2Bar .s2b,#mTree .s2t,#mTop .s2t').forEach(b=>pxSwap(b,true,'pxb'));
  pxSwap($('s2Menu'),true,'pxb');pxSwap($('s2Set'),true,'pxb');pxSwap($('gearChip'),true,'pxh');document.querySelectorAll('.tpHead h2,.tpTabs button').forEach(b=>pxSwap(b,true,'pxs'));
