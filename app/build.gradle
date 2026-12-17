@@ -10,8 +10,8 @@ android {
         applicationId 'com.boihpihing.app'
         minSdk 24
         targetSdk 36
-        versionCode 91
-        versionName '7.9.6'
+        versionCode 92
+        versionName '7.9.7'
         // 기상청 단기예보 인증키: GitHub 비밀값 KMA_API_KEY에서 빌드 때 넣는다(저장소에는 넣지 않음)
         buildConfigField 'String', 'KMA_KEY', '"' + (System.getenv('KMA_API_KEY') ?: '') + '"'
     }
@@ -48,10 +48,10 @@ android {
             dimension 'style'
             applicationId 'com.boihpihing.fishing'
             resValue 'string', 'app_name', '보이흐피힝'
-            // AdMob ID. 지금은 구글이 제공하는 테스트 ID — 정식 출시 전에 내 AdMob 계정의 ID로 바꾼다
-            manifestPlaceholders = [admobAppId: 'ca-app-pub-3940256099942544~3347511713']
-            buildConfigField 'String', 'AD_BANNER', '"ca-app-pub-3940256099942544/9214589741"'
-            buildConfigField 'String', 'AD_REWARDED', '"ca-app-pub-3940256099942544/5224354917"'
+            // AdMob 실제 ID (게시자 pub-6974732823506947). 디버그(store-test APK)는 아래 buildTypes.debug에서 테스트 광고 단위로 덮어씀
+            manifestPlaceholders = [admobAppId: 'ca-app-pub-6974732823506947~9240048737']
+            buildConfigField 'String', 'AD_BANNER', '"ca-app-pub-6974732823506947/1712912502"'
+            buildConfigField 'String', 'AD_REWARDED', '"ca-app-pub-6974732823506947/6773667495"'
         }
     }
 
@@ -64,6 +64,9 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+            // 시험용 APK에서 내 광고를 누르면 AdMob 정책 위반 → 디버그는 항상 구글 테스트 광고 단위
+            buildConfigField 'String', 'AD_BANNER', '"ca-app-pub-3940256099942544/9214589741"'
+            buildConfigField 'String', 'AD_REWARDED', '"ca-app-pub-3940256099942544/5224354917"'
         }
         release {
             minifyEnabled false
