@@ -1327,6 +1327,10 @@ h2,h3,b{text-wrap:balance}
 #mTop .pbag{display:none!important}
 #invWear canvas.iwPx{display:block;margin:4px auto 2px}
 .invSlots canvas.wrPx{width:44px!important;height:44px!important;image-rendering:pixelated}
+/* 12/17 메뉴 버튼을 오른쪽 위로 (설정 버튼 자리), 펼친 목록도 오른쪽 아래로 */
+#s2Menu{left:auto!important;right:10px!important;top:calc(10px + var(--sat,0px))!important}
+#mTree{left:auto!important;right:10px!important;top:calc(74px + var(--sat,0px))!important;align-items:flex-end}
+#mTree::before{left:auto!important;right:24px!important}
 </style>
 </head>
 <body class="fs">
