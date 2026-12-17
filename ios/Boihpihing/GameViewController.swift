@@ -39,7 +39,11 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
           st.textContent='html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}'
             +'html,body{touch-action:manipulation}'
             +'*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}'
-            +'input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
+            +'input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}'
+            // 사파리(WebKit)는 줄바꿈 금지 칸이 붙어 있으면 그 사이에서도 줄을 바꾸지 않는다(크롬은 바꿈). 칸을 덩어리로 만들어 사이에서 줄이 바뀌게 한다
+            +'span[style*="white-space:nowrap"],span[style*="white-space: nowrap"]{display:inline-block}'
+            // 넓은 줄 하나 때문에 화면 전체가 옆으로 밀리거나 작게 줄어드는 것 방지
+            +'html,body{max-width:100%;overflow-x:hidden}';
           var add=function(){var h=document.head||document.documentElement;h.appendChild(l);h.appendChild(st);};
           if(document.documentElement)add();else document.addEventListener('readystatechange',add,{once:true});
         })();
@@ -48,7 +52,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         let viewport = """
         (function(){var m=document.querySelector('meta[name=viewport]');
           if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}
-          m.content='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover';})();
+          m.content='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,shrink-to-fit=no,viewport-fit=cover';})();
         """
         ucc.addUserScript(WKUserScript(source: viewport, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         cfg.userContentController = ucc
