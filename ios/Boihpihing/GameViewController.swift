@@ -31,6 +31,26 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         window.AppSafe={safe:function(){return (window.__iosSafe||'0,0')}};
         """
         ucc.addUserScript(WKUserScript(source: shim, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        // 앱처럼 보이게: 앱에 넣은 글꼴 사용, 두 번 탭·두 손가락 확대 막기, 글자 선택·길게 누르기 메뉴 막기 (입력칸은 제외)
+        let look = """
+        (function(){
+          var l=document.createElement('link');l.rel='stylesheet';l.href='fonts/fonts.css';
+          var st=document.createElement('style');
+          st.textContent='html{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}'
+            +'html,body{touch-action:manipulation}'
+            +'*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}'
+            +'input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
+          var add=function(){var h=document.head||document.documentElement;h.appendChild(l);h.appendChild(st);};
+          if(document.documentElement)add();else document.addEventListener('readystatechange',add,{once:true});
+        })();
+        """
+        ucc.addUserScript(WKUserScript(source: look, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        let viewport = """
+        (function(){var m=document.querySelector('meta[name=viewport]');
+          if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}
+          m.content='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover';})();
+        """
+        ucc.addUserScript(WKUserScript(source: viewport, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         cfg.userContentController = ucc
 
         webView = WKWebView(frame: .zero, configuration: cfg)
@@ -46,12 +66,21 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         webView.allowsLinkPreview = false
         webView.alpha = 0                                           // 첫 그림이 끝나면 보여 줌 (흰 화면 번쩍임 방지)
         if #available(iOS 16.4, *) { webView.isInspectable = true }  // 맥 사파리로 디버깅 가능
+        webView.scrollView.minimumZoomScale = 1
+        webView.scrollView.maximumZoomScale = 1
+        webView.scrollView.pinchGestureRecognizer?.isEnabled = false
         view = webView
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        webView.load(URLRequest(url: URL(string: "\(LocalSchemeHandler.scheme)://localhost/index.html")!))
+        // 글꼴은 앱 안에 넣었으므로 Google Fonts 요청은 막는다 (느린 망·오프라인에서 다른 글꼴로 바뀌어 글자가 넘치는 것 방지)
+        let rules = #"[{"trigger":{"url-filter":"^https?://fonts\\.googleapis\\.com/"},"action":{"type":"block"}},{"trigger":{"url-filter":"^https?://fonts\\.gstatic\\.com/"},"action":{"type":"block"}}]"#
+        WKContentRuleListStore.default()?.compileContentRuleList(forIdentifier: "block-google-fonts", encodedContentRuleList: rules) { [weak self] list, _ in
+            guard let self = self else { return }
+            if let list = list { self.webView.configuration.userContentController.add(list) }
+            self.webView.load(URLRequest(url: URL(string: "\(LocalSchemeHandler.scheme)://localhost/index.html")!))
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.reveal() }   // 안전장치
     }
 

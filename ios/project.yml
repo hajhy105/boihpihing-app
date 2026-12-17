@@ -9,7 +9,7 @@ options:
 settings:
   base:
     MARKETING_VERSION: "11.16"
-    CURRENT_PROJECT_VERSION: "47"
+    CURRENT_PROJECT_VERSION: "48"
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"          # 아이폰 전용 (아이패드는 나중에)
     ENABLE_USER_SCRIPT_SANDBOXING: NO    # 게임 파일 복사 스크립트가 저장소 파일을 읽어야 함
@@ -37,4 +37,5 @@ targets:
           DST="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/www"
           mkdir -p "$DST"
           cp "$SRC" "$DST/index.html"
+          rm -rf "$DST/fonts" && cp -R "${SRCROOT}/fonts" "$DST/fonts"   # 게임 글꼴(Jua·Gowun Dodum)을 앱 안에 넣음
           echo "copied $(wc -c < "$SRC") bytes → $DST/index.html"

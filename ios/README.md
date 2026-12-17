@@ -15,9 +15,10 @@
 | 파일 | 하는 일 |
 |---|---|
 | `project.yml` | XcodeGen 설정. 버전 11.16 (빌드 45), iOS 15+, 아이폰 세로 전용 |
-| `Boihpihing/GameViewController.swift` | 게임 화면(WKWebView). 노치 여백, 진동, 시작할 때 흰 화면 번쩍임 방지, 바깥 링크는 사파리로 연다 |
+| `Boihpihing/GameViewController.swift` | 게임 화면(WKWebView). 노치 여백, 진동, 시작할 때 흰 화면 번쩍임 방지, 바깥 링크는 사파리로 연다. 확대(두 번 탭·두 손가락)·글자 선택·길게 누르기 메뉴를 막아 앱처럼 동작 |
 | `Boihpihing/LocalSchemeHandler.swift` | `app://localhost/index.html` 주소로 게임 파일을 제공한다. `file://`보다 기록(localStorage)이 안전하게 남는다 |
 | `Boihpihing/Info.plist` | 앱 이름 「보이흐피힝」, 시작 화면 색, 사진·카메라 권한 문구(게시판 사진용) |
+| `fonts/` | 게임 글꼴 Jua·Gowun Dodum(SIL OFL)과 `fonts.css`. 빌드할 때 `www/fonts`로 복사되고, Google Fonts 요청은 막는다 |
 | `Boihpihing/Assets.xcassets` | 앱 아이콘 1024(시즌2 B안), 시작 화면 색 `#1B5876` |
 
 ## 안드로이드와 다른 점

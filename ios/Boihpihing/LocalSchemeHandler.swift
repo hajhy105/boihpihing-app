@@ -24,7 +24,9 @@ final class LocalSchemeHandler: NSObject, WKURLSchemeHandler {
             task.didReceive(Data())
             return task.didFinish()
         }
-        let mime = UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
+        let known = ["woff2": "font/woff2", "woff": "font/woff", "css": "text/css", "html": "text/html", "js": "text/javascript"]
+        let mime = known[file.pathExtension.lowercased()]
+            ?? UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
         let headers = [
             "Content-Type": mime.hasPrefix("text/") ? "\(mime); charset=utf-8" : mime,
             "Content-Length": "\(data.count)",
