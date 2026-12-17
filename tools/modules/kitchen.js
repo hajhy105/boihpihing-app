@@ -22,7 +22,7 @@ function kitDraw(){const sc=$('kitScreen');if(!sc||sc.hidden)return;
   const ice=$('kitIce');ice.innerHTML=save.ice.length?save.ice.map((o,i)=>`<button type="button" class="kf${i===KIT_SEL?' on':''}" data-kf="${i}"><canvas></canvas>${kitFish(o).name}<small>${o.w}kg</small></button>`).join(''):`<p class="kitEmpty">아이스박스가 비었어요. 낚시해서 생선을 잡아 오세요! 🎣</p>`;
   ice.querySelectorAll('[data-kf]').forEach(b=>kitFishCv(b.querySelector('canvas'),save.ice[+b.dataset.kf],62,30));
   const has=KIT_SEL>=0,nm=has?kitFish(save.ice[KIT_SEL]).name:'';
-  $('kitRec').innerHTML=KIT_REC.map(r=>`<div class="kr"><canvas data-kc="${r.id}" width="16" height="16"></canvas><div class="kt"><b>${r.name}</b><small>🎮 ${r.how}</small><small>✨ 먹으면: ${r.fx}</small></div><button type="button" data-kcook="${r.g}" ${has?'':'disabled'}>${has?'요리하기':'생선 없음'}</button></div>`).join('');
+  $('kitRec').innerHTML=KIT_REC.map(r=>`<div class="kr"><canvas data-kc="${r.id}" width="16" height="16"></canvas><div class="kt"><b>${r.name}</b><small>🎮 ${r.how}</small><small>✨ 먹으면: ${r.fx}</small><button type="button" class="krTut" data-ktut="${r.g}">❓ 방법 · 연습</button></div><button type="button" data-kcook="${r.g}" ${has?'':'disabled'}>${has?'요리하기':'생선 없음'}</button></div>`).join('');
   $('kitRec').querySelectorAll('[data-kc]').forEach(cv=>kitFoodCv(cv,cv.dataset.kc));
   const own=KIT_REC.filter(r=>(save.foods[r.id]||0)>0);
   $('kitBag').innerHTML=own.length?own.map(r=>`<div class="kb"><canvas data-kc="${r.id}" width="16" height="16"></canvas>${r.name} ×${save.foods[r.id]}<button type="button" data-fdeat="${r.id}">먹기</button></div>`).join(''):`<p class="kitEmpty">아직 만든 요리가 없어요.</p>`;
@@ -31,7 +31,8 @@ function openKitchen(){KIT_SEL=-1;$('kitScreen').hidden=false;$('kitScreen').scr
   if(save.iceGift===1){save.iceGift=2;store();setTimeout(()=>{try{toast('🎁 주방 첫 방문 선물! 아이스박스에 생선 3마리를 넣어 뒀어요',2600)}catch(_){}},400)}}
 $('kitClose').addEventListener('click',()=>{$('kitScreen').hidden=true;try{renderMenu()}catch(e){}});
 $('kitScreen').addEventListener('click',e=>{const f=e.target.closest('[data-kf]');if(f){KIT_SEL=+f.dataset.kf;try{sfx.click()}catch(_){}kitDraw();return}
-  const c=e.target.closest('[data-kcook]');if(c&&!c.disabled){kgStart(c.dataset.kcook)}});
+  const tu=e.target.closest('[data-ktut]');if(tu){kTutOpen(tu.dataset.ktut,true);return}
+  const c=e.target.closest('[data-kcook]');if(c&&!c.disabled){const g=c.dataset.kcook;if(!(save.kitTut&&save.kitTut[g]))kTutOpen(g,false);else kgStart(g)}});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#kitScreen [data-fdeat]'))setTimeout(()=>{try{kitDraw()}catch(_){}},60)});
 
 /* ---------- 타이밍 게임 (12/17 고퀄: 집게·젓가락·칼 모션) ---------- */
@@ -43,20 +44,20 @@ const KG_DEF={
 const KW=240,KH=160,KACT=1.25;
 const kE=(a,b,k)=>a+(b-a)*k,kC=k=>k<0?0:k>1?1:k,kEase=k=>{k=kC(k);return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2};
 const kSfx=n=>{try{sfx[n]&&sfx[n]()}catch(_){}};
-function kgStart(g){if(KIT_SEL<0||!save.ice[KIT_SEL])return;const o=save.ice[KIT_SEL];
-  KG={g,D:KG_DEF[g],o,f:kitFish(o),r:0,sc:[],p:0,dir:1,t:0,state:'play',wait:0,last:performance.now(),
+function kgStart(g,prac){if(!prac&&(KIT_SEL<0||!save.ice[KIT_SEL]))return;const o=prac?{id:(FISH.find(f=>f.name==='고등어')||FISH[0]).id,w:.6}:save.ice[KIT_SEL];
+  KG={g,prac:!!prac,D:KG_DEF[g],o,f:kitFish(o),r:0,sc:[],p:0,dir:1,t:0,state:'play',wait:0,last:performance.now(),
     fx:[],pop:null,shake:0,act:null,
     done:[0,0],up:1,           /* 구이: 면별 익음, 위로 보이는 면 */
     pieces:[],                 /* 튀김: 기름 위 조각 */
     FL:.1,slices:[],cutsX:[]};  /* 회: 남은 살 왼쪽 끝, 접시에 놓인 회 */
   const cv=$('kgCv');cv.width=KW;cv.height=KH;
-  $('kgTitle').textContent=`${KG.D.title} · ${KG.f.name}`;$('kgRes').hidden=true;$('kitGame').hidden=false;
+  $('kgTitle').textContent=prac?`🎓 ${KG.D.title} 연습`:`${KG.D.title} · ${KG.f.name}`;$('kgRes').hidden=true;$('kitGame').hidden=false;
   $('kgTrack').style.background=g==='grill'?'':g==='fry'?'linear-gradient(90deg,#7fb3d5,#f6dfa8 50%,#e8873a 75%,#c9402e)':'linear-gradient(90deg,#c9a46a,#e6c995)';
   $('kgL').textContent=KG.D.L;$('kgR').textContent=KG.D.R;kgRound();kSfx('click');
   if(!KG.raf)kgLoop()}
 function kgRound(){const g=KG.g,r=KG.r;$('kgRound').textContent=`${KG.D.rn[r]} (${r+1}/${KG.D.rounds})`;$('kgJudge').textContent='';
-  if(g==='grill'){const side=r===0?0:1;KG.side=side;KG.p=KG.done[side];KG.spd=.26+r*.05+Math.random()*.05;KG.zone=[.62,.80];KG.core=[.68,.74];$('kgMsg').textContent='생선 색을 잘 보다가 황금빛이 되면 집게로 뒤집어요!';$('kgTap').textContent='🥢 뒤집기!'}
-  if(g==='fry'){KG.p=0;KG.spd=.24+r*.05+Math.random()*.04;KG.zone=[.62,.80];KG.core=[.68,.74];KG.cur={born:KG.t,s:-1};$('kgMsg').textContent='튀김 색이 황금빛이 되면 젓가락으로 건져요!';$('kgTap').textContent='🥢 건지기!';KG.state='drop';KG.dropT=0}
+  if(g==='grill'){const side=r===0?0:1;KG.side=side;KG.p=KG.done[side];KG.spd=(.26+r*.05+Math.random()*.05)*(KG.prac?.6:1);KG.zone=[.62,.80];KG.core=[.68,.74];$('kgMsg').textContent='생선 색을 잘 보다가 황금빛이 되면 집게로 뒤집어요!';$('kgTap').textContent='🥢 뒤집기!'}
+  if(g==='fry'){KG.p=0;KG.spd=(.24+r*.05+Math.random()*.04)*(KG.prac?.6:1);KG.zone=[.62,.80];KG.core=[.68,.74];KG.cur={born:KG.t,s:-1};$('kgMsg').textContent='튀김 색이 황금빛이 되면 젓가락으로 건져요!';$('kgTap').textContent='🥢 건지기!';KG.state='drop';KG.dropT=0}
   if(g==='sash'){kSashRound(r);KG.zone=[0,0];KG.core=[0,0]}
   const Z=$('kgZone'),C=$('kgCore');Z.style.left=KG.zone[0]*100+'%';Z.style.width=(KG.zone[1]-KG.zone[0])*100+'%';C.style.left=KG.core[0]*100+'%';C.style.width=(KG.core[1]-KG.core[0])*100+'%';
   if(g!=='fry')KG.state='play';
@@ -72,6 +73,10 @@ function kgScore(s,t){KG.sc.push(s);KG.state='wait';KG.wait=KACT;KG.act={t:0,s,p
   if(KG.g==='fry'){KG.cur.s=s;KG.cur.d=KG.p;kSfx('cast')}
 }
 function kgEnd(){const avg=KG.sc.reduce((a,b)=>a+b,0)/KG.sc.length,R=KIT_REC.find(r=>r.g===KG.g),big=KG.o.w>=2?1:0;
+  if(KG.prac){save.kitTut=save.kitTut||{};save.kitTut[KG.g]=1;store();KG.state='done';$('kgResT').textContent=avg>=85?'🎓 연습 완벽!':avg>=50?'🎓 연습 끝! 잘했어요':'🎓 연습 끝!';
+    $('kgResP').innerHTML=`연습 점수 <b>${Math.round(avg)}</b>점 · 생선은 쓰지 않았어요.<br>${avg>=50?'이제 진짜 생선으로 요리해 볼까요?':'한 번 더 연습해도 좋아요!'}`;kitFoodCv($('kgResCv'),R.id);$('kgResCv').style.opacity=1;
+    $('kgAgain').textContent=save.ice.length?'진짜 요리하기':'한 번 더 연습';$('kgAgain').disabled=false;$('kgAgain').dataset.prac=save.ice.length?'':'1';$('kgRes').hidden=false;kSfx(avg>=50?'coin':'click');return}
+  $('kgAgain').textContent='한 번 더';$('kgAgain').dataset.prac='';
   let n,tt;if(avg>=85){n=2+big;tt=`🏅 일품 ${R.name}!`}else if(avg>=50){n=1+big;tt=`😋 맛있는 ${R.name}`}else{n=0;tt=`😢 ${eulN(R.name)} 망쳤어요`}
   save.ice.splice(KIT_SEL,1);KIT_SEL=-1;if(n)save.foods[R.id]=(save.foods[R.id]||0)+n;store();
   KG.state='done';$('kgResT').textContent=tt;
@@ -123,7 +128,7 @@ function kgPaint(){const cv=$('kgCv'),c=cv.getContext('2d'),t=KG.t;c.imageSmooth
   if(KG.shake>0)c.translate(Math.round((Math.random()-.5)*4),Math.round((Math.random()-.5)*4));
   const R=(col,x,y,w,h)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
   if(KG.g==='grill')kPaintGrill(c,R,t);if(KG.g==='fry')kPaintFry(c,R,t);if(KG.g==='sash')kPaintSash(c,R,t);
-  kParts(c);kPop(c);c.restore()}
+  kParts(c);kPop(c);if(KG.prac)kHint(c,t);c.restore()}
 
 /* 생선구이: 숯불 + 석쇠 + 집게로 뒤집기 */
 function kPaintGrill(c,R,t){
@@ -194,10 +199,10 @@ function kSashGeo(){const sp=fishSprite(KG.f,150);return{sp,x0:Math.round(120-sp
 function kSashRound(r){const G=kSashGeo();KG.S=KG.S||{};const S=KG.S;S.r=r;S.t0=KG.t;KG.state='play';$('kgTap').disabled=false;
   if(r===0){S.lim=5;S.scales=[];const x=G.sp.getContext('2d').getImageData(0,0,G.w,G.h).data;
     for(let yy=3;yy<G.h-3;yy+=4)for(let xx=6;xx<G.w*.74;xx+=4){if(x[((yy*G.w)+xx)*4+3]>200)S.scales.push({x:G.x0+xx+(yy/4%2)*2,y:G.y0+yy,on:1})}
-    S.total=S.scales.length;S.lim=6;S.sx=G.x0+G.w*.4;S.sy=G.y0+G.h+4;$('kgMsg').textContent='수세미를 잡고 생선을 벅벅 문질러 비늘을 긁어요!';$('kgTap').textContent='🧽 화면에서 문질러요';$('kgTap').disabled=true}
-  if(r===1){S.lim=0;KG.p=.5;KG.dir=1;KG.spd=.32;$('kgMsg').textContent='칼이 아가미 뒤 표시선에 올 때 탁!';$('kgTap').textContent='🔪 탁!'}
-  if(r===2){S.lim=7;S.path=[];S.tries=0;$('kgMsg').textContent='가운데 뼈를 따라 손가락으로 쭉 그어요 ↔';$('kgTap').textContent='손가락으로 그어요 ↔';$('kgTap').disabled=true}
-  if(r===3){S.lim=0;S.beat=.7;S.taps=[];S.start=kNow()+.6;S.lastTick=-1;S.FL=.18;$('kgMsg').textContent='「톡 톡 톡 톡」 다음, 초록 불이 켜질 때마다 썰어요 (5번)';$('kgTap').textContent='🔪 썰기!'}}
+    S.total=S.scales.length;S.lim=KG.prac?12:6;S.sx=G.x0+G.w*.4;S.sy=G.y0+G.h+4;$('kgMsg').textContent='수세미를 잡고 생선을 벅벅 문질러 비늘을 긁어요!';$('kgTap').textContent='🧽 화면에서 문질러요';$('kgTap').disabled=true}
+  if(r===1){S.lim=0;KG.p=.5;KG.dir=1;KG.spd=KG.prac?.2:.32;$('kgMsg').textContent='칼이 아가미 뒤 표시선에 올 때 탁!';$('kgTap').textContent='🔪 탁!'}
+  if(r===2){S.lim=KG.prac?14:7;S.path=[];S.tries=0;$('kgMsg').textContent='가운데 뼈를 따라 손가락으로 쭉 그어요 ↔';$('kgTap').textContent='손가락으로 그어요 ↔';$('kgTap').disabled=true}
+  if(r===3){S.lim=0;S.beat=KG.prac?.8:.7;S.taps=[];S.start=kNow()+.6;S.lastTick=-1;S.FL=.18;$('kgMsg').textContent='「톡 톡 톡 톡」 다음, 초록 불이 켜질 때마다 썰어요 (5번)';$('kgTap').textContent='🔪 썰기!'}}
 function kSponge(c,R,x,y,a){c.save();c.translate(Math.round(x),Math.round(y));c.rotate(a);c.scale(1.6,1.6);R('rgba(0,0,0,.25)',-11,-5,24,14);R('#f2c84b',-12,-7,24,7);R('#e0b03a',-12,-1,24,1);R('#3f8f3a',-12,0,24,6);R('#2c6a2a',-12,5,24,1);for(let i=0;i<6;i++)R('#5fb35a',-10+i*4,1+(i%2)*2,2,1);for(let i=0;i<5;i++)R('#fbe39a',-10+i*5,-6+(i%2)*2,2,1);c.restore()}
 const kNow=()=>performance.now()/1000;
 function kSashJudge(v,a,b,c){return v<=a?[100,'✨ 완벽!']:v<=b?[70,'👍 좋아요']:v<=c?[35,'😅 아쉬워요']:[0,'❌ 실패']}
@@ -269,8 +274,48 @@ $('kgCv').addEventListener('pointercancel',e=>{if(KG&&KG.g==='sash')kSashPtr('up
 $('kgQuit').addEventListener('click',()=>{if(KG&&KG.state!=='done'&&!confirm0()){return}$('kitGame').hidden=true;kitDraw()});
 function confirm0(){if(confirm0.at&&Date.now()-confirm0.at<3000){confirm0.at=0;return true}confirm0.at=Date.now();toast('그만두면 생선은 아이스박스에 그대로 있어요 · 한 번 더 누르면 나가요',2200);return false}
 $('kgBack').addEventListener('click',()=>{$('kitGame').hidden=true;kitDraw()});
-$('kgAgain').addEventListener('click',()=>{if(!save.ice.length)return;KIT_SEL=0;kgStart(KG.g)});
+$('kgAgain').addEventListener('click',()=>{if($('kgAgain').dataset.prac){kgStart(KG.g,true);return}if(!save.ice.length)return;if(KIT_SEL<0||!save.ice[KIT_SEL])KIT_SEL=0;kgStart(KG.g)});
 document.addEventListener('keydown',e=>{if(!$('kitGame').hidden&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();e.stopImmediatePropagation();kgTap()}},true);
 /* 주방 버튼 */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go="kitchen"]');if(!b)return;e.stopImmediatePropagation();try{sfx.click()}catch(_){}try{$('mTree').hidden=true}catch(_){}openKitchen()},true);
 
+
+/* ---------- 🎓 튜토리얼: 설명 카드 + 연습 모드(생선 안 씀, 느리게, 화면 안내) ---------- */
+const KTUT={
+ grill:{t:'🐟 생선구이 하는 법',steps:[['🔥','숯불 위에서 생선이 익어요. <b>색이 점점 변해요.</b>'],['🎨','왼쪽 위 <b>「이 색이 되면!」</b> 견본처럼 <b>황금빛</b>이 되면'],['🥢','<b>「뒤집기!」</b>를 눌러 집게로 뒤집어요. 앞뒤 <b>2번</b>!'],['⚠️','너무 늦으면 새까맣게 타요. 너무 빨라도 덜 익어요.']],bar:1},
+ fry:{t:'🍤 생선튀김 하는 법',steps:[['🥢','젓가락이 반죽 묻힌 생선을 기름에 넣어 줘요.'],['🎨','튀김 색이 견본처럼 <b>황금빛</b>이 되면'],['✋','<b>「건지기!」</b>를 눌러 건져요. <b>3조각</b>을 튀겨요.'],['⚠️','늦으면 타고, 빠르면 하얗고 눅눅해요.']],bar:1},
+ sash:{t:'🔪 회뜨기 하는 법',steps:[['🧽','<b>① 비늘 긁기</b> · 화면을 손가락으로 문질러 수세미로 비늘을 다 긁어요.'],['🔪','<b>② 머리 자르기</b> · 칼이 아가미 뒤 <b>노란 선</b>에 오면 「탁!」'],['↔️','<b>③ 포 뜨기</b> · 가운데 <b>점선을 따라</b> 손가락으로 끝까지 쭉 그어요.'],['🎵','<b>④ 리듬 썰기</b> · 「톡 톡 톡 톡」 듣고, <b>초록 불</b>이 켜질 때마다 「썰기!」 5번']]}};
+function kTutOpen(g,fromBtn){const T=KTUT[g];if(!T)return;let el=$('kgTut');if(!el){el=document.createElement('div');el.id='kgTut';el.className='modal';document.body.appendChild(el);
+    el.addEventListener('click',e=>{const b=e.target.closest('button[data-kt]');if(!b)return;const g2=el.dataset.g,k=b.dataset.kt;el.hidden=true;save.kitTut=save.kitTut||{};
+      if(k==='prac'){kgStart(g2,true)}else if(k==='go'){save.kitTut[g2]=1;store();kgStart(g2)}})}
+  el.dataset.g=g;const has=KIT_SEL>=0&&save.ice[KIT_SEL];
+  const bar=T.bar?`<div class="ktBar">${[0,.3,.5,.71,.86,1].map(d=>{const q=kCookCol(d),col=g==='fry'?kBatter(d):`rgb(${kE(200,q[0],q[3])|0},${kE(200,q[1],q[3])|0},${kE(200,q[2],q[3])|0})`;return`<i style="background:${col}" ${d===.71?'class="on"':''}></i>`}).join('')}</div><div class="ktBarL"><span>날것</span><span>👉 여기!</span><span>탐</span></div>`:'';
+  el.innerHTML=`<div class="modal-card ktCard"><h3>${T.t}</h3><ol>${T.steps.map(([i,x])=>`<li><span>${i}</span><p>${x}</p></li>`).join('')}</ol>${bar}
+    <p class="ktNote">🎓 연습은 생선을 쓰지 않고, 천천히 화면 안내를 따라 해 볼 수 있어요.</p>
+    <div class="ktBtns"><button type="button" class="ghost" data-kt="prac">🎓 연습해 보기</button>${has?`<button type="button" class="okbtn" data-kt="go">바로 요리하기</button>`:''}</div>
+    <button type="button" class="ktX" data-kt="x">닫기</button></div>`;
+  el.hidden=false;try{sfx.click()}catch(_){}}
+function kHint(c,t){let tx='',hot=false,ax=null,ay=null;const S=KG.S||{};
+  if(KG.state!=='play'&&KG.state!=='drop')return;
+  if(KG.g==='grill'||KG.g==='fry'){const p=KG.p,v=KG.g==='grill'?'뒤집기':'건지기';if(KG.state==='drop')tx='젓가락이 기름에 넣는 중…';else if(p<.6)tx='색이 변하는 걸 지켜봐요 👀';else if(p<=.8){tx=`지금! 견본이랑 같은 색 → 「${v}!」`;hot=true;ax=40;ay=24}else tx='앗, 타고 있어요! 빨리!'}
+  if(KG.g==='sash'){const r=S.r;if(r===0)tx=S.dn?'좋아요! 비늘이 다 없어질 때까지 벅벅':'손가락으로 생선을 문질러요 👆';
+    if(r===1){const G=kSashGeo(),kx=G.x0+KG.p*G.w,near=Math.abs(kx-G.head)<8;tx=near?'지금 「탁!」':'칼이 노란 선에 올 때까지 기다려요';hot=near}
+    if(r===2)tx=S.dn?'점선을 따라 끝까지 쭉!':'점선 오른쪽에서 왼쪽 꼬리까지 그어요 ↔';
+    if(r===3){const b=(kNow()-S.start)/S.beat;if(b<4)tx='박자를 들어요… 톡 톡 톡 톡';else{const ph=b-Math.floor(b);hot=ph<.2||ph>.9;tx=hot?'지금 「썰기!」':'초록 불이 켜지면 눌러요'}}}
+  if(!tx)return;c.save();c.font='bold 11px Jua, sans-serif';const w=c.measureText(tx).width+16,x=Math.round(KW/2-w/2),y=KH-24;
+  c.fillStyle=hot?(Math.sin(t*14)>0?'#ffe14a':'#ffd23a'):'rgba(255,248,230,.95)';c.fillRect(x,y,w,18);c.fillStyle='#0b1a2c';c.fillRect(x,y,w,1);c.fillRect(x,y+17,w,1);c.fillRect(x,y,1,18);c.fillRect(x+w-1,y,1,18);
+  c.fillStyle='#1b1f2b';c.textAlign='center';c.textBaseline='middle';c.fillText(tx,KW/2,y+9);
+  if(ax!=null&&hot){c.strokeStyle='#ffe14a';c.lineWidth=2;c.beginPath();c.arc(ax,17,14+Math.sin(t*10)*2,0,7);c.stroke()}c.restore()}
+
+/* ---------- 🍳 주방 오픈: 공지 + 첫 실행 안내 ---------- */
+try{if(!NOTICES.some(n=>n.id===111))NOTICES.unshift({id:111,date:'2026-12-18',tag:'새 기능',title:'🍳 주방 오픈!',body:'낚은 생선으로 직접 요리하는 주방이 문을 열었어요!\n• 홈 화면 아래 「🍳 주방」에서 열 수 있어요.\n• 생선을 낚으면 🧊 아이스박스에 차곡차곡 들어가요(최대 20마리). 코인은 그대로 받아요.\n• 🐟 생선구이: 황금빛이 되면 집게로 뒤집기 → 먹으면 입질이 빨리 와요\n• 🍤 생선튀김: 황금빛이 되면 젓가락으로 건지기 → 먹으면 판매 코인 +20%\n• 🔪 모둠회: 비늘 긁기 → 머리 자르기 → 포 뜨기 → 리듬 썰기 → 먹으면 귀한 고기가 더 잘 물어요\n• 잘 만들면 일품으로 2개! 2kg 넘는 큰 생선은 1개 더!\n• 만든 요리는 🎒 가방에 보관되고, 먹으면 다음 입질 15번 동안 효과가 있어요.\n• 처음엔 「🎓 연습」으로 생선 없이 천천히 배워 볼 수 있어요.\n• 첫 방문 선물로 생선 3마리를 아이스박스에 넣어 드려요!'})}catch(e){}
+function kitNewsShow(){if(save.kitNews)return;let el=$('kitNews');if(!el){el=document.createElement('div');el.id='kitNews';el.className='modal';document.body.appendChild(el);
+    el.addEventListener('click',e=>{const b=e.target.closest('button[data-kn]');if(!b)return;el.hidden=true;save.kitNews=1;store();if(b.dataset.kn==='go'){try{openKitchen()}catch(_){}}})}
+  el.innerHTML=`<div class="modal-card knCard"><h3>🍳 주방 오픈!</h3><div class="knIc">${KIT_REC.map(r=>`<canvas data-kc="${r.id}" width="16" height="16"></canvas>`).join('')}</div>
+    <p>낚은 생선으로 <b>생선구이 · 생선튀김 · 모둠회</b>를 직접 만들어요!</p><p>잘 만든 요리는 🎒 가방에 보관되고,<br>먹으면 낚시에 도움이 되는 효과가 생겨요.</p><p style="font-size:12.5px;opacity:.8">🎁 첫 방문 선물: 생선 3마리 · 🎓 연습 모드도 있어요</p>
+    <div class="knB"><button type="button" class="ghost" data-kn="x">나중에</button><button type="button" class="okbtn" data-kn="go">주방 가 보기</button></div></div>`;
+  el.querySelectorAll('[data-kc]').forEach(cv=>kitFoodCv(cv,cv.dataset.kc));el.hidden=false;try{renderMenu()}catch(_){}}
+{let tries=0;const iv=setInterval(()=>{tries++;if(save.kitNews||tries>240){clearInterval(iv);return}
+  const menu=$('menu');if(!menu||menu.hidden||!save.nick)return;
+  const busy=[...document.querySelectorAll('.modal,.sheet')].some(m=>!m.hidden&&m.id!=='kitNews'&&getComputedStyle(m).display!=='none');if(busy)return;
+  clearInterval(iv);setTimeout(()=>{try{if(!$('menu').hidden)kitNewsShow()}catch(_){}},600)},1000)}
