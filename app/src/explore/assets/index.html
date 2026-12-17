@@ -6995,16 +6995,17 @@ function kSashRound(r){const G=kSashGeo();KG.S=KG.S||{};const S=KG.S;S.r=r;S.t0=
     S.total=S.scales.length;S.lim=6;S.sx=G.x0+G.w*.4;S.sy=G.y0+G.h+4;$('kgMsg').textContent='수세미를 잡고 생선을 벅벅 문질러 비늘을 긁어요!';$('kgTap').textContent='🧽 화면에서 문질러요';$('kgTap').disabled=true}
   if(r===1){S.lim=0;KG.p=.5;KG.dir=1;KG.spd=.32;$('kgMsg').textContent='칼이 아가미 뒤 표시선에 올 때 탁!';$('kgTap').textContent='🔪 탁!'}
   if(r===2){S.lim=7;S.path=[];S.tries=0;$('kgMsg').textContent='가운데 뼈를 따라 손가락으로 쭉 그어요 ↔';$('kgTap').textContent='손가락으로 그어요 ↔';$('kgTap').disabled=true}
-  if(r===3){S.lim=0;S.beat=.7;S.taps=[];S.start=KG.t+.4;S.lastTick=-1;S.FL=.18;$('kgMsg').textContent='「톡 톡 톡 톡」 다음, 초록 불이 켜질 때마다 썰어요 (5번)';$('kgTap').textContent='🔪 썰기!'}}
+  if(r===3){S.lim=0;S.beat=.7;S.taps=[];S.start=kNow()+.6;S.lastTick=-1;S.FL=.18;$('kgMsg').textContent='「톡 톡 톡 톡」 다음, 초록 불이 켜질 때마다 썰어요 (5번)';$('kgTap').textContent='🔪 썰기!'}}
 function kSponge(c,R,x,y,a){c.save();c.translate(Math.round(x),Math.round(y));c.rotate(a);c.scale(1.6,1.6);R('rgba(0,0,0,.25)',-11,-5,24,14);R('#f2c84b',-12,-7,24,7);R('#e0b03a',-12,-1,24,1);R('#3f8f3a',-12,0,24,6);R('#2c6a2a',-12,5,24,1);for(let i=0;i<6;i++)R('#5fb35a',-10+i*4,1+(i%2)*2,2,1);for(let i=0;i<5;i++)R('#fbe39a',-10+i*5,-6+(i%2)*2,2,1);c.restore()}
+const kNow=()=>performance.now()/1000;
 function kSashJudge(v,a,b,c){return v<=a?[100,'✨ 완벽!']:v<=b?[70,'👍 좋아요']:v<=c?[35,'😅 아쉬워요']:[0,'❌ 실패']}
 function kSashTap(){const S=KG.S,G=kSashGeo();
   if(S.r===0){return;let n=0;for(const q of S.scales)if(q.on&&Math.random()<.35&&n<8){q.on=0;n++;kFx(1,{x:q.x,y:q.y,vx:(Math.random()-.5)*60,vy:-30-Math.random()*40,life:.6,max:.6,col:'#dfeaf0',s:1,g:160})}if(n)kSfx('click');try{buzz(8)}catch(_){}}
   if(S.r===1){const kx=G.x0+KG.p*G.w,d=Math.abs(kx-G.head);const[sc,t]=kSashJudge(d,3,7,13);S.cutX=kx;kgScore(sc,t);kSfx('snap')}
-  if(S.r===3){const now=KG.t;if(now<S.start+S.beat*3.5)return;S.taps.push(now);KG.S.chop=now;kSfx('click');try{buzz(12)}catch(_){}
-    const i=S.taps.length-1,w=.11;KG.slices.push({w,s:0,i,born:now,off:0});S.FL=Math.min(.86,S.FL+w);
+  if(S.r===3){const now=kNow(),B=S.beat;if(now<S.start+B*3.5)return;let k=Math.round((now-S.start)/B);if(k<4)k=4;const used=S.taps.map(q=>q.k);while(used.includes(k)&&Math.abs(now-(S.start+(k+1)*B))<B)k++;const d=Math.abs(now-(S.start+k*B));S.taps.push({t:now,k,d});KG.S.chop=KG.t;kSfx('click');try{buzz(12)}catch(_){}
+    const i=S.taps.length-1,w=.11;KG.slices.push({w,s:d<.1?100:d<.18?70:d<.28?35:0,i,born:KG.t,off:0});S.FL=Math.min(.86,S.FL+w);
     if(S.taps.length>=5)kSashRhythmEnd()}}
-function kSashRhythmEnd(){const S=KG.S,B=S.beat,t0=S.start+B*4;let sum=0;S.taps.forEach((tt,i)=>{const d=Math.abs(tt-(t0+B*i));sum+=d;KG.slices[i].s=d<.1?100:d<.18?70:d<.28?35:0});
+function kSashRhythmEnd(){const S=KG.S;if(S.ended)return;S.ended=1;let sum=0;S.taps.forEach(q=>{sum+=Math.min(.4,q.d)});
   for(let i=S.taps.length;i<5;i++)sum+=.4;const avg=sum/5;const[sc,t]=kSashJudge(avg,.1,.18,.28);kgScore(sc,t==='✨ 완벽!'?'✨ 완벽한 박자!':t)}
 function kSashEnd0(){const S=KG.S,left=S.scales.filter(q=>q.on).length,pct=1-left/S.total;const[sc,t]=kSashJudge(1-pct,.05,.2,.45);kgScore(sc,`${t} · 비늘 ${Math.round(pct*100)}%`)}
 function kSashPtr(kind,e){const S=KG.S;if(!S||KG.state!=='play')return;const r=$('kgCv').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*KW,y=(e.clientY-r.top)/r.height*KH;
@@ -7023,8 +7024,8 @@ function kSashLoop(dt){const S=KG.S;if(!S)return;const el=KG.t-S.t0;
     if(S.r===0&&el>=S.lim)kSashEnd0();
     if(S.r===1){KG.p+=dt*KG.spd*KG.dir;if(KG.p>.97){KG.p=.97;KG.dir=-1}if(KG.p<.45){KG.p=.45;KG.dir=1}}
     if(S.r===2&&el>=S.lim){kgScore(0,'❌ 시간이 다 됐어요')}
-    if(S.r===3){const k=Math.floor((KG.t-S.start)/S.beat);if(k>=0&&k<9&&k!==S.lastTick){S.lastTick=k;if(k<4){kSfx('click');try{buzz(6)}catch(_){}}else kSfx('tick')}
-      if(KG.t>S.start+S.beat*11&&S.taps.length<5)kSashRhythmEnd()}}}
+    if(S.r===3){const now=kNow(),k=Math.floor((now-S.start)/S.beat);if(k>=0&&k<12&&k!==S.lastTick){S.lastTick=k;kSfx('click');if(k<4){try{buzz(6)}catch(_){}}}
+      if(now>S.start+S.beat*12.5&&S.taps.length<5)kSashRhythmEnd()}}}
 function kPaintSash(c,R,t){const S=KG.S||{},G=kSashGeo(),[F1,F2,F3]=kFlesh(),r=S.r,A=KG.act&&KG.state==='wait'?KG.act.t:-1;
   R('#33404a',0,0,KW,KH);for(let y=0;y<KH;y+=12)R('#3a4853',0,y,KW,1);
   /* 접시 */
@@ -7053,7 +7054,7 @@ function kPaintSash(c,R,t){const S=KG.S||{},G=kSashGeo(),[F1,F2,F3]=kFlesh(),r=S
   if(r===3||KG.state==='done'){const x0=14+(S.FL||.18)*212,x1=14+.9*212,fy=SB.cy-16,fh=32;
     if(x1>x0){R(F1,x0,fy,x1-x0,fh);R(F2,x0,fy+6,x1-x0,fh-12);c.save();c.beginPath();c.rect(x0,fy,x1-x0,fh);c.clip();for(let x=x0+3;x<x1+10;x+=7){c.fillStyle=F3;c.globalAlpha=.55;c.beginPath();c.moveTo(x,fy+4);c.lineTo(x+3,fy+4);c.lineTo(x-5,fy+fh-4);c.lineTo(x-8,fy+fh-4);c.fill();c.globalAlpha=1}c.restore();R(KG.f.col||'#5f8197',x0,fy-3,x1-x0,4)}
     /* 메트로놈 */
-    if(KG.state==='play'){const b=(KG.t-S.start)/S.beat,k=Math.floor(b),ph=b-k,cnt=k<4&&k>=0;c.font='bold 22px Jua, sans-serif';c.textAlign='center';c.textBaseline='middle';
+    if(KG.state==='play'){const b=(kNow()-S.start)/S.beat,k=Math.floor(b),ph=b-k,cnt=k<4&&k>=0;c.font='bold 22px Jua, sans-serif';c.textAlign='center';c.textBaseline='middle';
       if(k<0){c.fillStyle='#fff';c.fillText('준비…',120,50)}else if(cnt){c.globalAlpha=1-ph*.7;c.fillStyle='#ffe14a';c.fillText(['톡','톡','톡','톡'][k]+' '+(k+1),120,50);c.globalAlpha=1}else{const on=ph<.22||ph>.88;c.fillStyle=on?'#7af08a':'#ffffffaa';c.fillText((on?'지금! ':'썰어요 ')+S.taps.length+'/5',150,50)}
       if(k>=0){const on=ph<.18;c.fillStyle=on?(k<4?'#ffe14a':'#7af08a'):'#ffffff44';c.beginPath();c.arc(20,50,on?8:6,0,7);c.fill();if(k>=4){c.strokeStyle='#7af08a';c.lineWidth=2;c.beginPath();c.arc(20,50,6+12*(1-ph),0,7);c.stroke()}}}
     const ch=S.chop&&KG.t-S.chop<.18?(KG.t-S.chop)/.18:1,kx=x0+2,ky=ch<1?kE(fy-40,fy-14,Math.sin(ch*Math.PI)):fy-40;R('rgba(0,0,0,.2)',kx+5,fy-8,3,fh+16);kKnife(c,kx,ky,Math.PI/2)}
