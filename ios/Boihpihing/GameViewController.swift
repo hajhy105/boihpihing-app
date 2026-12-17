@@ -24,6 +24,7 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         let ucc = WKUserContentController()
         ucc.add(WeakHandler(self), name: "haptic")
         ucc.add(WeakHandler(self), name: "ready")
+        ucc.add(WeakHandler(self), name: "gc")
         // 안드로이드 전용 다리(NativeHaptic·AppSafe)를 아이폰용으로 바꿔 끼운다. 게임 코드는 그대로 둔다.
         let shim = """
         window.__IOS=true;
@@ -55,6 +56,15 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
           m.content='width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,shrink-to-fit=no,viewport-fit=cover';})();
         """
         ucc.addUserScript(WKUserScript(source: viewport, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        // 🏆 랭킹 화면 위쪽에 Game Center 버튼 (로그인되면 보임)
+        let gcButton = """
+        (function(){var h=document.querySelector('#rankScreen .sheet-head');if(!h||document.getElementById('gcBtn'))return;
+          var b=document.createElement('button');b.type='button';b.id='gcBtn';b.className='ghost';b.hidden=true;
+          b.textContent='Game Center';b.style.marginLeft='auto';b.style.marginRight='8px';
+          b.addEventListener('click',function(){try{webkit.messageHandlers.gc.postMessage('show')}catch(e){}});
+          h.insertBefore(b,document.getElementById('rankClose'));})();
+        """
+        ucc.addUserScript(WKUserScript(source: gcButton, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         cfg.userContentController = ucc
 
         webView = WKWebView(frame: .zero, configuration: cfg)
@@ -86,6 +96,35 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
             self.webView.load(URLRequest(url: URL(string: "\(LocalSchemeHandler.scheme)://localhost/index.html")!))
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in self?.reveal() }   // 안전장치
+
+        // Game Center: 로그인 → 랭킹 버튼 보이기, 기록은 30초마다·앱을 나갈 때 올림
+        GameCenter.shared.onReadyChange = { [weak self] ok in
+            self?.webView.evaluateJavaScript("var b=document.getElementById('gcBtn');if(b)b.hidden=\(!ok);", completionHandler: nil)
+            if ok { self?.syncGameCenter() }
+        }
+        gcTimer = Timer.scheduledTimer(withTimeInterval: 30, repeats: true) { [weak self] _ in self?.syncGameCenter() }
+        NotificationCenter.default.addObserver(self, selector: #selector(syncGameCenter),
+                                               name: UIApplication.willResignActiveNotification, object: nil)
+    }
+
+    private var gcTimer: Timer?
+    private var gcStarted = false
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if !gcStarted { gcStarted = true; GameCenter.shared.authenticate(presentingFrom: self) }
+    }
+
+    /// 게임 저장 기록(save)에서 누적 점수·최대어·도감 수를 읽어 Game Center에 올린다
+    @objc private func syncGameCenter() {
+        guard GameCenter.shared.isReady else { return }
+        let js = "(function(){try{var d=save.dex||{},b=0,n=0;for(var k in d){if(!d[k])continue;n++;if((d[k].best||0)>b)b=d[k].best}"
+               + "return JSON.stringify({p:Math.floor(save.pts||0),b:Math.round(b*100),n:n})}catch(e){return ''}})()"
+        webView.evaluateJavaScript(js) { result, _ in
+            guard let text = result as? String, let data = text.data(using: .utf8),
+                  let v = try? JSONSerialization.jsonObject(with: data) as? [String: Int] else { return }
+            GameCenter.shared.submit(score: v["p"] ?? 0, bigFishCenti: v["b"] ?? 0, dexCount: v["n"] ?? 0)
+        }
     }
 
     override func viewSafeAreaInsetsDidChange() {
@@ -142,6 +181,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKScript
         switch message.name {
         case "ready":
             reveal()
+            webView.evaluateJavaScript("var b=document.getElementById('gcBtn');if(b)b.hidden=\(!GameCenter.shared.isReady);", completionHandler: nil)
+        case "gc":
+            GameCenter.shared.showLeaderboards(from: self)
         case "haptic":
             // 안드로이드는 진동 길이·세기를 받는다. 아이폰은 세기만 써서 가볍게/세게 톡 친다.
             let d = message.body as? [String: Any]

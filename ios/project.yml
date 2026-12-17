@@ -9,7 +9,7 @@ options:
 settings:
   base:
     MARKETING_VERSION: "11.16"
-    CURRENT_PROJECT_VERSION: "48"
+    CURRENT_PROJECT_VERSION: "49"
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1"          # 아이폰 전용 (아이패드는 나중에)
     ENABLE_USER_SCRIPT_SANDBOXING: NO    # 게임 파일 복사 스크립트가 저장소 파일을 읽어야 함
@@ -19,6 +19,10 @@ targets:
     platform: iOS
     sources:
       - path: Boihpihing
+    entitlements:                         # Game Center 권한 (Boihpihing.entitlements 파일을 만들어 줌)
+      path: Boihpihing/Boihpihing.entitlements
+      properties:
+        com.apple.developer.game-center: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.boihpihing.explore
