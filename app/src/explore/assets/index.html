@@ -1322,6 +1322,9 @@ h2,h3,b{text-wrap:balance}
 .cbxPanel .cbxOpt:active{background:#eef6ff!important}
 .cbxPanel .cbxOpt.sel{background:#fff4cf!important;font-weight:700}
 .cbxPanel .cbxOpt.sel::after{content:'✓';float:right;color:#c88a00}
+/* 12/17 설정·내 장비는 메뉴 안으로: 첫 화면 오른쪽 위 ⚙️와 프로필 🎒 표시 숨김 */
+#s2Set{display:none!important}
+#mTop .pbag{display:none!important}
 </style>
 </head>
 <body class="fs">
@@ -1332,7 +1335,7 @@ h2,h3,b{text-wrap:balance}
   <canvas id="menuCv" class="menu-art" aria-hidden="true"></canvas>
   <div id="s2Lm"><b id="lmName"></b><small id="lmSub"></small><div id="lmDots"></div></div>
   <button type="button" id="s2Menu" aria-label="메뉴">☰<small>메뉴</small></button>
-  <div id="mTree" hidden><button type="button" class="s2t" data-go="mMail">✉️<small>우편</small></button><button type="button" class="s2t" data-go="mNotice">📢<small>공지</small></button><button type="button" class="s2t" data-go="mQuest">📜<small>퀘스트</small></button><button type="button" class="s2t" data-go="mRank">🏆<small>랭킹</small></button></div>
+  <div id="mTree" hidden><button type="button" class="s2t" data-go="mMail">✉️<small>우편</small></button><button type="button" class="s2t" data-go="mNotice">📢<small>공지</small></button><button type="button" class="s2t" data-go="mQuest">📜<small>퀘스트</small></button><button type="button" class="s2t" data-go="mRank">🏆<small>랭킹</small></button><button type="button" class="s2t" data-go="inv">🎒<small>내 장비</small></button><button type="button" class="s2t" data-go="mSet">⚙️<small>설정</small></button></div>
   <button type="button" id="s2Set" aria-label="설정">⚙️</button>
   <div id="s2Bar"><button type="button" class="s2b" data-go="mShop">🛒<small>상점</small></button><button type="button" class="s2b" data-go="mDex">🐟<small>도감</small></button><button type="button" class="s2b" data-go="mFriend">👫<small>친구</small></button><button type="button" class="s2b" data-go="mSkill">🎓<small>스킬</small></button><button type="button" class="s2b" data-go="board">📋<small>게시판</small></button></div>
 
@@ -5533,6 +5536,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(!b){if(!$('mTree').hidden&&!(e.target.closest&&e.target.closest('#s2Menu')))s2Tree(false);return}
   sfx.click&&sfx.click();s2Tree(false);
   if(b.dataset.go==='board'){openBoard();bdBlkLine();return}
+  if(b.dataset.go==='inv'){openInv();return}
   const o=$(b.dataset.go);if(o)o.click()});
 setInterval(()=>{if(!$('menu').hidden)s2Dots()},1500);
 /* 내 정보 카드 */
