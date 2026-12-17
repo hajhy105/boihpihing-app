@@ -13,6 +13,8 @@ jobs:
       matrix:
         os: [macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
+    # arm(macos-15) 서버는 GitHub 쪽 자리가 없어 아예 시작되지 않는 일이 잦다. 그때도 전체 결과가 빨간불이 되지 않게 한다.
+    continue-on-error: ${{ matrix.os == 'macos-15' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
