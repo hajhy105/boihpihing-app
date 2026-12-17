@@ -1335,7 +1335,6 @@ h2,h3,b{text-wrap:balance}
 #mTop .s2rk{flex:none;width:52px;height:52px;animation:none;margin-left:2px}
 #mTop .s2rk small{display:block;font:10px 'Gowun Dodum',sans-serif;margin-top:1px;color:#fff}
 #mTop .s2rk .pxi.pxb{width:26px;height:26px}
-#mTop .prof{max-width:calc(100% - 132px)!important}
 /* 게시판 이용 규칙: 한 화면에 */
 #brdRule .modal-card{padding:14px 16px 12px!important;max-height:calc(100% - 12px)}
 #brdRule h3{font-size:18px!important;margin:0 0 4px!important}
@@ -1344,12 +1343,16 @@ h2,h3,b{text-wrap:balance}
 #brdRule .bdRuleLink{font-size:12px;margin:2px 0 8px!important}
 #brdRule .modal-btns{margin-top:0!important;gap:8px}
 #brdRule .modal-btns button{min-height:44px;padding:8px 10px!important;font-size:15px!important}
+.mcTop{margin-right:0!important}.mcTop>div{flex:1;min-width:0}
+.mcCodeRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.mcCodeRow .mcCode{margin:0!important}
+.mcRankBtn{flex:none;padding:4px 11px!important;min-height:0!important;border:2px solid #1b2230!important;border-radius:999px!important;background:#ffd23f!important;color:#1b2230!important;font:14px Jua,sans-serif!important;box-shadow:none!important;white-space:nowrap}
 </style>
 </head>
 <body class="fs">
 <script>window.__setSafe=function(t,b){var r=document.documentElement.style;r.setProperty('--sat',(t||0)+'px');r.setProperty('--sab',(b||0)+'px');setTimeout(function(){window.fitStage&&window.fitStage()},60)};try{if(window.AppSafe){var q=AppSafe.safe().split(',');__setSafe(+q[0],+q[1])}}catch(e){}</script>
 <div id="menu" class="menu">
-  <div id="mTop"><button type="button" class="prof" id="mtNick" aria-label="내 장비 보기"><canvas id="mtFace" width="60" height="44"></canvas><span class="pt"><b id="mtName">유저</b><small><span id="mtCoin">🪙 0</span><span id="mtPts">⭐ 0점</span></small></span><span class="pbag">🎒</span></button><button type="button" class="s2t s2rk" id="s2Rank" data-go="mRank" aria-label="랭킹">🏆<small>랭킹</small></button><i class="sp"></i><button class="tc tg2" id="mtSet" type="button" aria-label="설정">⚙️</button></div>
+  <div id="mTop"><button type="button" class="prof" id="mtNick" aria-label="내 장비 보기"><canvas id="mtFace" width="60" height="44"></canvas><span class="pt"><b id="mtName">유저</b><small><span id="mtCoin">🪙 0</span><span id="mtPts">⭐ 0점</span></small></span><span class="pbag">🎒</span></button><i class="sp"></i><button class="tc tg2" id="mtSet" type="button" aria-label="설정">⚙️</button></div>
 
   <canvas id="menuCv" class="menu-art" aria-hidden="true"></canvas>
   <div id="s2Lm"><b id="lmName"></b><small id="lmSub"></small><div id="lmDots"></div></div>
@@ -5568,7 +5571,7 @@ function myCard(){const fmt=n=>(+n||0).toLocaleString('ko-KR'),R=rod(),lk=LOOKS.
   const code=(typeof SOC!=='undefined'&&SOC.code)||'';
   $('myCardIn').innerHTML=`<h3>내 정보</h3><button type="button" class="s2x" data-close="myCard" aria-label="닫기">X</button>
   <div class="mcTop"><canvas id="mcFace" width="60" height="60"></canvas><div><b>${esc(save.nick||'유저')} <button type="button" id="mcNick" class="mcNickBtn">✏️ ${save.nick?'바꾸기':'정하기'}</button></b><small>내 지역 ${esc(regionName(save.region||'busan'))}${POINT()?' · '+esc(POINT().name):''}</small>
-  <span class="mcCode" id="mcCode">${code?'친구 코드 '+esc(code):'친구 코드는 닉네임을 정하면 생겨요'}</span></div></div>
+  <span class="mcCodeRow"><span class="mcCode" id="mcCode">${code?'친구 코드 '+esc(code):'친구 코드는 닉네임을 정하면 생겨요'}</span><button type="button" id="mcRank" class="mcRankBtn">🏆 랭킹</button></span></div></div>
   <div class="mcRows"><div>점수<b>${fmt(save.pts)}점</b></div><div>코인<b>🪙 ${fmt(save.coins)}</b></div><div>낚시대<b>${esc(R.name)}</b></div>
   <div>최대어<b>${top?esc(top.name)+' '+top.kg.toFixed(2)+'kg':'아직 없어요'}</b></div><div>전체 도감<b>${Object.keys(save.dex).length} / ${FISH.length}종</b></div></div>
   <div class="mcBtns"><button type="button" id="mcLook">옷 바꾸기</button><button type="button" id="mcInv">내 장비 자세히</button></div>`;
@@ -5827,6 +5830,10 @@ function brdRuleFit(){const c=document.querySelector('#brdRule .modal-card'),ol=
   let f=12.5;ol.style.setProperty('font-size',f+'px','important');let n=0;while(c.scrollHeight>c.clientHeight+1&&f>9.5&&n++<12){f-=.5;ol.style.setProperty('font-size',f+'px','important');ol.style.setProperty('line-height',(f<11?1.32:1.42)+'','important')}}
 try{new MutationObserver(()=>requestAnimationFrame(brdRuleFit)).observe($('brdRule'),{attributes:true,attributeFilter:['hidden','class']})}catch(e){}
 addEventListener('resize',()=>requestAnimationFrame(brdRuleFit));
+
+
+/* 12/17 내 정보: 친구 코드 옆 랭킹 버튼 */
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mcRank')))return;sfx.click&&sfx.click();$('myCard').hidden=true;const r=$('mRank');if(r)r.click()});
 
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
