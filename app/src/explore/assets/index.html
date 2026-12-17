@@ -6079,7 +6079,7 @@ $('setActReset')&&$('setActReset').addEventListener('click',()=>{window.actOffRe
     if(ok&&!save.chumArmed){
       if((save.baits.chum||0)<=0){if(!warned){warned=true;save.chumAuto=false;store();uiA();toast('🟤 떡밥이 다 떨어져서 자동을 껐어요 · 상점에서 살 수 있어요',2400)}}
       else{warned=false;save.baits.chum--;save.chumArmed=true;store();renderSide();try{throwChum()}catch(_){}try{chPush(true)}catch(_){}try{sfx.chum()}catch(_){}
-        const g=$('grade');if(g){g.textContent='🤖 자동 떡밥!';g.style.color='#c98a2b';g.classList.remove('show');void g.offsetWidth;g.classList.add('show')}}}
+}}
     lastSt=S},700)}
 
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
