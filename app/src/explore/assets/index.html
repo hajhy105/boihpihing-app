@@ -6526,19 +6526,30 @@ const BUS_T={incheon:'인천종합터미널',taean:'태안터미널',gangneung:'
 const TR_WON=50; /* 1코인 ≈ 50원 (이동 요금) */
 let TR_PICK=null,TR_PREV=null;
 function hm(h){const m=Math.max(10,Math.round(h*60/10)*10);return m>=60?`${Math.floor(m/60)}시간${m%60?' '+m%60+'분':''}`:`${m}분`}
+/* 12/17 실제에 가까운 이동 시간: 자가용은 도로 경로 탐색(OSRM, 지역 중심 간) 소요 시간, 버스는 그보다 조금 더(휴게소·터미널),
+   KTX는 실제 시간표 기준(서울 기준 소요 + 환승, 직통 노선은 실제 값) */
+const TR_CAR={"incheon|taean":113,"incheon|gangneung":196,"incheon|pohang":267,"incheon|busan":310,"incheon|tongyeong":306,"incheon|yeosu":282,"incheon|mokpo":247,"incheon|yedang":90,"incheon|paro":162,"incheon|chungju":130,"incheon|andong":219,"incheon|jangseong":207,"incheon|gurye":237,"taean|gangneung":255,"taean|pohang":274,"taean|busan":302,"taean|tongyeong":276,"taean|yeosu":246,"taean|mokpo":201,"taean|yedang":58,"taean|paro":230,"taean|chungju":160,"taean|andong":247,"taean|jangseong":162,"taean|gurye":202,"gangneung|pohang":215,"gangneung|busan":318,"gangneung|tongyeong":374,"gangneung|yeosu":383,"gangneung|mokpo":377,"gangneung|yedang":229,"gangneung|paro":159,"gangneung|chungju":155,"gangneung|andong":194,"gangneung|jangseong":323,"gangneung|gurye":339,"pohang|busan":109,"pohang|tongyeong":169,"pohang|yeosu":228,"pohang|mokpo":279,"pohang|yedang":223,"pohang|paro":301,"pohang|chungju":180,"pohang|andong":115,"pohang|jangseong":239,"pohang|gurye":202,"busan|tongyeong":80,"busan|yeosu":153,"busan|mokpo":235,"busan|yedang":250,"busan|paro":348,"busan|chungju":223,"busan|andong":184,"busan|jangseong":217,"busan|gurye":154,"tongyeong|yeosu":110,"tongyeong|mokpo":193,"tongyeong|yedang":230,"tongyeong|paro":377,"tongyeong|chungju":245,"tongyeong|andong":213,"tongyeong|jangseong":174,"tongyeong|gurye":112,"yeosu|mokpo":122,"yeosu|yedang":200,"yeosu|paro":372,"yeosu|chungju":273,"yeosu|andong":250,"yeosu|jangseong":117,"yeosu|gurye":54,"mokpo|yedang":163,"mokpo|paro":357,"mokpo|chungju":266,"mokpo|andong":301,"mokpo|jangseong":79,"mokpo|gurye":127,"yedang|paro":223,"yedang|chungju":135,"yedang|andong":188,"yedang|jangseong":131,"yedang|gurye":148,"paro|chungju":157,"paro|andong":221,"paro|jangseong":314,"paro|gurye":331,"chungju|andong":127,"chungju|jangseong":215,"chungju|gurye":231,"andong|jangseong":258,"andong|gurye":223,"jangseong|gurye":84};
+function trCarMin(a,b){return TR_CAR[a+'|'+b]||TR_CAR[b+'|'+a]||Math.round(regKm(a,b)*1.25/80*60)}
+const KTX_SEOUL={busan:2.67,pohang:2.53,gangneung:1.9,yeosu:2.95,mokpo:2.5,jangseong:1.9,andong:2.0,chungju:1.6};
+const KTX_OSONG={busan:1,pohang:1,mokpo:1,jangseong:1,yeosu:1};
+const KTX_DIRECT={'busan|gangneung':[3.9,'동해선 직통'],'andong|busan':[1.7,'중앙선 직통'],'jangseong|mokpo':[0.7,'호남선 직통'],'busan|pohang':[1.5,'동해선 직통'],'gangneung|pohang':[2.8,'동해선 직통'],'andong|pohang':[1.9,'경주 환승 1번'],'mokpo|yeosu':[3.25,'익산 환승 1번'],'jangseong|yeosu':[2.9,'익산 환승 1번']};
+function ktxRoute(a,b){const k=[a,b].sort().join('|');if(KTX_DIRECT[k])return{h:KTX_DIRECT[k][0],note:KTX_DIRECT[k][1]};
+  if(KTX_OSONG[a]&&KTX_OSONG[b]){const ab=(KTX_LINE[a]==='hn'||KTX_LINE[a]==='jr')!==(KTX_LINE[b]==='hn'||KTX_LINE[b]==='jr');if(ab)return{h:KTX_SEOUL[a]+KTX_SEOUL[b]-1.5+.6,note:'오송 환승 1번'}}
+  return{h:KTX_SEOUL[a]+KTX_SEOUL[b]+.6,note:'서울 환승 1번'}}
 function trOptions(a,b){const km=Math.round(regKm(a,b)*1.25),o=[];
   if(a==='jeju'||b==='jeju'){const other=a==='jeju'?b:a;
     o.push({m:'plane',ico:'✈️',nm:'비행기',sub:`공항 → 제주국제공항 · 비행 약 1시간`,h:2,won:75000});
     if(FERRY[other]){const F=FERRY[other];o.push({m:'ferry',ico:'🛳️',nm:'여객선',sub:`${a==='jeju'?'제주항 → '+F[0]:F[0]+' → 제주항'} · 갑판에서 바다 구경`,h:F[2],won:F[1]})}
     return o}
-  if(KTX_ST[a]&&KTX_ST[b]){const dir=KTX_LINE[a]===KTX_LINE[b];o.push({m:'train',ico:'🚄',nm:'KTX 고속열차',sub:`${KTX_ST[a]} → ${KTX_ST[b]}${dir?' · 직통':' · 환승 1번'}`,h:km/150+.3+(dir?0:1),won:Math.round(km*(dir?145:170)/100)*100})}
-  o.push({m:'bus',ico:'🚌',nm:'고속버스',sub:`${BUS_T[a]||regNm(a)} → ${BUS_T[b]||regNm(b)}`,h:km/95+.3,won:Math.round(km*90/100)*100});
-  o.push({m:'car',ico:'🚗',nm:'자가용',sub:`기름값 + 통행료 · 원하는 때 출발`,h:km/90,won:Math.round(km*180/100)*100});
+  const cm=trCarMin(a,b);
+  if(KTX_ST[a]&&KTX_ST[b]){const R=ktxRoute(a,b);o.push({m:'train',ico:'🚄',nm:'KTX 고속열차',sub:`${KTX_ST[a]} → ${KTX_ST[b]} · ${R.note}`,h:R.h,won:Math.round(km*145/100)*100})}
+  o.push({m:'bus',ico:'🚌',nm:'고속버스',sub:`${BUS_T[a]||regNm(a)} → ${BUS_T[b]||regNm(b)}`,h:cm*1.05/60+.3,won:Math.round(km*90/100)*100});
+  o.push({m:'car',ico:'🚗',nm:'자가용',sub:`원하는 때 출발 · 막히지 않을 때 기준`,h:cm/60,won:Math.round(km*180/100)*100});
   return o}
 const trFare=o=>0; /* 12/17 교통수단 무료 (예전: Math.max(10,Math.round(o.won/TR_WON/10)*10)) */
 function trPickShow(from,to,go){let M=$('trPick');if(!M){M=document.createElement('div');M.id='trPick';M.hidden=true;document.body.appendChild(M)}
   const opts=trOptions(from,to),c=save.coins,cheap=Math.min(...opts.map(trFare)),broke=c<cheap;
-  M.innerHTML=`<div class="tpIn"><h3>🧭 ${regNm(from)} → ${regNm(to)}</h3><p class="tpSub">어떻게 갈까요? · 보유 🪙 ${c.toLocaleString('ko-KR')}</p>${opts.map((o,i)=>{const f=trFare(o),free=f===0||(broke&&o.m==='bus');return `<button type="button" class="tpC" data-tp="${i}" ${c>=f||free?'':'disabled'}><span class="ti">${o.ico}</span><span class="tt"><b>${o.nm}</b><small>${o.sub}</small><small>⏱ 약 ${hm(o.h)}</small></span><span class="tf">${free?'무료':'🪙 '+f.toLocaleString('ko-KR')}<small>${free?'이동비 무료':'약 '+o.won.toLocaleString('ko-KR')+'원'}</small></span></button>`}).join('')}${opts.length===1?'<p class="tpNo">이 구간은 비행기로만 갈 수 있어요</p>':''}<button type="button" class="tpX" data-tp="x">안 갈래요</button></div>`;
+  M.innerHTML=`<div class="tpIn"><h3>🧭 ${regNm(from)} → ${regNm(to)}</h3><p class="tpSub">어떻게 갈까요?</p>${opts.map((o,i)=>{const f=trFare(o),free=f===0||(broke&&o.m==='bus');return `<button type="button" class="tpC" data-tp="${i}" ${c>=f||free?'':'disabled'}><span class="ti">${o.ico}</span><span class="tt"><b>${o.nm}</b><small>${o.sub}</small><small>⏱ 약 ${hm(o.h)}</small></span></button>`}).join('')}${opts.length===1?'<p class="tpNo">이 구간은 비행기로만 갈 수 있어요</p>':''}<button type="button" class="tpX" data-tp="x">안 갈래요</button></div>`;
   M.hidden=false;
   M.onclick=e=>{const t=e.target.closest('[data-tp]');if(!t||t.disabled)return;M.hidden=true;
     if(t.dataset.tp==='x'){go(null);return}
