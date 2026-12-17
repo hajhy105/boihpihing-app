@@ -1331,19 +1331,32 @@ h2,h3,b{text-wrap:balance}
 #s2Menu{left:auto!important;right:10px!important;top:calc(10px + var(--sat,0px))!important}
 #mTree{left:auto!important;right:10px!important;top:calc(74px + var(--sat,0px))!important;align-items:flex-end}
 #mTree::before{left:auto!important;right:24px!important}
+/* 12/17 랭킹은 프로필 옆, 장비는 아래 탭바, 메뉴는 우편·공지·퀘스트·설정 */
+#mTop .s2rk{flex:none;width:52px;height:52px;animation:none;margin-left:2px}
+#mTop .s2rk small{display:block;font:10px 'Gowun Dodum',sans-serif;margin-top:1px;color:#fff}
+#mTop .s2rk .pxi.pxb{width:26px;height:26px}
+#mTop .prof{max-width:calc(100% - 132px)!important}
+/* 게시판 이용 규칙: 한 화면에 */
+#brdRule .modal-card{padding:14px 16px 12px!important;max-height:calc(100% - 12px)}
+#brdRule h3{font-size:18px!important;margin:0 0 4px!important}
+#brdRule .bdRules{font-size:12.5px!important;line-height:1.42!important;margin:4px 0 6px!important;padding-left:17px!important}
+#brdRule .bdRules li{margin:0 0 3px}
+#brdRule .bdRuleLink{font-size:12px;margin:2px 0 8px!important}
+#brdRule .modal-btns{margin-top:0!important;gap:8px}
+#brdRule .modal-btns button{min-height:44px;padding:8px 10px!important;font-size:15px!important}
 </style>
 </head>
 <body class="fs">
 <script>window.__setSafe=function(t,b){var r=document.documentElement.style;r.setProperty('--sat',(t||0)+'px');r.setProperty('--sab',(b||0)+'px');setTimeout(function(){window.fitStage&&window.fitStage()},60)};try{if(window.AppSafe){var q=AppSafe.safe().split(',');__setSafe(+q[0],+q[1])}}catch(e){}</script>
 <div id="menu" class="menu">
-  <div id="mTop"><button type="button" class="prof" id="mtNick" aria-label="내 장비 보기"><canvas id="mtFace" width="60" height="44"></canvas><span class="pt"><b id="mtName">유저</b><small><span id="mtCoin">🪙 0</span><span id="mtPts">⭐ 0점</span></small></span><span class="pbag">🎒</span></button><i class="sp"></i><button class="tc tg2" id="mtSet" type="button" aria-label="설정">⚙️</button></div>
+  <div id="mTop"><button type="button" class="prof" id="mtNick" aria-label="내 장비 보기"><canvas id="mtFace" width="60" height="44"></canvas><span class="pt"><b id="mtName">유저</b><small><span id="mtCoin">🪙 0</span><span id="mtPts">⭐ 0점</span></small></span><span class="pbag">🎒</span></button><button type="button" class="s2t s2rk" id="s2Rank" data-go="mRank" aria-label="랭킹">🏆<small>랭킹</small></button><i class="sp"></i><button class="tc tg2" id="mtSet" type="button" aria-label="설정">⚙️</button></div>
 
   <canvas id="menuCv" class="menu-art" aria-hidden="true"></canvas>
   <div id="s2Lm"><b id="lmName"></b><small id="lmSub"></small><div id="lmDots"></div></div>
   <button type="button" id="s2Menu" aria-label="메뉴">☰<small>메뉴</small></button>
-  <div id="mTree" hidden><button type="button" class="s2t" data-go="mMail">✉️<small>우편</small></button><button type="button" class="s2t" data-go="mNotice">📢<small>공지</small></button><button type="button" class="s2t" data-go="mQuest">📜<small>퀘스트</small></button><button type="button" class="s2t" data-go="mRank">🏆<small>랭킹</small></button><button type="button" class="s2t" data-go="inv">🎒<small>내 장비</small></button><button type="button" class="s2t" data-go="mSet">⚙️<small>설정</small></button></div>
+  <div id="mTree" hidden><button type="button" class="s2t" data-go="mMail">✉️<small>우편</small></button><button type="button" class="s2t" data-go="mNotice">📢<small>공지</small></button><button type="button" class="s2t" data-go="mQuest">📜<small>퀘스트</small></button><button type="button" class="s2t" data-go="mSet">⚙️<small>설정</small></button></div>
   <button type="button" id="s2Set" aria-label="설정">⚙️</button>
-  <div id="s2Bar"><button type="button" class="s2b" data-go="mShop">🛒<small>상점</small></button><button type="button" class="s2b" data-go="mDex">🐟<small>도감</small></button><button type="button" class="s2b" data-go="mFriend">👫<small>친구</small></button><button type="button" class="s2b" data-go="mSkill">🎓<small>스킬</small></button><button type="button" class="s2b" data-go="board">📋<small>게시판</small></button></div>
+  <div id="s2Bar"><button type="button" class="s2b" data-go="mShop">🛒<small>상점</small></button><button type="button" class="s2b" data-go="inv">🎒<small>장비</small></button><button type="button" class="s2b" data-go="mDex">🐟<small>도감</small></button><button type="button" class="s2b" data-go="mFriend">👫<small>친구</small></button><button type="button" class="s2b" data-go="mSkill">🎓<small>스킬</small></button><button type="button" class="s2b" data-go="board">📋<small>게시판</small></button></div>
 
   <div class="menu-in">
     <p class="hello" id="hello">반가워요, 낚시꾼님</p>
@@ -5534,11 +5547,11 @@ drawMenu=function(){if(!mctx)return;const w=Math.ceil(innerWidth/PXS),h=Math.cei
   // 아래쪽 버튼이 잘 보이게 살짝 어둡게
   const g=mctx.createLinearGradient(0,h*.62,0,h);g.addColorStop(0,'rgba(8,16,32,0)');g.addColorStop(1,'rgba(8,16,32,.55)');mctx.fillStyle=g;mctx.fillRect(0,h*.62,w,h*.38)};
 /* 메뉴 상자 */
-function s2Dots(){let tree=false;for(const b of document.querySelectorAll('#mTree [data-go],#s2Bar [data-go]')){const o=$(b.dataset.go),c=!!(o&&o.classList.contains('claim'));b.classList.toggle('claim',c);if(c&&b.closest('#mTree'))tree=true}$('s2Menu').classList.toggle('claim',tree)}
+function s2Dots(){let tree=false;for(const b of document.querySelectorAll('#mTree [data-go],#s2Bar [data-go],#mTop [data-go]')){const o=$(b.dataset.go),c=!!(o&&o.classList.contains('claim'));b.classList.toggle('claim',c);if(c&&b.closest('#mTree'))tree=true}$('s2Menu').classList.toggle('claim',tree)}
 function s2Tree(open){$('mTree').hidden=!open;$('s2Menu').classList.toggle('open',open)}
 $('s2Menu').addEventListener('click',()=>{sfx.click&&sfx.click();s2Dots();s2Tree($('mTree').hidden)});
 $('s2Set').addEventListener('click',()=>{sfx.click&&sfx.click();s2Tree(false);$('mSet').click()});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mTree [data-go],#s2Bar [data-go]');
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#mTree [data-go],#s2Bar [data-go],#mTop [data-go]');
   if(!b){if(!$('mTree').hidden&&!(e.target.closest&&e.target.closest('#s2Menu')))s2Tree(false);return}
   sfx.click&&sfx.click();s2Tree(false);
   if(b.dataset.go==='board'){openBoard();bdBlkLine();return}
@@ -5807,6 +5820,13 @@ function wearSlotIcon(){const b=document.querySelector('#invSlots [data-it="wear
   if(!cv){cv=document.createElement('canvas');cv.width=cv.height=48;cv.className='wrPx';if(sp)sp.replaceWith(cv);else b.prepend(cv)}
   const on=(save.wear&&save.wear.on)||{},w=on.suit&&WEAR.find(x=>x.id===on.suit)||{cat:'suit',c:['#3f7fc0','#ffd23f','#1b2230']};try{wearIcon(cv,w)}catch(e){}}
 {const oI=invDraw;invDraw=function(){const r=oI.apply(this,arguments);try{wearSlotIcon()}catch(e){}return r}}
+
+
+/* 게시판 규칙: 글자 크기 설정이 큰 폰에서도 한 화면에 들어가게, 넘치면 글자를 조금씩 줄인다 (12/17) */
+function brdRuleFit(){const c=document.querySelector('#brdRule .modal-card'),ol=document.querySelector('#brdRule .bdRules');if(!c||!ol||$('brdRule').hidden)return;
+  let f=12.5;ol.style.setProperty('font-size',f+'px','important');let n=0;while(c.scrollHeight>c.clientHeight+1&&f>9.5&&n++<12){f-=.5;ol.style.setProperty('font-size',f+'px','important');ol.style.setProperty('line-height',(f<11?1.32:1.42)+'','important')}}
+try{new MutationObserver(()=>requestAnimationFrame(brdRuleFit)).observe($('brdRule'),{attributes:true,attributeFilter:['hidden','class']})}catch(e){}
+addEventListener('resize',()=>requestAnimationFrame(brdRuleFit));
 
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
@@ -6226,7 +6246,7 @@ function pxURL(id,tile){const key=id+(tile?'t':'');if(PXC[key])return PXC[key];c
 function pxImg(id,tile,cls){const u=pxURL(id,tile);return u?`<img class="pxi${cls?' '+cls:''}" src="${u}" alt="" draggable="false">`:''}
 function pxSwap(el,tile,cls){if(!el||el.dataset.px)return;for(const n of [...el.childNodes]){if(n.nodeType!==3)continue;const t=n.nodeValue.replace(/\uFE0F/g,'');const m=t.match(/^\s*(\S{1,2}?)(\s|$)/u)||t.match(/^\s*(\S)/u);if(!m)continue;const e=[...t.trimStart()][0],id=PXE[e];if(!id)return;const rest=t.trimStart().slice(e.length).replace(/^\s+/,'');const sp=document.createElement('span');sp.innerHTML=pxImg(id,tile,cls);el.insertBefore(sp.firstChild,n);n.nodeValue=rest?(cls==='pxb'?rest:' '+rest):'';el.dataset.px=1;return}}
 function pxApply(){
- document.querySelectorAll('#s2Bar .s2b,#mTree .s2t').forEach(b=>pxSwap(b,true,'pxb'));
+ document.querySelectorAll('#s2Bar .s2b,#mTree .s2t,#mTop .s2t').forEach(b=>pxSwap(b,true,'pxb'));
  pxSwap($('s2Menu'),true,'pxb');pxSwap($('s2Set'),true,'pxb');pxSwap($('gearChip'),true,'pxh');document.querySelectorAll('.tpHead h2,.tpTabs button').forEach(b=>pxSwap(b,true,'pxs'));
  document.querySelectorAll('#gearPop button,.tpTabs button,.tpHead h2,.sheet-head h2,#shopScreen h2,#shopScreen h3,#invScreen h2,#invScreen h3,.toInv>span,.adhead').forEach(b=>pxSwap(b,false,'pxs'))}
 try{pxApply()}catch(e){console.warn('px',e)}
