@@ -19,5 +19,5 @@ try{(function(){
 
   /* 빠른 말 데모: 가끔 한마디, 내가 보내면 누군가 대답 */
   setInterval(()=>{try{if(!$('menu').hidden)return;const ks=Object.keys(D.m);const v=D.m[ks[Math.floor(Math.random()*ks.length)]];if(Math.random()<.5){v.qc=Math.floor(Math.random()*20);v.qt=Date.now()}}catch(e){}},7000);
-  window.__qcDemoEcho=i=>{setTimeout(()=>{try{const ks=Object.keys(D.m);const v=D.m[ks[Math.floor(Math.random()*ks.length)]];v.qc=i<4?[0,1,2,3][i]:[10,11,12,14,16,18][Math.floor(Math.random()*6)];v.qt=Date.now()}catch(e){}},1500)};
+  window.__qcDemoEcho=i=>{setTimeout(()=>{try{const ks=Object.keys(D.m);const v=D.m[ks[Math.floor(Math.random()*ks.length)]];v.qc=[0,1,2,8,9,12,17][Math.floor(Math.random()*7)];v.qt=Date.now()}catch(e){}},1500)};
 })()}catch(e){console.warn('demo users',e)}
