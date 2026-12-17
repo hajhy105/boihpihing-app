@@ -6820,7 +6820,7 @@ function kitDraw(){const sc=$('kitScreen');if(!sc||sc.hidden)return;
   const ice=$('kitIce');ice.innerHTML=save.ice.length?save.ice.map((o,i)=>`<button type="button" class="kf${i===KIT_SEL?' on':''}" data-kf="${i}"><canvas></canvas>${kitFish(o).name}<small>${o.w}kg</small></button>`).join(''):`<p class="kitEmpty">아이스박스가 비었어요. 낚시해서 생선을 잡아 오세요! 🎣</p>`;
   ice.querySelectorAll('[data-kf]').forEach(b=>kitFishCv(b.querySelector('canvas'),save.ice[+b.dataset.kf],62,30));
   const has=KIT_SEL>=0,nm=has?kitFish(save.ice[KIT_SEL]).name:'';
-  $('kitRec').innerHTML=KIT_REC.map(r=>`<div class="kr"><canvas data-kc="${r.id}" width="16" height="16"></canvas><div class="kt"><b>${r.name}</b><small>🎮 ${r.how}</small><small>✨ 먹으면: ${r.fx}</small></div><button type="button" data-kcook="${r.g}" ${has?'':'disabled'}>${has?nm.length>4?'요리하기':nm+'로':'생선 없음'}</button></div>`).join('');
+  $('kitRec').innerHTML=KIT_REC.map(r=>`<div class="kr"><canvas data-kc="${r.id}" width="16" height="16"></canvas><div class="kt"><b>${r.name}</b><small>🎮 ${r.how}</small><small>✨ 먹으면: ${r.fx}</small></div><button type="button" data-kcook="${r.g}" ${has?'':'disabled'}>${has?'요리하기':'생선 없음'}</button></div>`).join('');
   $('kitRec').querySelectorAll('[data-kc]').forEach(cv=>kitFoodCv(cv,cv.dataset.kc));
   const own=KIT_REC.filter(r=>(save.foods[r.id]||0)>0);
   $('kitBag').innerHTML=own.length?own.map(r=>`<div class="kb"><canvas data-kc="${r.id}" width="16" height="16"></canvas>${r.name} ×${save.foods[r.id]}<button type="button" data-fdeat="${r.id}">먹기</button></div>`).join(''):`<p class="kitEmpty">아직 만든 요리가 없어요.</p>`;
