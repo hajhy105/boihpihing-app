@@ -1472,7 +1472,7 @@ body.fs #chumBtn.auto{border-color:#3fbf7f!important;box-shadow:0 0 0 2px #3fbf7
 #kitGame{padding-bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--adb,0px))!important}
 #kitScreen .sheet-in{padding-bottom:calc(24px + var(--adb,0px))!important}
 #qcBtn{display:none}
-body.fs #qcBtn:not([hidden]){display:flex;position:fixed;z-index:6;left:10px;top:calc(50% - 26px);width:46px;height:46px;border-radius:50%;border:3px solid #0b1a2c;background:rgba(255,255,255,.92);box-shadow:0 3px 0 #0b1a2c;font-size:22px;align-items:center;justify-content:center;padding:0}
+body.fs #qcBtn:not([hidden]){display:flex;position:fixed;z-index:22;left:auto;top:auto;width:46px;height:46px;border-radius:50%;border:3px solid #0b1a2c;background:rgba(255,255,255,.92);box-shadow:0 3px 0 #0b1a2c;font-size:22px;align-items:center;justify-content:center;padding:0}
 #qcPop{position:fixed;inset:0;z-index:70;background:rgba(11,26,44,.45);display:flex;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + var(--adb,0px) + env(safe-area-inset-bottom))}
 #qcPop[hidden]{display:none!important}
 .qcIn{width:min(100%,460px);max-height:66vh;overflow:auto;background:#fff8e6;border:3px solid #0b1a2c;border-radius:16px;padding:10px 10px 12px;color:#1b1f2b}
@@ -7195,7 +7195,10 @@ function qcSeen(m,A,now){if(m.qt==null)return null;if(A.qt===undefined){A.qt=m.q
 $('qcBtn').addEventListener('click',qcOpen);
 $('qcPop').addEventListener('click',e=>{const b=e.target.closest('[data-qc]');if(b){qcSend(+b.dataset.qc);return}if(e.target.id==='qcPop'||e.target.closest('#qcX'))$('qcPop').hidden=true});
 
-setInterval(()=>{try{const b=$('qcBtn');const on=document.body.classList.contains('fs')&&$('menu').hidden&&[...document.querySelectorAll('.sheet')].every(x=>x.hidden)&&$('kitGame').hidden;if(b.hidden===on)b.hidden=!on}catch(_){}},400);
+/* 이모티콘 버튼은 던지기 버튼 바로 위에 (버튼을 옮기면 따라감) */
+const qcPlace=()=>{const b=$('qcBtn'),act=$('act');if(!b||b.hidden||!act)return;const r=act.getBoundingClientRect();if(!r.width)return;const s=46,gap=10;let top=r.top-s-gap;if(top<120)top=r.bottom+gap;const left=Math.round(r.left+r.width/2-s/2);b.style.left=left+'px';b.style.top=Math.round(top)+'px'};
+setInterval(()=>{try{const b=$('qcBtn');const on=document.body.classList.contains('fs')&&$('menu').hidden&&[...document.querySelectorAll('.sheet')].every(x=>x.hidden)&&$('kitGame').hidden;if(b.hidden===on)b.hidden=!on;qcPlace()}catch(_){}},250);
+addEventListener('pointermove',()=>{if($('act')&&$('act').classList.contains('dragging'))qcPlace()},{passive:true});
 }catch(e){console.error('qc',e)}
 }
 </script>

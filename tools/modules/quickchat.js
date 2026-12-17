@@ -1,3 +1,5 @@
+/* 빠른 말 */
+try{
 /* 12/18 💬 빠른 말: 정해진 문구만 보내는 채팅. 같은 낚시터 채널 m/{uid}에 qc(번호)·qt(보낸 시각)를 넣고, 다른 사람 머리 위 말풍선으로 4초 */
 const QC=['👋','😊','😂','😭','😲','😅','🥺','😎','👍','👏','🙏','💪','🎉','❗','🐟','🎣','🟤','❤️','🔥','💤'].map(e=>['',e]);
 let QC_ME=null,QC_LAST=0;
@@ -22,3 +24,9 @@ function qcSeen(m,A,now){if(m.qt==null)return null;if(A.qt===undefined){A.qt=m.q
   c.restore()}}
 $('qcBtn').addEventListener('click',qcOpen);
 $('qcPop').addEventListener('click',e=>{const b=e.target.closest('[data-qc]');if(b){qcSend(+b.dataset.qc);return}if(e.target.id==='qcPop'||e.target.closest('#qcX'))$('qcPop').hidden=true});
+
+/* 이모티콘 버튼은 던지기 버튼 바로 위에 (버튼을 옮기면 따라감) */
+const qcPlace=()=>{const b=$('qcBtn'),act=$('act');if(!b||b.hidden||!act)return;const r=act.getBoundingClientRect();if(!r.width)return;const s=46,gap=10;let top=r.top-s-gap;if(top<120)top=r.bottom+gap;const left=Math.round(r.left+r.width/2-s/2);b.style.left=left+'px';b.style.top=Math.round(top)+'px'};
+setInterval(()=>{try{const b=$('qcBtn');const on=document.body.classList.contains('fs')&&$('menu').hidden&&[...document.querySelectorAll('.sheet')].every(x=>x.hidden)&&$('kitGame').hidden;if(b.hidden===on)b.hidden=!on;qcPlace()}catch(_){}},250);
+addEventListener('pointermove',()=>{if($('act')&&$('act').classList.contains('dragging'))qcPlace()},{passive:true});
+}catch(e){console.error('qc',e)}
