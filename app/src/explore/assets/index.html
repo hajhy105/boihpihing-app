@@ -1403,6 +1403,11 @@ body.actEditing .actrow{touch-action:none}
 @media(max-width:375px){.hudme small{font-size:10px!important;column-gap:6px!important}.hudme{padding-right:8px!important}}
 #gpMove{display:none!important}
 body.fs #act.dragging{outline:3px dashed #ffe9a8;outline-offset:3px;opacity:.85;transition:none}
+#gpChumAuto.on{background:#fff4c7;border-color:#c98a2b}
+#chumBtn{position:relative}
+body.fs .chips #chumBtn.auto{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
+body.fs #chumBtn.auto{border-color:#3fbf7f!important;box-shadow:0 0 0 2px #3fbf7f inset!important}
+#chumBtn.auto span::before{content:'자동';color:#8ff0b8}
 </style>
 </head>
 <body class="fs">
@@ -1739,7 +1744,7 @@ body.fs #act.dragging{outline:3px dashed #ffe9a8;outline-offset:3px;opacity:.85;
   </div>
 </div>
 
-<div id="gearPop" hidden><button type="button" id="gpBait">🦐 미끼 바꾸기<small id="gpBaitNow"></small></button><button type="button" id="gpTk">🧰 채비 바꾸기<small id="gpTkNow"></small></button><button type="button" id="gpFood">🍱 먹거리 먹기<small id="gpFoodNow"></small></button><button type="button" id="gpMove">🎯 던지기 버튼 위치 옮기기<small> 끌어서 편한 곳에 두세요</small></button><button type="button" id="gpSk">🎓 스킬<small id="gpSkNow"></small></button></div>
+<div id="gearPop" hidden><button type="button" id="gpBait">🦐 미끼 바꾸기<small id="gpBaitNow"></small></button><button type="button" id="gpTk">🧰 채비 바꾸기<small id="gpTkNow"></small></button><button type="button" id="gpFood">🍱 먹거리 먹기<small id="gpFoodNow"></small></button><button type="button" id="gpChumAuto">🤖 떡밥 자동 뿌리기<small id="gpChumAutoNow"></small></button><button type="button" id="gpMove">🎯 던지기 버튼 위치 옮기기<small> 끌어서 편한 곳에 두세요</small></button><button type="button" id="gpSk">🎓 스킬<small id="gpSkNow"></small></button></div>
 <div id="actEdit" hidden><b>🎯 던지기 버튼을 끌어서 옮겨요</b><span>파워 게이지도 함께 따라와요</span><div><button type="button" id="aeReset" class="ghost">처음 위치로</button><button type="button" id="aeDone" class="okbtn">완료</button></div></div>
 <div id="foodPop" class="modal" hidden><div class="modal-card"><h3>🍱 먹거리 먹기</h3><div id="fpBody"></div><div class="modal-btns"><button type="button" class="ghost" id="fpShop">🛒 먹거리 사러 가기</button><button type="button" class="okbtn" id="fpClose">닫기</button></div></div></div>
 <div class="wrap">
@@ -5963,6 +5968,27 @@ addEventListener('resize',()=>requestAnimationFrame(actClamp));
   window.actOffReset=()=>{ACT_OFF={x:0,y:0};actOffApply();try{localStorage.setItem('bp_actOff','{}')}catch(_){}}}
 
 $('setActReset')&&$('setActReset').addEventListener('click',()=>{window.actOffReset&&actOffReset();toast('🎯 던지기 버튼을 원래 자리로 돌렸어요',1500)});
+/* 12/17c 떡밥 자동 뿌리기: 설정(🎒 팝업)에서 켜면 던지기 전마다 알아서 뿌림, 떡밥 버튼을 누르면 자동이 꺼지고 이번 떡밥도 취소 */
+{const gpA=$('gpChumAuto'),cb=$('chumBtn');
+  const uiA=()=>{const on=!!save.chumAuto;if(cb)cb.classList.toggle('auto',on);if(gpA){gpA.classList.toggle('on',on);$('gpChumAutoNow').textContent=on?' 켜짐 · 떡밥 버튼을 누르면 꺼져요':' 꺼짐 · 켜면 던지기 전마다 알아서 뿌려요'}};
+  window.chumAutoUi=uiA;uiA();
+  gpA&&gpA.addEventListener('click',()=>{save.chumAuto=!save.chumAuto;store();uiA();try{sfx.click()}catch(_){}
+    if(save.chumAuto){$('gearPop').hidden=true;if((save.baits.chum||0)<=0&&!save.chumArmed)toast('🤖 떡밥 자동을 켰어요 · 지금은 떡밥이 없어서 상점에서 사야 해요',2400);else toast('🤖 떡밥 자동을 켰어요 · 떡밥 버튼을 누르면 꺼져요',2000)}
+    else toast('떡밥 자동을 껐어요',1400)});
+  /* 자동이 켜져 있을 때 떡밥 버튼 = 자동 끄기(+이번에 뿌린 떡밥 돌려받기) */
+  cb&&cb.addEventListener('click',e=>{if(!save.chumAuto)return;e.stopImmediatePropagation();save.chumAuto=false;
+    let back=false;if(save.chumArmed&&(st==='idle'||st==='result'||st==='aim')){save.chumArmed=false;save.baits.chum=(save.baits.chum||0)+1;try{chumP.length=0}catch(_){}back=true}
+    store();renderSide();uiA();buzz(15);try{sfx.click()}catch(_){}
+    toast(back?'🤖 떡밥 자동을 껐어요 · 이번 떡밥 1개를 돌려받았어요':'🤖 떡밥 자동을 껐어요',2000)},true);
+  let lastSt='',warned=false;
+  setInterval(()=>{const S=st;if(!save.chumAuto){lastSt=S;return}
+    const ok=document.body.classList.contains('fs')&&(S==='idle'||S==='result')&&!LANDING&&$('menu').hidden;
+    if(ok&&!save.chumArmed){
+      if((save.baits.chum||0)<=0){if(!warned){warned=true;save.chumAuto=false;store();uiA();toast('🟤 떡밥이 다 떨어져서 자동을 껐어요 · 상점에서 살 수 있어요',2400)}}
+      else{warned=false;save.baits.chum--;save.chumArmed=true;store();renderSide();try{throwChum()}catch(_){}try{sfx.chum()}catch(_){}
+        const g=$('grade');if(g){g.textContent='🤖 자동 떡밥!';g.style.color='#c98a2b';g.classList.remove('show');void g.offsetWidth;g.classList.add('show')}}}
+    lastSt=S},700)}
+
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
