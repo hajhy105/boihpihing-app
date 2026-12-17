@@ -1325,6 +1325,8 @@ h2,h3,b{text-wrap:balance}
 /* 12/17 설정·내 장비는 메뉴 안으로: 첫 화면 오른쪽 위 ⚙️와 프로필 🎒 표시 숨김 */
 #s2Set{display:none!important}
 #mTop .pbag{display:none!important}
+#invWear canvas.iwPx{display:block;margin:4px auto 2px}
+.invSlots canvas.wrPx{width:44px!important;height:44px!important;image-rendering:pixelated}
 </style>
 </head>
 <body class="fs">
@@ -1430,7 +1432,7 @@ h2,h3,b{text-wrap:balance}
       <h3 class="tkH">🧵 낚싯줄 <small class="tkLn"></small></h3><div class="shop" id="tkLine"></div>
       <h3 class="tkH">🪝 바늘 <small id="tkHookNote"></small></h3><div class="shop" id="tkHook"></div>
       <h3 class="tkH">🎈 찌 <small id="tkFloatNote"></small></h3><div class="shop" id="tkFloat"></div></section>
-    <section class="invSec" data-is="wear" hidden><h2>🧥 복장 <small class="dexcount" id="invWrN"></small></h2><p class="tip" style="margin-top:0">내가 산 옷·모자·안경·소품이에요. 눌러서 입기·벗기 버튼으로 바꿔요. 새 복장은 상점 › 복장에서 사요.</p><div class="shop gridv" id="invWear"></div></section>
+    <section class="invSec" data-is="wear" hidden><h2>👕 복장 <small class="dexcount" id="invWrN"></small></h2><p class="tip" style="margin-top:0">내가 산 옷·모자·안경·소품이에요. 눌러서 입기·벗기 버튼으로 바꿔요. 새 복장은 상점 › 복장에서 사요.</p><div class="shop gridv" id="invWear"></div></section>
     <section class="invSec" data-is="skin" hidden><h2>🎨 커스텀 랩핑 <small class="dexcount">기록급 대물을 잡으면 해금 · 모양만 바뀌어요</small></h2><div class="shop" id="skins"></div></section>
   </div>
 </div>
@@ -2584,9 +2586,9 @@ const LK_ARM={"basic": "#468cdc", "vet": "#f5f5f0", "rain": "#ffcd28", "night": 
 
 /* ---------- 3인칭 낚시꾼 (뒷모습) ---------- */
 const ANG_C={};
-const GLASSES=[{id:'g_black',name:'검정 선글라스',ico:'🕶️',price:100,f:'#1a1a22',l:'#2a2a38',h:'#8890a8'},{id:'g_blue',name:'파란 미러 선글라스',ico:'🕶️',price:180,f:'#1a1a22',l:'#2f6fd0',h:'#a8e0ff'},{id:'g_retro',name:'동그란 레트로 안경',ico:'🕶️',price:220,f:'#7a4a1a',l:'#f0a040',h:'#ffe0a0',round:1}];
+const GLASSES=[{id:'g_black',name:'검정 선글라스',ico:'🕶️',price:100,f:'#1a1a22',l:'#2a2a38',h:'#8890a8'},{id:'g_blue',name:'파란 미러 선글라스',ico:'🕶️',price:180,f:'#1a1a22',l:'#2f6fd0',h:'#a8e0ff'},{id:'g_retro',name:'동그란 레트로 안경',ico:'👓',price:220,f:'#6b3a14',l:'#d8eefa',h:'#ffffff',round:1,clear:1}];
 function angSpr(key){if(/f$/.test(key)&&save.glass&&key===(save.look||'basic')+'f'){const G=GLASSES.find(g=>g.id===save.glass);if(G){const ck=key+'#'+G.id;if(ANG_C[ck])return ANG_C[ck];const b=angSprRaw(key),cv=document.createElement('canvas');cv.width=b.width;cv.height=b.height;const x=cv.getContext('2d');x.drawImage(b,0,0);
-  for(const x0 of[8,18]){x.fillStyle=G.f;x.fillRect(x0,12,5,3);x.fillStyle=G.l;x.fillRect(x0+1,12,3,2);x.fillStyle=G.h;x.fillRect(x0+1,12,1,1);if(G.round){x.clearRect(x0,12,1,1);x.clearRect(x0+4,12,1,1);x.drawImage(b,x0,12,1,1,x0,12,1,1);x.drawImage(b,x0+4,12,1,1,x0+4,12,1,1)}}x.fillStyle=G.f;x.fillRect(13,12,5,1);return ANG_C[ck]=cv}}return angSprRaw(key)}
+  for(const x0 of[8,18]){x.fillStyle=G.f;x.fillRect(x0,12,5,3);x.fillStyle=G.l;x.fillRect(x0+1,12,3,2);x.fillStyle=G.h;x.fillRect(x0+1,12,1,1);if(G.clear){x.fillStyle=G.f;x.fillRect(x0+1,11,3,1);x.drawImage(b,x0+1,12,3,2,x0+1,12,3,2);x.fillStyle='rgba(190,225,250,.35)';x.fillRect(x0+1,12,3,2);x.fillStyle='rgba(255,255,255,.85)';x.fillRect(x0+1,12,1,1)}if(G.round){x.clearRect(x0,12,1,1);x.clearRect(x0+4,12,1,1);x.drawImage(b,x0,12,1,1,x0,12,1,1);x.drawImage(b,x0+4,12,1,1,x0+4,12,1,1)}}x.fillStyle=G.f;x.fillRect(13,12,5,1);return ANG_C[ck]=cv}}return angSprRaw(key)}
 function angSprRaw(key){if(ANG_C[key])return ANG_C[key];if(!LK_SPR[key])key=/f$/.test(key)?'basicf':key==='cat'?'cat':'basic'+(key.slice(-1)||'n');if(!LK_SPR[key])key='basicn';const rows=LK_SPR[key].split('|'),cv=document.createElement('canvas');cv.width=rows[0].length;cv.height=rows.length;const x=cv.getContext('2d');
   rows.forEach((r,y)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.'){x.fillStyle=LK_PAL[ch];x.fillRect(i,y,1,1)}}});return ANG_C[key]=cv}
 // 시즌2: 낚시 화면 캐릭터를 작게 (시즌1은 k 최소 2, w*.3)
@@ -5779,6 +5781,28 @@ try{let q=0;new MutationObserver(ms=>{if(q)return;if(ms.every(m=>m.target.closes
   el.classList.add('cbxPanel');el.querySelectorAll('[data-bfpt]').forEach(b=>{b.classList.add('cbxOpt');b.classList.toggle('sel',b.dataset.bfpt===inp.value)});
   if(!el.hidden){document.querySelectorAll('.cbxPanel.open').forEach(p=>{if(p!==el){p.classList.remove('open');p.hidden=true}});document.querySelectorAll('.cbxBtn.on').forEach(b=>b.classList.remove('on'));el.classList.add('open')}
   inp.classList.toggle('on',!el.hidden)}}
+
+
+/* 12/17 내 장비 복장 아이콘을 도트로: 칸·제목·목록 (이모지 대신) */
+function glassIcon(cv,G){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const u=cv.width/24,O=G.f||'#1b2230';
+  const R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a*u),Math.round(b*u),Math.ceil(w*u),Math.ceil(h*u))};
+  R(O,1,9,3,2);R(O,20,9,3,2);R(O,10,10,4,2);
+  for(const a of [3,13]){R(O,a,8,8,8);if(G.clear){R('#eef7fc',a+1,9,6,6);R('rgba(150,200,235,.55)',a+1,9,6,6)}else R(G.l,a+1,9,6,6);R(G.h||'#fff',a+1,9,2,1);R(G.h||'#fff',a+1,10,1,1);
+    if(G.round){x.clearRect(Math.round(a*u),Math.round(8*u),Math.ceil(u),Math.ceil(u));x.clearRect(Math.round((a+7)*u),Math.round(8*u),Math.ceil(u),Math.ceil(u));x.clearRect(Math.round(a*u),Math.round(15*u),Math.ceil(u),Math.ceil(u));x.clearRect(Math.round((a+7)*u),Math.round(15*u),Math.ceil(u),Math.ceil(u))}}}
+function vestIcon(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const u=cv.width/24,O='#1b2230',V='#ff7a1a',W='#f4f4f0';
+  const R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a*u),Math.round(b*u),Math.ceil(w*u),Math.ceil(h*u))};
+  R(O,4,3,6,19);R(O,14,3,6,19);R(O,4,19,16,3);R(V,5,4,4,17);R(V,15,4,4,17);R(V,5,19,14,2);R(W,5,10,4,2);R(W,15,10,4,2);R(W,5,15,4,1);R(W,15,15,4,1);R('#c95a10',8,4,1,15);R('#c95a10',15,4,1,15);R(O,10,8,4,1);R('#ffd23f',11,7,2,3)}
+function chairIcon(cv){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);try{drawChair(x,Math.round(cv.width*.02),Math.round(-cv.width*.35),cv.width/30)}catch(e){}}
+function hatIcon(cv,id){const lk=(LOOKS.some(l=>l.id===save.look)?save.look:'basic')+'f',oh=save.hat,og=save.glass;save.hat=id;save.glass=null;let im;try{im=angSpr(lk)}finally{save.hat=oh;save.glass=og}
+  const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);const k=cv.width/30;x.drawImage(im,0,0,30,22,0,Math.round(cv.height*.1),cv.width,Math.round(22*k))}
+{const oL=invWearList;invWearList=function(){return oL.apply(this,arguments)}}
+{const oD=invWearDraw;invWearDraw=function(){oD.apply(this,arguments);const el=$('invWear');if(!el)return;
+  el.querySelectorAll('[data-iw]').forEach(t=>{const k=t.dataset.iw,ic=t.querySelector('.iwIco');if(!ic)return;const cv=document.createElement('canvas');cv.width=cv.height=48;cv.className='iwPx';
+    try{if(k.startsWith('g:'))glassIcon(cv,GLASSES.find(g=>g.id===k.slice(2)));else if(k.startsWith('h:'))hatIcon(cv,k.slice(2));else if(k==='v')vestIcon(cv);else if(k==='c')chairIcon(cv);else return;ic.replaceWith(cv)}catch(e){}})}}
+function wearSlotIcon(){const b=document.querySelector('#invSlots [data-it="wear"]');if(!b)return;let cv=b.querySelector('canvas.wrPx');const sp=b.querySelector('.wrSl');
+  if(!cv){cv=document.createElement('canvas');cv.width=cv.height=48;cv.className='wrPx';if(sp)sp.replaceWith(cv);else b.prepend(cv)}
+  const on=(save.wear&&save.wear.on)||{},w=on.suit&&WEAR.find(x=>x.id===on.suit)||{cat:'suit',c:['#3f7fc0','#ffd23f','#1b2230']};try{wearIcon(cv,w)}catch(e){}}
+{const oI=invDraw;invDraw=function(){const r=oI.apply(this,arguments);try{wearSlotIcon()}catch(e){}return r}}
 
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
