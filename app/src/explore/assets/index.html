@@ -1309,6 +1309,19 @@ h2,h3,b{text-wrap:balance}
 .bfSug{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 8px;padding:8px;border:2px solid #1b2230;border-radius:12px;background:#fff}
 .bfSug[hidden]{display:none}
 .bfSug button{padding:6px 10px;border:2px solid #1b2230;border-radius:999px;background:#eef6ff;font:13px 'Gowun Dodum',sans-serif;color:#1b2230}
+#brdForm select.cbxHid{display:none!important}
+.bfL .cbxBtn{display:flex;align-items:center;width:100%;box-sizing:border-box;margin-top:3px;min-height:44px;padding:9px 38px 9px 12px;border:2px solid #1b2230;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%231b2230' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center;font:15px 'Gowun Dodum',sans-serif;color:#1b2230;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bfL .cbxBtn{border-width:2px!important;border-radius:12px!important;box-shadow:none}
+.bfL .cbxBtn.ph{color:#7a8496}
+.bfL .cbxBtn.on,.bfL input.on{border-color:#e0a21c!important;box-shadow:0 0 0 3px #ffe7a8}
+#brdForm [name=pt]{padding-right:38px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5' fill='none' stroke='%231b2230' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center!important}
+.cbxPanel{display:block!important;margin:-4px 0 10px;padding:4px;max-height:236px;overflow-y:auto;border:2px solid #1b2230;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(27,34,48,.18);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.cbxPanel[hidden]{display:none!important}
+.cbxPanel .cbxOpt{display:block;width:100%;min-height:42px;margin:0;padding:9px 12px;border:0!important;border-radius:9px!important;background:transparent!important;box-shadow:none!important;text-align:left;font:15px 'Gowun Dodum',sans-serif;color:#1b2230}
+.cbxPanel .cbxOpt+.cbxOpt{border-top:1px solid #eef1f5!important;border-radius:0!important}
+.cbxPanel .cbxOpt:active{background:#eef6ff!important}
+.cbxPanel .cbxOpt.sel{background:#fff4cf!important;font-weight:700}
+.cbxPanel .cbxOpt.sel::after{content:'✓';float:right;color:#c88a00}
 </style>
 </head>
 <body class="fs">
@@ -1445,7 +1458,7 @@ h2,h3,b{text-wrap:balance}
       <label class="bfL">어종<select name="fish"></select></label>
       <div class="bfRow"><label class="bfL">마릿수<input name="cnt" type="number" min="0" max="300" inputmode="numeric" placeholder="0"></label><label class="bfL">최대 크기(cm)<input name="cm" type="number" min="0" max="400" inputmode="numeric" placeholder="0"></label></div>
       <label class="bfL">미끼·채비<input name="bait" maxlength="20" placeholder="예: 크릴 · 반유동 1호"></label>
-      <div class="bfRow"><label class="bfL">시간<select name="tm"><option value="">-</option><option>새벽</option><option>아침</option><option>낮</option><option>저녁</option><option>밤</option></select></label><label class="bfL">물때<select name="tide"><option>물때 모름</option><option>사리</option><option>조금</option><option>들물</option><option>날물</option></select></label></div>
+      <div class="bfRow"><label class="bfL">시간<select name="tm"><option value="">시간 고르기</option><option>새벽</option><option>아침</option><option>낮</option><option>저녁</option><option>밤</option></select></label><label class="bfL">물때<select name="tide"><option>물때 모름</option><option>사리</option><option>조금</option><option>들물</option><option>날물</option></select></label></div>
       <label class="bfL">한 줄 메모 (40자)<input name="memo" maxlength="40" placeholder="예: 들물 때 발 앞에서 입질"></label>
     </div>
     <div class="bfB" hidden>
@@ -5735,6 +5748,34 @@ function hotHtml(){const v=HOT.v;const card=(w,ico,lab)=>{const b=v&&v.best[w];
 function hotPaint(){const el=$('hotBar');if(el)el.innerHTML=hotHtml()}
 {const o=renderSpotList;renderSpotList=function(){const r=o.apply(this,arguments);try{const L=$('spotList');if(L&&!$('hotBar')){const d=document.createElement('div');d.id='hotBar';L.prepend(d)}hotPaint();hotFetch().then(()=>{if(!$('spotScreen').hidden)hotPaint()})}catch(e){}return r}}
 
+/* 게시판 글쓰기 콤보박스 통일 (12/17): 기기 기본 목록(select·datalist)은 폴더블·기종마다 모양이 다르고 잔상이 남아서,
+   지역·어종·시간·물때·실제 포인트를 모두 같은 모양의 직접 그린 목록으로 */
+const CBX_SEL='#brdForm select';
+function cbxText(sel){const o=sel.options[sel.selectedIndex];return o?o.textContent:''}
+function cbxSync(root){(root||document).querySelectorAll(CBX_SEL).forEach(sel=>{let b=sel.nextElementSibling;
+  if(!b||!b.classList.contains('cbxBtn')){b=document.createElement('button');b.type='button';b.className='cbxBtn';sel.after(b);sel.classList.add('cbxHid')}
+  const t=cbxText(sel)||'-';if(b.textContent!==t)b.textContent=t;b.classList.toggle('ph',!sel.value||/고르기|모름|^-$/.test(t))})}
+function cbxClose(){document.querySelectorAll('.cbxPanel.open').forEach(p=>{p.classList.remove('open');p.hidden=true});document.querySelectorAll('.cbxBtn.on,.bfL input.on').forEach(b=>b.classList.remove('on'))}
+function cbxHost(el){const L=el.closest('.bfL');const row=L&&L.parentElement.classList.contains('bfRow')?L.parentElement:L;return row}
+function cbxPanelFor(host){let p=host.nextElementSibling;if(!p||!p.classList.contains('cbxPanel')||p.id==='bfPts'){p=document.createElement('div');p.className='cbxPanel';p.hidden=true;host.after(p)}return p}
+function cbxOpen(sel){const b=sel.nextElementSibling,host=cbxHost(sel),p=cbxPanelFor(host);const was=p.classList.contains('open')&&p.__sel===sel;cbxClose();if(was)return;
+  p.__sel=sel;p.innerHTML=[...sel.options].map((o,i)=>`<button type="button" class="cbxOpt${i===sel.selectedIndex?' sel':''}" data-cbxi="${i}">${esc(o.textContent)}</button>`).join('');
+  p.hidden=false;p.classList.add('open');b.classList.add('on');const s=p.querySelector('.sel');if(s)p.scrollTop=Math.max(0,s.offsetTop-p.clientHeight/2+s.offsetHeight/2);
+  const r=p.getBoundingClientRect();if(r.bottom>innerHeight-8)p.scrollIntoView({block:'nearest',behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cbxBtn');if(b){e.preventDefault();cbxOpen(b.previousElementSibling);return}
+  const o=e.target.closest&&e.target.closest('.cbxOpt:not([data-bfpt])');if(o){const p=o.closest('.cbxPanel'),sel=p.__sel;if(!sel)return;sel.selectedIndex=+o.dataset.cbxi;sel.dispatchEvent(new Event('change',{bubbles:true}));cbxClose();cbxSync();return}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest)return;if(e.target.closest('.cbxPanel,.cbxBtn,#brdForm [name=pt]'))return;cbxClose()},true);
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches(CBX_SEL))requestAnimationFrame(()=>cbxSync())});
+document.addEventListener('reset',e=>{if(e.target.id==='brdForm')requestAnimationFrame(()=>cbxSync())},true);
+{const o=bdForm;bdForm=function(){const r=o.apply(this,arguments);try{cbxClose();cbxSync()}catch(e){}return r}}
+{const o=bdPtList;bdPtList=function(){const r=o.apply(this,arguments);try{cbxSync()}catch(e){}return r}}
+try{let q=0;new MutationObserver(ms=>{if(q)return;if(ms.every(m=>m.target.closest&&m.target.closest('.cbxBtn,.cbxPanel')))return;q=requestAnimationFrame(()=>{q=0;cbxSync()})}).observe($('brdForm'),{childList:true,subtree:true})}catch(e){}
+/* 실제 포인트 칸도 같은 목록 모양으로: 누르면 목록, 글자를 치면 맞는 것만 */
+{const o=bdPtSug;bdPtSug=function(){o.apply(this,arguments);const el=$('bfPts'),inp=$('brdForm').querySelector('[name=pt]');if(!el)return;
+  el.classList.add('cbxPanel');el.querySelectorAll('[data-bfpt]').forEach(b=>{b.classList.add('cbxOpt');b.classList.toggle('sel',b.dataset.bfpt===inp.value)});
+  if(!el.hidden){document.querySelectorAll('.cbxPanel.open').forEach(p=>{if(p!==el){p.classList.remove('open');p.hidden=true}});document.querySelectorAll('.cbxBtn.on').forEach(b=>b.classList.remove('on'));el.classList.add('open')}
+  inp.classList.toggle('on',!el.hidden)}}
+
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
@@ -6082,7 +6123,8 @@ function bdPtSug(){const el=$('bfPts'),F=$('brdForm');if(!el||!F)return;const in
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#brdForm [name=pt]'))bdPtSug()});
 document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('#brdForm [name=pt]'))bdPtSug()});
 document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('#brdForm [name=pt]'))setTimeout(()=>{const el=$('bfPts');if(el&&document.activeElement!==e.target)el.hidden=true},150)});
-document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-bfpt]');if(!b)return;e.preventDefault();const inp=$('brdForm').querySelector('[name=pt]');inp.value=b.dataset.bfpt;$('bfPts').hidden=true;inp.blur()});
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('[data-bfpt]'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bfpt]');if(!b)return;e.preventDefault();const inp=$('brdForm').querySelector('[name=pt]');inp.value=b.dataset.bfpt;$('bfPts').hidden=true;inp.classList.remove('on');inp.blur()});
 function bdKind(){const F=$('brdForm'),k=F.querySelector('[name=kind]:checked').value;F.querySelector('.bfC').hidden=k!=='c';F.querySelector('.bfB').hidden=k!=='b';F.querySelector('.bfT').hidden=k==='c'||k==='b';
   $('bfPh').hidden=!bdImgOn()||!(k==='c'||k==='b');$('bfPhBtn').textContent=k==='b'?'📷 자랑할 사진 붙이기 (꼭 1장)':'📷 조과 사진 붙이기 (1장)'}
 /* 자랑글: 금어기·금지체장에 걸리면 못 올림 (오늘 날짜·고른 지역 기준) */
