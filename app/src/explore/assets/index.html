@@ -6535,10 +6535,10 @@ function trOptions(a,b){const km=Math.round(regKm(a,b)*1.25),o=[];
   o.push({m:'bus',ico:'🚌',nm:'고속버스',sub:`${BUS_T[a]||regNm(a)} → ${BUS_T[b]||regNm(b)}`,h:km/95+.3,won:Math.round(km*90/100)*100});
   o.push({m:'car',ico:'🚗',nm:'자가용',sub:`기름값 + 통행료 · 원하는 때 출발`,h:km/90,won:Math.round(km*180/100)*100});
   return o}
-const trFare=o=>Math.max(10,Math.round(o.won/TR_WON/10)*10);
+const trFare=o=>0; /* 12/17 교통수단 무료 (예전: Math.max(10,Math.round(o.won/TR_WON/10)*10)) */
 function trPickShow(from,to,go){let M=$('trPick');if(!M){M=document.createElement('div');M.id='trPick';M.hidden=true;document.body.appendChild(M)}
   const opts=trOptions(from,to),c=save.coins,cheap=Math.min(...opts.map(trFare)),broke=c<cheap;
-  M.innerHTML=`<div class="tpIn"><h3>🧭 ${regNm(from)} → ${regNm(to)}</h3><p class="tpSub">어떻게 갈까요? · 보유 🪙 ${c.toLocaleString('ko-KR')}</p>${opts.map((o,i)=>{const f=trFare(o),free=broke&&o.m==='bus';return `<button type="button" class="tpC" data-tp="${i}" ${c>=f||free?'':'disabled'}><span class="ti">${o.ico}</span><span class="tt"><b>${o.nm}</b><small>${o.sub}</small><small>⏱ 약 ${hm(o.h)}</small></span><span class="tf">${free?'무료':'🪙 '+f.toLocaleString('ko-KR')}<small>${free?'출조 지원 버스':'약 '+o.won.toLocaleString('ko-KR')+'원'}</small></span></button>`}).join('')}${opts.length===1?'<p class="tpNo">이 구간은 비행기로만 갈 수 있어요</p>':''}<button type="button" class="tpX" data-tp="x">안 갈래요</button></div>`;
+  M.innerHTML=`<div class="tpIn"><h3>🧭 ${regNm(from)} → ${regNm(to)}</h3><p class="tpSub">어떻게 갈까요? · 보유 🪙 ${c.toLocaleString('ko-KR')}</p>${opts.map((o,i)=>{const f=trFare(o),free=f===0||(broke&&o.m==='bus');return `<button type="button" class="tpC" data-tp="${i}" ${c>=f||free?'':'disabled'}><span class="ti">${o.ico}</span><span class="tt"><b>${o.nm}</b><small>${o.sub}</small><small>⏱ 약 ${hm(o.h)}</small></span><span class="tf">${free?'무료':'🪙 '+f.toLocaleString('ko-KR')}<small>${free?'이동비 무료':'약 '+o.won.toLocaleString('ko-KR')+'원'}</small></span></button>`}).join('')}${opts.length===1?'<p class="tpNo">이 구간은 비행기로만 갈 수 있어요</p>':''}<button type="button" class="tpX" data-tp="x">안 갈래요</button></div>`;
   M.hidden=false;
   M.onclick=e=>{const t=e.target.closest('[data-tp]');if(!t||t.disabled)return;M.hidden=true;
     if(t.dataset.tp==='x'){go(null);return}
