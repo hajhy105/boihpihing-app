@@ -57,8 +57,8 @@ android {
         explore {
             dimension 'style'
             applicationId 'com.boihpihing.explore'
-            versionCode 47
-            versionName '11.18'
+            versionCode 48
+            versionName '11.19'
             resValue 'string', 'app_name', '보이흐피힝 전국 탐험'
             // AdMob 시즌2 실제 ID (2026-12-18). 시험용(debug) APK는 아래 buildTypes.debug에서 테스트 광고 단위로 덮어씀
             manifestPlaceholders = [admobAppId: 'ca-app-pub-6974732823506947~5182393383']
