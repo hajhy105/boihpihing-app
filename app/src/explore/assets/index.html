@@ -1381,9 +1381,11 @@ body.fs #act{margin-right:2px!important}
 body.fs #crank{margin-right:0!important}
 /* 12/17 파워 게이지를 떡밥 버튼 왼쪽 옆으로 (던지기 버튼 위쪽 줄) */
 /* 12/17 떡밥은 위쪽 칩 줄, 던지기·릴은 옮길 수 있게 */
-body.fs .chips #chumBtn{position:static!important;order:2;flex:none;width:auto!important;height:auto!important;min-height:36px;margin:0!important;padding:3px 10px!important;border-radius:999px!important;display:inline-flex!important;flex-direction:row;align-items:center;gap:4px;font:13px Jua,sans-serif!important;box-shadow:none!important;transform:none!important}
-body.fs .chips #chumBtn span{font-size:13px!important}
-body.fs .chips #chumBtn small{font-size:11px!important;margin:0!important}
+body.fs .chips #chumBtn{position:static!important;order:2;flex:none;width:auto!important;min-width:44px;height:auto!important;min-height:36px;margin:0!important;padding:2px 7px!important;border-radius:14px!important;display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;font:12px Jua,sans-serif!important;line-height:1.05!important;box-shadow:none!important;transform:none!important;white-space:nowrap}
+body.fs .chips #chumBtn span{font-size:12px!important;line-height:1.05!important}
+body.fs .chips #chumBtn small{font-size:10px!important;margin:0!important;line-height:1.05!important}
+body.fs .chips #gearChip{padding:4px 7px!important}
+body.fs .chips #spotChip{min-width:40px}
 body.fs .chips #chumBtn[hidden]{display:none!important}
 body.fs .actrow{transform:translate(var(--actdx,0px),var(--actdy,0px))}
 body.fs #vaim{right:37px!important;bottom:calc(102px + var(--sab,0px))!important;transform:translate(var(--actdx,0px),var(--actdy,0px))}
@@ -1395,6 +1397,12 @@ body.actEditing .actrow{touch-action:none}
 #actEdit span{font:12.5px 'Gowun Dodum',sans-serif;color:#5a6478}
 #actEdit div{display:flex;gap:8px;justify-content:center;margin-top:4px}
 #actEdit button{min-height:40px;padding:6px 16px}
+.hudme small{column-gap:9px!important}
+.hudme small>span{flex:none;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.hudme small>span img,.hudme small>span .pxi{margin:0!important;flex:none}
+@media(max-width:375px){.hudme small{font-size:10px!important;column-gap:6px!important}.hudme{padding-right:8px!important}}
+#gpMove{display:none!important}
+body.fs #act.dragging{outline:3px dashed #ffe9a8;outline-offset:3px;opacity:.85;transition:none}
 </style>
 </head>
 <body class="fs">
@@ -1665,6 +1673,7 @@ body.actEditing .actrow{touch-action:none}
     <div class="setrow"><span>📳 진동</span><button id="tgVib" class="tg" type="button"></button></div>
     <div class="setrow"><span>🎮 감기 방식</span><button id="tgCtrl" class="tg on" type="button"></button></div>
     <div class="setrow"><span>🏆 랭킹 참여</span><button id="tgRank" class="tg" type="button"></button></div>
+    <div class="setrow"><span>🎯 던지기 버튼 위치</span><button id="setActReset" class="tg2" type="button" style="font:13px Jua,sans-serif;padding:5px 10px;border-radius:10px;border:2px solid #0b1a2c;background:#ffe9a8;color:#0b1a2c">원래 자리로</button></div>
     <button id="setHow" class="okbtn" type="button" style="width:100%;margin-top:10px">📖 게임 방법 보기</button>
     <div class="setrow"><span>🌦️ 실제 날씨</span><button id="tgRealWx" class="tg" type="button"></button></div>
     <div class="setrow"><span>📍 날씨 지역</span><select id="wxRegion" class="wxsel"></select></div>
@@ -5935,6 +5944,25 @@ $('aeReset').addEventListener('click',()=>{ACT_OFF={x:0,y:0};actOffApply()});
   for(const ev of['click','touchstart','mousedown'])document.addEventListener(ev,e=>{if(document.body.classList.contains('actEditing')&&e.target.closest&&e.target.closest('#act,#crank')){e.stopPropagation();if(ev==='click')e.preventDefault()}},true)}
 addEventListener('resize',()=>requestAnimationFrame(actClamp));
 
+/* 12/17b 던지기 버튼: 대기 중엔 길게 끌면 바로 옮겨짐(따로 설정 없음), 살짝 누르면 평소처럼 던지기 */
+{const act=$('act');let D=null;
+  const idleLike=()=>(st==='idle'||st==='result')&&!LANDING;
+  document.addEventListener('pointerdown',e=>{if(!act||e.target!==act&&!act.contains(e.target))return;if(document.body.classList.contains('actEditing'))return;if(!document.body.classList.contains('fs')||!idleLike())return;
+    e.stopPropagation();e.preventDefault();try{act.setPointerCapture(e.pointerId)}catch(_){}
+    D={id:e.pointerId,px:e.clientX,py:e.clientY,ox:ACT_OFF.x,oy:ACT_OFF.y,mv:false}},true);
+  addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const dx=e.clientX-D.px,dy=e.clientY-D.py;
+    if(!D.mv&&dx*dx+dy*dy>12*12){D.mv=true;act.classList.add('dragging');try{buzz&&buzz(15,80)}catch(_){}}
+    if(D.mv){e.preventDefault();ACT_OFF.x=D.ox+dx;ACT_OFF.y=D.oy+dy;actOffApply()}},{passive:false});
+  const fin=(e,cancel)=>{if(!D||e.pointerId!==D.id)return;const d=D;D=null;act.classList.remove('dragging');
+    if(d.mv){actClamp();try{localStorage.setItem('bp_actOff',JSON.stringify(ACT_OFF))}catch(_){}}
+    else if(!cancel){down();up()}};
+  addEventListener('pointerup',e=>fin(e,false),true);addEventListener('pointercancel',e=>fin(e,true),true);
+  /* 처음 한 번만 안내 */
+  try{if(!localStorage.getItem('bp_actHint')){const t=setInterval(()=>{if(document.body.classList.contains('fs')&&idleLike()&&act.offsetParent){clearInterval(t);localStorage.setItem('bp_actHint','1');setTimeout(()=>toast('💡 던지기 버튼을 꾹 끌면 원하는 곳으로 옮길 수 있어요',2600),1200)}},1500)}}catch(_){}
+  /* 원래 자리로 되돌리기: 설정의 버튼 */
+  window.actOffReset=()=>{ACT_OFF={x:0,y:0};actOffApply();try{localStorage.setItem('bp_actOff','{}')}catch(_){}}}
+
+$('setActReset')&&$('setActReset').addEventListener('click',()=>{window.actOffReset&&actOffReset();toast('🎯 던지기 버튼을 원래 자리로 돌렸어요',1500)});
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
 async function rkProfOpen(uid,li){const me=RK.auth&&RK.auth.uid;if(!uid)return;
