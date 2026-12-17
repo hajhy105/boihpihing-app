@@ -1379,12 +1379,22 @@ body.fs #crank{zoom:.8}
 body.fs .actrow{bottom:calc(16px + var(--sab,0px))!important}
 body.fs #act{margin-right:2px!important}
 body.fs #crank{margin-right:0!important}
-body.fs #chumBtn{right:30px!important;bottom:calc(108px + var(--sab,0px))!important;width:46px!important;height:46px!important;font-size:12px!important;border-width:2px!important}
-body.fs #chumBtn span{font-size:12px!important;line-height:1}
-body.fs #chumBtn small{font-size:10px!important;line-height:1.1}
 /* 12/17 파워 게이지를 떡밥 버튼 왼쪽 옆으로 (던지기 버튼 위쪽 줄) */
-body.fs #vaim{right:8px!important;bottom:calc(100px + var(--sab,0px))!important}
-body.fs #chumBtn{right:48px!important}
+/* 12/17 떡밥은 위쪽 칩 줄, 던지기·릴은 옮길 수 있게 */
+body.fs .chips #chumBtn{position:static!important;order:2;flex:none;width:auto!important;height:auto!important;min-height:36px;margin:0!important;padding:3px 10px!important;border-radius:999px!important;display:inline-flex!important;flex-direction:row;align-items:center;gap:4px;font:13px Jua,sans-serif!important;box-shadow:none!important;transform:none!important}
+body.fs .chips #chumBtn span{font-size:13px!important}
+body.fs .chips #chumBtn small{font-size:11px!important;margin:0!important}
+body.fs .chips #chumBtn[hidden]{display:none!important}
+body.fs .actrow{transform:translate(var(--actdx,0px),var(--actdy,0px))}
+body.fs #vaim{right:37px!important;bottom:calc(102px + var(--sab,0px))!important;transform:translate(var(--actdx,0px),var(--actdy,0px))}
+body.actEditing #act,body.actEditing #crank{outline:3px dashed #ffd23f;outline-offset:4px;cursor:grab;touch-action:none}
+body.actEditing .actrow{touch-action:none}
+#actEdit{position:fixed;left:50%;top:calc(var(--sat,0px) + 120px);transform:translateX(-50%);z-index:80;width:min(320px,88vw);padding:12px 14px;border:3px solid #1b2230;border-radius:16px;background:#fffaf0;box-shadow:0 6px 18px rgba(27,34,48,.3);text-align:center;display:flex;flex-direction:column;gap:6px}
+#actEdit[hidden]{display:none}
+#actEdit b{font:17px Jua,sans-serif;color:#1b2230}
+#actEdit span{font:12.5px 'Gowun Dodum',sans-serif;color:#5a6478}
+#actEdit div{display:flex;gap:8px;justify-content:center;margin-top:4px}
+#actEdit button{min-height:40px;padding:6px 16px}
 </style>
 </head>
 <body class="fs">
@@ -1720,7 +1730,8 @@ body.fs #chumBtn{right:48px!important}
   </div>
 </div>
 
-<div id="gearPop" hidden><button type="button" id="gpBait">🦐 미끼 바꾸기<small id="gpBaitNow"></small></button><button type="button" id="gpTk">🧰 채비 바꾸기<small id="gpTkNow"></small></button><button type="button" id="gpFood">🍱 먹거리 먹기<small id="gpFoodNow"></small></button><button type="button" id="gpSk">🎓 스킬<small id="gpSkNow"></small></button></div>
+<div id="gearPop" hidden><button type="button" id="gpBait">🦐 미끼 바꾸기<small id="gpBaitNow"></small></button><button type="button" id="gpTk">🧰 채비 바꾸기<small id="gpTkNow"></small></button><button type="button" id="gpFood">🍱 먹거리 먹기<small id="gpFoodNow"></small></button><button type="button" id="gpMove">🎯 던지기 버튼 위치 옮기기<small> 끌어서 편한 곳에 두세요</small></button><button type="button" id="gpSk">🎓 스킬<small id="gpSkNow"></small></button></div>
+<div id="actEdit" hidden><b>🎯 던지기 버튼을 끌어서 옮겨요</b><span>파워 게이지도 함께 따라와요</span><div><button type="button" id="aeReset" class="ghost">처음 위치로</button><button type="button" id="aeDone" class="okbtn">완료</button></div></div>
 <div id="foodPop" class="modal" hidden><div class="modal-card"><h3>🍱 먹거리 먹기</h3><div id="fpBody"></div><div class="modal-btns"><button type="button" class="ghost" id="fpShop">🛒 먹거리 사러 가기</button><button type="button" class="okbtn" id="fpClose">닫기</button></div></div></div>
 <div class="wrap">
   <header>
@@ -5901,6 +5912,28 @@ $('fpClose').addEventListener('click',()=>{$('foodPop').hidden=true});
 $('fpShop').addEventListener('click',()=>{$('foodPop').hidden=true;try{openShop();shTab('food')}catch(e){}});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#foodPop [data-fdeat]'))setTimeout(()=>{if(!(st==='fight'||st==='bite'))$('foodPop').hidden=true;try{foodPopDraw()}catch(_){}},60)});
 {const gc=$('gearChip');if(gc)gc.addEventListener('click',()=>{try{const n=FOODS.reduce((a,f)=>a+(save.foods[f.id]||0),0);$('gpFoodNow').textContent=foodOn()?` 효과 중: ${FOODS.find(x=>x.id===save.food.id).name} · ${save.food.n}번 남음`:n?` 가방에 ${n}개`:' 가방이 비었어요 · 상점에서 사요'}catch(er){}})}
+
+
+/* 12/17 떡밥 버튼은 위쪽 칩 줄(🎒 옆)로, 던지기·릴 버튼은 유저가 끌어서 옮길 수 있게 */
+{const cb=$('chumBtn'),gc=$('gearChip');if(cb&&gc)gc.parentElement.insertBefore(cb,gc)}
+let ACT_OFF={x:0,y:0};try{ACT_OFF=Object.assign({x:0,y:0},JSON.parse(localStorage.getItem('bp_actOff')||'{}'))}catch(e){}
+function actOffApply(){const r=document.documentElement.style;r.setProperty('--actdx',ACT_OFF.x+'px');r.setProperty('--actdy',ACT_OFF.y+'px')}
+actOffApply();
+function actClamp(){const row=document.querySelector('.actrow');if(!row)return;const b=$('act'),ck=$('crank'),el=(b&&!b.hidden&&b.offsetParent)?b:(ck&&!ck.hidden?ck:b);if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;
+  let dx=0,dy=0;const top=110;if(r.left<6)dx=6-r.left;if(r.right>innerWidth-6)dx=innerWidth-6-r.right;if(r.top<top)dy=top-r.top;if(r.bottom>innerHeight-6)dy=innerHeight-6-r.bottom;if(dx||dy){ACT_OFF.x+=dx;ACT_OFF.y+=dy;actOffApply()}}
+let AE=null;
+function actEditOpen(){$('gearPop').hidden=true;document.body.classList.add('actEditing');$('actEdit').hidden=false;AE={vh:$('vaim').hidden};$('vaim').hidden=false;toast('버튼을 손가락으로 끌어 보세요',1600)}
+function actEditClose(){document.body.classList.remove('actEditing');$('actEdit').hidden=true;if(AE)$('vaim').hidden=AE.vh;AE=null;try{localStorage.setItem('bp_actOff',JSON.stringify(ACT_OFF))}catch(e){}}
+$('gpMove').addEventListener('click',()=>{sfx.click&&sfx.click();actEditOpen()});
+$('aeDone').addEventListener('click',()=>{actClamp();actEditClose();toast('🎯 버튼 위치를 저장했어요',1400)});
+$('aeReset').addEventListener('click',()=>{ACT_OFF={x:0,y:0};actOffApply()});
+{let drag=null;const row=document.querySelector('.actrow');
+  const start=e=>{if(!document.body.classList.contains('actEditing'))return;if(!e.target.closest('#act,#crank'))return;e.preventDefault();e.stopPropagation();drag={px:e.clientX,py:e.clientY,ox:ACT_OFF.x,oy:ACT_OFF.y};try{e.target.setPointerCapture(e.pointerId)}catch(_){}};
+  const move=e=>{if(!drag)return;e.preventDefault();ACT_OFF.x=drag.ox+(e.clientX-drag.px);ACT_OFF.y=drag.oy+(e.clientY-drag.py);actOffApply()};
+  const end=e=>{if(!drag)return;drag=null;actClamp()};
+  if(row){row.addEventListener('pointerdown',start,true);addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',end);addEventListener('pointercancel',end)}
+  for(const ev of['click','touchstart','mousedown'])document.addEventListener(ev,e=>{if(document.body.classList.contains('actEditing')&&e.target.closest&&e.target.closest('#act,#crank')){e.stopPropagation();if(ev==='click')e.preventDefault()}},true)}
+addEventListener('resize',()=>requestAnimationFrame(actClamp));
 
 /* 랭킹에서 다른 유저 눌러 정보 보기 (12/14) */
 function rkProfClose(){$('rkProf').hidden=true}
