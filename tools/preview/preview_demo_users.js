@@ -16,4 +16,8 @@ try{(function(){
     CH.tree=CH.tree||{};CH.tree.m=D.m;
     if(!D.said){D.said=true;setTimeout(()=>{try{toast('👥 미리보기 전용: 가상 낚시꾼 7명이 같은 포인트에 있어요',2600)}catch(e){}},1500)}
   }catch(e){}},1000);
+
+  /* 빠른 말 데모: 가끔 한마디, 내가 보내면 누군가 대답 */
+  setInterval(()=>{try{if(!$('menu').hidden)return;const ks=Object.keys(D.m);const v=D.m[ks[Math.floor(Math.random()*ks.length)]];if(Math.random()<.5){v.qc=Math.floor(Math.random()*20);v.qt=Date.now()}}catch(e){}},7000);
+  window.__qcDemoEcho=i=>{setTimeout(()=>{try{const ks=Object.keys(D.m);const v=D.m[ks[Math.floor(Math.random()*ks.length)]];v.qc=i<4?[0,1,2,3][i]:[10,11,12,14,16,18][Math.floor(Math.random()*6)];v.qt=Date.now()}catch(e){}},1500)};
 })()}catch(e){console.warn('demo users',e)}
