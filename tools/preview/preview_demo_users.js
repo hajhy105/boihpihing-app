@@ -9,7 +9,7 @@ try{(function(){
     const now=Date.now();CH.key=P.r+'/'+P.id;if(CH.seat<0)CH.seat=0;CH.n=CH.n||1;CH.beatT=now;CH.esT=now;if(!CH.joinT||now-CH.joinT>36e5)CH.joinT=now-1000;
     CH.tree=CH.tree||{};CH.tree.ev=CH.tree.ev||{};
     for(const[key,v]of Object.entries(D.m)){v.t=now;if(now>v.stT){
-      const nx={wait:Math.random()<.4?'bite':'wait',bite:Math.random()<.75?'fight':'wait',fight:Math.random()<.8?'result':'wait',result:'cast',cast:'wait',idle:'cast'}[v.st]||'wait';v.st=nx;
+      const nx={wait:Math.random()<.4?'bite':'wait',bite:Math.random()<.75?'fight':'wait',fight:Math.random()<.8?'result':'wait',result:'cast',cast:'wait',idle:'cast'}[v.st]||'wait';v.st=nx;if(nx==='cast')v.cm=0;if(nx==='result'&&Math.random()<.45)setTimeout(()=>{v.cm=1},1200);
       v.stT=now+({fight:3500+Math.random()*3500,bite:1600,result:2600,cast:1200}[nx]||5000+Math.random()*9000);
       if(nx==='result'){const f=pickFish();if(f){const kg=+(f.min+(f.max-f.min)*Math.pow(Math.random(),2)).toFixed(2);const id='dev'+now+Math.floor(Math.random()*999);
         CH.tree.ev[id]={uid:key,nick:v.nick,f:f.name,fid:f.id,kg,t:now};if(tierIx(f)>=1||Math.random()<.35){try{chChanged()}catch(e){}}else{try{CH.seen[id]=1}catch(e){}}}}}}

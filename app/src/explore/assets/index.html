@@ -3973,7 +3973,7 @@ async function chJoin(){const P=POINT();if(!P||ROOM.code||CH.busy)return;const k
     await rt(`ch/${chPath()}/m/${a.uid}`,'PUT',chBody());
     chOpen();renderSpot();toast(`👥 ${regionName(P.r)} · ${P.name} ${pick.n}채널에 들어왔어요`,2200)}
   catch(e){CH.key=null;CH.seat=-1}finally{CH.busy=false}}
-function chBody(){const R=rod();return{nick:save.nick||'낚시꾼',look:save.look||'basic',pk:petActive()?save.pet:'',rod:R.base?R.base.id:R.id,lv:R.lv||0,seat:CH.seat,st,chair:save.chair&&save.chairOn?1:0,eat:save.ramenFx>0||foodOn()?1:0,glass:save.glass||'',hat:save.hat||'',t:TS}}
+function chBody(){const R=rod();return{nick:save.nick||'낚시꾼',look:save.look||'basic',pk:petActive()?save.pet:'',rod:R.base?R.base.id:R.id,lv:R.lv||0,seat:CH.seat,st,chair:save.chair&&save.chairOn?1:0,eat:save.ramenFx>0||foodOn()?1:0,glass:save.glass||'',hat:save.hat||'',cm:save.chumArmed?1:0,t:TS}}
 async function chLeave(silent){if(!CH.key)return;const path=chPath(),seat=CH.seat,a=RK.auth;chClose();CH.key=null;CH.seat=-1;CH.tree={};
   if(a){rt(`ch/${path}/m/${a.uid}`,'DELETE').catch(()=>{});rt(`cs/${path}/${seat}`,'DELETE').catch(()=>{})}
   try{renderSpot()}catch(e){}}
@@ -4013,6 +4013,16 @@ addEventListener('pagehide',()=>{if(!CH.key||!RK.auth)return;const q=`?auth=${en
 const CH_SLOTS=[[.40,0],[.26,1],[.52,1],[.05,1],[.15,2],[.39,2],[.58,2]],CH_ROW=[[0,1],[11,.85],[23,.72]];
 const CH_ANIM={};
 function chEvFish(uid){try{const ev=(CH.tree&&CH.tree.ev)||{};let best=null;for(const e of Object.values(ev))if(e&&e.uid===uid&&(!best||(e.t||0)>(best.t||0)))best=e;const f=best&&FISH.find(x=>x.id===best.fid||x.name===best.f);if(f)return f}catch(e){}return FISH.find(x=>x.id==='jg')||FISH[0]}
+/* 12/18 다른 유저 떡밥: cm 0→1 이면 던지는 모습 + 알림, 켜져 있거나 떡밥 넣고 던진 동안 찌 둘레에 밑밥 구름 */
+function chChumDraw(c,m,A,hx,hy,bx,by,k,now){const on=m.cm===1;
+  if(on&&!A.cmOn){A.cmOn=1;A.cmAt=now;if(A.cmInit){try{toast(`🟤 ${m.nick||'낚시꾼'}님이 떡밥을 뿌렸어요!`,1800)}catch(e){}}}
+  if(!on&&A.cmOn){A.cmOn=0;A.cmCast=(m.st==='cast'||m.st==='aim'||m.st==='wait')?1:0}
+  if(A.cmCast&&(m.st==='result'||m.st==='idle')&&A.st!=='fight')A.cmCast=0;if(A.cmCast&&m.st==='result')A.cmCast=0;
+  A.cmInit=1;const age=now-(A.cmAt||-9);
+  if(age<.9){for(let i=0;i<9;i++){const q=Math.min(1,age/.7+i*.02),x=lerp(hx,bx+(i-4)*k*1.5,q),y=lerp(hy,by,q)-Math.sin(q*Math.PI)*22*k;if(q<1)px(c,x,y,3,3,i%2?'#c8955a':'#8a5a2e')}
+    if(age>.6){const r=(age-.6)*30*k;c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1;c.beginPath();c.ellipse(bx,by+2,r,r*.3,0,0,7);c.stroke()}}
+  if(on||A.cmCast){const R0=22*k,g=Math.min(1,Math.max(0,age-.5)*2+(age>2?1:0));for(let i=0;i<46;i++){const a=i*2.4+now*.25,rr=((i%9)+1)/9*R0*g;px(c,bx+Math.cos(a)*rr*1.4,by+3+Math.sin(a)*rr*.35,2,1,i%3?'rgba(200,150,90,.55)':'rgba(150,100,50,.6)')}
+    for(let i=0;i<4;i++){const ph=(now*.6+i*.25)%1;px(c,bx+Math.sin(i*2+now)*R0*.8,by-ph*10*k,1,1,`rgba(230,190,130,${.7*(1-ph)})`)}}}
 function drawChannelPeople(c,w,h){if(!chOn())return;const ms=chMembers();if(!ms.length)return;const G=angGeo(w,h),k=G.k;
   const order=ms.slice(0,7);
   // 뒷줄 먼저(멀리), 그다음 앞줄
@@ -4034,6 +4044,7 @@ function drawChannelPeople(c,w,h){if(!chOn())return;const ms=chMembers();if(!ms.
     if(fight){tx+=Math.round((bx-tx)*.22+Math.sin(T*31+sd)*2);ty+=Math.round(3*k+Math.sin(T*27+sd)*2)}
     if(landing){ty-=Math.round(8*k*Math.min(1,age*2));tx-=Math.round(3*k*Math.min(1,age*2))}
     if(m.st==='bite'&&Math.sin(T*18+sd)>.2)by+=2;
+    try{chChumDraw(c,m,A,hx,hy,bx0,by0,k,now)}catch(e){}
     const lineOn=m.st==='wait'||m.st==='bite'||fight||(m.st==='cast'&&age>=.35);
     if(lineOn){let fx=bx,fy=by;if(m.st==='cast'&&age<1){const f=Math.min(1,(age-.35)/.6);fx=Math.round(lerp(tx,bx,f));fy=Math.round(lerp(ty,by,f)-Math.sin(f*Math.PI)*h*.08)}
       if(fight)pline(c,tx,ty,fx,fy,'rgba(255,240,230,.8)');else pcurve(c,[tx,ty],[(tx+fx)/2,Math.max(ty,fy)+4],[fx,fy],'rgba(255,255,255,.55)',12);
@@ -4890,7 +4901,7 @@ $('chumBtn').addEventListener('click',()=>{
   if(save.chumArmed){if(st==='idle'||st==='result'||st==='aim'){save.chumArmed=false;save.baits.chum=(save.baits.chum||0)+1;chumP.length=0;store();renderSide();buzz(15);try{sfx.click()}catch(e){}toast('🟤 떡밥 뿌리기를 취소했어요 · 떡밥 1개를 돌려받았어요',2000);return}toast('🟤 이미 던져서 떡밥 효과가 들어갔어요',1800);return}
   if(!(st==='idle'||st==='result')){toast('던지기 전에 떡밥을 뿌릴 수 있어요',1600);return}
   if((save.baits.chum||0)<=0){toast('🟤 떡밥이 없어요. 상점의 미끼·채비에서 살 수 있어요',2200);return}
-  save.baits.chum--;save.chumArmed=true;store();renderSide();throwChum();buzz([15,30,15]);sfx.chum();toast('🟤 떡밥을 뿌렸어요! 다음 캐스팅에 로망 어종 6배 · 귀한 고기 2.5배 · 대물 3배 · 입질 빨라짐 · 씨알 굵게 (한 번 더 누르면 취소)',2600);
+  save.baits.chum--;save.chumArmed=true;store();renderSide();throwChum();try{chPush(true)}catch(e){}buzz([15,30,15]);sfx.chum();toast('🟤 떡밥을 뿌렸어요! 다음 캐스팅에 로망 어종 6배 · 귀한 고기 2.5배 · 대물 3배 · 입질 빨라짐 · 씨알 굵게 (한 번 더 누르면 취소)',2600);
   const gEl=$('grade');gEl.textContent='떡밥 투척!';gEl.style.color='#c98a2b';gEl.classList.remove('show');void gEl.offsetWidth;gEl.classList.add('show')});
 let armed=false;
 $('reset').addEventListener('click',e=>{
@@ -6046,7 +6057,7 @@ $('setActReset')&&$('setActReset').addEventListener('click',()=>{window.actOffRe
     const ok=document.body.classList.contains('fs')&&(S==='idle'||S==='result')&&!LANDING&&$('menu').hidden;
     if(ok&&!save.chumArmed){
       if((save.baits.chum||0)<=0){if(!warned){warned=true;save.chumAuto=false;store();uiA();toast('🟤 떡밥이 다 떨어져서 자동을 껐어요 · 상점에서 살 수 있어요',2400)}}
-      else{warned=false;save.baits.chum--;save.chumArmed=true;store();renderSide();try{throwChum()}catch(_){}try{sfx.chum()}catch(_){}
+      else{warned=false;save.baits.chum--;save.chumArmed=true;store();renderSide();try{throwChum()}catch(_){}try{chPush(true)}catch(_){}try{sfx.chum()}catch(_){}
         const g=$('grade');if(g){g.textContent='🤖 자동 떡밥!';g.style.color='#c98a2b';g.classList.remove('show');void g.offsetWidth;g.classList.add('show')}}}
     lastSt=S},700)}
 
