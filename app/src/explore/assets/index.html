@@ -1472,7 +1472,7 @@ body.fs #chumBtn.auto{border-color:#3fbf7f!important;box-shadow:0 0 0 2px #3fbf7
 #kitGame{padding-bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--adb,0px))!important}
 #kitScreen .sheet-in{padding-bottom:calc(24px + var(--adb,0px))!important}
 #qcBtn{display:none}
-body.fs #qcBtn:not([hidden]){display:flex;position:fixed;z-index:22;left:auto;top:auto;right:76px;bottom:calc(178px + var(--sab,0px));width:46px;height:46px;border-radius:50%;border:3px solid #0b1a2c;background:rgba(255,255,255,.92);box-shadow:0 3px 0 #0b1a2c;font-size:22px;align-items:center;justify-content:center;padding:0}
+body.fs .chips #qcBtn:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;order:2;flex:none;position:static!important;width:auto!important;height:auto!important;min-height:36px;padding:4px 7px!important;font-size:18px!important;line-height:1!important;box-shadow:none!important;border-radius:14px!important}
 #qcPop{position:fixed;inset:0;z-index:70;background:rgba(11,26,44,.45);display:flex;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + var(--adb,0px) + env(safe-area-inset-bottom))}
 #qcPop[hidden]{display:none!important}
 .qcIn{width:min(100%,460px);max-height:66vh;overflow:auto;background:#fff8e6;border:3px solid #0b1a2c;border-radius:16px;padding:10px 10px 12px;color:#1b1f2b}
@@ -1482,6 +1482,11 @@ body.fs #qcBtn:not([hidden]){display:flex;position:fixed;z-index:22;left:auto;to
 .qcCat{width:100%;font:13px Jua,sans-serif;color:#7a5a2a;margin-top:4px}
 .qcList button{font:28px/1 sans-serif;border:2px solid #0b1a2c;border-radius:12px;background:#fff;padding:8px 0;color:#1b1f2b;box-shadow:0 2px 0 #0b1a2c}
 .qcList button:active{transform:translateY(2px);box-shadow:none}
+body.fs .chips #chumBtn{min-width:40px!important;padding:2px 5px!important}
+body.fs .chips #gearChip{padding:4px 5px!important}
+body.fs .chips{column-gap:4px!important}
+body.fs .chips #qcBtn:not([hidden]){padding:3px 5px!important;font-size:17px!important}
+@media(max-width:389px){html body.fs .chips{position:relative;overflow:visible!important}body.fs .chips #qcBtn:not([hidden]){position:absolute!important;right:0;top:calc(100% + 5px)}}
 </style>
 </head>
 <body class="fs">
@@ -7197,6 +7202,7 @@ $('qcPop').addEventListener('click',e=>{const b=e.target.closest('[data-qc]');if
 
 /* 이모티콘 버튼은 던지기 버튼 바로 위에 (버튼을 옮기면 따라감) */
 const qcPlace=()=>{};
+{const qb=$('qcBtn'),gc=$('gearChip');if(qb&&gc){qb.className='chip chipbtn';gc.parentElement.insertBefore(qb,gc)}}
 setInterval(()=>{try{const b=$('qcBtn');const on=document.body.classList.contains('fs')&&$('menu').hidden&&[...document.querySelectorAll('.sheet')].every(x=>x.hidden)&&$('kitGame').hidden;if(b.hidden===on)b.hidden=!on;qcPlace()}catch(_){}},250);
 addEventListener('pointermove',()=>{if($('act')&&$('act').classList.contains('dragging'))qcPlace()},{passive:true});
 }catch(e){console.error('qc',e)}
