@@ -1487,6 +1487,9 @@ body.fs .chips #gearChip{padding:4px 5px!important}
 body.fs .chips{column-gap:4px!important}
 body.fs .chips #qcBtn:not([hidden]){padding:3px 5px!important;font-size:17px!important}
 @media(max-width:389px){html body.fs .chips{position:relative;overflow:visible!important}body.fs .chips #qcBtn:not([hidden]){position:absolute!important;right:0;top:calc(100% + 5px)}}
+#questModal .modal-card{background:linear-gradient(180deg,#e3f4ff 0%,#c4e6f8 55%,#a6d4ec 100%)!important;border-color:#0b1a2c!important;position:relative;overflow:hidden}
+#questModal .modal-card::before{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none;opacity:.35;background:repeating-linear-gradient(170deg,transparent 0 14px,rgba(255,255,255,.7) 14px 16px)}
+#questModal .modal-card>*{position:relative}
 </style>
 </head>
 <body class="fs">
@@ -2344,7 +2347,7 @@ function techSync(silent){const L=pLv().L,got=[];for(const T of TECH){const t=tS
 techSync(true);
 function tNeed(T,lv){return lv>=5?Infinity:Math.max(2,Math.round(TECH_NEED[lv-1]*T.k))}
 function tReady(T){const t=tSt(T.id);return t.lv>0&&t.lv<5&&t.p>=tNeed(T,t.lv)}
-function TP(id,n){const T=TECH.find(x=>x.id===id),t=tSt(id);if(!T||!t.lv||t.lv>=5)return;const was=tReady(T);t.p=Math.min(tNeed(T,t.lv),t.p+(n||1));if(!was&&tReady(T))setTimeout(()=>{try{toast(`${T.ico} ${T.name} 강화할 수 있어요! 🎓 스킬`,2400)}catch(e){}},1500)}
+function TP(id,n){const T=TECH.find(x=>x.id===id),t=tSt(id);if(!T||!t.lv||t.lv>=5)return;const was=tReady(T);t.p=t.p+(n||1);if(!was&&tReady(T))setTimeout(()=>{try{toast(`${T.ico} ${T.name} 강화할 수 있어요! 🎓 스킬`,2400)}catch(e){}},1500)}
 function XP(n){if(!n)return;const L0=pLv().L;save.xp+=Math.round(n*(1+cdV('xp')));const L1=pLv().L;if(L1>L0){setTimeout(()=>{try{toast(`🎉 낚시꾼 Lv.${L1}!`,2200);sfx.perfect&&sfx.perfect()}catch(e){}},900);techSync()}}
 
 /* ===== 🃏 비법 카드 (코인으로만 · 확률 공개) ===== */
@@ -4613,7 +4616,7 @@ function renderTech(){const P=pLv();$('tpLv').textContent='Lv.'+P.L;$('tpBarIn')
     </div>`}).join('')).join('')}
 function openTech(t){techSync(true);renderTech();$('techPage').hidden=false;try{tpSetTab(typeof t==='string'?t:tpTab)}catch(e){};$('techPage').querySelector('.tpBody').scrollTop=0}
 $('tpCats').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(!b)return;tpCat=b.dataset.tc;try{sfx.click()}catch(_){}renderTech()});
-$('tpList').addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(!b||b.disabled)return;const T=TECH.find(x=>x.id===b.dataset.tu);if(!T||!tReady(T))return;const t=tSt(T.id);t.lv++;t.p=0;store();
+$('tpList').addEventListener('click',e=>{const b=e.target.closest('[data-tu]');if(!b||b.disabled)return;const T=TECH.find(x=>x.id===b.dataset.tu);if(!T||!tReady(T))return;const t=tSt(T.id);const nd=tNeed(T,t.lv);t.lv++;t.p=t.lv>=5?0:Math.max(0,t.p-nd);store();
   try{sfx.perfect()}catch(_){}try{buzz([30,40,60],200)}catch(_){}toast(`${T.ico} ${T.name} Lv.${t.lv}! ${T.fx(T.v[t.lv-1])}`,2400);renderTech();renderSide()});
 
 
@@ -4638,7 +4641,7 @@ function tpDetShow(id){const T=TECH.find(x=>x.id===id);if(!T)return;tpDetId=id;c
   $('tpDet').hidden=false}
 $('tpList').addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;try{sfx.click()}catch(_){}tpDetShow(b.dataset.td)});
 $('tpDet').addEventListener('click',e=>{if(e.target.id==='tpDet'||e.target.closest('[data-close]')){$('tpDet').hidden=true;tpDetId='';return}
-  const b=e.target.closest('[data-tu]');if(!b||b.disabled)return;const T=TECH.find(x=>x.id===b.dataset.tu);if(!T||!tReady(T))return;const t=tSt(T.id);t.lv++;t.p=0;store();
+  const b=e.target.closest('[data-tu]');if(!b||b.disabled)return;const T=TECH.find(x=>x.id===b.dataset.tu);if(!T||!tReady(T))return;const t=tSt(T.id);const nd=tNeed(T,t.lv);t.lv++;t.p=t.lv>=5?0:Math.max(0,t.p-nd);store();
   try{sfx.perfect()}catch(_){}try{buzz([30,40,60],200)}catch(_){}toast(`${T.ico} ${T.name} Lv.${t.lv}! ${T.fx(T.v[t.lv-1])}`,2400);renderTech();renderSide()});
 {const ab=window.appBack;window.appBack=()=>{if(!$('tpDet').hidden){$('tpDet').hidden=true;tpDetId='';return true}return ab?ab():false}}
 /* 🃏 카드 화면 */
