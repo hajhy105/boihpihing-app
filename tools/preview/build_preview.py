@@ -7,7 +7,7 @@ game = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, '..', '..', 'app
 s = open(game, encoding='utf-8').read()
 i = s.rfind("}\n</script>\n</body>")
 rd = lambda n: open(os.path.join(here, n), encoding='utf-8').read()
-demo = "window.__nickLocal=true;/* 미리보기: 닉네임 서버 확인 생략 */\n" + rd('preview_demo_users.js') + "\n" + rd('preview_demo_board.js') + "\n" + rd('preview_demo_hot.js') + "\n" + rd('preview_demo_ice.js')
+demo = "window.__nickLocal=true;/* 미리보기: 닉네임 서버 확인 생략 */\n" + rd('preview_demo_users.js') + "\n" + rd('preview_demo_board.js') + "\n" + rd('preview_demo_hot.js') + "\n" + rd('preview_demo_ice.js') + "\n" + rd('preview_demo_boat.js')
 out = os.path.join(here, 'preview_card.html')
 open(out, 'w', encoding='utf-8').write(s[:i] + rd('preview_unlock.js') + "\n" + demo + "\n" + s[i:])
 print(out, 'built')
