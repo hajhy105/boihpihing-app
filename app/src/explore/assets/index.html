@@ -7300,7 +7300,17 @@ function bvLine(c,R,P,t,NT){const S=P.st;if(!(S==='cast'||S==='wait'||S==='bite'
     c.strokeStyle='rgba(255,255,255,.35)';c.beginPath();c.ellipse(fx+1,fy+3,5,1.5,0,0,7);c.stroke();R('#ff4d4d',fx,fy-3,3,3);R('#fff',fx,fy,3,2);R('#2a2f36',fx+1,fy-5,1,2);
     if(P.me&&(save.chumArmed||(chumUsed&&S!=='idle'))){for(let i=0;i<30;i++){const a=i*2.4+t*.25,rr=(i%9+1)/9*16;R('rgba(150,100,50,.4)',fx+Math.cos(a)*rr*1.4,fy+4+Math.sin(a)*rr*.35,2,1)}}
     try{if(!P.me&&P.m){const A=CH_ANIM[P.m.uid];if(A&&A.qc!=null&&performance.now()/1000-(A.qcAt||0)<4.2){P.say=QC[A.qc][1]}}}catch(e){}}}
-function bvPerson(c,R,P,t){let im=null;try{const key=bvQ34(P.look);im=(P.hat&&typeof angSprWith==='function'&&HATS.some(h=>h.id===P.hat))?angSprWith(key,P.hat):angSprRaw(key)}catch(e){}
+const BV_QC=new WeakMap();
+/* 입은 옷·모자·안경까지 그려진 앞모습 그림을 받아, 얼굴 부분만 오른쪽으로 3칸 밀어 사선 모습으로 */
+function bvQ34Img(base,look){if(!base)return null;let q=BV_QC.get(base);if(q)return q;const rows=(LK_SPR[look+'f']||LK_SPR['basicf']).split('|');
+  let ft=rows.findIndex(r=>/E/.test(r)&&/F/.test(r));if(ft<0)ft=9;let fb=ft;for(let y=ft;y<rows.length;y++){if(/[GH]/.test(rows[y]))break;fb=y}
+  const cv=document.createElement('canvas');cv.width=base.width;cv.height=base.height;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(base,0,0);
+  const src=x.getImageData(0,0,cv.width,cv.height),dst=x.getImageData(0,0,cv.width,cv.height),W=cv.width,px=(d,c,y)=>(y*W+c)*4;
+  const hairAt=(()=>{const r=rows[ft]||'',L=r.indexOf('A');const i=px(src.data,L+1,ft);return[src.data[i],src.data[i+1],src.data[i+2],src.data[i+3]]})();
+  for(let y=ft;y<=fb&&y<cv.height;y++){const r=rows[y]||'',L=r.indexOf('A'),Rr=r.lastIndexOf('A');if(L<0||Rr<=L+6)continue;
+    for(let c=L+1;c<Rr;c++){const di=px(0,c,y);let si;if(c<L+5){dst.data[di]=hairAt[0];dst.data[di+1]=hairAt[1];dst.data[di+2]=hairAt[2];dst.data[di+3]=255;continue}si=px(0,c-3,y);for(let k=0;k<4;k++)dst.data[di+k]=src.data[si+k]}}
+  x.putImageData(dst,0,0);BV_QC.set(base,cv);return cv}
+function bvPerson(c,R,P,t){let im=null;try{const fk=P.look+'f';const base=P.me?angSpr(fk):((P.hat&&typeof angSprWith==='function'&&HATS.some(h=>h.id===P.hat))?angSprWith(fk,P.hat):angSprRaw(fk));im=bvQ34Img(base,P.look)}catch(e){}
   const br=Math.round(Math.sin(t*2+P.i)*.5),lean=P.st==='fight'?Math.round(Math.sin(t*13+P.i)*.8)-1:0;
   if(im)c.drawImage(im,P.x+lean,P.y+br,P.w,P.h);
   c.strokeStyle='#1b2230';c.lineWidth=1;c.beginPath();c.moveTo(P.hx+lean,P.hy+br);if(P.st==='fight')c.quadraticCurveTo(P.hx+12,P.hy-18,P.tx,P.ty);else c.lineTo(P.tx,P.ty);c.stroke();R('#ff8a3d',P.tx-1,P.ty-1,2,2);
