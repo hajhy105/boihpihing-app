@@ -10,7 +10,7 @@
 .krPin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:4px 9px;border:2px solid #1a1420!important;border-radius:999px!important;background:#fff;color:#1a1420;font:15px/1.2 Jua,sans-serif;box-shadow:0 2px 0 #1a1420;cursor:pointer;overflow:visible!important}
 .krPin::before{content:'';position:absolute;inset:-7px -5px}
 .krPin.on{background:#ffd23f}.krPin i{position:absolute;right:-7px;top:-10px;font:normal 14px/1 sans-serif}
-.krPin:active{background:#ffe48a}
+.krPin,.krPin:active{transform:translate(-50%,-50%)!important}.krPin:active{background:#ffe48a}.krMap,.krPin,#spotScreen button{touch-action:manipulation}.krMap{cursor:pointer}
 .krBack{display:inline-block;margin:0 0 8px;min-height:38px;padding:6px 16px;border:3px solid #1a1420!important;border-radius:999px!important;background:#fff;font:16px Jua,sans-serif;color:#1a1420}
 .krBan{position:relative;height:150px;border:3px solid #1a1420;border-radius:14px;margin:0 0 10px;background:#5a94b8 center 47%/100% auto no-repeat;image-rendering:pixelated;overflow:hidden}
 .krBan.no{height:62px;background:#5f9a6a}

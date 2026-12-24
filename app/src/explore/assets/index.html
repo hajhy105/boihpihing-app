@@ -1514,7 +1514,7 @@ body:not(.fs) #chTagLayer{display:none}
 .krPin{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:4px 9px;border:2px solid #1a1420!important;border-radius:999px!important;background:#fff;color:#1a1420;font:15px/1.2 Jua,sans-serif;box-shadow:0 2px 0 #1a1420;cursor:pointer;overflow:visible!important}
 .krPin::before{content:'';position:absolute;inset:-7px -5px}
 .krPin.on{background:#ffd23f}.krPin i{position:absolute;right:-7px;top:-10px;font:normal 14px/1 sans-serif}
-.krPin:active{background:#ffe48a}
+.krPin,.krPin:active{transform:translate(-50%,-50%)!important}.krPin:active{background:#ffe48a}.krMap,.krPin,#spotScreen button{touch-action:manipulation}.krMap{cursor:pointer}
 .krBack{display:inline-block;margin:0 0 8px;min-height:38px;padding:6px 16px;border:3px solid #1a1420!important;border-radius:999px!important;background:#fff;font:16px Jua,sans-serif;color:#1a1420}
 .krBan{position:relative;height:150px;border:3px solid #1a1420;border-radius:14px;margin:0 0 10px;background:#5a94b8 center 47%/100% auto no-repeat;image-rendering:pixelated;overflow:hidden}
 .krBan.no{height:62px;background:#5f9a6a}
@@ -7469,12 +7469,24 @@ function krmHtml(fr){const evs=EVENTS.filter(e=>evtOn(e)||evtSoon(e)),hot=HOT.v&
  return `<div class="krMap${typeof isNight==='function'&&isNight()?' nt':''}"><img src="${KRM.img}" alt="" draggable="false"><svg viewBox="0 0 360 516" aria-hidden="true">${R.map(r=>{const a=KRM.at[r.id];return `<path d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}"/><circle cx="${a[0]}" cy="${a[1]}" r="4.5" class="${r.id===cur?'on':''}"/>`}).join('')}</svg>${R.map(r=>{const a=KRM.at[r.id],ev=evs.find(e=>e.reg===r.id),h=hot&&hot.p.r===r.id;return `<button type="button" class="krPin${r.id===cur?' on':''}" data-region="${r.id}" aria-label="${r.name} 낚시 포인트 보기" style="left:${(a[2]/3.6).toFixed(2)}%;top:${(a[3]/5.16).toFixed(2)}%">${r.name}${h?'<i>🔥</i>':ev?`<i>${ev.ico}</i>`:''}</button>`}).join('')}</div>`}
 function krmBanner(reg){const L=typeof LM_SRC!=='undefined'&&LM_SRC[reg],r=WX_REGIONS.find(x=>x.id===reg)||{};
  return `<button type="button" class="krBack" data-krback="1">‹ 전국 지도</button><div class="krBan${L?'':' no'}"${L?` style="background-image:url(${L[1]})"`:''}><b>${r.full||r.name}</b>${L?`<small>📍 ${L[0]}</small>`:''}</div>`}
-function krmPaint(){const S=$('spotScreen'),L=$('spotList');if(!S||!L)return;const m=KRM.v==='map',reg=save.region||'busan';S.classList.toggle('krm',m);S.classList.toggle('krr',!m);
+function krmPaint(){if(KRP.down){KRP.q=true;return}const S=$('spotScreen'),L=$('spotList');if(!S||!L)return;const m=KRM.v==='map',reg=save.region||'busan';S.classList.toggle('krm',m);S.classList.toggle('krr',!m);
  const h=S.querySelector('.sheet-head h2');if(h)h.textContent=m?'어디로 갈까요?':'어느 포인트로 갈까요?';
  let b=$('krBox');if(!b||b.parentElement!==L){b=document.createElement('div');b.id='krBox';const t=L.querySelector('.waterTabs');t?t.after(b):L.prepend(b)}
- b.innerHTML=m?krmHtml(isFreshReg(reg)):krmBanner(reg)}
-{const o=renderSpotList;renderSpotList=function(){const r=o.apply(this,arguments);try{krmPaint();hotFetch().then(()=>{if(!$('spotScreen').hidden&&KRM.v==='map')krmPaint()})}catch(e){}return r}}
+ const H=m?krmHtml(isFreshReg(reg)):krmBanner(reg);if(b.__h!==H){b.__h=H;b.innerHTML=H}}
+/* 누르는 도중에 화면을 다시 그리면 누르던 버튼이 사라져 탭이 무시된다 → 손을 뗄 때까지 미룬다 */
+const KRP={down:false,q:false,t:0};
+function krpEnd(){clearTimeout(KRP.t);KRP.down=false;if(KRP.q){KRP.q=false;if(!$('spotScreen').hidden)renderSpotList()}}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#spotScreen')){clearTimeout(KRP.t);KRP.down=true;KRP.t=setTimeout(krpEnd,4000)}},true);
+for(const ev of['pointerup','pointercancel'])document.addEventListener(ev,()=>{if(KRP.down){clearTimeout(KRP.t);KRP.t=setTimeout(krpEnd,400)}},true);
+{const o=hotPaint;hotPaint=function(){if(KRP.down){KRP.q=true;return}return o.apply(this,arguments)}}
+{const o=renderSpotList;renderSpotList=function(){if(KRP.down&&!$('spotScreen').hidden){KRP.q=true;return}const r=o.apply(this,arguments);try{krmPaint();hotFetch().then(()=>{if(KRP.down){KRP.q=true;return}if(!$('spotScreen').hidden&&KRM.v==='map')krmPaint()})}catch(e){}return r}}
 {const o=openSpots;openSpots=function(){KRM.v=KRM.next||'map';KRM.next=null;const r=o.apply(this,arguments);$('spotScreen').scrollTop=0;return r}}
+document.addEventListener('click',e=>{/* 진짜 클릭이 왔으면 미루기를 풀고, 지도 빈 곳·점을 눌렀으면 가장 가까운 지역으로 */
+ KRP.down=false;KRP.q=false;clearTimeout(KRP.t);
+ const M=e.target.closest&&e.target.closest('.krMap');if(!M||e.target.closest('.krPin'))return;
+ const m=M.getBoundingClientRect(),x=(e.clientX-m.left)/m.width*360,y=(e.clientY-m.top)/m.height*516;let best=null;
+ for(const p of M.querySelectorAll('.krPin')){const a=KRM.at[p.dataset.region],d=Math.min(Math.hypot(a[0]-x,a[1]-y),Math.hypot(a[2]-x,(a[3]-y)*1.3));if(!best||d<best.d)best={d,p}}
+ if(best&&best.d<34)best.p.click()},true);
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-region],[data-water],[data-krback],[data-evgo]');if(!t)return;
  if(t.dataset.evgo){KRM.next='reg';return}
  if($('spotScreen').hidden)return;
