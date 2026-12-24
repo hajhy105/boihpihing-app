@@ -2701,10 +2701,27 @@ function sunPos(w,h){const k=(h-6)/13.5;return{x:Math.round(w*(.12+.76*k)),y:Mat
 function moonPos(w,h){let k=((h<12?h+24:h)-19)/11;return{x:Math.round(w*(.15+.7*k)),y:Math.round(yH*(1-Math.sin(Math.PI*Math.min(1,Math.max(0,k))))*.8+yH*.15),up:k>0&&k<1}}
 const STARS=[];for(let i=0;i<70;i++)STARS.push([Math.random(),Math.pow(Math.random(),1.4),Math.random()*6]);
 function drawGlow(c,w,h,TD){if(TD.gs<=.02)return;const [r,g,b]=hex2(TD.glow);for(let y=0;y<h;y++){const dy=Math.abs(y-yH)/(yH*.8),a=TD.gs*Math.max(0,1-dy)*(y>yH?.45:.8);if(a<=.02)continue;c.fillStyle=`rgba(${r},${g},${b},${(a*.75).toFixed(3)})`;c.fillRect(0,y,w,1)}}
+/* 12/25 밤에 켜지는 명소 불빛: 어둡게 덮은 다음에 불빛만 다시 그림 (한강: 남산타워·빌딩 창문·가로등·무지개분수 + 물에 비친 빛) */
+const LM_LIT={hangang:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABQCAYAAACeXX40AAAB3ElEQVR42u3brUsEQRgH4FkxGE0WbRbLgdFiFD+SQVBMNoMIRv0LNApisBm1mQSbYDGJcMViEAxiMhhsa1rR0/vW2bvxecrC7cFy7703v92ZuRDoSr66kKsCpXl6etGAXRhQAhDBIIJFMCCCEcEiGDQg8W8p1hajjuiZkrfu4Oi05S9nc31ZbY2A9Dq/0hZU7x47jqXKxJgaNzCoBM0dvYwqggYsz831gyJowBJHwLnOy1RRPg8hNPZ2t/3lHjd/Pst/et1DSA85v7j69uUszE6rpxEwvtvqvSJoQLpVRK8GpBTZyGKmARHB/O/oPbmOt8VMA9rt8i16V6aGM2vBob+mYG6r92GyMm4qxghIu4rIrY3eGE/FGpCPyK2N3hhPxRqQ/ozgGOuExH0KLiI45oR0xw04NLHnZjukNQFdRHDMCWkRHP7XjpeYc3xRt/CQ3hpwMs1a714juQ8INE6s4ljGzhdoay04uSb1qwvJr6aAhiGNPyVJLHpuxKz3j7nifPTpufz1Mneuf87VNtJfXC+UuR/w84bH7PjMcp36dd+AG1s77gVo2+H+bmYtGAAAAJqamV/KPx+bnf/to+uleb3QbBqm3hsBAAAAAAAAAAAAAAAAAAAAAAAA0vYORQqMqTOTe2EAAAAASUVORK5CYII='},LMLT={img:{},cv:null,at:-1};
+for(const k in LM_LIT){const im=new Image();im.src=LM_LIT[k];LMLT.img[k]=im}
+function lmLights(c,w,h,t,N){const g=window.__lmGeo,P=g&&g.c===c.canvas&&typeof POINT==='function'&&POINT(),im=P&&LMLT.img[P.r];if(!im||!im.complete||!im.naturalWidth)return;
+  if(!LMLT.cv){LMLT.cv=document.createElement('canvas');LMLT.cv.width=160;LMLT.cv.height=80}const cv=LMLT.cv,x=cv.getContext('2d'),fr=Math.floor(t*9);
+  if(LMLT.at!==fr||LMLT.r!==P.r){LMLT.at=fr;LMLT.r=P.r;x.clearRect(0,0,160,80);x.drawImage(im,0,0);
+    if(P.r==='hangang'){/* 무지개분수: 물줄기가 떨어지고 색이 천천히 흐름 */for(let i=1;i<160;i+=2)for(let k=0;k<13;k++){const q=i+Math.floor(k*k*.035),y=44+k,e=Math.min(q,159-q);if(q>159||(e<14&&y<56-Math.floor((e+1)*1.6)))continue;const dr=((k*3+i*5-fr)%7+7)%7;if(k>8&&dr<2)continue;
+      x.fillStyle=dr===0?'#ffffff':`hsl(${(((i/160*300+t*14)%360)+360)%360},95%,${dr<3?72:62}%)`;x.fillRect(q,y,1,1)}
+      if(Math.sin(t*3)>0){x.fillStyle='#ff3020';x.fillRect(80,0,1,1)}}}
+  const k=g.k,X=g.x,Y=g.y,W=160*k,H=80*k;c.save();c.imageSmoothingEnabled=false;
+  c.globalCompositeOperation='lighter';c.globalAlpha=.16*N;for(const[a,b]of[[-1,0],[1,0],[0,-1],[0,1],[-2,0],[2,0]])c.drawImage(cv,X+a*k,Y+b*k,W,H);
+  c.globalCompositeOperation='source-over';c.globalAlpha=N;c.drawImage(cv,X,Y,W,H);
+  /* 물에 비친 빛: 아래로 갈수록 흐리게, 줄마다 흔들림 */
+  const y0=yH+(SPOT().flow?Math.max(3,u(5))+2:1),st0=Math.max(1,Math.round(k));c.globalCompositeOperation='lighter';
+  for(let i=0;i<44;i++){const y=y0+i*st0,src=55-i*1.05;if(src<0||y>=h)break;if((i*5+fr)%6===0||(src>=41&&src<44))continue;c.globalAlpha=N*.5*(1-i/46);c.drawImage(cv,0,Math.floor(src),160,1,X+Math.round(Math.sin(t*2.2+i*.8)*(1+i*.07)*k),y,W,st0)}
+  c.restore()}
 function applyTOD(c,w,h,t,TD,bob){
   if(TD.tint!=='#ffffff'){c.save();c.globalCompositeOperation='multiply';c.fillStyle=TD.tint;c.fillRect(0,0,w,h);c.restore()}
   // warm/pink glow along the horizon at sunrise and sunset
   const N=TD.night;if(N<.05)return;
+  try{lmLights(c,w,h,t,N)}catch(e){}
   // stars
   for(const s of STARS){const x=Math.round(s[0]*w),y=Math.round(s[1]*yH*.92);const tw=(Math.sin(t*1.7+s[2]*3)+1)/2;if(tw*N>.35)px(c,x,y,1,1,tw>.85?'#ffffff':'#c9d6ff')}
   // moon + its glitter path on the water
@@ -4190,7 +4207,7 @@ function drawChannelPeople(c,w,h){if(!chOn())return;const ms=chMembers();if(!ms.
   const now=performance.now()/1000;
   for(const{m,s}of placed){const RW=CH_ROW[s[1]]||CH_ROW[0],back=s[1]>0,x0=Math.round(w*s[0]),y=G.y0-Math.round(RW[0]*k),im=(m.hat&&typeof angSprWith==='function'&&HATS.some(h=>h.id===m.hat))?angSprWith((m.look||'basic')+'n',m.hat):angSprRaw((m.look||'basic')+'n');
     /* v11.7 다른 낚시꾼 움직임: 상태가 바뀐 시각을 기억해 던지기·싸움·들어 올리기 동작을 그림 */
-    const A=CH_ANIM[m.uid]||(CH_ANIM[m.uid]={st:m.st,at:now,prev:'',seed:Math.random()*9});if(A.st!==m.st){A.prev=A.st;A.st=m.st;A.at=now}const age=now-A.at,sd=A.seed;
+    const A=CH_ANIM[m.uid]||(CH_ANIM[m.uid]={st:m.st,at:now,prev:'',seed:Math.random()*9});if(A.seed==null){A.st=m.st;A.at=now;A.prev='';A.seed=Math.random()*9}/* 배낚시 화면에서 먼저 만들어진 기록엔 값이 없어 사람이 안 보이던 것 */if(A.st!==m.st){A.prev=A.st;A.st=m.st;A.at=now}const age=now-A.at,sd=A.seed;
     const sh=RW[1],W=Math.round(30*k*sh),H=Math.round(36*k*sh),ksh=k*sh;
     const fight=m.st==='fight',landing=(m.st==='result'||m.st==='idle')&&A.prev==='fight'&&age<1.8,casting=(m.st==='cast'&&age<1)||m.st==='aim';
     const breath=Math.round(Math.sin(T*2+sd)*ksh*.5),lean=fight?Math.round(Math.sin(T*13+sd)*ksh*.8)-Math.round(ksh):0;
