@@ -69,7 +69,7 @@
     "sst": {
       "$reg": {
         ".read": "auth != null",
-        ".write": "auth != null && $reg.matches(/^(incheon|taean|gangneung|pohang|busan|tongyeong|yeosu|mokpo|jeju)$/) && newData.exists() && (!data.exists() || data.child('at').val() < now - 1800000)",
+        ".write": "auth != null && $reg.matches(/^(incheon|taean|boryeong|gunsan|mokpo|wando|yeosu|namhae|tongyeong|geoje|busan|ulsan|pohang|uljin|gangneung|sokcho|ulleung|jeju)$/) && newData.exists() && (!data.exists() || data.child('at').val() < now - 1800000)",
         ".validate": "newData.hasChildren(['t','st','at']) && newData.child('t').isNumber() && newData.child('t').val() >= -2 && newData.child('t').val() <= 35 && newData.child('st').isString() && newData.child('st').val().matches(/^DT_[0-9]{4}$/) && newData.child('at').val() === now",
         "$other": {
           ".validate": "$other === 't' || $other === 'st' || $other === 'at'"
