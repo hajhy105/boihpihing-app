@@ -7,6 +7,7 @@ from collections import Counter
 from PIL import Image
 D.K=1
 W,H,HY,hx,Scene,pine,refl=D.W,D.H,D.HY,D.hx,D.Scene,D.pine,D.refl
+FONT7='/tmp/na/galmuri7.ttf' # Galmuri7 (SIL OFL)
 def gulls(sc,L,c='#ffffff'):
     for x,y in L: sc.t.line([x-2,y,x,y+1],fill=hx(c)); sc.t.line([x,y+1,x+2,y],fill=hx(c))
 def light(d,t,x,base,h,c='#f4f4f4',cs='#c8ccd4',cap='#c03040'):
@@ -115,22 +116,62 @@ def gunsan():
     for i,w in enumerate([9,6,8,5,4]): t.line([83-w,HY+2+i*3,83+w,HY+2+i*3],fill=hx('#fff0b0'))
     gulls(sc,[(104,20),(110,24)],'#5a2a2a');return sc.render()
 def boryeong():
-    sc=Scene(['#90ccf0','#b0dcf4','#d4eef8'],['#3a7a8a','#64a0a8','#94c8cc'],dots='#e6f6ff');b,d,t=sc.b,sc.d,sc.t
-    b.polygon([(70,HY),(84,48),(100,44),(118,46),(136,42),(160,46),(160,HY)],fill=hx('#86a8a0'))
-    # 보령해저터널 입구
-    d.polygon([(0,HY),(0,24),(14,18),(34,16),(52,22),(66,36),(76,HY)],fill=hx('#5a9450'))
-    for x,y in[(6,22),(20,18),(34,17),(50,23)]: pine(d,x,y,7)
-    d.rectangle([12,28,60,HY-1],fill=hx('#d8d8dc'));d.rectangle([12,28,60,33],fill=hx('#3070b0'))
-    for x in(17,38):
-        d.pieslice([x,36,x+17,64],180,360,fill=hx('#28282e'));t.rectangle([x+1,HY,x+17,H-1],fill=(0,0,0,0))
-        [t.point((x+q,40),fill=hx('#ffd870')) for q in (6,8,10)]
-        [t.line([x+8,yy,x+8,yy+1],fill=hx('#f4f4f4')) for yy in (46,50,54)]
-    for x in range(18,56,5): t.rectangle([x,30,x+2,31],fill=hx('#ffffff'))
-    # 대천항 빨간 등대 + 낚싯배
-    d.rectangle([116,51,146,HY-1],fill=hx('#a8a4a0'));light(d,t,136,50,19,'#e04a3a','#b03028','#f4f4f4')
-    d.polygon([(84,50),(88,55),(108,55),(112,49)],fill=hx('#f8f8f4'));d.rectangle([92,44,101,49],fill=hx('#3a80c0'));d.line([97,36,97,43],fill=hx('#6a6a70'));t.line([88,53,109,53],fill=hx('#e04a3a'))
-    for x in(88,105): t.line([x,48,x-4,40],fill=hx('#6a4024'))
-    gulls(sc,[(96,16),(106,20),(88,22)]);return sc.render()
+    sc=Scene(['#90ccf0','#b0dcf4','#d4eef8'],['#2f7488','#5a9cac','#94c8cc'],dots='#e6f6ff');b,d,t=sc.b,sc.d,sc.t
+    from PIL import ImageFont
+    R=lambda x0,y0,x1,y1,c:t.rectangle([x0,y0,x1,y1],fill=hx(c))
+    # 멀리 원산도와 이어진 섬들
+    b.polygon([(86,HY),(98,49),(110,46),(122,49),(134,45),(150,48),(160,46),(160,HY)],fill=hx('#8fb0ac'))
+    # 산
+    d.polygon([(0,HY),(0,9),(8,5),(22,2),(40,1),(56,3),(70,8),(80,17),(88,30),(95,44),(99,HY)],fill=hx('#5f9c52'))
+    t.polygon([(76,16),(80,18),(88,31),(95,45),(98,HY-1),(86,HY-1),(84,34)],fill=hx('#4b8444'))
+    rnd=random.Random(2)
+    for _ in range(70):
+        x,y=rnd.randrange(1,92),rnd.randrange(4,50)
+        if sc.L.getpixel((x,y))[3]:t.line([x,y,x+1,y],fill=hx(rnd.choice(['#74b262','#508c48'])))
+    for x,y,h in[(5,8,7),(14,6,7),(68,10,7),(77,18,7),(88,33,6)]: pine(d,x,y,h)
+    # 콘크리트 정면 벽 (가운데가 살짝 높은 아치형)
+    for x in range(3,82):
+        y=int(13+((x-42)/39)**2*7);t.line([x,y,x,49],fill=hx('#dcd8cc'));t.point((x,y),fill=hx('#f6f3ea'));t.point((x,y-1),fill=hx('#3a3a40'))
+    t.line([2,20,2,49],fill=hx('#3a3a40'));t.line([82,20,82,49],fill=hx('#3a3a40'))
+    for y in(30,37,44):
+        for x in range(3,82):
+            if sc.top.getpixel((x,y))[:3]==(220,216,204):t.point((x,y),fill=hx('#c9c4b5'))
+    # 간판
+    R(15,15,69,24,'#1d4f91');R(15,15,69,15,'#3b78c4')
+    f=ImageFont.truetype(FONT7,8);t.fontmode='1';w=t.textlength('보령해저터널',font=f);t.text((42-w/2+1,17),'보령해저터널',font=f,fill=(255,255,255,255))
+    # 쌍굴
+    def arch(cx,top,r,bot,c): t.pieslice([cx-r,top,cx+r,top+2*r],180,360,fill=hx(c));R(cx-r,top+r,cx+r,bot,c)
+    for cx,vx in((24,27),(60,57)):
+        arch(cx,26,14,49,'#8f8a7e');arch(cx,27,13,49,'#f1eee4');arch(cx,29,11,49,'#5b5148')
+        for k,(r,c) in enumerate([(9,'#4a423c'),(7,'#3a3433'),(5,'#2a272b'),(3,'#17171d')]):
+            x=round(cx+(vx-cx)*(k+1)/4);arch(x,30+k*2,r,49-k*2,c)
+        # 바닥 도로
+        t.polygon([(cx-11,49),(cx+11,49),(vx+3,42),(vx-3,42)],fill=hx('#55565e'))
+        t.line([cx,49,vx,43],fill=hx('#f4f4ee'))
+        # 천장 조명 두 줄
+        for s0 in(-1,1):
+            for q in(0,.4,.7,.9): t.point((round(cx+s0*6*(1-q)+(vx-cx)*q),round(32+6*q)),fill=hx('#ffe27a'))
+        # 차로 신호 (초록)
+        R(cx-1,27,cx+1,28,'#35c46a')
+    # 두 입구 사이 기둥 벽, 소화전
+    R(41,40,43,42,'#d8413a')
+    # 앞 도로와 옹벽
+    R(0,49,97,53,'#5f6068');R(0,49,97,49,'#8a8b92')
+    for x in range(2,96,8): R(x,51,x+3,51,'#f7e07a')
+    R(0,53,98,53,'#d9dade')
+    for x in range(1,98,6): R(x,52,x,53,'#eceef2')
+    d.rectangle([0,54,98,HY-1],fill=hx('#a9a59b'));t.rectangle([0,54,98,HY-1],fill=hx('#a9a59b'))
+    for x in range(3,98,7): t.line([x,54,x,HY-1],fill=hx('#8d897f'))
+    # 나오는 빨간 차, 들어가는 버스
+    R(18,45,28,49,'#d8413a');R(20,42,26,45,'#d8413a');R(20,43,26,44,'#bfe4f4');R(18,47,19,47,'#fff3b0');R(27,47,28,47,'#fff3b0');R(19,50,20,50,'#22222a');R(26,50,27,50,'#22222a');R(17,44,17,49,'#22222a');R(29,44,29,49,'#22222a')
+    R(72,43,94,50,'#f6f6f2');R(72,46,94,47,'#2f7ac0');R(74,44,92,45,'#7fc0dc')
+    for x in(78,83,88): R(x,44,x,45,'#f6f6f2')
+    for x in(76,89): R(x,50,x+2,52,'#22222a')
+    t.line([72,42,94,42],fill=hx('#22222a'));t.line([95,43,95,50],fill=hx('#22222a'));t.line([71,43,71,50],fill=hx('#22222a'))
+    # 대천항 등대와 낚싯배
+    d.rectangle([134,51,158,HY-1],fill=hx('#a8a4a0'));light(d,t,147,50,20,'#e04a3a','#b03028','#f4f4f4')
+    d.polygon([(105,50),(109,55),(125,55),(129,49)],fill=hx('#f8f8f4'));d.rectangle([111,44,119,49],fill=hx('#3a80c0'));t.rectangle([113,45,117,46],fill=hx('#cfeaf6'));d.line([115,37,115,43],fill=hx('#6a6a70'));t.line([108,53,126,53],fill=hx('#e04a3a'))
+    gulls(sc,[(108,18),(118,24),(130,14)]);return sc.render()
 def ulleung():
     sc=Scene(['#6cb8ec','#8cccf2','#b4e0f8'],['#0e4c84','#2e78b0','#60a8d4'],dots='#cceaff');b,d,t=sc.b,sc.d,sc.t
     d.polygon([(0,HY),(0,14),(8,20),(14,8),(20,18),(27,2),(34,16),(42,12),(50,24),(58,22),(66,36),(76,44),(82,HY)],fill=hx('#4a8048'))
@@ -172,7 +213,7 @@ def hangang():
         for y in range(HY+1,HY+13,2): t.point((x+(y%2),y),fill=hx(c,150))
     for x in range(0,W,5): t.point((x,46),fill=hx('#fff0b0'))
     return sc.render()
-ITEMS=[('sokcho','울산바위 · 영금정',sokcho,(10,0)),('uljin','등기산 스카이워크',uljin,(12,0)),('ulsan','대왕암공원',ulsan,(10,0)),('geoje','바람의 언덕 · 해금강',geoje,(10,0)),('namhae','가천 다랭이마을',namhae,(12,0)),('wando','완도타워',wando,(10,8)),('gunsan','선유도 망주봉',gunsan,(0,8)),('boryeong','보령해저터널 · 대천항',boryeong,(12,8)),('ulleung','코끼리바위',ulleung,(14,0)),('hangang','반포대교 달빛무지개분수',hangang,(14,14))]
+ITEMS=[('sokcho','울산바위 · 영금정',sokcho,(10,0)),('uljin','등기산 스카이워크',uljin,(12,0)),('ulsan','대왕암공원',ulsan,(10,0)),('geoje','바람의 언덕 · 해금강',geoje,(10,0)),('namhae','가천 다랭이마을',namhae,(12,0)),('wando','완도타워',wando,(10,8)),('gunsan','선유도 망주봉',gunsan,(0,8)),('boryeong','보령해저터널 · 대천항',boryeong,(6,8)),('ulleung','코끼리바위',ulleung,(14,0)),('hangang','반포대교 달빛무지개분수',hangang,(14,14))]
 KILL={'ulsan':['#fff4c0','#fff0b0'],'gunsan':['#fff0b0'],'wando':['#fff0c8']}
 def tall(im,seed):
     TH=320;Y0=176-HY;T=Image.new('RGBA',(W,TH));T.paste(im,(0,Y0));px=T.load();top=Counter(im.getpixel((x,y)) for y in range(8) for x in range(W)).most_common(1)[0][0]
