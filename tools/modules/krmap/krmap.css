@@ -20,3 +20,5 @@
 #spotScreen.krm .hotC small{display:none}#spotScreen.krm .hotC em{font-size:11.5px}#spotScreen.krm .hotC.none em{display:none}
 #spotScreen.krm .hotGo{position:absolute;inset:0;margin:0;opacity:0}#spotScreen.krm .hotC:has(.hotGo){padding-right:24px}#spotScreen.krm .hotC:has(.hotGo)::after{content:'▶';position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:#1a1420}
 #spotScreen.krm .hotHd{font-size:14px;margin-bottom:4px}
+.krSign{position:absolute;inset:0;width:100%;height:100%}.krSign text{font-family:Jua,sans-serif;fill:#fff}
+#lmDots{gap:4px!important}#lmDots i{width:7px!important;height:7px!important}

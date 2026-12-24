@@ -138,7 +138,7 @@ def boryeong():
             if sc.top.getpixel((x,y))[:3]==(220,216,204):t.point((x,y),fill=hx('#c9c4b5'))
     # 간판
     R(15,15,69,24,'#1d4f91');R(15,15,69,15,'#3b78c4')
-    f=ImageFont.truetype(FONT7,8);t.fontmode='1';w=t.textlength('보령해저터널',font=f);t.text((42-w/2+1,17),'보령해저터널',font=f,fill=(255,255,255,255))
+    R(16,24,68,24,'#163e74')
     # 쌍굴
     def arch(cx,top,r,bot,c): t.pieslice([cx-r,top,cx+r,top+2*r],180,360,fill=hx(c));R(cx-r,top+r,cx+r,bot,c)
     for cx,vx in((24,27),(60,57)):
@@ -238,18 +238,20 @@ def b64(im):
 full0=Scene.render
 def objr(s):
     img=s.bg.copy();img.alpha_composite(s.back);img.alpha_composite(D.outline(s.L));img.alpha_composite(s.top);a=np.array(img);bg=np.array(s.bg);a[(a==bg).all(axis=2)]=0;return Image.fromarray(a)
-out={};sheet=Image.new('RGBA',(170*5,2*330+2*90),(255,255,255,255))
-st=D.stars
-for i,(rid,nm,fn,E) in enumerate(ITEMS):
-    Scene.render=full0;D.stars=st;T=tall(fn().convert('RGBA'),rid)
-    Scene.render=objr;D.stars=lambda *a,**k:None;a=np.array(fn())
-    for c in KILL.get(rid,[]):
-        rgb=hx(c)[:3];m=(a[:,:,0]==rgb[0])&(a[:,:,1]==rgb[1])&(a[:,:,2]==rgb[2]);a[m]=0
-    for side in(0,1):
-        for k in range(E[side]):
-            x=k if side==0 else 159-k;tp=56-int((k+1)*1.6);a[0:max(0,tp),x]=0
-            if tp>0 and k%2==0:a[tp,x]=0
-    O=Image.fromarray(a);out[rid]=[nm,b64(T),b64(O)]
-    sheet.paste(T,((i%5)*170,(i//5)*330));bgc=Image.new('RGBA',(160,80),(120,160,200,255));bgc.alpha_composite(O);sheet.paste(bgc,((i%5)*170,660+(i//5)*90))
-json.dump(out,open('/home/claude/s2/lm/new10.json','w'),ensure_ascii=False);sheet.resize((sheet.width*2,sheet.height*2),Image.NEAREST).save('/tmp/lm/new10.png')
-print({k:len(v[1])+len(v[2]) for k,v in out.items()})
+if __name__=='__main__':
+    out={};sheet=Image.new('RGBA',(170*5,2*330+2*90),(255,255,255,255))
+    st=D.stars
+    for i,(rid,nm,fn,E) in enumerate(ITEMS):
+        Scene.render=full0;D.stars=st;T=tall(fn().convert('RGBA'),rid)
+        Scene.render=objr;D.stars=lambda *a,**k:None;a=np.array(fn())
+        for c in KILL.get(rid,[]):
+            rgb=hx(c)[:3];m=(a[:,:,0]==rgb[0])&(a[:,:,1]==rgb[1])&(a[:,:,2]==rgb[2]);a[m]=0
+        for side in(0,1):
+            for k in range(E[side]):
+                x=k if side==0 else 159-k;tp=56-int((k+1)*1.6);a[0:max(0,tp),x]=0
+                if tp>0 and k%2==0:a[tp,x]=0
+        O=Image.fromarray(a);out[rid]=[nm,b64(T),b64(O)]
+        sheet.paste(T,((i%5)*170,(i//5)*330));bgc=Image.new('RGBA',(160,80),(120,160,200,255));bgc.alpha_composite(O);sheet.paste(bgc,((i%5)*170,660+(i//5)*90))
+    json.dump(out,open('/home/claude/s2/lm/new10.json','w'),ensure_ascii=False);sheet.resize((sheet.width*2,sheet.height*2),Image.NEAREST).save('/tmp/lm/new10.png')
+    print({k:len(v[1])+len(v[2]) for k,v in out.items()})
+
