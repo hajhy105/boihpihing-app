@@ -1,0 +1,7 @@
+/* ===== 릴 모양 (12/25) ===== */
+#crank.rv .ckRing{background:radial-gradient(circle,#16202f 0 70%,#26344a 71% 100%)}
+#crank.rv .ckBody,#crank.rv .ckArm svg{position:absolute;overflow:visible;pointer-events:none}
+#crank.rv .ckBody{left:0;top:0;width:100%;height:100%}
+#crank.rv .ckArm::before,#crank.rv .ckArm>i,#crank.rv .ckHub{display:none}
+#crank.rv .ckArm svg{left:-58px;top:-58px;width:116px;height:116px}
+#crank .ckSpin{transform-origin:0 0}
