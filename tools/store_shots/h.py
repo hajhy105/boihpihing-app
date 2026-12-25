@@ -10,5 +10,5 @@ def build(src='/home/claude/s2/preview_card.html',home=True,extra=''):
     s=open(src).read();k="}\n</script>\n</body>";i=s.rfind(k)
     if home and 'const HOM=' not in s:
         s=s[:i]+open('/home/claude/s2/home2.js').read()+s[i:];s=s.replace('</style>\n</head>',open('/home/claude/s2/home2.css').read()+'</style>\n</head>',1);i=s.rfind(k)
-    s=s[:i]+"window.__D={goPoint,openSpots:()=>openSpots(),save,KRM,POINTS,WX_REGIONS,LM,lmGo,FISH,HOM:typeof HOM!=='undefined'?HOM:0,homSet:v=>homSet(v),st:()=>st,g:id=>document.getElementById(id)};"+extra+s[i:]
+    s=s[:i]+"window.__D={goPoint,openSpots:()=>openSpots(),save,KRM,POINTS,WX_REGIONS,LM,lmGo,FISH,st:()=>st,g:id=>document.getElementById(id)};"+extra+s[i:]
     open('/tmp/st/pv.html','w').write(s)

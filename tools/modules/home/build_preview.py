@@ -11,8 +11,5 @@ demo = "window.__nickLocal=true;/* 미리보기: 닉네임 서버 확인 생략 
 _u = '\n'.join(l for l in p2[u:end].split('\n') if True)
 if 'function evtPopTry' in _u:  # 옛 축제 안내 코드 중복 제거 (지도 위에 창이 뜨는 원인)
     _u = _u[_u.index('\n', _u.rindex("$('evtModal').addEventListener")) + 1:]
-if 'const HOM=' not in s:  # 첫 화면 시안(확정 전에는 미리보기에만)
-    s = s.replace('</style>\n</head>', open('home2.css').read() + '</style>\n</head>', 1); i = s.rfind("}\n</script>\n</body>")
-    demo += "\n" + open('home2.js').read() + open('preview_demo_home.js').read()
 open('preview_card.html', 'w').write(s[:i] + _u + "\n" + demo + "\n" + s[i:])
 print('preview_card.html built')

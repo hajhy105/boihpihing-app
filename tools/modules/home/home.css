@@ -1,0 +1,27 @@
+/* ===== 첫 화면: 소식 홈 (12/25) ===== */
+#h2{position:absolute;z-index:2;left:0;right:0;pointer-events:none}
+#h2 button{pointer-events:auto}
+.menu.hv #s2Lm{display:none}
+.menu.hv .logo{font-size:clamp(38px,11.5vw,50px)!important;margin-top:calc(74px + var(--sat,0px))!important;-webkit-text-stroke:0}
+.menu.hv .menu-in{justify-content:flex-start!important;padding-top:0!important}
+.menu.hv .s2sub{font-size:14px!important;padding:2px 12px!important;margin-top:4px!important}
+.menu.hv #mPlay{font-size:26px!important;min-height:60px!important;left:18px!important;right:18px!important}
+.menu.hv .menu-btns{bottom:calc(88px + var(--sab,0px))!important}
+.h2chip{display:inline-flex;align-items:center;gap:5px;background:rgba(9,20,38,.78);color:#fff;border:2px solid #1b1f2b;border-radius:999px!important;padding:4px 11px;font:13px/1.25 'Gowun Dodum',sans-serif;white-space:nowrap}
+.h2go{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;background:#fff8e6;color:#1b1f2b;border:3px solid #1b1f2b;border-radius:14px!important;padding:7px 12px 7px 7px;text-align:left;cursor:pointer;min-height:54px}
+.h2go .th{flex:none;width:58px;height:38px;border:2px solid #1b1f2b;border-radius:8px!important;background:#5a94b8 center 48.5%/100% auto no-repeat;image-rendering:pixelated}
+.h2go span{flex:1;min-width:0;display:flex;flex-direction:column}.h2go small{font:12px/1.3 'Gowun Dodum',sans-serif;color:#5b6675}
+.h2go b{font:17px/1.25 Jua,sans-serif;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.h2go em{font:15px Jua,sans-serif;color:#c04a12}
+.menu.hv .logo{text-shadow:0 3px 0 #1b1f2b,2px 0 0 #1b1f2b,-2px 0 0 #1b1f2b,0 -2px 0 #1b1f2b,2px 2px 0 #1b1f2b,-2px 2px 0 #1b1f2b!important}
+#h2top{position:absolute;z-index:2;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+
+.menu.hv #h2{bottom:calc(160px + var(--sab,0px));padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu.hv #h2 .h2go{grid-column:1/-1}
+.h2c{position:relative;text-align:left;background:rgba(12,26,46,.9);color:#fff;border:2px solid #1b1f2b;border-radius:14px!important;padding:9px 11px;min-height:66px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.h2c small{font:12px/1.3 'Gowun Dodum',sans-serif;color:#a9c3dc}.h2c b{font:16px/1.25 Jua,sans-serif;font-weight:400}.h2c em{font:12px/1.3 'Gowun Dodum',sans-serif;color:#ffe08a}
+@media (max-height:600px){.menu.hv .h2c{display:none}.menu.hv #h2top{display:none}}
+.h2c.wide{grid-column:1/-1}.h2c b,.h2c em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.h2c.claim::after{content:'';position:absolute;top:-6px;right:-4px;width:13px;height:13px;border-radius:50%!important;background:#ff4d4d;border:2px solid #fff}
+/* 낚시 화면: 낚시터 이름을 윗줄에서 빼 아래 줄에 온전히 (점수가 커지면 「☀️…」로 잘리던 것) */
+html body.fs .chips{position:relative;justify-content:flex-end;overflow:visible!important}
+body.fs .chips #spotChip{position:absolute;right:0;top:calc(100% + 6px);flex:none;width:max-content;max-width:min(64vw,300px);min-height:0;padding:5px 11px;font-size:13px}
