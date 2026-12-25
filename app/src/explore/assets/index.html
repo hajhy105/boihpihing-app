@@ -1578,6 +1578,11 @@ body.fs .chips #spotChip{position:absolute;right:0;top:calc(100% + 6px);flex:non
 #crank.rv .ckArm::before,#crank.rv .ckArm>i,#crank.rv .ckHub{display:none}
 #crank.rv .ckArm svg{left:-58px;top:-58px;width:116px;height:116px}
 #crank .ckSpin{transform-origin:0 0}
+/* ===== 얼음낚시 전용대 · 카드채비 (12/25) ===== */
+.rigRow{display:flex;justify-content:center;gap:4px;margin:2px 0 4px}.rigRow canvas{width:46px!important;height:21px!important;margin:0!important}
+.rigTx{margin:2px 0 6px!important;padding:5px 9px;background:#fff1c2;border:2px solid #1b1f2b;border-radius:10px!important;font:14px/1.35 Jua,sans-serif;color:#8a4a10}
+body.fs .chips #smeltChip{position:absolute;right:0;top:calc(100% + 44px);width:max-content;padding:5px 11px;font-size:13px;min-height:0}
+body.fs:has(#res.on) .chips #spotChip,body.fs:has(#res.on) .chips #smeltChip{visibility:hidden}
 </style>
 </head>
 <body class="fs">
@@ -2337,7 +2342,11 @@ RODS.push(
  {id:'f_bass3',name:'시나루 존디안 배스',type:'배스대',fx:'bass',tier:3,need:16000,max:24.5,up:1.95,tr:.5,col:'#141420',lw:5.5,guides:5,reel:'#ccc',grip:'#222',desc:'토너먼트용 고급 배스 로드 · 고급',fxd:'배스·쏘가리·꺽지·끄리·가물치 2배'},
  {id:'f_carp1',name:'해솔 잉어 릴대',type:'대물 릴대',fx:'carp',tier:1,need:1200,max:13,up:1.25,tr:.86,col:'#333',lw:4.8,guides:2,reel:'#ccc',grip:'#222',desc:'방울 달고 기다리는 입문 잉어 릴대 · 입문',fxd:'잉어·향어·메기·빠가사리·장어·가물치 1.3배'},
  {id:'f_carp2',name:'다올화 대물 민물 원투',type:'대물 릴대',fx:'carp',tier:2,need:7000,max:19.5,up:1.65,tr:.66,col:'#2a2a2a',lw:5.3,guides:3,reel:'#ccc',grip:'#222',desc:'대물 잉어를 버티는 중급 릴대 · 중급',fxd:'잉어·향어·메기·빠가사리·장어·가물치 1.6배'},
- {id:'f_carp3',name:'은별산 대물 장군 릴대',type:'대물 릴대',fx:'carp',tier:3,need:20000,max:28,up:2.1,tr:.4,col:'#1a1a1a',lw:5.9,guides:5,reel:'#ccc',grip:'#222',desc:'1m 잉어와 겨루는 고급 대물대 · 고급',fxd:'잉어·향어·메기·빠가사리·장어·가물치 2배'});
+ {id:'f_carp3',name:'은별산 대물 장군 릴대',type:'대물 릴대',fx:'carp',tier:3,need:20000,max:28,up:2.1,tr:.4,col:'#1a1a1a',lw:5.9,guides:5,reel:'#ccc',grip:'#222',desc:'1m 잉어와 겨루는 고급 대물대 · 고급',fxd:'잉어·향어·메기·빠가사리·장어·가물치 2배'},
+ {id:'f_ice1',name:'금향 빙어 견짓대',type:'얼음대',fx:'ice',tier:1,need:100,max:2,up:1.05,tr:.95,col:'#3a8a3a',lw:4.2,guides:0,reel:'#ccc',grip:'#222',desc:'얼음 구멍에서만 쓰는 짧은 견짓대 · 입문',fxd:'❄️ 얼음낚시 전용 · 빙어 +1마리 확률 20% · 입질 10% 빨라짐 · 빠른 챔질 1초'},
+ {id:'f_ice2',name:'해솔 얼음낚시대 60',type:'얼음대',fx:'ice',tier:2,need:1500,max:4,up:1.25,tr:.8,col:'#2a5a9a',lw:4.4,guides:0,reel:'#ccc',grip:'#222',desc:'초릿대가 예민한 60cm 얼음낚시대 · 중급',fxd:'❄️ 얼음낚시 전용 · 빙어 +1마리 확률 35% · 입질 18% 빨라짐 · 빠른 챔질 1.15초'},
+ {id:'f_ice3',name:'은별산 눈꽃 빙어대',type:'얼음대',fx:'ice',tier:3,need:6000,max:7,up:1.5,tr:.6,col:'#8a1c2a',lw:4.6,guides:0,reel:'#ccc',grip:'#222',desc:'눈꽃 무늬를 새긴 수제 빙어대 · 고급',fxd:'❄️ 얼음낚시 전용 · 빙어 +1마리 확률 50% · 입질 25% 빨라짐 · 빠른 챔질 1.3초'});
+const ICE_COL={0:{rod:'#3a8a3a',tip:'#e04040',fan:'#f2c230',grip:'#8a5a30'},1:{rod:'#3a8a3a',tip:'#e04040',fan:'#f2c230',grip:'#8a5a30'},2:{rod:'#2f6fc0',tip:'#ff8a3a',fan:'#8fd0f4',grip:'#26303e',band:'#e8eef6'},3:{rod:'#b0263a',tip:'#ffd23f',fan:'#ffffff',grip:'#3a2010',band:'#ffd23f'}};
 const rodFx=k=>{const R=RODS.find(r=>r.id===save.rod);return !!(R&&R.fx===k)};
 /* ---------- v11.5 채비 커스텀: 릴 · 봉돌 · 낚싯줄 · 뜰채 (사서 갖고, 갈아 끼우기) ---------- */
 const TK={
@@ -2367,7 +2376,9 @@ const TK={
   {id:'hk_gs',sh:'감성돔',name:'감성돔 바늘',ico:'🪝',price:80,need:0,for:['gs'],mul:1.35,hold:1.15,desc:'크릴을 잘 물고 있는 감성돔 전용 바늘',fx:'감성돔 1.35배 · 바늘 빠짐 시간 +15%'},
   {id:'hk_bd',sh:'벵에돔',name:'벵에돔 바늘',ico:'🪝',price:80,need:0,for:['bd','gbd'],mul:1.35,hold:1.1,desc:'가볍고 품이 좁은 벵에돔 전용 바늘',fx:'벵에돔·긴꼬리벵에돔 1.35배 · 바늘 빠짐 시간 +10%'},
   {id:'hk_dl',sh:'돌돔',name:'돌돔 바늘',ico:'🪝',price:150,need:0,for:['dl'],mul:1.4,hold:1.25,smallPen:.85,desc:'굵고 튼튼한 돌돔 전용 바늘. 성게·게 미끼와 짝꿍',fx:'돌돔 1.4배 · 바늘 빠짐 시간 +25% · 작은 고기 −15%'},
-  {id:'hk_big',sh:'대물',name:'대물 바늘 (다금바리)',ico:'🪝',price:250,need:0,for:['dgb'],mul:1.4,hold:1.3,bigHold:true,smallPen:.8,desc:'아주 크고 굵은 바늘. 대물이 걸리면 잘 안 빠져요',fx:'다금바리 1.4배 · 5kg 넘는 고기 바늘 빠짐 시간 +30% · 작은 고기 −20%'}],
+  {id:'hk_big',sh:'대물',name:'대물 바늘 (다금바리)',ico:'🪝',price:250,need:0,for:['dgb'],mul:1.4,hold:1.3,bigHold:true,smallPen:.8,desc:'아주 크고 굵은 바늘. 대물이 걸리면 잘 안 빠져요',fx:'다금바리 1.4배 · 5kg 넘는 고기 바늘 빠짐 시간 +30% · 작은 고기 −20%'},
+  {id:'hk_card',sh:'카드채비',name:'카드채비 (바늘 4개)',ico:'🎏',price:130,need:0,fit:['pole','bottom','boat','runner'],for:['gd','jg','yg','gc','cheo','drm'],mul:1.25,hold:1,smallPen:1,bigPen:.7,desc:'바늘 여러 개를 한 줄에 매단 채비. 무리 지어 다니는 고기가 한꺼번에 물어요',fx:'고등어·전갱이·열기·갈치·청어·도루묵이 한 번에 최대 4마리 · 이 고기들 1.25배 · 다른 고기 −30%'},
+  {id:'hk_ice',sh:'빙어카드',name:'빙어 카드채비 (바늘 7개)',ico:'❄️',price:200,need:0,fit:['ice'],desc:'아주 작은 바늘 7개짜리 빙어 전용 채비. 얼음낚시대에 끼워요',fx:'빙어를 한 번에 최대 7마리 · 35% 확률로 +1, 15% 확률로 +2마리'}],
  float:[
   {id:'fl_hole',sh:'구멍찌',name:'구멍찌',ico:'🎈',price:0,need:0,fit:['pole','rock'],desc:'둥근 기본 찌. 바람·파도·조류 어디서나 무난해요',fx:'기준 찌 · 날씨 영향 없음'},
   {id:'fl_stick',sh:'막대찌',name:'막대찌',ico:'🎈',price:60,need:0,fit:['pole','rock'],desc:'길쭉해서 약한 입질도 잘 보여요. 바람·파도엔 약해요',fx:'챔질 시간 +20% · 바람 6m/s·파도 1.5m 넘으면 −15%'},
@@ -2383,7 +2394,7 @@ for(const g in TK){if(!TK[g].some(x=>x.id===save.tk.eq[g]))save.tk.eq[g]=TK[g][0
 if(save.tk.own&&!save.tk.netRefund){let rf=0;if(save.tk.own.nt_s)rf+=150*CM;if(save.tk.own.nt_l)rf+=500*CM;delete save.tk.own.nt_s;delete save.tk.own.nt_l;delete save.tk.eq.net;if(rf){save.coins+=rf;setTimeout(()=>{try{toast(`🥅 뜰채가 없어져서 ${rf}코인을 돌려드렸어요`,3000)}catch(e){}},2500)}save.tk.netRefund=1}
 const tkItem=(g,id)=>TK[g].find(x=>x.id===id)||TK[g][0];
 function tkOwn(g,it){return !it.price||!!save.tk.own[it.id]}
-function tkNoReel(R){R=R||curRod();return R.fx==='pole'||R.fx==='fpole'}
+function tkNoReel(R){R=R||curRod();return R.fx==='pole'||R.fx==='fpole'||R.fx==='ice'}
 function tkFits(g,it,R){R=R||curRod();if(g==='reel'&&tkNoReel(R))return false;return !it.fit||it.fit.includes(R.fx)}
 function tkBoatSpot(){const S=SPOT();return ['boat','sea','ika'].includes(S.id)}
 function tkFlowSpot(){const S=SPOT();return !!S.flow||tkBoatSpot()}
@@ -2488,7 +2499,7 @@ const GRADE_F={perfect:1,great:.86,good:.68,miss:.42};
 function gradeW(k){return GRADES[k].w*(k==='perfect'?skCast():1)}
 function gradeOf(d){return d<=gradeW('perfect')?'perfect':d<=GRADES.great.w?'great':d<=GRADES.good.w?'good':'miss'}
 function liveDist(p){return Math.max(5,Math.round(castMax()*GRADE_F[gradeOf(Math.abs(p-aimZ))]))}
-const ROD_KRW={p_apis:60000,p_silst:150000,b_yj:30000,beg:40000,b_dsurf:200000,mid:150000,r_shrad:300000,galaxy:1100000,e_mc:130000,pro:180000,e_yama:500000,s_ugly:50000,thunder:150000,s_stc:550000,t_aomx:100000,gold:200000,t_nsfr:350000,j_tail:150000,j_penn:250000,sharkk:600000,k_eun:250000,k_dai:800000,posei:2000000,f_bung1:30000,f_bung2:100000,f_bung3:500000,f_bass1:100000,f_bass2:150000,f_bass3:250000,f_carp1:40000,f_carp2:150000,f_carp3:300000};
+const ROD_KRW={p_apis:60000,p_silst:150000,b_yj:30000,beg:40000,b_dsurf:200000,mid:150000,r_shrad:300000,galaxy:1100000,e_mc:130000,pro:180000,e_yama:500000,s_ugly:50000,thunder:150000,s_stc:550000,t_aomx:100000,gold:200000,t_nsfr:350000,j_tail:150000,j_penn:250000,sharkk:600000,k_eun:250000,k_dai:800000,posei:2000000,f_bung1:30000,f_bung2:100000,f_bung3:500000,f_bass1:100000,f_bass2:150000,f_bass3:250000,f_carp1:40000,f_carp2:150000,f_carp3:300000,f_ice1:20000,f_ice2:80000,f_ice3:250000};
 const rodPrice=r=>!r.need?0:ROD_KRW[r.id]?ROD_KRW[r.id]/10:Math.max(10,Math.round(r.need/100)*10)*CM;
 const rodOwn=r=>!r.need||!!(save.rodsOwn&&save.rodsOwn[r.id]);
 /* v11.6 낚시대는 점수 해금 → 코인 구매. 그동안 점수로 연 낚시대는 그대로 내 것 */
@@ -3044,10 +3055,10 @@ function gotStolen(e){const f=FISH.find(x=>x.id===e.fid);if(!f)return;const kg=+
 /* ---------- 상어 습격 ---------- */
 let SHARK=null,sharkDone=false,sharkAcc=0;
 function sharkChance(){if(!fish||fish.shark||fish.boss||fish.kind||fw<3)return 0;const id=SPOT().id;return (id==='sea'?.07:id==='boat'?.025:0)*(rodHas('shark')?.3:1)}
-const RODG={fpole:['bng','ddb','img','hye','cbg','njr','gsb','prm','ggn'],bass:['bas','sgr','kkj','kkr','gmc','blg','gjc'],carp:['img','hye','mgi','dja','bje','gmc','nuc'],pole:['jg','gd','hk','md','bl','msy','hnr','cheo'],bottom:['ur','nr','dd','gw','brm','cgj','sb','ygj','mjc'],rock:['gs','bd','dl','gbd','dgs'],squid:['ojg','gbo','mno','mun','dwo','jkm','hch','hrg'],runner:['ny','ss','gd','sn'],boat:['cd','gw','ur','sb'],jig:['by','bs','jbe','cs'],king:['dl','hd','ddm','dgb']};
+const RODG={ice:['smelt','bng','sng','scs'],fpole:['bng','ddb','img','hye','cbg','njr','gsb','prm','ggn'],bass:['bas','sgr','kkj','kkr','gmc','blg','gjc'],carp:['img','hye','mgi','dja','bje','gmc','nuc'],pole:['jg','gd','hk','md','bl','msy','hnr','cheo'],bottom:['ur','nr','dd','gw','brm','cgj','sb','ygj','mjc'],rock:['gs','bd','dl','gbd','dgs'],squid:['ojg','gbo','mno','mun','dwo','jkm','hch','hrg'],runner:['ny','ss','gd','sn'],boat:['cd','gw','ur','sb'],jig:['by','bs','jbe','cs'],king:['dl','hd','ddm','dgb']};
 const RODM={1:1.3,2:1.6,3:2};
-Object.assign(UPG.cost,{f_bung1:15,f_bung2:80,f_bung3:150,f_bass1:30,f_bass2:95,f_bass3:165,f_carp1:45,f_carp2:120,f_carp3:180});Object.assign(ROD_REACH,{f_bung1:22,f_bung2:28,f_bung3:34,f_bass1:40,f_bass2:52,f_bass3:66,f_carp1:45,f_carp2:58,f_carp3:72});
-ROD_SKIN.f_bung1={...ROD_SKIN.basic,name:'카본 붕어대',blank:['#6a4a22','#b08a54','#3a2610'],node:'#d8b04a',tip:'#ff5a3a'};ROD_SKIN.f_bung2={...ROD_SKIN.f_bung1,name:'대물 붕어대',blank:['#3a2a14','#8a6a3a','#1a1208'],tip:'#ffd23f'};ROD_SKIN.f_bung3={...ROD_SKIN.f_bung1,name:'명품 수빛',blank:['#2a1208','#7a3a1a','#100604'],node:'#ffd23f',tip:'#ffd23f'};ROD_SKIN.f_bass1={...ROD_SKIN.pro,name:'그린 배스',blank:['#1e3a24','#5a9a64','#0a1a0e'],stripe:'#e8e0a0',wrap:'#e8e0a0',tip:'#e8e0a0'};ROD_SKIN.f_bass2={...ROD_SKIN.f_bass1,name:'블루 베이트',blank:['#1a2a4a','#5a7ab0','#0a1228']};ROD_SKIN.f_bass3={...ROD_SKIN.f_bass1,name:'카본 블랙',blank:['#101014','#4a4a52','#000'],stripe:'#c03a2a',wrap:'#c03a2a',tip:'#c03a2a'};ROD_SKIN.f_carp1={...ROD_SKIN.beg,name:'잉어 원투',blank:['#c8c0a8','#f0ead8','#8a8270'],stripe:'#6a3a1a',wrap:'#6a3a1a'};ROD_SKIN.f_carp2={...ROD_SKIN.f_carp1,name:'대물 원투',blank:['#3a3a3a','#8a8a8a','#141414'],stripe:'#d8b04a',wrap:'#d8b04a'};ROD_SKIN.f_carp3={...ROD_SKIN.f_carp1,name:'대물 장군',blank:['#2a0e0e','#7a2a2a','#100404'],stripe:'#d8b04a',wrap:'#d8b04a',tip:'#ffd23f'};const curRod=()=>RODS.find(r=>r.id===save.rod)||RODS[0];const rodHas=k=>!!curRod()[k];
+Object.assign(UPG.cost,{f_bung1:15,f_bung2:80,f_bung3:150,f_bass1:30,f_bass2:95,f_bass3:165,f_carp1:45,f_carp2:120,f_carp3:180,f_ice1:10,f_ice2:45,f_ice3:110});Object.assign(ROD_REACH,{f_bung1:22,f_bung2:28,f_bung3:34,f_bass1:40,f_bass2:52,f_bass3:66,f_carp1:45,f_carp2:58,f_carp3:72,f_ice1:6,f_ice2:6,f_ice3:6});
+ROD_SKIN.f_ice1=ROD_SKIN.f_ice2=ROD_SKIN.f_ice3=ROD_SKIN.basic;ROD_SKIN.f_bung1={...ROD_SKIN.basic,name:'카본 붕어대',blank:['#6a4a22','#b08a54','#3a2610'],node:'#d8b04a',tip:'#ff5a3a'};ROD_SKIN.f_bung2={...ROD_SKIN.f_bung1,name:'대물 붕어대',blank:['#3a2a14','#8a6a3a','#1a1208'],tip:'#ffd23f'};ROD_SKIN.f_bung3={...ROD_SKIN.f_bung1,name:'명품 수빛',blank:['#2a1208','#7a3a1a','#100604'],node:'#ffd23f',tip:'#ffd23f'};ROD_SKIN.f_bass1={...ROD_SKIN.pro,name:'그린 배스',blank:['#1e3a24','#5a9a64','#0a1a0e'],stripe:'#e8e0a0',wrap:'#e8e0a0',tip:'#e8e0a0'};ROD_SKIN.f_bass2={...ROD_SKIN.f_bass1,name:'블루 베이트',blank:['#1a2a4a','#5a7ab0','#0a1228']};ROD_SKIN.f_bass3={...ROD_SKIN.f_bass1,name:'카본 블랙',blank:['#101014','#4a4a52','#000'],stripe:'#c03a2a',wrap:'#c03a2a',tip:'#c03a2a'};ROD_SKIN.f_carp1={...ROD_SKIN.beg,name:'잉어 원투',blank:['#c8c0a8','#f0ead8','#8a8270'],stripe:'#6a3a1a',wrap:'#6a3a1a'};ROD_SKIN.f_carp2={...ROD_SKIN.f_carp1,name:'대물 원투',blank:['#3a3a3a','#8a8a8a','#141414'],stripe:'#d8b04a',wrap:'#d8b04a'};ROD_SKIN.f_carp3={...ROD_SKIN.f_carp1,name:'대물 장군',blank:['#2a0e0e','#7a2a2a','#100404'],stripe:'#d8b04a',wrap:'#d8b04a',tip:'#ffd23f'};const curRod=()=>RODS.find(r=>r.id===save.rod)||RODS[0];const rodHas=k=>!!curRod()[k];
 function rodFishMul(f){let m=1;const R=curRod(),ti=tierIx(f),sp=SPOT().id,G=R.tg||RODG[R.fx];if(!G)return 1;const mm=RODM[R.tier]||1;
   if(R.tg2&&R.tg2.includes(f.id)&&sp==='rock')m*=1+(mm-1)/2;
   if(G.includes(f.id)){const ok=R.fx==='pole'||R.fx==='bottom'?sp==='pier':R.fx==='rock'||R.fx==='king'?sp==='rock':R.fx==='boat'?(sp==='boat'||sp==='sea'):true;if(ok)m*=mm}
@@ -3608,8 +3619,8 @@ function claimQuest(i){const q=save.quest.list[i];if(!q||q.claimed||q.have<q.nee
 /* ---------- 작은 알림 ---------- */
 let toastT=null;function toast(msg,ms=2600){const el=$('toast');if(!el)return;el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),ms)}
 /* ================= 낚시터 ================= */
-/* ---------- 겨울 얼음낚시 (1/5 운영자 생일 기념 오픈 ~ 2/28, 한국 시간) ---------- */
-const SMELT_ON=()=>{if(window.SMELT_FORCE)return true;const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1,dd=d.getUTCDate();return (m===1&&dd>=5)||m===2};
+/* ---------- 겨울 얼음낚시 (1/11 ~ 2/28, 한국 시간) ---------- */
+const SMELT_ON=()=>{if(window.SMELT_FORCE)return true;const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1,dd=d.getUTCDate();return (m===1&&dd>=11)||m===2};
 const SMELT_END=()=>{const d=new Date(Date.now()+9*3600e3),y=d.getUTCFullYear()+(d.getUTCMonth()===11?1:0);const e=Date.UTC(y,2,1)-9*3600e3;return Math.max(0,Math.ceil((e-Date.now())/864e5))};
 const SPOTS=[
   {id:'pier',name:'방파제',ico:'🏗️',need:0,price:0,desc:'콘크리트 방파제. 여러 어종이 고르게 나오는 초보자용 낚시터예요.',best:'전갱이·고등어·볼락·우럭·망둥어·숭어·오징어',mul:{ycn:1.5,brm:1.5,mun:.8,bsa:.3,kcs:.1,csa:.001,gsa:.001,agu:.2,jbe:.001,bbr:.2,cgj:.6,bjr:.6,md:1.5,jeo:1.5,sn:1.5,mn:.5,dg:.4,ns:.5,hd:.5,dgb:.3,ddm:.2,hsc:.05,gbc:.2,dwo:.2},land:'pier'},
@@ -3632,7 +3643,7 @@ const SPOTS=[
   {id:'jwa',name:'수상좌대',ico:'🛖',fresh:true,mul:{bng:1.3,img:1.3,ddb:1.2,bas:.6,kkj:.3,kkr:.4,nuc:.5,sgr:.3,njr:1.2,gsb:1.1,cbg:1.2,prm:.4,ggn:.2,mrm:.3,gjc:.6},land:'mount',fore:'jwa',calm:1,amp:.28,sea:['#7aa6a0','#64968e','#54867e','#46786e','#3a6a60','#305c52']},
   {id:'dam',name:'댐호',ico:'⛰️',fresh:true,mul:{sgr:1.2,bas:1.1,kkr:1.1,gjc:1.5,slc:1.2,njr:.6,gsb:.5},land:'mount',fore:'rock',calm:1,amp:.4,skew:1.6,sea:['#6f9eb0','#5a8ea0','#4a7e90','#3e7082','#336274','#2a5466']},
   {id:'river',name:'강',ico:'🏞️',fresh:true,mul:{bng:.4,ddb:.3,img:.6,hye:.3,sgr:1.5,kkj:1.5,kkr:1.4,nuc:1.4,blg:.4,bas:.7,prm:2,ggn:1.8,mrm:1.6,gjc:1.2,njr:.6,gsb:.5,cbg:.5},land:'mount',fore:'gravel',flow:1,amp:.45,sea:['#86b4b8','#70a4a8','#5e9498','#4f868a','#42787c','#376a6e']},
-  {id:'lake',name:'얼음 호수',ico:'❄️',isle:'lake',need:0,price:0,season:true,lake:true,desc:'겨울 한정 「강원 얼음 빙어 마당」(1/5~2/28, 🎂 운영자 생일 기념)! 꽁꽁 언 호수의 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이 낚아요.',best:'빙어 · 붕어 · 송어 · 산천어(귀한 어종)',
+  {id:'lake',name:'얼음 호수',ico:'❄️',isle:'lake',need:0,price:0,season:true,lake:true,desc:'겨울 한정 「강원 얼음 빙어 마당」(1/11~2/28)! 꽁꽁 언 호수의 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이 낚아요.',best:'빙어 · 붕어 · 송어 · 산천어(귀한 어종)',
     mul:{},land:'ice',fore:'pier',snow:true,sea:['#eef6fa','#e2eff6','#d6e8f2','#c9e0ec','#bdd7e6','#b0cee0']}];
 if(!SPOTS.some(s=>s.id===save.spot)||(save.spot==='lake'&&!SMELT_ON()))save.spot='pier';if(save.point==='gn_ice')save.region='paro';
 if(!save.spotsOwn||typeof save.spotsOwn!=='object')save.spotsOwn={};
@@ -3645,7 +3656,7 @@ function spotMul(f){const s=SPOT();if(s.lake)return f.isle==='lake'?1:0;if(f.isl
 const spotSkew=()=>SPOT().skew||1.8;
 let tripEnd=false;
 function goSpot(id){const s=SPOTS.find(x=>x.id===id);if(!s)return false;
-  if(!spotOpen(s)){toast(s.season?'❄ 강원 얼음 빙어 마당은 1월 5일(운영자 생일)부터 2월 말까지 열려요':'아직 열리지 않은 낚시터예요');return false}
+  if(!spotOpen(s)){toast(s.season?'❄ 강원 얼음 빙어 마당은 1월 11일부터 2월 말까지 열려요':'아직 열리지 않은 낚시터예요');return false}
   if(s.lake&&ROOM&&ROOM.code){toast('같이 낚시 방에서는 얼음 호수에 갈 수 없어요');return false}
   if(s.night&&!isNight()){toast('집어등 배는 밤(20시~새벽 5시)에만 나가요');return false}
   if(false&&s.fee&&!(save.trip.spot===s.id&&save.trip.left>0)){if(save.coins<s.fee){toast(`출조비 ${s.fee}코인이 부족해요`);return false}save.coins-=s.fee;save.trip={spot:s.id,left:s.trip};sfx.coin();toast(`${s.ico} ${s.name} 출조! ${s.trip}번 던질 수 있어요`)}
@@ -3697,7 +3708,7 @@ const POINTS=[
  {id:'js_reed',r:'jangseong',type:'res',name:'장성호 붕어 수초대',tag:'노지',sub:'붕어 대낚시 · 향어',mul:{bng:1.8,ddb:1.6,hye:1.4}},
  {id:'gr_rapid',r:'gurye',type:'river',name:'섬진강 여울',tag:'강',sub:'쏘가리 루어의 성지',mul:{sgr:2.4,kkj:1.8,kkr:1.6}},
  {id:'gr_pool',r:'gurye',type:'river',name:'섬진강 깊은 소',tag:'강',sub:'메기·빠가사리·장어 밤낚시',mul:{mgi:2,dja:2.2,bje:1.8}},
- {id:'gn_ice',r:'paro',type:'lake',name:'화천 얼음낚시터',tag:'겨울 한정',sub:'꽁꽁 언 호수 · 빙어 줄줄이 (1/5~2/28)',mul:{smelt:1,scs:1,sng:1,bng:1},ice:true},
+ {id:'gn_ice',r:'paro',type:'lake',name:'화천 얼음낚시터',tag:'겨울 한정',sub:'꽁꽁 언 호수 · 빙어 줄줄이 (1/11~2/28)',mul:{smelt:1,scs:1,sng:1,bng:1},ice:true},
  {id:'gn_ss',r:'gangneung',type:'sea',name:'강릉 먼바다 선상',tag:'먼바다',sub:'대구 · 열기 선상',mul:{dg:2,yg:1.6}},
  {id:'ph_df',r:'pohang',type:'pier',name:'영일만항 북방파제',tag:'뜬방파제',sub:'배 타고 들어가는 방파제',mul:{hk:2,gd:1.8,jg:1.4}},
  {id:'ph_gr',r:'pohang',type:'pier',name:'구룡포항',tag:'방파제',sub:'과메기 항구',mul:{jg:1.6,gd:1.6,ojg:1.5}},
@@ -3883,8 +3894,8 @@ function roomCountsPaint(){for(const el of document.querySelectorAll('[data-rcnt
 const EVENTS=[
  {id:'bangeo',name:'모슬포 방어철',ico:'🐟',reg:'jeju',from:[11,15],to:[1,31],mul:{by:3,bs:1.4,jbe:1.3},coin:1.3,rk:{f:'by',by:'kg',lbl:'가장 큰 방어'},
   goal:{f:'by',steps:[[3,{chum:3}],[10,{coins:1000}]]},desc:'살 오른 겨울 방어가 제주 앞바다로 몰려와요'},
- {id:'ice',name:'강원 얼음 빙어 마당',ico:'❄️',reg:'paro',from:[1,5],to:[2,28],bday:true,point:'gn_ice',rk:{f:'smelt',by:'n',lbl:'빙어 마릿수'},
-  desc:'🎂 운영자 생일 기념 오픈! 꽁꽁 언 호수에서 빙어를 줄줄이 낚아요 · 100마리 방한복, 300마리 50,000코인'},
+ {id:'ice',name:'강원 얼음 빙어 마당',ico:'❄️',reg:'paro',from:[1,11],to:[2,28],point:'gn_ice',rk:{f:'smelt',by:'n',lbl:'빙어 마릿수'},
+  desc:'꽁꽁 언 호수에서 빙어를 줄줄이! 얼음낚시 전용대와 빙어 카드채비도 써 보세요 · 100마리 방한복, 300마리 50,000코인'},
  /* v11.7 가을 주꾸미 — 금어기(5/11~8/31)가 풀리는 9/1에 맞춰 서해 선상 주꾸미 시즌 개막 */
  {id:'jukkumi',name:'가을 주꾸미 선상 개막',ico:'🐙',reg:'taean',from:[9,1],to:[9,30],mul:{jkm:3,hrg:1.3},coin:1.2,rk:{f:'jkm',by:'n',lbl:'주꾸미 마릿수'},
   goal:{f:'jkm',steps:[[10,{egi:1}],[30,{coins:500}],[100,{coins:2000}]]},desc:'금어기가 풀린 9월! 안면도 앞바다에서 에기로 주꾸미를 줄줄이 · 영목항 선상 추천'}
@@ -5170,8 +5181,8 @@ const LAKE_P=[['scs',.05],['sng',.06],['bng',.09]];
 /* 날씨: 눈 또는 맑음 */
 {const o=weather;weather=function(){const w=o.apply(this,arguments);if(SPOT().lake&&w.id!=='snow'&&w.id!=='clear'){const id=(Math.floor(kstMin()/90)%2)?'snow':'clear';return{...w,id,...WEATHERS[id],real:false}}return w}}
 /* 입질 순간 줄줄이 수 미리 정하기, 빠른 챔질 */
-{const o=startFight;startFight=function(){const lake=SPOT().lake&&fish&&fish.isle==='lake';smeltQuick=lake&&fish.id==='smelt'&&biteAge<=.8;o.apply(this,arguments);
-  if(lake){heavy=false;BIGF=false;P.up*=1.6;P.tr=0;nextRun=1e9;if(fish.id==='smelt'){smeltN=Math.min(5,smeltRoll()+(smeltQuick?1:0))}else smeltN=1;if(smeltQuick)toast('⚡ 빠른 챔질! +1마리',1200)}}}
+{const o=startFight;startFight=function(){const lake=SPOT().lake&&fish&&fish.isle==='lake';smeltQuick=lake&&fish.id==='smelt'&&biteAge<=iceV(2);o.apply(this,arguments);
+  if(lake){heavy=false;BIGF=false;P.up*=1.6;P.tr=0;nextRun=1e9;if(fish.id==='smelt'){smeltN=Math.min(iceHooks(),smeltRoll()+(smeltQuick?1:0)+iceBonus())}else smeltN=1;if(smeltQuick)toast('⚡ 빠른 챔질! +1마리',1200)}}}
 /* 얼음 구멍 고정, 거리 표시 없음, 8번마다 구멍이 얼어요 */
 {const o=cast;cast=function(){o.apply(this,arguments);if(SPOT().lake&&st==='cast'){castM=0;bx0=LAKE_HOLE[0];bz0=LAKE_HOLE[1];save.smelt.drops++;store()}}}
 {const o=press;press=function(){if(SPOT().lake&&(st==='idle'||(st==='result'&&!$('res').classList.contains('on')))&&save.smelt.ice>0){save.smelt.ice--;const b=bobPos();splash(LAKE_HOLE[0],0,LAKE_HOLE[1],5);buzz(25);sfx.click&&sfx.click();
@@ -5183,7 +5194,7 @@ const LAKE_P=[['scs',.05],['sng',.06],['bng',.09]];
   if(!ok){save.smelt.combo=0;const r=o.apply(this,arguments);smeltIceCheck();return r}
   if(SHARK&&!SHARK.away)SHARK=null;
   st='result';holding=false;mood='happy';resT=T;retryInfo=null;
-  const n=f.id==='smelt'?Math.max(1,smeltN||1):1,full=n>=5;
+  const n=f.id==='smelt'?Math.max(1,smeltN||1):1,mxH=iceHooks(),full=n>=mxH;
   save.smelt.combo=Math.min(2,save.smelt.combo+1);const mul=1+.1*save.smelt.combo;
   const ws=[];for(let i=0;i<n;i++)ws.push(i?+(f.min+Math.random()*(f.max-f.min)).toFixed(3):fw);
   const best=Math.max(...ws),len=Math.round(f.c*Math.cbrt(best));
@@ -5195,7 +5206,7 @@ const LAKE_P=[['scs',.05],['sng',.06],['bng',.09]];
   if(f.id==='smelt'){try{evtRkAdd(f,n,best)}catch(e){}const before=save.smelt.n;save.smelt.n+=n;const fry=Math.floor(save.smelt.n/20)-Math.floor(before/20);if(fry>0){save.smelt.fry+=fry;extra+=`<p class="unl">🍤 빙어 튀김 +${fry} (고양이 간식)</p>`}
     if(before<100&&save.smelt.n>=100){extra+='<p class="unl">🧥 「얼음 빙어 방한복」을 얻었어요! 🎒 내 장비 › 캐릭터</p>'}
     if(before<300&&save.smelt.n>=300&&!save.smelt.c300){save.smelt.c300=true;save.smelt.frame=true;save.coins+=1000*CM;extra+='<p class="unl">🏆 빙어 300마리! +'+(1000*CM).toLocaleString('ko-KR')+'코인</p>'}}
-  const hooks=Array.from({length:5},(_,i)=>i<n?'🐟':'▫').join('');
+  const hooks=Array.from({length:mxH},(_,i)=>i<n?'🐟':'▫').join('');
   const unl=RODS.filter(r=>prevPts<r.need&&save.pts>=r.need);
   const html=`<h3>${full?'🎉 만선! ':''}${esc(f.name)}${n>1?' '+n+'마리 줄줄이!':''}</h3><canvas id="rc"></canvas><p class="stat">${f.id==='smelt'?`<span style="letter-spacing:2px">${hooks}</span><br>`:''}가장 큰 ${best.toFixed(best<.1?3:2)}kg · ${len}cm</p>
     <p>+${pts}점 · <b style="color:#c98a00">+${coin}코인</b>${save.smelt.combo>=1?` · 콤보 ×${mul.toFixed(1)}`:''}${full?' · 만선 보너스 +5':''}</p>${smeltQuick?'<p>⚡ 빠른 챔질 보너스 +1마리</p>':''}
@@ -5228,16 +5239,16 @@ function drawLakeAngler(c,w,h,t,bq,showB){const k=Math.max(2,Math.min(Math.round
   const tip=[Math.round(hq[0])-1,Math.round(hq[1]-Math.max(k*10,h*.05))+dip];
   if(showB){c.fillStyle='rgba(255,255,255,.85)';for(let y=Math.round(tip[1]);y<Math.round(hq[1]);y++)c.fillRect(Math.round(tip[0]),y,1,1)}
   if(showB&&st!=='cast'){const fx=Math.round(hq[0])-1,fy=Math.round(hq[1])+(bite?Math.round(Math.abs(Math.sin(biteAge*24))*2):fight?2:0);c.fillStyle='#ffffff';c.fillRect(fx-1,fy-3,2,2);c.fillStyle='#e04040';c.fillRect(fx-1,fy-5,2,2)}
-  angLine(c,hand,tip,Math.max(1,k-1),'#3a8a3a');const r0=[lerp(hand[0],tip[0],.75),lerp(hand[1],tip[1],.75)];angLine(c,r0,tip,1,'#e04040');
+  const IC=ICE_COL[iceTier()];angLine(c,hand,tip,Math.max(1,k-1),IC.rod);const r0=[lerp(hand[0],tip[0],.75),lerp(hand[1],tip[1],.75)];angLine(c,r0,tip,1,IC.tip);
   // 노란 부채꼴 견짓대(손에 쥔 얼레)
-  for(let i=-4;i<=4;i++){const a=Math.PI*.55+i*.16,L=8*k;angLine(c,hand,[hand[0]+Math.cos(a)*L,hand[1]+Math.sin(a)*L*.8],1,'#f2c230')}
+  for(let i=-4;i<=4;i++){const a=Math.PI*.55+i*.16,L=8*k;angLine(c,hand,[hand[0]+Math.cos(a)*L,hand[1]+Math.sin(a)*L*.8],1,IC.fan)}
   // 두 손(장갑)
   const glove=LK_ARM[save.look]||'#3a7ad8';
   px(c,Math.round(hand[0])-k,Math.round(hand[1])-k,k*3,k*3,'#2a1e24');px(c,Math.round(hand[0])-k+1,Math.round(hand[1])-k+1,k*3-2,k*3-2,'#ffd6b2');
   const lh=[x0+7*k,y0+26*k];px(c,lh[0]-k,lh[1]-k,k*3,k*3,'#2a1e24');px(c,lh[0]-k+1,lh[1]-k+1,k*3-2,k*3-2,'#ffd6b2')}
 /* ---------- 이벤트 공지 (예고 / 오픈) ---------- */
 function smeltSeason(){const d=new Date(Date.now()+9*3600e3),m=d.getUTCMonth()+1,y=m<=2?d.getUTCFullYear()-1:d.getUTCFullYear();
-  return{id:'smelt'+y,start:Date.UTC(y+1,0,5)-9*3600e3,end:Date.UTC(y+1,2,1)-9*3600e3,y}}
+  return{id:'smelt'+y,start:Date.UTC(y+1,0,11)-9*3600e3,end:Date.UTC(y+1,2,1)-9*3600e3,y}}
 function evPhase(){const S=smeltSeason(),now=Date.now();if(window.SMELT_FORCE||(now>=S.start&&now<S.end))return{...S,ph:'open'};if(now>=S.start-14*864e5&&now<S.start)return{...S,ph:'pre'};return null}
 let EVCUR=null;
 function evDrawOpen(){const cv=$('evArt'),c=cv.getContext('2d');c.imageSmoothingEnabled=false;const w=240,h=110;
@@ -5292,13 +5303,14 @@ function evWanted(){return null;const E=evPhase();if(!E)return null;save.evSeen=
   if(busy)return;const E=evWanted();clearInterval(iv);if(E)evShow(E)},700)}
 /* ================= 공지사항 ================= */
 const NOTICES=[
+{id:113,date:'2026-12-25',tag:'새 기능',title:'❄️ 얼음낚시 전용대 · 카드채비!',body:'❄️ 강원 얼음 빙어 마당이 1월 11일에 열려요 (~2/28). 축제에 맞춰 새 장비가 나왔어요!\n\n🎣 얼음낚시 전용대 3종 (상점 › 낚싯대 › 민물)\n• 빙어가 더 많이 달리고, 입질이 빨라지고, 구멍도 늦게 얼어요\n• 얼음낚시터에 가면 저절로 바꿔 끼워요\n\n🎏 카드채비 2종 (상점 › 장비 › 바늘)\n• 빙어 카드채비: 바늘 7개! 한 번에 최대 7마리\n• 바다 카드채비: 고등어·전갱이·열기·갈치가 한 번에 최대 4마리'},
 {id:112,date:'2026-12-25',tag:'업데이트',title:'🗺️ 전국 27개 지역으로 넓어졌어요!',body:'가 볼 수 있는 곳이 15곳에서 27곳으로 늘었어요. 실제 낚시 포인트는 모두 131곳이에요!\n\n🌊 새 바다 지역 9곳\n• 서해: 보령 · 군산\n• 남해: 완도 · 남해 · 거제\n• 동해: 울산 · 울진 · 속초 · 울릉도(포항에서 배로 가요)\n\n🏞️ 새 민물 지역 3곳\n• 한강 · 춘천호 · 대청호\n• 한강은 실제 규정대로 떡밥을 쓸 수 없어요. 지렁이와 루어로 낚아 보세요.\n\n📍 강릉 · 포항 · 부산에도 새 갯바위가 생겼어요.\n🗺️ 「게임하기」를 누르면 전국 지도에서 지역을 골라 바로 떠날 수 있어요.\n🌃 한강 · 부산 · 포항 · 여수 · 안동은 밤에 명소 불빛이 켜져요.\n⚠️ 어항 구역 안의 포인트에는 2027년 4월 낚시 제한 예정 안내를 붙였어요. 실제로 낚시하러 갈 때는 현장 안내판을 꼭 확인해 주세요.'},
 {id:110,date:'2026-12-12',tag:'업데이트',title:'🐟 새 어종 19종!',body:'바다와 민물에 실제로 사는 물고기 19종이 새로 왔어요!\n• 바다: 망상어 · 청어 · 용가자미(동해) · 갯장어 · 독가시치 · 긴꼬리벵에돔(제주) · 말쥐치 · 황놀래기\n• 두족류: 주꾸미 · 한치(제주) · 호래기\n• 민물: 피라미 · 갈겨니 · 납자루 · 각시붕어 · 참붕어 · 모래무지 · 강준치 · 살치\n• 금어기·금지체장도 법령대로 넣었어요: 주꾸미 5/11~8/31, 말쥐치 5/1~7/31·18cm, 청어 20cm, 용가자미 20cm, 갯장어 40cm, 오징어(살오징어) 4/1~5/31·외투장 15cm, 문어(참문어) 5/16~6/30.\n• 멸종위기종(묵납자루·임실납자루·한강납줄개 등)은 넣지 않았어요.'},
 {id:109,date:'2026-12-12',tag:'새 기능',title:'🃏 비법 카드 오픈!',body:'이름난 낚시꾼들의 노하우를 카드로 모아요!\n• 🎓 스킬 › 🃏 비법 카드 탭에서 카드팩을 열 수 있어요 (1장 15,000코인 · 5장 70,000코인).\n• 등급: 일반 60% · 희귀 28% · 레어 10% · 에픽 2% (확률 공개). 50장 안에 에픽이 없으면 다음 장은 에픽 확정!\n• 겹친 카드는 카드 조각이 되어 강화에 쓰여요. 최대 3장까지 장착해요.\n• 카드팩은 게임 코인으로만 살 수 있어요.'},
 {id:108,date:'2026-12-12',tag:'새 기능',title:'🎓 스킬 오픈!',body:'실제 낚시꾼의 기술 12가지를 익힐 수 있어요!\n• 고기를 낚을수록 경험치가 쌓여 낚시꾼 레벨이 올라요. 레벨이 오르면 새 기술이 열려요.\n• 기술은 연습할수록 강해져요. 예: PERFECT 캐스팅을 할수록 서밍, 좌우 밀기에 성공할수록 방향 틀기가 늘어요. 연습이 차면 「강화하기」를 눌러 다음 단계로!\n• 던지기 · 입질 읽기 · 고기와 싸우기 · 루어 다루기 · 환경 읽기 · 마무리, 6가지 분야예요.\n• 홈 아래쪽 🎓 스킬, 또는 낚시 중 🎒 › 🎓 스킬에서 볼 수 있어요.'},
 {id:106,date:'2026-12-11',tag:'새 기능',title:'🧰 채비 커스텀 오픈!',body:'🎒 내 장비 › 🧰 채비에서 릴 · 봉돌 · 낚싯줄을 사서 갈아 끼울 수 있어요. 한 번 사면 계속 내 것이에요.\n• 릴: 감기 속도와 버티는 힘(장력)이 달라져요. 민장대·붕어대는 릴 없이 써요.\n• 봉돌: 가벼우면 챔질 시간이 길고, 무거우면 멀리 가서 바닥 고기가 잘 물어요. 물살 센 곳에선 가벼운 봉돌이 흘러요.\n• 낚싯줄: 가늘면 입질이 빠르지만 잘 끊어지고, 굵으면 질기지만 고기가 경계해요.\n낚시 화면 위 🧰 칩을 누르면 바로 채비를 바꿀 수 있어요.'},
 {id:105,date:'2026-12-11',tag:'새 기능',title:'🏞️ 민물낚시 오픈!',body:'포인트 고르는 화면 맨 위에서 🌊 바다낚시 / 🏞️ 민물낚시를 바꿀 수 있어요.\n\n• 민물 지역 6곳: 예당저수지 · 파로호 · 충주호 · 안동호 · 장성호 · 섬진강\n• 붕어·잉어·향어·배스·쏘가리·꺽지·메기·빠가사리·가물치·장어 등 14종 + 기록급 잉어·메기\n• 붕어는 찌가 쑥 올라오면 챔질! 루어를 쓰면 찌 없이 끌어오다 입질이 와요\n• 민물 미끼(글루텐·옥수수·지렁이·민물새우·배스 웜·스피너베이트·프로그)와 민물 낚시대 9종\n• 쏘가리 금어기·금지체장(18cm)을 지켜요. 배스·블루길은 생태계교란 어종이라 다시 놓아주지 않아요\n• 겨울 얼음낚시는 화천(파로호)으로 옮겼어요 (1월 5일 오픈)'},
-{id:104,date:'2026-12-11',tag:'이벤트',title:'❄️ 겨울 지역 이벤트 2가지',body:'🐟 모슬포 방어철 (제주 · ~1/31)\n• 제주에서 방어가 훨씬 잘 나오고 판매 코인 ×1.3\n• 방어 3마리 떡밥 3개, 10마리 50,000코인\n• 🏆 이벤트 랭킹: 가장 큰 방어 순위\n\n❄️ 강원 얼음 빙어 마당 (민물 · 화천 · 1/5~2/28)\n• 🎂 1월 5일 운영자 생일을 기념해 문을 열어요!\n• 🏞️ 민물낚시 → 파로호 「화천 얼음낚시터」에서 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이!\n• 빙어 100마리 「얼음 빙어 방한복」, 300마리 50,000코인\n• 붕어·송어·산천어도 나와요\n• 🏆 이벤트 랭킹: 빙어 마릿수 순위'},
+{id:104,date:'2026-12-11',tag:'이벤트',title:'❄️ 겨울 지역 이벤트 2가지',body:'🐟 모슬포 방어철 (제주 · ~1/31)\n• 제주에서 방어가 훨씬 잘 나오고 판매 코인 ×1.3\n• 방어 3마리 떡밥 3개, 10마리 50,000코인\n• 🏆 이벤트 랭킹: 가장 큰 방어 순위\n\n❄️ 강원 얼음 빙어 마당 (민물 · 화천 · 1/11~2/28)\n• 1월 11일에 문을 열어요!\n• 🏞️ 민물낚시 → 파로호 「화천 얼음낚시터」에서 얼음 구멍에 바늘 5개를 내려 빙어를 줄줄이!\n• 빙어 100마리 「얼음 빙어 방한복」, 300마리 50,000코인\n• 붕어·송어·산천어도 나와요\n• 🏆 이벤트 랭킹: 빙어 마릿수 순위'},
   {id:103,date:'2026-12-10',tag:'이벤트',title:'🎆 광안 불꽃 밤 (매주 토요일 21:00)',body:'매주 토요일 밤 9시부터 15분 동안 부산 광안대교 위로 불꽃이 올라가요!\n• 부산 포인트 어디서나 같은 불꽃을 함께 봐요\n• 축제 동안 부산에서 낚으면 판매 코인 ×1.5\n• 부산에 비나 눈이 오면 그 주는 쉬어요'},
   {id:102,date:'2026-12-10',tag:'업데이트',title:'실제 낚시대 9종',body:'민장대부터 원투대, 갯바위 찌낚시대, 에깅대, 시배스대, 타이라바, 지깅대, 명인 돌돔대까지!\n• 낚시대마다 잘 맞는 포인트와 물고기가 달라요\n• 🎒 내 장비에서 강화(+10)도 그대로'},
   {id:101,date:'2026-12-10',tag:'안내',title:'보이흐피힝: 전국 낚시 탐험에 오신 걸 환영해요!',body:'전국 27개 지역, 131곳의 실제 낚시 포인트에서 다른 낚시꾼들과 함께 낚시해요.\n• 포인트 방마다 최대 8명\n• 지역마다 실제 날씨와 명소, 배경음악이 달라요\n• 컵라면·낚시 의자·선글라스는 상점의 아이템에서'}];
@@ -5314,7 +5326,7 @@ $('noticeList').addEventListener('click',e=>{const it=e.target.closest('.nitem')
 /* ================= 우편함 · 쿠폰 ================= */
 const KST0=s_=>Date.parse(s_+'T00:00:00+09:00');
 const MAIL_SEED=[
-  {id:'bday-2027',at:'2027-01-05',until:'2027-01-31',ico:'🎂',from:'보이흐피힝 운영자',title:'운영자 생일 기념 선물',body:'오늘은 운영자 생일이에요! 얼음낚시 오픈을 기념해 떡밥과 코인을 보내요. 화천 얼음낚시터에서 만나요 🎉',gift:{coins:500,chum:5}},
+  {id:'bday-2027',at:'2027-01-05',until:'2027-01-31',ico:'🎂',from:'보이흐피힝 운영자',title:'운영자 생일 기념 선물',body:'오늘은 운영자 생일이에요! 고마운 마음을 담아 떡밥과 코인을 보내요. 1월 11일에는 화천 얼음낚시터가 문을 열어요 🎉',gift:{coins:500,chum:5}},
   {id:'xmas-2026',at:'2026-12-25',until:'2027-01-10',ico:'🎄',from:'보이흐피힝 팀',title:'메리 크리스마스!',body:'따뜻한 연말 보내세요 🎅',gift:{coins:1000,chum:5}},
   {id:'ny-2027',at:'2027-01-01',until:'2027-01-31',ico:'🎍',from:'보이흐피힝 팀',title:'새해 복 많이 받으세요',body:'올해도 대물 가득하세요!',gift:{coins:1000,chum:3}}];
 const COUPONS={'HELLOPENGUIN':{name:'펭귄 펫',gift:{pet:'penguin'}},'HELLODOGGY':{name:'강아지 펫',gift:{pet:'dog'}},'BOIHTHANKS':{name:'감사 코인',gift:{coins:300,chum:2}},'DINOROAR':{name:'공룡 후드',gift:{look:'dino'}}};
@@ -5390,7 +5402,7 @@ function petDive(){if(Date.now()<PET_BUSY||!(petIs('otter')||petIs('penguin'))||
   if(SPOT().lake){splash(LAKE_HOLE[0]-.3,0,LAKE_HOLE[1],8);setTimeout(()=>petCatchGive(f),700);return}
   catRun(PW*.5,{who:save.pet,grab:false,dive:true,f,onDone:()=>petCatchGive(f)})}
 {const o=cast;cast=function(){const before=st;o.apply(this,arguments);if(before==='aim'&&st==='cast'&&!xray){const p=petIs('otter')?.15:petIs('penguin')?.18:0;if(p&&Math.random()<p)setTimeout(()=>{if(st==='wait'||st==='bite'||st==='fight'||st==='cast')petDive()},1400)}}}
-function smeltIceCheck(){if(save.smelt.drops>=8){save.smelt.drops=0;save.smelt.ice=5;setTimeout(()=>{if(SPOT().lake)hint.textContent='🧊 구멍이 얼었어요! 톡톡 눌러 깨세요 (0/5)'},1200)}}
+function smeltIceCheck(){if(save.smelt.drops>=iceV(3)){save.smelt.drops=0;save.smelt.ice=5;setTimeout(()=>{if(SPOT().lake)hint.textContent='🧊 구멍이 얼었어요! 톡톡 눌러 깨세요 (0/5)'},1200)}}
 /* 위쪽 축제 칩 */
 {const ch=document.querySelector('.chips');if(ch&&!$('smeltChip')){const e=document.createElement('span');e.className='chip';e.id='smeltChip';e.hidden=true;ch.insertBefore(e,ch.children[2]||null)}}
 function smeltChip(){const e=$('smeltChip');if(!e)return;const on=SPOT().lake;e.hidden=!on;if(on){const n=save.smelt.n;e.textContent=n<300?`❄ 빙어 ${n}/${n<100?100:300} · D-${SMELT_END()}`:`❄ 빙어 ${n}마리 · D-${SMELT_END()}`}}
@@ -5417,7 +5429,7 @@ function drawLake(c,w,h,t){
     c.fillStyle='#0b2a3c';c.fillRect(X0-1,Y0-1,W0+2,H0+2);c.fillStyle='#16506e';c.fillRect(X0,Y0,W0,H0);c.fillStyle='#bfe0f0';c.fillRect(X0,Y0,W0,2);
     const lx=X0+Math.round(W0*.4);c.fillStyle='rgba(230,240,250,.8)';c.fillRect(lx,Y0+2,1,H0-4);
     const hooked=st==='fight'?(fish&&fish.id==='smelt'?smeltN:1):0;
-    for(let i=0;i<5;i++){const hy=Y0+4+Math.round(i*(H0-8)/4);c.fillStyle='#c9ccce';c.fillRect(lx+1,hy,2,1);c.fillRect(lx+2,hy+1,1,1);
+    const HKN=iceHooks();for(let i=0;i<HKN;i++){const hy=Y0+4+Math.round(i*(H0-8)/(HKN-1));c.fillStyle='#c9ccce';c.fillRect(lx+1,hy,2,1);c.fillRect(lx+2,hy+1,1,1);
       if(i<hooked){const wig=Math.round(Math.sin(t*12+i)*1);c.fillStyle='#d8e8f0';c.fillRect(lx+3,hy-1+wig,5,2);c.fillStyle='#1b2230';c.fillRect(lx+7,hy-1+wig,1,1)}}
     for(let i=0;i<9;i++){const sx=X0+3+((i*37+t*(8+i%3*3))%(W0-8)),sy=Y0+4+((i*13)%(H0-8));c.fillStyle='rgba(216,232,240,.75)';c.fillRect(Math.round(sx),Math.round(sy),3,1)}
 }}
@@ -5800,7 +5812,7 @@ setTimeout(()=>{try{if(!$('menu').hidden)menuHello()}catch(e){}},900);
     const bs=BAITS.filter(b=>b.price>0&&baitOk(b));$('baitShop').querySelectorAll('.item').forEach((d,i)=>{const b=bs[i];if(!b)return;d.dataset.tag=`🪙${b.price}`;d.dataset.own=save.baits[b.id]});
     $('dex').querySelectorAll('.card').forEach(d=>{const f=FISH.find(x=>x.id===(d.querySelector('canvas')||{}).dataset?.id);if(!f)return;const r=save.dex[f.id];d.dataset.tag=r?`${r.bg!=null&&!f.kind?SIZEG[r.bg][0]+' · ':''}${r.n}마리 · ${r.best.toFixed(r.best<.1?3:1)}kg`:'???'});
     if($('spotList').classList.contains('gridv'))$('spotList').querySelectorAll('.spot').forEach((d,i)=>{const sp=SPOTS[i];if(!sp)return;const open=spotOpen(sp);
-      d.dataset.tag=save.spot===sp.id&&SPOT().id===sp.id?'지금 여기':sp.season&&!open?'❄ 1/5 오픈':sp.season?`❄ 겨울 한정 D-${SMELT_END()}`:!open?`🔒 ${fmt(sp.need)}점`:sp.night&&!isNight()?'🌙 밤에만':sp.fee?`출조 🪙${sp.fee}`:'갈 수 있음'});}
+      d.dataset.tag=save.spot===sp.id&&SPOT().id===sp.id?'지금 여기':sp.season&&!open?'❄ 1/11 오픈':sp.season?`❄ 겨울 한정 D-${SMELT_END()}`:!open?`🔒 ${fmt(sp.need)}점`:sp.night&&!isNight()?'🌙 밤에만':sp.fee?`출조 🪙${sp.fee}`:'갈 수 있음'});}
   const rs=renderSide;renderSide=function(){rs.apply(this,arguments);try{tags()}catch(e){}refresh()};
   const rb=renderBaitShop;renderBaitShop=function(){rb.apply(this,arguments);try{tags()}catch(e){}refresh()};
   const rl=renderSpotList;renderSpotList=function(){rl.apply(this,arguments);try{tags()}catch(e){}refresh()};
@@ -6764,7 +6776,7 @@ function lensSplash(n,big){let el=$('lensDrops');if(!el){el=document.createEleme
 function tkHookNow(){return tkLureNow()?null:tkEq('hook')}
 function tkFloatNow(){if(tkLureNow())return null;const R=curRod(),it=tkEq('float');return tkFits('float',it,R)?it:null}
 function hkSmall(f){return f&&!f.boss&&(f.max||0)<1.2}
-function hkFishMul(f){const h=tkHookNow();if(!h||!f||f.kind)return 1;let m=1;if(h.for&&h.for.includes(f.id))m*=h.mul;else if(h.smallPen&&hkSmall(f))m*=h.smallPen;return m}
+function hkFishMul(f){const h=tkHookNow();if(!h||!f||f.kind)return 1;let m=1;if(h.for&&h.for.includes(f.id))m*=h.mul;else if(h.bigPen)m*=h.bigPen;else if(h.smallPen&&hkSmall(f))m*=h.smallPen;return m}
 function hkHold(){const h=tkHookNow();if(!h||!fish)return 1;if(h.for&&h.for.includes(fish.id))return h.hold||1;if(h.bigHold&&fw>=5)return h.hold;if(h.id==='hk_small'&&fw>=2)return h.hold;return 1}
 function flRough(){const w=+((typeof WX==='object'&&WX&&WX.wind)||0),v=+((typeof WX==='object'&&WX&&WX.wave)||0);return w>=6||v>=1.5}
 function flBite(){const f=tkFloatNow();let m=1;if(f){if(f.id==='fl_stick')m*=flRough()?.85:1.2;else if(f.id==='fl_led')m*=isNight()?1.25:.95;else if(f.id==='fl_toss')m*=.95}const h=tkHookNow();if(h&&h.bite)m*=h.bite;return m}
@@ -7605,7 +7617,7 @@ function homThumb(r){const L=LM_SRC[r];return L?`style="background-image:url(${L
 function homLast(){const p=POINT()||POINTS.find(x=>x.id===save.point);if(!p)return'';
  return `<button type="button" class="h2go" data-h2="last"><i class="th" ${homThumb(p.r)}></i><span><small>${save.catches||save.pts?'마지막 낚시터':'추천 낚시터'} · ${regionName(p.r)}</small><b>${esc(p.name)}</b></span><em>${save.catches||save.pts?'이어서':'바로 가기'} ▶</em></button>`}
 function homWx(){try{const R=WX_REGIONS.find(r=>r.id===(save.wxSet||{}).region)||{};return `${wxIco(WX)} ${R.name?R.name+' ':''}${WX.name}${WX.temp!=null?' '+WX.temp+'°':''}`}catch(e){return''}}
-function homEvt(){return EVENTS.find(evtOn)||EVENTS.find(evtSoon)}
+function homEvt(){const L=[...EVENTS.filter(evtOn),...EVENTS.filter(evtSoon)];return L.length?L[LM.i%L.length]:null}/* 축제가 여럿이면 명소 그림이 바뀔 때 번갈아 */
 function homPaint(){const m=$('menu'),B=$('h2'),TP=$('h2top');if(!B||m.hidden)return;const E=homEvt(),Q=(save.quest&&save.quest.list)||[],n=Q.length||3,dn=Q.filter(q=>q.have>=q.need).length,get=Q.some(q=>q.have>=q.need&&!q.claimed),nx=Q.find(q=>q.have<q.need),id=LM.order[LM.i];
  const key=[save.point,save.pts,E&&E.id,E&&evtOn(E),E&&evtLeft(E),dn,get,homWx(),innerWidth,innerHeight,LM.i,document.fonts.status].join('|');if(key===HOM.key)return;HOM.key=key;
  TP.innerHTML=`<span class="h2chip">${homWx()}</span><span class="h2chip">📍 ${LM_SRC[id][0].startsWith(regionName(id))?'':regionName(id)+' '}${LM_SRC[id][0]}</span>`;
@@ -7646,6 +7658,51 @@ const RV={v:null,lcd:null};
  RV.sync=()=>{const r=tkEq('reel');RV.set(r?r.id:'none');if(RV.lcd){const t=Math.round(Math.max(0,Math.min(100,gauge||0)))+'%';if(RV.lcd.textContent!==t)RV.lcd.textContent=t}};
  RV.sync();
  {const R0=render;render=function(){const x=R0.apply(this,arguments);if(st==='fight'||st==='bite')try{RV.sync()}catch(e){}return x}}}
+/* ===== 얼음낚시 전용대 · 카드채비 (12/25, 빙어 축제 1/11에 맞춤) ===== */
+/* 전용대: 얼음 구멍에서만. [빙어 +1 확률, 입질 대기, 빠른 챔질 시간(초), 구멍이 어는 횟수] */
+const ICE_T={0:[0,1,.8,8],1:[.2,.9,1,10],2:[.35,.82,1.15,12],3:[.5,.75,1.3,15]};
+function iceTier(){const R=curRod();return R.fx==='ice'?R.tier:0}
+function iceV(i){return ICE_T[iceTier()][i]}
+function iceHooks(){try{return SPOT().lake&&tkEq('hook').id==='hk_ice'?7:5}catch(e){return 5}}
+function iceBonus(){let n=Math.random()<iceV(0)?1:0;if(iceHooks()===7){const r=Math.random();n+=r<.15?2:r<.5?1:0}return n}
+{const o=tkWait;tkWait=function(){const m=o.apply(this,arguments);return SPOT().lake?m*iceV(1):m}}
+/* 얼음 호수에 가면 전용대로, 나오면 쓰던 대로 바꿔 끼움 */
+function iceSwap(){const R=curRod(),lake=SPOT().lake;
+  if(lake&&R.fx!=='ice'){if(save.iceNo)return;const own=RODS.filter(r=>r.fx==='ice'&&rodOwn(r)).sort((a,b)=>b.tier-a.tier)[0];if(!own)return;save.rodPrev=save.rod;save.rod=own.id;store();renderSide();setTimeout(()=>toast(`❄️ ${own.name}로 바꿔 끼웠어요`,2200),700)}
+  else if(!lake&&R.fx==='ice'){const p=RODS.find(r=>r.id===save.rodPrev&&r.fx!=='ice'&&rodOwn(r))||RODS[0];save.rod=p.id;store();renderSide();setTimeout(()=>toast(`🎣 얼음낚시대는 얼음 구멍에서만 써요 · ${p.name}로 바꿨어요`,2600),300)}
+  if(!lake)save.iceNo=0}
+{const o=goPoint;goPoint=function(){const r=o.apply(this,arguments);try{if(r)iceSwap()}catch(e){}return r}}
+{const o=cast;cast=function(){try{if(!SPOT().lake&&curRod().fx==='ice')iceSwap()}catch(e){}return o.apply(this,arguments)}}
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b)return;const R=RODS.find(r=>r.id===b.dataset.eq);if(R&&R.fx!=='ice'){if(SPOT().lake)save.iceNo=1}else if(R)save.iceNo=0},true);
+/* 낚싯대 그림: 짧은 대 + 부채꼴 얼레 */
+{const o=drawRodPx;drawRodPx=function(c,a,b,d,R,t,spin,big,flip){if(!R||R.fx!=='ice'||R.skin)return o.apply(this,arguments);const C=ICE_COL[R.tier]||ICE_COL[1];
+  const L=Math.hypot(d[0]-a[0],d[1]-a[1])||1,ux=(d[0]-a[0])/L,uy=(d[1]-a[1])/L,s=Math.max(1,Math.round(L/60)),A=[a[0]+ux*L*.2,a[1]+uy*L*.2],n=Math.round(L*.62);
+  const P=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};
+  const hx=A[0],hy=A[1];for(let p=0;p<2;p++)for(let i=-3;i<=3;i++){const an=Math.PI*.62+i*.24,l=11*s;for(let k=2*s;k<l;k++){const x=hx+Math.cos(an)*k,y=hy+Math.sin(an)*k*.9;if(!p)P(x-1,y-1,3,3,'#14202c');else P(x,y,1,1,C.fan)}}
+  for(let p=0;p<2;p++)for(let i=0;i<n;i++){const k=i/n,x=A[0]+ux*i,y=A[1]+uy*i,w=k<.24?3*s:k<.7?2*s:s;if(!p)P(x-w/2-1,y-w/2-1,w+2,w+2,'#14202c');else P(x-w/2,y-w/2,w,w,k<.24?C.grip:k>.82?C.tip:C.rod)}
+  if(C.band)for(const k of[.26,.5])P(A[0]+ux*n*k-s,A[1]+uy*n*k-s,2*s,2*s+1,C.band)}}
+/* 카드채비: 무리 지어 다니는 바닷고기가 한꺼번에 */
+const RIG_F=new Set(['gd','jg','yg','gc','cheo','drm','cgr']);let RIG_N=1;
+function rigOn(){try{const h=tkHookNow();return !!(h&&h.id==='hk_card'&&!SPOT().lake&&!SPOT().fresh)}catch(e){return false}}
+function rigRoll(){const r=Math.random();return r<.42?1:r<.74?2:r<.92?3:4}
+{const o=startFight;startFight=function(){RIG_N=1;const r=o.apply(this,arguments);try{if(rigOn()&&fish&&RIG_F.has(fish.id)&&!fish.boss){RIG_N=rigRoll();if(RIG_N>1){P.up*=1-.07*(RIG_N-1);toast(`🎏 우두두! ${RIG_N}마리가 한꺼번에 물었어요`,1700);buzz([30,30,30,30,60])}}}catch(e){}return r}}
+{const o=finish;finish=function(ok){const f=fish,n=RIG_N,w0=fw,c0=save.coins,p0=save.pts,rel0=save.released||0;RIG_N=1;const r=o.apply(this,arguments);
+  if(!ok||n<2||!f||!RIG_F.has(f.id)||(save.released||0)>rel0||STOLE&&save.log[0]&&save.log[0].k==='stolen')return r;
+  try{const c1=Math.max(0,save.coins-c0),p1=Math.max(0,save.pts-p0),ws=[];let coin=0,pts=0;
+    for(let i=1;i<n;i++){const w=+Math.min(f.max,Math.max(f.min,w0*(.65+Math.random()*.5))).toFixed(2);ws.push(w);coin+=Math.round(c1*.7*Math.min(1.1,w/w0));pts+=Math.round(p1*.5)}
+    save.coins+=coin;save.pts+=pts;const d=save.dex[f.id];if(d){d.n+=n-1;const b=Math.max(...ws);if(b>d.best)d.best=b}
+    try{rkAdd(pts,f,Math.max(...ws))}catch(e){}
+    setTimeout(()=>{for(const w of ws)try{questEvent('catch',f,w)}catch(e){}},1100);store();
+    const box=$('res'),h=box.querySelector('h3');if(h){h.textContent=`${f.name} ${n}마리 줄줄이!`;const st0=box.querySelector('.stat')||h,row=document.createElement('div');row.className='rigRow';row.innerHTML=ws.map(()=>'<canvas></canvas>').join('');
+      const tx=document.createElement('p');tx.className='rigTx';tx.textContent=`🎏 ${n-1}마리 더! +${coin.toLocaleString('ko-KR')}코인 · +${pts}점`;st0.after(row,tx);row.querySelectorAll('canvas').forEach(cv=>fishCanvas(cv,f,false,92,42))}
+    renderSide()}catch(e){console.error('rig',e)}return r}}
+/* 카드채비 아이콘 */
+{const o=tkPix;tkPix=function(cv,g,it){if(g!=='hook'||(it.id!=='hk_card'&&it.id!=='hk_ice'))return o.apply(this,arguments);const x=cv.getContext('2d'),u=cv.width/24;x.imageSmoothingEnabled=false;x.clearRect(0,0,cv.width,cv.height);
+  const R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a*u),Math.round(b*u),Math.ceil(w*u),Math.ceil(h*u))},O='#1b2230',ice=it.id==='hk_ice',col=ice?['#7fd0f0','#ff8fb0','#ffd23f']:['#ff5a4a','#4ac07a','#ffd23f'];
+  R(O,3,1,18,22);R(ice?'#dff2fb':'#fff3d8',4,2,16,20);R(ice?'#4a9ad0':'#e8703a',4,2,16,3);R('#6a7688',8,5,1,16);
+  const n=ice?5:4,gap=ice?3:4;for(let i=0;i<n;i++){const y=7+i*gap;R('#9aa4b4',9,y,5,1);R(col[i%3],11,y-(ice?0:1),2,ice?1:2);R(O,14,y,1,2);R(O,15,y+1,1,1)}R('#5a6270',7,20,3,2)}}
+/* 빙어 카드채비는 어떤 낚싯대를 들고 있어도 얼음낚시대에 끼워 둔다 */
+{const o=tkSet;tkSet=function(g,it){if(it&&it.id==='hk_ice'&&curRod().fx!=='ice'){if(!save.tk.by)save.tk.by={};save.tk.by['ice:hook']=it.id;setTimeout(()=>toast('❄️ 얼음낚시대에 끼워 뒀어요. 얼음낚시터에서 바로 쓸 수 있어요',2400),30);return}return o.apply(this,arguments)}}
 }
 </script>
 </body>

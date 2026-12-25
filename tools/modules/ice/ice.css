@@ -1,0 +1,5 @@
+/* ===== 얼음낚시 전용대 · 카드채비 (12/25) ===== */
+.rigRow{display:flex;justify-content:center;gap:4px;margin:2px 0 4px}.rigRow canvas{width:46px!important;height:21px!important;margin:0!important}
+.rigTx{margin:2px 0 6px!important;padding:5px 9px;background:#fff1c2;border:2px solid #1b1f2b;border-radius:10px!important;font:14px/1.35 Jua,sans-serif;color:#8a4a10}
+body.fs .chips #smeltChip{position:absolute;right:0;top:calc(100% + 44px);width:max-content;padding:5px 11px;font-size:13px;min-height:0}
+body.fs:has(#res.on) .chips #spotChip,body.fs:has(#res.on) .chips #smeltChip{visibility:hidden}
