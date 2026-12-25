@@ -1503,7 +1503,7 @@ body:not(.fs) #chTagLayer{display:none}
 #chumBtn.ban{opacity:.5}
 /*KRMAP-CSS*/
 /* 전국 지도에서 지역 고르기 (12/25) */
-#spotScreen.krm #spotList>*:not(#hotBar):not(.waterTabs):not(#krBox):not(.evtOther){display:none!important}
+#spotScreen.krm #spotList>*:not(#hotBar):not(.waterTabs):not(#krBox){display:none!important}
 #spotScreen.krr #hotBar,#spotScreen.krr .waterTabs,#spotScreen.krr .regSea,#spotScreen.krr #spotList>.regChips,#spotScreen.krr .evtOther,#spotScreen.krr .ptHead{display:none!important}
 #spotScreen .sheet-in>.tip{display:none}
 .krMap{position:relative;width:100%;max-width:460px;margin:8px auto 10px;aspect-ratio:360/516;border:3px solid #1a1420;border-radius:14px;overflow:hidden;background:#4aa3d8}
@@ -1524,10 +1524,15 @@ body:not(.fs) #chTagLayer{display:none}
 #spotScreen.krm .hotC small{display:none}#spotScreen.krm .hotC em{font-size:11.5px}#spotScreen.krm .hotC.none em{display:none}
 #spotScreen.krm .hotGo{position:absolute;inset:0;margin:0;opacity:0}#spotScreen.krm .hotC:has(.hotGo){padding-right:24px}#spotScreen.krm .hotC:has(.hotGo)::after{content:'▶';position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:#1a1420}
 #spotScreen.krm .hotHd{font-size:14px;margin-bottom:4px}
+#spotScreen.krm .krMap{margin:6px auto 7px}#spotScreen.krm .krPin{font-size:var(--pf,15px);padding:.25em .6em}
+#spotScreen.krm .sheet-in{padding-bottom:calc(10px + var(--sab,0px))}#spotScreen.krm #spotList{margin-bottom:0;padding-bottom:0}
+.krEv{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:460px;margin:0 auto}.krEv.one{grid-template-columns:1fr}
+.krEv button{min-width:0;min-height:44px;padding:5px 10px;border:2px solid #1a1420!important;border-radius:12px!important;background:#fff4d6;color:#1a1420;text-align:left;box-shadow:none;cursor:pointer}
+.krEv b{display:block;font:14px/1.2 Jua,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.krEv small{display:block;font:12px/1.3 'Gowun Dodum',sans-serif;color:#7a5a30}
 .krSign{position:absolute;inset:0;width:100%;height:100%}.krSign text{font-family:Jua,sans-serif;fill:#fff}
 #lmDots{gap:4px!important}#lmDots i{width:7px!important;height:7px!important}
 /* 폴드 커버처럼 좁은 화면 / 플립 커버처럼 낮은 화면 */
-@media (max-width:370px){.krPin{font-size:13px;padding:3px 7px}}
+@media (max-width:370px){.krEv b{font-size:12.5px}.krEv button{padding:5px 7px}}
 @media (max-height:520px){#lmSub{display:none!important}}
 /*/KRMAP-CSS*/
 /*SPK-CSS*/
@@ -7564,7 +7569,15 @@ function krmBanner(reg){const L=typeof LM_SRC!=='undefined'&&LM_SRC[reg],r=WX_RE
 function krmPaint(){if(KRP.down){KRP.q=true;return}const S=$('spotScreen'),L=$('spotList');if(!S||!L)return;const m=KRM.v==='map',reg=save.region||'busan';S.classList.toggle('krm',m);S.classList.toggle('krr',!m);
  const h=S.querySelector('.sheet-head h2');if(h)h.textContent=m?'어디로 갈까요?':'어느 포인트로 갈까요?';
  let b=$('krBox');if(!b||b.parentElement!==L){b=document.createElement('div');b.id='krBox';const t=L.querySelector('.waterTabs');t?t.after(b):L.prepend(b)}
- const H=m?krmHtml(isFreshReg(reg)):krmBanner(reg);if(b.__h!==H){b.__h=H;b.innerHTML=H}}
+ const H=m?krmHtml(isFreshReg(reg))+krEvHtml():krmBanner(reg);if(b.__h!==H){b.__h=H;b.innerHTML=H}if(m)krFit()}
+/* 지도 화면을 스크롤 없이 한 화면에: 남는 높이에 맞춰 지도를 줄이고, 축제는 아래 두 칸으로 */
+function krEvHtml(){const L=[...EVENTS.filter(evtOn),...EVENTS.filter(evtSoon)];return L.length?`<div class="krEv${L.length===1?' one':''}">${L.map(e=>`<button type="button" data-region="${e.reg}"><b>${e.ico} ${e.name}</b><small>${regionName(e.reg)} · ${evtOn(e)?`D-${evtLeft(e)}`:`${e.from[0]}/${e.from[1]} 오픈`}</small></button>`).join('')}</div>`:''}
+function krFit(){const S=$('spotScreen'),M=S&&S.querySelector('.krMap');if(!M||S.hidden)return;M.style.width='';M.style.removeProperty('--pf');const over=S.scrollHeight-S.clientHeight;let w=M.offsetWidth;
+ if(over>0){w=Math.max(Math.min(w,236),Math.floor((M.offsetHeight-over-1)*360/516));M.style.width=w+'px'}
+ M.style.setProperty('--pf',Math.max(11.5,Math.min(15,w/364*15)).toFixed(1)+'px')}
+addEventListener('resize',()=>setTimeout(()=>{try{krFit()}catch(e){}},80));
+try{new ResizeObserver(()=>{try{krFit()}catch(e){}}).observe($('spotList'))}catch(e){}
+try{document.fonts.ready.then(()=>krFit())}catch(e){}
 /* 누르는 도중에 화면을 다시 그리면 누르던 버튼이 사라져 탭이 무시된다 → 손을 뗄 때까지 미룬다 */
 const KRP={down:false,q:false,t:0};
 function krpEnd(){clearTimeout(KRP.t);KRP.down=false;if(KRP.q){KRP.q=false;if(!$('spotScreen').hidden)renderSpotList()}}
