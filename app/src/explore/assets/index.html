@@ -1470,6 +1470,8 @@ body.fs #chumBtn.auto{border-color:#3fbf7f!important;box-shadow:0 0 0 2px #3fbf7
 .knCard p{font:14px/1.55 'Gowun Dodum',sans-serif;margin:6px 0}
 .knCard .knB{display:flex;gap:8px;margin-top:10px}.knCard .knB button{flex:1;font:16px Jua,sans-serif;padding:10px}
 #kitGame{padding-bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--adb,0px))!important}
+/* 접은 플립처럼 짧은 화면: 배너까지 뜨면 버튼이 가려지므로 그림과 버튼을 줄임 */
+@media (max-height:600px){#kgCv{width:min(94vw,480px,max(180px,calc((100vh - var(--adb,0px) - 226px - var(--sat,0px))*1.5)));margin-top:6px}.kgTap{height:58px;font-size:23px;flex:none}.kgMsg{margin:6px 0 2px}.kgJudge{margin:2px 0 4px;min-height:28px}}
 #kitScreen .sheet-in{padding-bottom:calc(24px + var(--adb,0px))!important}
 #qcBtn{display:none}
 body.fs .chips #qcBtn:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;order:2;flex:none;position:static!important;width:auto!important;height:auto!important;min-height:36px;padding:4px 7px!important;font-size:18px!important;line-height:1!important;box-shadow:none!important;border-radius:14px!important}
