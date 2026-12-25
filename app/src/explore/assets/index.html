@@ -2303,41 +2303,41 @@ function fishCanvas(cv,f,sil,w,h){const k=2,pw=Math.round(w/k),ph=Math.round(h/k
 
 const RODS=[ /* 시즌2: 실제 낚시대 8종류 × 입문·중급·고급 브랜드 (이름은 살짝 바꿈). 옛 id 9개는 저장 호환 */
  {id:'basic',name:'금향 바다 민장대',type:'민장대',fx:'pole',tier:1,need:0,max:8.0,up:1.0,tr:1.0,col:'#333',lw:4.5,guides:1,reel:'#ccc',grip:'#222',desc:'릴 없이 줄만 묶는 3.6m 입문 민장대 · 입문',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 1.3배'},
- {id:'p_apis',name:'아피수 천년지기 바다',type:'민장대',fx:'pole',tier:2,need:800,max:11.8,up:1.23,tr:0.88,col:'#333',lw:4.8,guides:2,reel:'#ccc',grip:'#222',desc:'가볍고 낭창한 국산 인기 민장대 · 중급',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 1.6배'},
- {id:'p_silst',name:'은성산 실스타 명품 민대',type:'민장대',fx:'pole',tier:3,need:9000,max:21.4,up:1.79,tr:0.57,col:'#333',lw:5.5,guides:4,reel:'#ccc',grip:'#222',desc:'장인이 만든 고급 카본 민장대 · 고급',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 2.0배'},
- {id:'b_yj',name:'유정바다 원투 4.5',type:'원투대',fx:'bottom',tier:1,need:100,max:9.0,up:1.06,tr:0.97,col:'#333',lw:4.6,guides:1,reel:'#ccc',grip:'#222',desc:'싸고 튼튼한 입문 원투대 · 입문',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 1.3배'},
- {id:'beg',name:'해돌 파워 원투대',type:'원투대',fx:'bottom',tier:2,need:700,max:10.9,up:1.17,tr:0.91,col:'#333',lw:4.7,guides:2,reel:'#ccc',grip:'#222',desc:'멀리 던지는 4.5m 원투대 · 중급',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 1.6배'},
- {id:'b_dsurf',name:'다이화 서프 캐스터',type:'원투대',fx:'bottom',tier:3,need:8000,max:20.4,up:1.73,tr:0.6,col:'#333',lw:5.5,guides:4,reel:'#ccc',grip:'#222',desc:'백사장 원투 대회용 고급 서프대 · 고급',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 2.0배'},
- {id:'mid',name:'바낙수 기가레온 1호',type:'찌낚시대',fx:'rock',tier:1,need:500,max:9.9,up:1.11,tr:0.94,col:'#333',lw:4.6,guides:1,reel:'#ccc',grip:'#222',desc:'5.3m 1호 갯바위 찌낚시대. 감성돔의 기본 · 입문',fxd:'갯바위 감성돔·벵에돔·돌돔 1.3배'},
- {id:'r_shrad',name:'시마나 라디우스 1.2호',type:'찌낚시대',fx:'rock',tier:2,need:4000,max:16.6,up:1.51,tr:0.73,col:'#333',lw:5.2,guides:3,reel:'#ccc',grip:'#222',desc:'부드럽게 휘는 중급 갯바위대 · 중급',fxd:'갯바위 감성돔·벵에돔·돌돔 1.6배'},
- {id:'galaxy',name:'다이화 토너먼토 1.5호',type:'찌낚시대',fx:'rock',tier:3,need:13000,max:25.2,up:2.02,tr:0.45,col:'#333',lw:5.8,guides:5,reel:'#ccc',grip:'#222',desc:'명품 갯바위대. 부드러운 초릿대가 바늘을 놓치지 않아요 · 고급',fxd:'갯바위 감성돔·벵에돔·돌돔 2.0배, 바늘 빠짐 유예 1.5초→3초',hook:1},
- {id:'e_mc',name:'메이저크라프 크로스타 에깅',type:'에깅대',fx:'squid',tier:1,need:900,max:12.8,up:1.28,tr:0.85,col:'#333',lw:4.9,guides:2,reel:'#ccc',grip:'#222',desc:'가성비 좋은 입문 에깅대 · 입문',fxd:'오징어·갑오징어·무늬오징어·문어 1.3배'},
- {id:'pro',name:'엔이스 다크혼 에깅대',type:'에깅대',fx:'squid',tier:2,need:2500,max:15.7,up:1.45,tr:0.76,col:'#333',lw:5.1,guides:3,reel:'#ccc',grip:'#222',desc:'8.6피트 인기 에깅 로드 · 중급',fxd:'오징어·갑오징어·무늬오징어·문어 1.6배'},
- {id:'e_yama',name:'야마카 블랭크 에깅 86',type:'에깅대',fx:'squid',tier:3,need:11000,max:23.3,up:1.9,tr:0.51,col:'#333',lw:5.7,guides:4,reel:'#ccc',grip:'#222',desc:'손맛이 예민한 고급 에깅대 · 고급',fxd:'오징어·갑오징어·무늬오징어·문어 2.0배'},
- {id:'s_ugly',name:'어글리스톡 시배스',type:'시배스대',fx:'runner',tier:1,need:1500,max:13.7,up:1.34,tr:0.82,col:'#333',lw:4.9,guides:2,reel:'#ccc',grip:'#222',desc:'잘 안 부러지는 튼튼한 입문 루어대 · 입문',fxd:'농어·삼치·고등어·숭어 1.3배, 비·폭풍 날씨에 감기 +30%'},
- {id:'thunder',name:'아부가르샤 솔티 시배스',type:'시배스대',fx:'runner',tier:2,need:4500,max:17.6,up:1.57,tr:0.7,col:'#333',lw:5.2,guides:3,reel:'#ccc',grip:'#222',desc:'9.6피트 농어 루어대 · 중급',fxd:'농어·삼치·고등어·숭어 1.6배, 비·폭풍 날씨에 감기 +30%'},
- {id:'s_stc',name:'세인트크로아 레전드 시배스',type:'시배스대',fx:'runner',tier:3,need:16000,max:26.2,up:2.07,tr:0.42,col:'#333',lw:5.9,guides:5,reel:'#ccc',grip:'#222',desc:'가볍고 강한 고급 미국산 루어대 · 고급',fxd:'농어·삼치·고등어·숭어 2.0배, 비·폭풍 날씨에 감기 +30%'},
- {id:'t_aomx',name:'아오맥수 타이라바 180',type:'선상대',fx:'boat',tier:1,need:2200,max:14.7,up:1.4,tr:0.79,col:'#333',lw:5.0,guides:3,reel:'#ccc',grip:'#222',desc:'참돔 입문 선상대 · 입문',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 1.3배'},
+ {id:'p_apis',name:'아비수 천년동무 바다',type:'민장대',fx:'pole',tier:2,need:800,max:11.8,up:1.23,tr:0.88,col:'#333',lw:4.8,guides:2,reel:'#ccc',grip:'#222',desc:'가볍고 낭창한 국산 인기 민장대 · 중급',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 1.6배'},
+ {id:'p_silst',name:'은별산 실바람 명품 민대',type:'민장대',fx:'pole',tier:3,need:9000,max:21.4,up:1.79,tr:0.57,col:'#333',lw:5.5,guides:4,reel:'#ccc',grip:'#222',desc:'장인이 만든 고급 카본 민장대 · 고급',fxd:'방파제 전갱이·고등어·학꽁치·망둥어·볼락 2.0배'},
+ {id:'b_yj',name:'우정바다 원투 4.5',type:'원투대',fx:'bottom',tier:1,need:100,max:9.0,up:1.06,tr:0.97,col:'#333',lw:4.6,guides:1,reel:'#ccc',grip:'#222',desc:'싸고 튼튼한 입문 원투대 · 입문',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 1.3배'},
+ {id:'beg',name:'해솔 파워 원투대',type:'원투대',fx:'bottom',tier:2,need:700,max:10.9,up:1.17,tr:0.91,col:'#333',lw:4.7,guides:2,reel:'#ccc',grip:'#222',desc:'멀리 던지는 4.5m 원투대 · 중급',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 1.6배'},
+ {id:'b_dsurf',name:'다올화 서프 캐스터',type:'원투대',fx:'bottom',tier:3,need:8000,max:20.4,up:1.73,tr:0.6,col:'#333',lw:5.5,guides:4,reel:'#ccc',grip:'#222',desc:'백사장 원투 대회용 고급 서프대 · 고급',fxd:'방파제 우럭·노래미·도다리·광어·보리멸·가자미 2.0배'},
+ {id:'mid',name:'바람수 기가라온 1호',type:'찌낚시대',fx:'rock',tier:1,need:500,max:9.9,up:1.11,tr:0.94,col:'#333',lw:4.6,guides:1,reel:'#ccc',grip:'#222',desc:'5.3m 1호 갯바위 찌낚시대. 감성돔의 기본 · 입문',fxd:'갯바위 감성돔·벵에돔·돌돔 1.3배'},
+ {id:'r_shrad',name:'시나루 라디안 1.2호',type:'찌낚시대',fx:'rock',tier:2,need:4000,max:16.6,up:1.51,tr:0.73,col:'#333',lw:5.2,guides:3,reel:'#ccc',grip:'#222',desc:'부드럽게 휘는 중급 갯바위대 · 중급',fxd:'갯바위 감성돔·벵에돔·돌돔 1.6배'},
+ {id:'galaxy',name:'다올화 토네이도 1.5호',type:'찌낚시대',fx:'rock',tier:3,need:13000,max:25.2,up:2.02,tr:0.45,col:'#333',lw:5.8,guides:5,reel:'#ccc',grip:'#222',desc:'명품 갯바위대. 부드러운 초릿대가 바늘을 놓치지 않아요 · 고급',fxd:'갯바위 감성돔·벵에돔·돌돔 2.0배, 바늘 빠짐 유예 1.5초→3초',hook:1},
+ {id:'e_mc',name:'메이플크라프 크로바 에깅',type:'에깅대',fx:'squid',tier:1,need:900,max:12.8,up:1.28,tr:0.85,col:'#333',lw:4.9,guides:2,reel:'#ccc',grip:'#222',desc:'가성비 좋은 입문 에깅대 · 입문',fxd:'오징어·갑오징어·무늬오징어·문어 1.3배'},
+ {id:'pro',name:'엔젤스 다크문 에깅대',type:'에깅대',fx:'squid',tier:2,need:2500,max:15.7,up:1.45,tr:0.76,col:'#333',lw:5.1,guides:3,reel:'#ccc',grip:'#222',desc:'8.6피트 인기 에깅 로드 · 중급',fxd:'오징어·갑오징어·무늬오징어·문어 1.6배'},
+ {id:'e_yama',name:'야무진 블랙 에깅 86',type:'에깅대',fx:'squid',tier:3,need:11000,max:23.3,up:1.9,tr:0.51,col:'#333',lw:5.7,guides:4,reel:'#ccc',grip:'#222',desc:'손맛이 예민한 고급 에깅대 · 고급',fxd:'오징어·갑오징어·무늬오징어·문어 2.0배'},
+ {id:'s_ugly',name:'어울리스톡 시배스',type:'시배스대',fx:'runner',tier:1,need:1500,max:13.7,up:1.34,tr:0.82,col:'#333',lw:4.9,guides:2,reel:'#ccc',grip:'#222',desc:'잘 안 부러지는 튼튼한 입문 루어대 · 입문',fxd:'농어·삼치·고등어·숭어 1.3배, 비·폭풍 날씨에 감기 +30%'},
+ {id:'thunder',name:'아우가르샤 솔티 시배스',type:'시배스대',fx:'runner',tier:2,need:4500,max:17.6,up:1.57,tr:0.7,col:'#333',lw:5.2,guides:3,reel:'#ccc',grip:'#222',desc:'9.6피트 농어 루어대 · 중급',fxd:'농어·삼치·고등어·숭어 1.6배, 비·폭풍 날씨에 감기 +30%'},
+ {id:'s_stc',name:'세인트로아 레전드 시배스',type:'시배스대',fx:'runner',tier:3,need:16000,max:26.2,up:2.07,tr:0.42,col:'#333',lw:5.9,guides:5,reel:'#ccc',grip:'#222',desc:'가볍고 강한 고급 미국산 루어대 · 고급',fxd:'농어·삼치·고등어·숭어 2.0배, 비·폭풍 날씨에 감기 +30%'},
+ {id:'t_aomx',name:'아오해수 타이라바 180',type:'선상대',fx:'boat',tier:1,need:2200,max:14.7,up:1.4,tr:0.79,col:'#333',lw:5.0,guides:3,reel:'#ccc',grip:'#222',desc:'참돔 입문 선상대 · 입문',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 1.3배'},
  {id:'gold',name:'JK 참바람 타이라바',type:'선상대',fx:'boat',tier:2,need:6500,max:19.5,up:1.68,tr:0.63,col:'#333',lw:5.4,guides:4,reel:'#ccc',grip:'#222',desc:'끝이 부드러운 참돔 선상대 · 중급',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 1.6배'},
- {id:'t_nsfr',name:'엔이스 퓨리우스 보론',type:'선상대',fx:'boat',tier:3,need:19000,max:27.1,up:2.13,tr:0.39,col:'#333',lw:6.0,guides:5,reel:'#ccc',grip:'#222',desc:'보론 소재 고급 타이라바대 · 고급',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 2.0배'},
- {id:'j_tail',name:'테일워커 지깅 B63',type:'지깅대',fx:'jig',tier:1,need:5000,max:18.5,up:1.62,tr:0.67,col:'#333',lw:5.3,guides:3,reel:'#ccc',grip:'#222',desc:'먼바다 입문 지깅대 · 입문',fxd:'방어·부시리·잿방어·참다랑어 1.3배'},
- {id:'j_penn',name:'펜스 배틀 지깅',type:'지깅대',fx:'jig',tier:2,need:12000,max:24.3,up:1.96,tr:0.48,col:'#333',lw:5.8,guides:5,reel:'#ccc',grip:'#222',desc:'대물에 강한 미국 바다 브랜드 지깅대 · 중급',fxd:'방어·부시리·잿방어·참다랑어 1.6배, 상어 습격 −70%',shark:1},
- {id:'sharkk',name:'시마나 오시아 지깅대',type:'지깅대',fx:'jig',tier:3,need:26000,max:29.0,up:2.24,tr:0.33,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'먼바다 대물용 강한 지깅 로드 · 고급',fxd:'방어·부시리·잿방어·참다랑어 2.0배, 상어 습격 −70%',shark:1},
- {id:'k_eun',name:'은성산 돌돔 원투 5.3',type:'돌돔대',fx:'king',tier:1,need:10000,max:22.3,up:1.85,tr:0.54,col:'#333',lw:5.6,guides:4,reel:'#ccc',grip:'#222',desc:'바위틈 돌돔을 끌어내는 튼튼한 대 · 입문',fxd:'돌돔·혹돔·돗돔·다금바리 1.3배'},
- {id:'k_dai',name:'다이화 돌돔 명장',type:'돌돔대',fx:'king',tier:2,need:24000,max:28.1,up:2.19,tr:0.36,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'돌돔 꾼들이 아끼는 고급 돌돔대 · 중급',fxd:'돌돔·혹돔·돗돔·다금바리 1.6배'},
- {id:'posei',name:'가마카치 명인 돌돔대',type:'돌돔대',fx:'king',tier:3,need:50000,max:30.0,up:2.3,tr:0.3,col:'#333',lw:6.2,guides:6,reel:'#ccc',grip:'#222',desc:'장인이 만든 최고급 돌돔 전용 대 · 고급',fxd:'돌돔·혹돔·돗돔·다금바리 2.0배, 꾼들의 로망 어종 1.3배',legend:1}];
+ {id:'t_nsfr',name:'엔젤스 퓨리온 보론',type:'선상대',fx:'boat',tier:3,need:19000,max:27.1,up:2.13,tr:0.39,col:'#333',lw:6.0,guides:5,reel:'#ccc',grip:'#222',desc:'보론 소재 고급 타이라바대 · 고급',fxd:'선상·먼바다 참돔·광어·우럭·쏨뱅이 2.0배'},
+ {id:'j_tail',name:'웨일워커 지깅 B63',type:'지깅대',fx:'jig',tier:1,need:5000,max:18.5,up:1.62,tr:0.67,col:'#333',lw:5.3,guides:3,reel:'#ccc',grip:'#222',desc:'먼바다 입문 지깅대 · 입문',fxd:'방어·부시리·잿방어·참다랑어 1.3배'},
+ {id:'j_penn',name:'펭스 배틀 지깅',type:'지깅대',fx:'jig',tier:2,need:12000,max:24.3,up:1.96,tr:0.48,col:'#333',lw:5.8,guides:5,reel:'#ccc',grip:'#222',desc:'대물에 강한 미국 바다 브랜드 지깅대 · 중급',fxd:'방어·부시리·잿방어·참다랑어 1.6배, 상어 습격 −70%',shark:1},
+ {id:'sharkk',name:'시나루 오로라 지깅대',type:'지깅대',fx:'jig',tier:3,need:26000,max:29.0,up:2.24,tr:0.33,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'먼바다 대물용 강한 지깅 로드 · 고급',fxd:'방어·부시리·잿방어·참다랑어 2.0배, 상어 습격 −70%',shark:1},
+ {id:'k_eun',name:'은별산 돌돔 원투 5.3',type:'돌돔대',fx:'king',tier:1,need:10000,max:22.3,up:1.85,tr:0.54,col:'#333',lw:5.6,guides:4,reel:'#ccc',grip:'#222',desc:'바위틈 돌돔을 끌어내는 튼튼한 대 · 입문',fxd:'돌돔·혹돔·돗돔·다금바리 1.3배'},
+ {id:'k_dai',name:'다올화 돌돔 명장',type:'돌돔대',fx:'king',tier:2,need:24000,max:28.1,up:2.19,tr:0.36,col:'#333',lw:6.1,guides:6,reel:'#ccc',grip:'#222',desc:'돌돔 꾼들이 아끼는 고급 돌돔대 · 중급',fxd:'돌돔·혹돔·돗돔·다금바리 1.6배'},
+ {id:'posei',name:'가마까치 명인 돌돔대',type:'돌돔대',fx:'king',tier:3,need:50000,max:30.0,up:2.3,tr:0.3,col:'#333',lw:6.2,guides:6,reel:'#ccc',grip:'#222',desc:'장인이 만든 최고급 돌돔 전용 대 · 고급',fxd:'돌돔·혹돔·돗돔·다금바리 2.0배, 꾼들의 로망 어종 1.3배',legend:1}];
 if(!save.newRodsSeen&&false){save.newRodsSeen=1;const n=RODS.filter(r=>r.fx&&save.pts>=r.need).length;if(n)setTimeout(()=>toast(`🎣 새 낚시대 ${n}개가 이미 해금됐어요! 🎒 내 장비에서 확인하세요`,3600),2500)}
 /* v11.0 민물 낚시대: 붕어 민장대 · 배스 루어대 · 잉어·메기 대물대 (각 입문·중급·고급) */
 RODS.push(
  {id:'f_bung1',name:'금향 붕어 민장대 3.2칸',type:'붕어대',fx:'fpole',tier:1,need:150,max:8.5,up:1.03,tr:.98,col:'#3a2a1a',lw:4.4,guides:0,reel:'#ccc',grip:'#5a3a1a',desc:'릴 없이 찌를 세우는 입문 붕어 민장대 · 입문',fxd:'붕어·떡붕어·잉어·향어 1.3배'},
- {id:'f_bung2',name:'아피수 대물 붕어대 3.6칸',type:'붕어대',fx:'fpole',tier:2,need:3000,max:14.5,up:1.4,tr:.8,col:'#2a1a10',lw:4.8,guides:0,reel:'#ccc',grip:'#4a2a10',desc:'찌올림이 또렷한 중급 붕어대 · 중급',fxd:'붕어·떡붕어·잉어·향어 1.6배'},
- {id:'f_bung3',name:'은성산 명품 수향 붕어대',type:'붕어대',fx:'fpole',tier:3,need:14000,max:22.5,up:1.85,tr:.55,col:'#1a0e08',lw:5.3,guides:0,reel:'#ccc',grip:'#3a1a08',desc:'장인이 만든 대물 붕어대 · 고급',fxd:'붕어·떡붕어·잉어·향어 2배'},
- {id:'f_bass1',name:'메이저크라프 배스 스피닝',type:'배스대',fx:'bass',tier:1,need:600,max:10.5,up:1.15,tr:.92,col:'#2a2a2a',lw:4.6,guides:2,reel:'#ccc',grip:'#222',desc:'가볍게 던지는 입문 배스 루어대 · 입문',fxd:'배스·쏘가리·꺽지·끄리·가물치 1.3배'},
- {id:'f_bass2',name:'아부가르샤 배스 베이트',type:'배스대',fx:'bass',tier:2,need:5000,max:16.5,up:1.5,tr:.74,col:'#1e1e2a',lw:5.0,guides:3,reel:'#ccc',grip:'#222',desc:'정확하게 꽂히는 중급 베이트 로드 · 중급',fxd:'배스·쏘가리·꺽지·끄리·가물치 1.6배'},
- {id:'f_bass3',name:'시마나 존디온 배스',type:'배스대',fx:'bass',tier:3,need:16000,max:24.5,up:1.95,tr:.5,col:'#141420',lw:5.5,guides:5,reel:'#ccc',grip:'#222',desc:'토너먼트용 고급 배스 로드 · 고급',fxd:'배스·쏘가리·꺽지·끄리·가물치 2배'},
- {id:'f_carp1',name:'해돌 잉어 릴대',type:'대물 릴대',fx:'carp',tier:1,need:1200,max:13,up:1.25,tr:.86,col:'#333',lw:4.8,guides:2,reel:'#ccc',grip:'#222',desc:'방울 달고 기다리는 입문 잉어 릴대 · 입문',fxd:'잉어·향어·메기·빠가사리·장어·가물치 1.3배'},
- {id:'f_carp2',name:'다이화 대물 민물 원투',type:'대물 릴대',fx:'carp',tier:2,need:7000,max:19.5,up:1.65,tr:.66,col:'#2a2a2a',lw:5.3,guides:3,reel:'#ccc',grip:'#222',desc:'대물 잉어를 버티는 중급 릴대 · 중급',fxd:'잉어·향어·메기·빠가사리·장어·가물치 1.6배'},
- {id:'f_carp3',name:'은성산 대물 장군 릴대',type:'대물 릴대',fx:'carp',tier:3,need:20000,max:28,up:2.1,tr:.4,col:'#1a1a1a',lw:5.9,guides:5,reel:'#ccc',grip:'#222',desc:'1m 잉어와 겨루는 고급 대물대 · 고급',fxd:'잉어·향어·메기·빠가사리·장어·가물치 2배'});
+ {id:'f_bung2',name:'아비수 대물 붕어대 3.6칸',type:'붕어대',fx:'fpole',tier:2,need:3000,max:14.5,up:1.4,tr:.8,col:'#2a1a10',lw:4.8,guides:0,reel:'#ccc',grip:'#4a2a10',desc:'찌올림이 또렷한 중급 붕어대 · 중급',fxd:'붕어·떡붕어·잉어·향어 1.6배'},
+ {id:'f_bung3',name:'은별산 명품 수향 붕어대',type:'붕어대',fx:'fpole',tier:3,need:14000,max:22.5,up:1.85,tr:.55,col:'#1a0e08',lw:5.3,guides:0,reel:'#ccc',grip:'#3a1a08',desc:'장인이 만든 대물 붕어대 · 고급',fxd:'붕어·떡붕어·잉어·향어 2배'},
+ {id:'f_bass1',name:'메이플크라프 배스 스피닝',type:'배스대',fx:'bass',tier:1,need:600,max:10.5,up:1.15,tr:.92,col:'#2a2a2a',lw:4.6,guides:2,reel:'#ccc',grip:'#222',desc:'가볍게 던지는 입문 배스 루어대 · 입문',fxd:'배스·쏘가리·꺽지·끄리·가물치 1.3배'},
+ {id:'f_bass2',name:'아우가르샤 배스 베이트',type:'배스대',fx:'bass',tier:2,need:5000,max:16.5,up:1.5,tr:.74,col:'#1e1e2a',lw:5.0,guides:3,reel:'#ccc',grip:'#222',desc:'정확하게 꽂히는 중급 베이트 로드 · 중급',fxd:'배스·쏘가리·꺽지·끄리·가물치 1.6배'},
+ {id:'f_bass3',name:'시나루 존디안 배스',type:'배스대',fx:'bass',tier:3,need:16000,max:24.5,up:1.95,tr:.5,col:'#141420',lw:5.5,guides:5,reel:'#ccc',grip:'#222',desc:'토너먼트용 고급 배스 로드 · 고급',fxd:'배스·쏘가리·꺽지·끄리·가물치 2배'},
+ {id:'f_carp1',name:'해솔 잉어 릴대',type:'대물 릴대',fx:'carp',tier:1,need:1200,max:13,up:1.25,tr:.86,col:'#333',lw:4.8,guides:2,reel:'#ccc',grip:'#222',desc:'방울 달고 기다리는 입문 잉어 릴대 · 입문',fxd:'잉어·향어·메기·빠가사리·장어·가물치 1.3배'},
+ {id:'f_carp2',name:'다올화 대물 민물 원투',type:'대물 릴대',fx:'carp',tier:2,need:7000,max:19.5,up:1.65,tr:.66,col:'#2a2a2a',lw:5.3,guides:3,reel:'#ccc',grip:'#222',desc:'대물 잉어를 버티는 중급 릴대 · 중급',fxd:'잉어·향어·메기·빠가사리·장어·가물치 1.6배'},
+ {id:'f_carp3',name:'은별산 대물 장군 릴대',type:'대물 릴대',fx:'carp',tier:3,need:20000,max:28,up:2.1,tr:.4,col:'#1a1a1a',lw:5.9,guides:5,reel:'#ccc',grip:'#222',desc:'1m 잉어와 겨루는 고급 대물대 · 고급',fxd:'잉어·향어·메기·빠가사리·장어·가물치 2배'});
 const rodFx=k=>{const R=RODS.find(r=>r.id===save.rod);return !!(R&&R.fx===k)};
 /* ---------- v11.5 채비 커스텀: 릴 · 봉돌 · 낚싯줄 · 뜰채 (사서 갖고, 갈아 끼우기) ---------- */
 const TK={
@@ -2526,21 +2526,21 @@ const ROD_SKIN={
   dragon:{name:'금장 랩핑',th:3,blank:['#141416','#5a5a62','#000'],stripe:'#d8b04a',grip:['#2a1a10','#3a2414'],gripLen:.18,wrap:'#d8b04a',guide:'#ffe27a',guides:6,tip:'#d8b04a',reel:{body:'#d8b04a',dark:'#7a5a1a',spool:'#141416',knob:'#fff3b0'},cap:'#d8b04a',band:'#d8b04a',aura:'216,176,74'},
   abyss:{name:'야광 케미',th:2,blank:['#1c2030','#4a5268','#0a0c14'],glowDot:'#9dff6a',grip:['#1a1a1a','#2a2a2a'],gripLen:.16,wrap:'#9dff6a',guide:'#d8dce2',guides:5,tip:'#9dff6a',reel:{body:'#d8dce2',dark:'#5e6b78',spool:'#1c2030',knob:'#9dff6a'},cap:'#9dff6a',band:'#9dff6a',aura:'157,255,106'}};
 /* 시즌2 낚시대 브랜드별 색 */
-ROD_SKIN.p_apis={...ROD_SKIN.basic,name:'아피수',blank:['#3a5a3a','#8ab88a','#1a2e1a'],node:'#d8b04a',tip:'#ffd23f'};
-ROD_SKIN.p_silst={...ROD_SKIN.basic,name:'실스타',th:2,blank:['#1a1a20','#6a6a7a','#000'],node:'#d8b04a',wrap:'#d8b04a',tip:'#ff5a3a',grip:['#c9a54a','#a8862a'],sparkle:true};
-ROD_SKIN.b_yj={...ROD_SKIN.beg,name:'유정바다',blank:['#d8d0b8','#f4eee0','#9a927a'],stripe:'#3a7a3a',wrap:'#3a7a3a',band:'#3a7a3a',cap:'#3a7a3a'};
+ROD_SKIN.p_apis={...ROD_SKIN.basic,name:'아비수',blank:['#3a5a3a','#8ab88a','#1a2e1a'],node:'#d8b04a',tip:'#ffd23f'};
+ROD_SKIN.p_silst={...ROD_SKIN.basic,name:'실바람',th:2,blank:['#1a1a20','#6a6a7a','#000'],node:'#d8b04a',wrap:'#d8b04a',tip:'#ff5a3a',grip:['#c9a54a','#a8862a'],sparkle:true};
+ROD_SKIN.b_yj={...ROD_SKIN.beg,name:'우정바다',blank:['#d8d0b8','#f4eee0','#9a927a'],stripe:'#3a7a3a',wrap:'#3a7a3a',band:'#3a7a3a',cap:'#3a7a3a'};
 ROD_SKIN.b_dsurf={...ROD_SKIN.beg,name:'서프 캐스터',blank:['#c8ccd2','#ffffff','#7a8088'],stripe:'#c03a2a',wrap:'#c03a2a',band:'#c03a2a',cap:'#c03a2a',reel:{...ROD_SKIN.beg.reel,spool:'#c03a2a'}};
-ROD_SKIN.r_shrad={...ROD_SKIN.mid,name:'라디우스',blank:['#1e3a6a','#6a9ad8','#0c1a3a'],weave:'#2a4a7a',wrap:'#d8dce2',band:'#d8dce2'};
-ROD_SKIN.e_mc={...ROD_SKIN.pro,name:'크로스타',blank:['#3a3e46','#8a8e98','#1a1c20'],stripe:'#3ab0e0',wrap:'#3ab0e0',tip:'#3ab0e0',band:'#3ab0e0',cap:'#3ab0e0'};
-ROD_SKIN.e_yama={...ROD_SKIN.pro,name:'야마카',blank:['#2a1e14','#8a6a4a','#100a06'],stripe:'#e8d8a8',wrap:'#e8d8a8',tip:'#ff5a3a',band:'#e8d8a8',grip:['#c9a06a','#a8804a'],sparkle:true};
-ROD_SKIN.s_ugly={...ROD_SKIN.thunder,name:'어글리스톡',blank:['#e8d890','#fff6c8','#a89a50'],stripe:'#c03a2a',wrap:'#c03a2a',tip:'#ffffff',band:'#c03a2a',grip:['#1a1a1a','#2a2a2a']};
-ROD_SKIN.s_stc={...ROD_SKIN.thunder,name:'세인트크로아',blank:['#2a3a2a','#7a9a7a','#0e1a0e'],stripe:'#d8b04a',wrap:'#d8b04a',band:'#d8b04a',sparkle:true};
-ROD_SKIN.t_aomx={...ROD_SKIN.gold,name:'아오맥수',blank:['#2a4a8a','#7aa0e0','#10204a'],stripe:'#ffd23f',wrap:'#ffd23f',tip:'#ff8a3a',band:'#ffd23f'};
-ROD_SKIN.t_nsfr={...ROD_SKIN.gold,name:'퓨리우스',blank:['#2a2a30','#8a6ab0','#0a0a10'],stripe:'#c03a5a',wrap:'#c03a5a',tip:'#ff6a8a',band:'#c03a5a',sparkle:true};
-ROD_SKIN.j_tail={...ROD_SKIN.sharkk,name:'테일워커',blank:['#3a3a3e','#9a9aa2','#18181c'],stripe:'#ff8a2a',wrap:'#ff8a2a',band:'#ff8a2a',cap:'#ff8a2a'};
-ROD_SKIN.j_penn={...ROD_SKIN.sharkk,name:'펜스',blank:['#101012','#5a5a62','#000'],stripe:'#e8c040',wrap:'#e8c040',band:'#e8c040',cap:'#c0302a',reel:{body:'#1a1a1a',dark:'#000',spool:'#e8c040',knob:'#e8c040'}};
-ROD_SKIN.k_eun={...ROD_SKIN.posei,name:'은성산 돌돔',blank:['#3a1e1e','#8a5a5a','#1a0a0a'],stripe:'#e8e8ec',gem:null,wrap:'#e8e8ec',band:'#e8e8ec',grip:['#2a2a2a','#3a3a3a'],sparkle:false};
-ROD_SKIN.k_dai={...ROD_SKIN.posei,name:'다이화 돌돔',blank:['#1a1e2a','#5a6a8a','#060810'],stripe:'#c03a2a',gem:null,wrap:'#c03a2a',band:'#c03a2a',grip:['#8a1c1c','#5a0e0e'],sparkle:false};
+ROD_SKIN.r_shrad={...ROD_SKIN.mid,name:'라디안',blank:['#1e3a6a','#6a9ad8','#0c1a3a'],weave:'#2a4a7a',wrap:'#d8dce2',band:'#d8dce2'};
+ROD_SKIN.e_mc={...ROD_SKIN.pro,name:'크로바',blank:['#3a3e46','#8a8e98','#1a1c20'],stripe:'#3ab0e0',wrap:'#3ab0e0',tip:'#3ab0e0',band:'#3ab0e0',cap:'#3ab0e0'};
+ROD_SKIN.e_yama={...ROD_SKIN.pro,name:'야무진',blank:['#2a1e14','#8a6a4a','#100a06'],stripe:'#e8d8a8',wrap:'#e8d8a8',tip:'#ff5a3a',band:'#e8d8a8',grip:['#c9a06a','#a8804a'],sparkle:true};
+ROD_SKIN.s_ugly={...ROD_SKIN.thunder,name:'어울리스톡',blank:['#e8d890','#fff6c8','#a89a50'],stripe:'#c03a2a',wrap:'#c03a2a',tip:'#ffffff',band:'#c03a2a',grip:['#1a1a1a','#2a2a2a']};
+ROD_SKIN.s_stc={...ROD_SKIN.thunder,name:'세인트로아',blank:['#2a3a2a','#7a9a7a','#0e1a0e'],stripe:'#d8b04a',wrap:'#d8b04a',band:'#d8b04a',sparkle:true};
+ROD_SKIN.t_aomx={...ROD_SKIN.gold,name:'아오해수',blank:['#2a4a8a','#7aa0e0','#10204a'],stripe:'#ffd23f',wrap:'#ffd23f',tip:'#ff8a3a',band:'#ffd23f'};
+ROD_SKIN.t_nsfr={...ROD_SKIN.gold,name:'퓨리온',blank:['#2a2a30','#8a6ab0','#0a0a10'],stripe:'#c03a5a',wrap:'#c03a5a',tip:'#ff6a8a',band:'#c03a5a',sparkle:true};
+ROD_SKIN.j_tail={...ROD_SKIN.sharkk,name:'웨일워커',blank:['#3a3a3e','#9a9aa2','#18181c'],stripe:'#ff8a2a',wrap:'#ff8a2a',band:'#ff8a2a',cap:'#ff8a2a'};
+ROD_SKIN.j_penn={...ROD_SKIN.sharkk,name:'펭스',blank:['#101012','#5a5a62','#000'],stripe:'#e8c040',wrap:'#e8c040',band:'#e8c040',cap:'#c0302a',reel:{body:'#1a1a1a',dark:'#000',spool:'#e8c040',knob:'#e8c040'}};
+ROD_SKIN.k_eun={...ROD_SKIN.posei,name:'은별산 돌돔',blank:['#3a1e1e','#8a5a5a','#1a0a0a'],stripe:'#e8e8ec',gem:null,wrap:'#e8e8ec',band:'#e8e8ec',grip:['#2a2a2a','#3a3a3a'],sparkle:false};
+ROD_SKIN.k_dai={...ROD_SKIN.posei,name:'다올화 돌돔',blank:['#1a1e2a','#5a6a8a','#060810'],stripe:'#c03a2a',gem:null,wrap:'#c03a2a',band:'#c03a2a',grip:['#8a1c1c','#5a0e0e'],sparkle:false};
 
 const SKINS=[{id:'dragon',name:'금장 랩핑 커스텀',boss:'b_cs',desc:'기록급 참다랑어를 잡으면 해금'},{id:'abyss',name:'야광 케미 초릿대',boss:'b_sgc',desc:'기록급 돗돔을 잡으면 해금'}];
 if(save.skin===undefined)save.skin=null;
