@@ -463,6 +463,8 @@ def tall(im,seed):
         for x in range(W):
             if (x+r*5)%(10+r*2)<4+r:px[x,y]=c1
         r+=1;gap+=1;y+=gap
+    # 긴 화면에서 맨 윗줄·아랫줄을 늘려 채우므로 별이나 물결이 있으면 줄로 늘어남 → 비움
+    for x in range(W):px[x,0]=top;px[x,TH-1]=c0
     return T
 _i=Scene.__init__
 def init(s,sky,sea,dots=None):CUR['sea']=sea;_i(s,sky,sea,dots)

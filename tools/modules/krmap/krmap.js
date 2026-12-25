@@ -1,7 +1,7 @@
 /* ===== 전국 지도에서 지역 고르기 (12/25) — 지도 → 지역 누르기 → 그 지역 포인트 ===== */
 const KRM={v:'map',img:'data:image/png;base64,__MAP__',
  /* [점 x,y, 이름표 x,y] — 360×516 기준 */
- at:{incheon:[86,110,38,106],taean:[57,175,30,156],boryeong:[78,213,30,205],gunsan:[84,247,34,252],mokpo:[72,353,28,338],wando:[97,399,72,434],yeosu:[166,360,136,420],namhae:[184,354,194,404],tongyeong:[219,352,250,412],geoje:[238,350,304,386],busan:[270,327,326,340],ulsan:[292,286,332,292],pohang:[299,243,332,240],uljin:[297,181,332,176],gangneung:[258,83,284,56],sokcho:[234,41,272,22],ulleung:[326,98,321,127],jeju:[80,474,140,488],
+ at:{incheon:[86,110,38,106],taean:[57,175,30,156],boryeong:[78,213,30,205],gunsan:[84,247,34,252],mokpo:[72,353,28,338],wando:[97,399,72,434],yeosu:[166,360,136,420],namhae:[184,354,194,404],tongyeong:[219,352,252,416],geoje:[238,350,306,384],busan:[270,327,326,340],ulsan:[292,286,332,292],pohang:[299,243,332,240],uljin:[297,181,332,176],gangneung:[258,83,284,56],sokcho:[234,41,272,22],ulleung:[326,98,321,127],jeju:[80,474,140,488],
   hangang:[114,105,66,92],chuncheon:[169,71,116,58],paro:[173,50,222,38],yedang:[102,184,74,206],chungju:[189,154,216,130],daecheong:[158,202,152,228],andong:[249,187,262,212],jangseong:[100,302,96,276],gurye:[149,317,196,300]}};
 function krmHtml(fr){const evs=EVENTS.filter(e=>evtOn(e)||evtSoon(e)),hot=HOT.v&&HOT.v.best[fr?'fresh':'sea'];const cur=(POINT()||{}).r||save.region;
  const R=WX_REGIONS.filter(r=>!!r.fresh===fr&&KRM.at[r.id]);

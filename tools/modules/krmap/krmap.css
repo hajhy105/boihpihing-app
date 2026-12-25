@@ -22,3 +22,6 @@
 #spotScreen.krm .hotHd{font-size:14px;margin-bottom:4px}
 .krSign{position:absolute;inset:0;width:100%;height:100%}.krSign text{font-family:Jua,sans-serif;fill:#fff}
 #lmDots{gap:4px!important}#lmDots i{width:7px!important;height:7px!important}
+/* 폴드 커버처럼 좁은 화면 / 플립 커버처럼 낮은 화면 */
+@media (max-width:370px){.krPin{font-size:13px;padding:3px 7px}}
+@media (max-height:520px){#lmSub{display:none!important}}
