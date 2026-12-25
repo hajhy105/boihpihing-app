@@ -1,8 +1,8 @@
 from h import *
 import base64,json
 build('/home/claude/s2/s2.html',False,"window.__E=s=>eval(s);")
-T=[('민장대','p_silst'),('원투대','b_dsurf'),('찌낚시대','galaxy'),('에깅대','e_yama'),('시배스대','s_stc'),('선상대','t_nsfr'),('지깅대','sharkk'),('돌돔대','posei')]
-G={'민장대':'전갱이 · 고등어 · 볼락','원투대':'우럭 · 도다리 · 광어','찌낚시대':'벵에돔 · 감성돔','에깅대':'갑오징어 · 무늬오징어','시배스대':'농어 · 삼치 · 숭어','선상대':'참돔 · 광어 · 쏨뱅이','지깅대':'방어 · 부시리 · 참다랑어','돌돔대':'돌돔 · 혹돔 · 다금바리'}
+T=[('민장대','p_silst'),('원투대','b_dsurf'),('찌낚시대','galaxy'),('에깅대','e_yama'),('얼음대','f_ice3'),('선상대','t_nsfr'),('지깅대','sharkk'),('돌돔대','posei')]
+G={'민장대':'전갱이 · 고등어 · 볼락','원투대':'우럭 · 도다리 · 광어','찌낚시대':'벵에돔 · 감성돔','에깅대':'갑오징어 · 무늬오징어','얼음대':'빙어 · 송어 · 산천어','선상대':'참돔 · 광어 · 쏨뱅이','지깅대':'방어 · 부시리 · 참다랑어','돌돔대':'돌돔 · 혹돔 · 다금바리'}
 FC=open(F+'fonts.css').read().replace('url(','url(https://fonts.gstatic.com/x/')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_page(viewport={'width':392,'height':640});route(pg);pg.goto('file:///tmp/st/pv.html');pg.wait_for_timeout(3000)
